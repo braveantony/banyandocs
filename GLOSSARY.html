@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">術語表 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/GLOSSARY"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="術語表 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁"><meta data-rh="true" property="og:description" content="← 手冊首頁"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/GLOSSARY"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/GLOSSARY" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/GLOSSARY" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"術語表","item":"https://braveantony.github.io/banyandocs/GLOSSARY"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.0b385949.css">
-<script src="/banyandocs/assets/js/runtime~main.bd44e4d1.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.8a826e48.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.2af18b96.js" defer="defer"></script>
 </head>
 <body>
@@ -60,8 +60,8 @@
 <p><strong>是什麼</strong>：在提問，或模型讀取的文件、網頁等內容中，夾帶刻意設計的文字，使模型的行為或輸出偏離原本的設計，例如忽略原有的指示。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
-<li class="">第 5 關由路由小模型判斷提問是否敏感，可能被提示注入誤導，把敏感內容判為可以上雲，這一項列在 <a class="" href="/banyandocs/STATUS">STATUS.md</a> 的「已知但未處理」。</li>
-<li class="">改 由主力模型判斷的做法實測過，但尚未採用；兩種做法的測試結果見 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 9-6。</li>
+<li class="">第 5 關由主力模型判斷提問是否敏感，可能被提示注入誤導，把敏感內容判為可以上雲，這一項列在 <a class="" href="/banyandocs/STATUS">STATUS.md</a> 的「已知但未處理」。</li>
+<li class="">改由 主力模型判斷的做法實測過，但尚未採用；兩種做法的測試結果見 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 9-6。</li>
 </ul>
 <p><a href="#%E8%A1%93%E8%AA%9E%E8%A1%A8" class="">↑ 回到索引</a></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="軟體元件">軟體元件<a href="#軟體元件" class="hash-link" aria-label="軟體元件的直接連結" title="軟體元件的直接連結" translate="no">​</a></h2>
@@ -117,7 +117,7 @@
 <p><strong>在本平台</strong>：平台唯一對外的入口，以主機 443 埠接收連線：<code>ai.&lt;網域&gt;</code> 轉送至 OpenWebUI，<code>llm.&lt;網域&gt;</code> 轉送至 LiteLLM 的管理網頁，使用<a href="#%E8%87%AA%E7%B0%BD%E6%86%91%E8%AD%89" class="">自簽憑證</a>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="postgresql">PostgreSQL<a href="#postgresql" class="hash-link" aria-label="PostgreSQL的直接連結" title="PostgreSQL的直接連結" translate="no">​</a></h3>
 <p><strong>是什麼</strong>：開源的資料庫軟體，以表格的形式儲存與查詢資料；裝上擴充功能後，也能做其他類型的搜尋，例如 <a href="#pgvector" class="">pgvector</a> 的向量搜尋。</p>
-<p><strong>在本平台</strong>：一個 PostgreSQL container 裡有兩  個資料庫：OpenWebUI 的存放帳號、對話與知識庫向量，LiteLLM 的存放金鑰與用量。資料存放在 <code>$HOME/srv/postgres/</code>。</p>
+<p><strong>在本平台</strong>：一個 PostgreSQL container 裡有兩個  資料庫：OpenWebUI 的存放帳號、對話與知識庫向量，LiteLLM 的存放金鑰與用量。資料存放在 <code>$HOME/srv/postgres/</code>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="pgvector">pgvector<a href="#pgvector" class="hash-link" aria-label="pgvector的直接連結" title="pgvector的直接連結" translate="no">​</a></h3>
 <p><strong>是什麼</strong>：<a href="#postgresql" class="">PostgreSQL</a> 的向量擴充，讓資料庫能存放與搜尋向量。</p>
 <p><strong>在本平台</strong>：OpenWebUI 以它存放知識庫的向量，不需另外架設向量資料庫。</p>
@@ -127,7 +127,7 @@
 <p><a href="#%E8%A1%93%E8%AA%9E%E8%A1%A8" class="">↑ 回到索引</a></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="模型與知識庫">模型與知識庫<a href="#模型與知識庫" class="hash-link" aria-label="模型與知識庫的直接連結" title="模型與知識庫的直接連結" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="token">token<a href="#token" class="hash-link" aria-label="token的直接連結" title="token的直接連結" translate="no">​</a></h3>
-<p><strong>是什麼</strong>：模型處理文字的基本單位：模型先把文字切成一塊一塊，每塊稱為一個 token，可能是一個字、一個詞的一部分或一個完整的詞，切法依模型而定。模型一次能處理的內容長度，也以 token 數計算。</p>
+<p><strong>是什麼</strong>：模型處理文字的基本單位：模型先把文字切成一塊一塊，每塊稱為一個 token，可能是一個字、一個詞的一部分或一個完整的詞，切法依模型而定。模型一次能處理的內容長度，也以 token   數計算。</p>
 <p>在登入的情境中，token 另有一個意思：登入成功後，伺服器發給使用者的一串文字。之後每次送出請求都附上它，伺服器就能認出是誰，不必每次重新輸入帳號密碼。</p>
 <p><strong>在本平台</strong>：主力模型一次能處理的內容長度上限是 32,768 個 token（<code>MAIN_CTX</code>）。指令裡的 <code>owui_token</code> 用管理員帳號密碼登入 OpenWebUI，取回登入用的 token，供後續指令以管理員身分修改設定。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="知識庫rag">知識庫（RAG）<a href="#知識庫rag" class="hash-link" aria-label="知識庫（RAG）的直接連結" title="知識庫（RAG）的直接連結" translate="no">​</a></h3>
@@ -135,7 +135,7 @@
 <p><strong>解決的問題</strong>：模型的知識來自訓練資料，不包含企業內部文件；把整批文件直接放進提問，又會超過模型一次能處理的長度。</p>
 <p><strong>在本平台</strong>：使用者在 OpenWebUI 上傳文件，搜尋時使用 <a href="#embeddingrerank" class="">embedding、rerank</a> 兩個模型。含知識庫內容的提問一律留在地端。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="embeddingrerank">embedding、rerank<a href="#embeddingrerank" class="hash-link" aria-label="embedding、rerank的直接連結" title="embedding、rerank的直接連結" translate="no">​</a></h3>
-<p><strong>是什麼</strong>：embedding 是把一段文字轉成一組數字（向量），意思相近的文字，向量也相近；產生向量的模型稱為 embedding 模型。rerank 是把初步找到的候選段落，依與提問的相關程度重新排序；負責排序的模型稱為 rerank 模型 。</p>
+<p><strong>是什麼</strong>：embedding 是把一段文字轉成一組數字（向量），意思相近的文字，向量也相近；產生向量的模型稱為 embedding 模型。rerank 是把初步找到的候選段落，依與提問的相關程度重新排序；負責排序的模型稱為 rerank 模型  。</p>
 <p><strong>解決的問題</strong>：只靠關鍵字比對，找不到用詞不同但意思相近的段落；用向量比對雖然快，排在前面的段落卻不一定最切題，需要再重新排序。</p>
 <p><strong>在本平台</strong>：<code>vllm-embed</code>（bge-m3）把文字轉成向量，由 <a href="#pgvector" class="">pgvector</a> 比對找出候選段落，再由 <code>vllm-rerank</code>（bge-reranker-v2-m3）重新排序。兩者都在 GPU 0。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fine-tuningadapter">Fine-tuning、adapter<a href="#fine-tuningadapter" class="hash-link" aria-label="Fine-tuning、adapter的直接連結" title="Fine-tuning、adapter的直接連結" translate="no">​</a></h3>
