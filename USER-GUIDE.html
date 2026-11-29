@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">給使用者的使用說明 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/USER-GUIDE"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="給使用者的使用說明 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁"><meta data-rh="true" property="og:description" content="← 手冊首頁"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/USER-GUIDE"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/USER-GUIDE" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/USER-GUIDE" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"給使用者的使用說明","item":"https://braveantony.github.io/banyandocs/USER-GUIDE"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.33f38222.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.18b7ca0a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.dd53dee2.js" defer="defer"></script>
 </head>
 <body>
@@ -26,32 +26,37 @@
 <li class="">送出之前，平台會先做<a title="決定能否上雲的五項檢查，任一關沒過就留在地端。" class="" href="/banyandocs/GLOSSARY#five-gates">五關（敏感檢查）</a>。任何一關沒過，就留在公司內回答  。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="第一次連線">第一次連線<a href="#第一次連線" class="hash-link" aria-label="第一次連線的直接連結" title="第一次連線的直接連結" translate="no">​</a></h2>
-<p><strong>1. 向管理員拿到三樣東西</strong></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-向管理員拿到三樣東西">1. 向管理員拿到三樣東西<a href="#1-向管理員拿到三樣東西" class="hash-link" aria-label="1. 向管理員拿到三樣東西的直接連結" title="1. 向管理員拿到三樣東西的直接連結" translate="no">​</a></h3>
 <table><thead><tr><th>項目</th><th>說明</th></tr></thead><tbody><tr><td>網址</td><td><code>https://ai.&lt;網域&gt;</code></td></tr><tr><td>帳號</td><td>你的 email。帳號由管理員建立，不能自己註冊</td></tr><tr><td>第一次登入的密碼</td><td>由管理員交給你，登入後請自己改掉</td></tr></tbody></table>
-<p><strong>2. 讓你的電腦找得到這個網址</strong></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-讓你的電腦找得到這個網址">2. 讓你的電腦找得到這個網址<a href="#2-讓你的電腦找得到這個網址" class="hash-link" aria-label="2. 讓你的電腦找得到這個網址的直接連結" title="2. 讓你的電腦找得到這個網址的直接連結" translate="no">​</a></h3>
 <p>你的電腦要先知道 <code>ai.&lt;網域&gt;</code> 指向公司的哪一台機器，否則瀏覽器會說找不到網站。</p>
 <ul>
 <li class="">做法是在電腦的 <a title="電腦上手動指定「網域對應哪個 IP」的檔案。" class="" href="/banyandocs/GLOSSARY#hosts-file">hosts 檔</a>加一行，內容由管理員提供。</li>
 <li class="">改 hosts 檔需要系統管理員權限。不確定怎麼做，請 IT 或管理員協助。</li>
-<li class="">給管理員：步驟在 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-5。</li>
+<li class="">給管理員：步驟在 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-5。那一行包含 <code>ai.</code>、<code>llm.</code>、<code>obs.</code> 三個名稱；一般使用者只會用到 <code>ai.</code>，<code>obs.</code> 是資安主管與維運查紀錄 用的網址。</li>
 </ul>
-<p><strong>3. 處理憑證警告</strong></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-處理憑證警告">3. 處理憑證警告<a href="#3-處理憑證警告" class="hash-link" aria-label="3. 處理憑證警告的直接連結" title="3. 處理憑證警告的直接連結" translate="no">​</a></h3>
 <p>第一次開網址時，瀏覽器會顯示「連線不安全」之類的警告。</p>
 <ul>
 <li class=""><strong>為什麼會出現</strong>：網站的憑證是公司這台機器自己簽發的，瀏覽器不認得簽發者。連線仍然有加密。</li>
 <li class=""><strong>這不是中毒，也不是網站壞了</strong>，是預期會出現的畫面。</li>
 <li class=""><strong>怎麼做</strong>：先確認網址列是管理員給你的 <code>https://ai.&lt;網域&gt;</code>，再選「進階」，然後選「繼續前往」。按鈕上的文字依瀏覽器而不同。</li>
-<li class=""><strong>什麼時候不要繼續</strong>：網址和管理員給的不一樣，或是在其 他網站看到這類警告。這時請關掉頁面，問管理員。</li>
+<li class=""><strong>什麼時候不要繼續</strong>：網址和管理員給的不一樣，或是在其他網站看到這類警告。這時請關掉頁面，問管理員。</li>
 </ul>
 <blockquote>
-<p>給管理員：要讓使用者不再看到警告，可以考慮把憑證匯入每台電腦的受信任憑證，或用 AD 群組原則統一派送。這兩種做法這套手冊都還沒有實測，沒有步驟可以提供。</p>
+<p>給管理員：</p>
+<ul>
+<li class="">要讓使用者不再看到警告，可以考慮把憑證匯入每台電腦的受信任憑證，或用 AD 群組原則統一派送。這兩種做法這套手冊都還沒有實測，沒有步驟可以提供。</li>
+<li class="">查紀錄的網址 <code>https://obs.&lt;網域&gt;</code> 用的是同一張憑證，第一次開會看到相同的警告。</li>
+<li class="">重簽憑證（<a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-6）之後，之前按過「繼續前往」的人要再按一次。</li>
+</ul>
 </blockquote>
-<p><strong>4. 登入並改密碼</strong></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-登入並改密碼">4. 登入並改密碼<a href="#4-登入並改密碼" class="hash-link" aria-label="4. 登入並改密碼的直接連結" title="4. 登入並改密碼的直接連結" translate="no">​</a></h3>
 <ol>
 <li class="">用 email 與管理員給的密碼登入。</li>
 <li class="">到右上角的設定修改密碼。</li>
 </ol>
-<p><strong>5. 問第一句話</strong></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-問第一句話">5. 問第一句話<a href="#5-問第一句話" class="hash-link" aria-label="5. 問第一句話的直接連結" title="5. 問第一句話的直接連結" translate="no">​</a></h3>
 <p>模型選 <code>auto</code>，輸入「用一句話自我介紹」。看到中文回答就代表可以用了。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="模型怎麼選">模型怎麼選<a href="#模型怎麼選" class="hash-link" aria-label="模型怎麼選的直接連結" title="模型怎麼選的直接連結" translate="no">​</a></h2>
 <p>畫面上方有模型選單。平常用 <code>auto</code> 就可以。</p>
@@ -64,11 +69,12 @@
 <li class="">給管理員：完整規則見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="還可以做什麼">還可以做什麼<a href="#還可以做什麼" class="hash-link" aria-label="還可以做什麼的直接連結" title="還可以做什麼的直接連結" translate="no">​</a></h2>
-<table><thead><tr><th>功能</th><th>怎麼用</th></tr></thead><tbody><tr><td>問公司的知識庫</td><td>在輸入框打 <code>#</code>，從清單選知識庫，再輸入問題。回答會附上引用來源</td></tr><tr><td>產生圖片</td><td>模型選 <code>auto</code> 或 <code>local-main</code>，點輸入框「+」旁邊的按鈕，勾選 <strong>Image</strong>，再描述想要的圖。大約要等 15 秒</td></tr></tbody></table>
-<p>這兩項都由公司內的模型處理，不會上雲。</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="哪些資料不要貼">哪些資料不要貼<a href="#哪些資料不要貼" class="hash-link" aria-label="哪些資料不要貼的直接連結" title="哪些資料不要貼的直接連結" translate="no">​</a></h2>
+<table><thead><tr><th>功能</th><th>怎麼用</th></tr></thead><tbody><tr><td>問公司的知識庫</td><td>在輸入框打 <code>#</code>，從清單選知識庫，再輸入問題。回答會附上引用來源</td></tr><tr><td>產生圖片</td><td>模型選 <code>auto</code> 或 <code>local-main</code>，點輸入框「+」旁邊的「外掛功能」按鈕，勾選「圖片」（介面是英文時叫 <strong>Image</strong>），再描述想要的圖。大約要等 15 秒</td></tr><tr><td>上傳檔案再提問</td><td>把檔案加到輸入框，再輸入問題。回答會附上來源</td></tr></tbody></table>
+<p>這三項都由公司內的模型處理，不會上雲。</p>
+<p>網路搜尋、在瀏覽器裡執行程式碼（程式碼直譯器）、記憶這幾項能力，在 <code>auto</code> 與 <code>local-main</code> 是關閉的。選 <code>local-main</code> 時，外掛功能選單裡只有「圖片」（<a title="驗證這份手冊用的機器，不是正式環境。" class="" href="/banyandocs/GLOSSARY#test-machine">測試機</a>實測）。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="哪些資料不要貼">哪些資料不要貼<a href="#哪些資料 不要貼" class="hash-link" aria-label="哪些資料不要貼的直接連結" title="哪些資料不要貼的直接連結" translate="no">​</a></h2>
 <p>平台會檢查，但檢查做不到百分之百。請把下面當成自己要守的規則。</p>
-<table><thead><tr><th>  不要貼</th><th>原因</th></tr></thead><tbody><tr><td>密碼、API 金鑰、憑證私鑰</td><td>提問與回答會完整保存，查紀錄的人看得到</td></tr><tr><td>和工作無關的個人私事</td><td>同上。這是公司的工作平台</td></tr><tr><td>你有上雲權限時：客戶資料、<a title="能識別特定個人的資料，例如身分證字號、手機號碼。" class="" href="/banyandocs/GLOSSARY#personal-data">個資</a>、未公開的公司機密</td><td>最後一關由模型判斷，可能判錯。已知的風險列在 <a class="" href="/banyandocs/STATUS">目前狀態</a></td></tr><tr><td>公司另外規定的資料類別：<code>＿＿＿＿（由公司填寫）＿＿＿＿</code></td><td>依公司的規定</td></tr></tbody></table>
+<table><thead><tr><th>不要貼</th><th>原因</th></tr></thead><tbody><tr><td>密碼、API 金鑰、憑證私鑰</td><td>提問與回答會完整保存，查紀錄的人看得到</td></tr><tr><td>和工作無關的個人私事</td><td>同上。這是公司的工作平台</td></tr><tr><td>你有上雲權限時：客戶資料、<a title="能識別特定個人的資料，例如身分證字號、手機號碼。" class="" href="/banyandocs/GLOSSARY#personal-data">個資</a>、未公開的公司機密</td><td>最後一關由模型判斷，可能判錯。已知的風險列在 <a class="" href="/banyandocs/STATUS">目前狀態</a></td></tr><tr><td>公司另外規定的資料類別：<code>＿＿＿＿（由公司填寫）＿＿＿＿</code></td><td>依公司的規定</td></tr></tbody></table>
 <p>另外兩件事：</p>
 <ul>
 <li class=""><strong>不要隨便點回答裡的連結</strong>。上傳的檔案或知識庫文件若被動過手腳，回答裡可能出現夾帶對話內容的連結，點了就會把內容送到外部網站。看到不認得的連結，先問管理員。</li>
@@ -76,20 +82,20 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="你的提問會留下什麼紀錄">你的提問會留下什麼紀錄<a href="#你的提問會留下什麼紀錄" class="hash-link" aria-label="你的提問會留下什麼紀錄的直接連結" title="你的提問會留下什麼紀錄的直接連結" translate="no">​</a></h2>
 <p>平台做完紀錄功能（<a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a>）之後，每一則提問都會留下紀錄。</p>
-<table><thead><tr><th>問題</th><th>答案</th></tr></thead><tbody><tr><td>記了什麼</td><td>誰問的（你的 email）、提問與回答的內容、由哪個模型回答、送到公司內還是雲端、原因、花了多久</td></tr><tr><td>哪些提問會被記</td><td>全部。包括含個資或機密、留在公司內回答的那些</td></tr><tr><td>誰看得 到</td><td>資安主管與維運人員。能登入主機或資料庫的系統管理員也看得到</td></tr><tr><td>其他同事看得到嗎</td><td>一般使用者沒有查詢紀錄的帳號</td></tr><tr><td>保存多久</td><td>提問與回答的原文 90 天；<a title="誰、何時、去處、原因、花多久等不含原文的欄位。" class="" href="/banyandocs/GLOSSARY#non-content-records">原文以外的紀錄</a>（誰、何時、去處、原因、花多久）1 年。公司有規定的天數時，以規定為準</td></tr><tr><td>紀錄會離開公司嗎</td><td>不會，紀錄存在公司的機器上</td></tr><tr><td>用途</td><td>事後追查、改善回答品質、整理日後訓練公司模型的資料</td></tr><tr><td>帳號被刪除後</td><td>聊天網頁裡你的對話會一併刪除；已經留下的紀錄不受影響，到期才清除</td></tr></tbody></table>
+<table><thead><tr><th>問題</th><th>答案</th></tr></thead><tbody><tr><td>記了什麼</td><td>誰問的（你的 email）、提問與回答的內容、由哪個模型回答、送到公司內還是雲端、原因、花了多久</td></tr><tr><td>哪些提問會被記</td><td>全部。包括含個資或機密、留在公司內回答的那些</td></tr><tr><td>誰看得到</td><td>資安主管與維運人員。能登入主機或資料庫的系統管理員也看得到</td></tr><tr><td>其他同事看得到嗎</td><td>一般使用者沒有查詢紀錄的帳號</td></tr><tr><td>保存多久</td><td>提問與回答的原文 90 天；<a title="誰、何時、去處、原因、花多久等不含原文的欄位。" class="" href="/banyandocs/GLOSSARY#non-content-records">原文以外的紀錄</a>（誰、何時、去處、原因、花多久）1 年。公司有規定的天數時，以規定為準</td></tr><tr><td>紀錄會離開公司嗎</td><td>不會，紀錄存在公司的機器上</td></tr><tr><td>用途</td><td>事後追查、改善回答品質、整理日後訓練公司模型的資料</td></tr><tr><td>帳號被刪除後</td><td>聊天網頁裡你的對話會一併刪除；已經留下的紀錄不受影響，到期才清除</td></tr></tbody></table>
 <p>給管理員：依據見 <a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a> 與 <a class="" href="/banyandocs/STATUS">目前狀態</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="常見問題">常見問題<a href="#常見問題" class="hash-link" aria-label="常見問題的直接連結" title="常見問題的直接連結" translate="no">​</a></h2>
-<p><strong>為什麼我選了「雲端（經敏感檢查）」，還是公司內的模型回答？</strong></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼我選了雲端經敏感檢查還是公司內的模型回答">為什麼我選了「雲端（經敏感檢查）」，還是公司內的模型回答？<a href="#為什麼我選了雲端經敏感檢查還是公司內的模型回答" class="hash-link" aria-label="為什麼我選了「雲端（經敏感檢查）」，還是公司內的模型回答？的直接連結" title="為什麼我選了「雲端（經敏感檢查）」  ，還是公司內的模型回答？的直接連結" translate="no">​</a></h3>
 <p>常見的原因有三個：你沒有上雲權限、提問被判為敏感、提問用到了知識庫或附加檔案。這都是設計好的保護。想知道某一則的原因，請維運人員查（<a class="" href="/banyandocs/TASK-trace-request">查某個提問去了哪裡</a>）。</p>
-<p><strong>為什麼有時候要等二十幾秒才開始回答？</strong></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼有時候要等二十幾秒才開始回答">為什麼有時候要等二十幾秒才開始回答？<a href="#為什麼有時候要等二十幾秒才開始回答" class="hash-link" aria-label="為什麼有時候要等二十幾秒才開始回答？的直接連結" title="為什麼有時候要等二十幾秒才開始回答？的直接連結" translate="no">​</a></h3>
 <p>提問被送到雲端，但雲端沒有回應時，平台會等約 22 秒，再改由公司內的模型回答。</p>
-<p><strong>我怎麼知道這一則是不是雲端回答的？</strong></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="我怎麼知道這一則是不是雲端回答的">我怎麼知道這一則是不是雲端回答的？<a href="#我怎麼知道這一則是不是雲端回答的" class="hash-link" aria-label="我怎麼知道這一則是不是雲端回答的？的直接連結" title="我怎麼知道這一則是不是雲端回答的？的直接連結" translate="no">​</a></h3>
 <p>請維運人員查紀錄（<a class="" href="/banyandocs/TASK-trace-request">查某個提問去了哪裡</a>）。</p>
-<p><strong>我想要上雲權限，找誰？</strong></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="我想要上雲權限找誰">我想要上雲權限，找誰？<a href="#我想要上雲權限找誰" class="hash-link" aria-label="我想要上雲權限，找誰？的直接連結" title="我想要上雲權限，找誰？的直接連結" translate="no">​</a></h3>
 <p>找管理員。要不要開放由公司決定。</p>
-<p><strong>忘記密碼怎麼辦？</strong></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="忘記密碼怎麼辦">忘記密碼怎麼辦？<a href="#忘記密碼怎麼辦" class="hash-link" aria-label="忘記密碼怎麼辦？的直接連結" title=" 忘記密碼怎麼辦？的直接連結" translate="no">​</a></h3>
 <p>找管理員。</p>
-<p><strong>連不上、畫面怪怪的？</strong></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="連不上畫面怪怪的">連不上、畫面怪怪的？<a href="#連不上畫面怪怪的" class="hash-link" aria-label="連不上、畫面怪怪的？的直接連結" title="連不上、畫面怪怪的？的直接連結" translate="no">​</a></h3>
 <p>把畫面上的訊息拍下來交給管理員。給管理員：見 <a class="" href="/banyandocs/TASK-troubleshooting">排錯與常見問題</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="開帳號時交給使用者的說明範本">開帳號時交給使用者的說明範本<a href="#開帳號時交給使用者的說明範本" class="hash-link" aria-label="開帳號時交給使用者的說明範本的直接連結" title="開帳號時交給使用者的說明範本的直接連結" translate="no">​</a></h2>
 <p>管理員照 <a class="" href="/banyandocs/TASK-chat-account">管理聊天網頁帳號</a> 建好帳號後，把下面這段填好交給本人。<code>＿＿</code> 的地方要換成實際的內容。密碼請用公司規定的方式另外交付，不要和這段說明放在同一封信。</p>
@@ -99,6 +105,6 @@
 <ul>
 <li class="">回到 <a class="" href="/banyandocs/">手冊首頁</a></li>
 <li class="">給管理員：<a class="" href="/banyandocs/TASK-chat-account">管理聊天網頁帳號</a>、<a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a></li>
-</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/TASK-troubleshooting"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">排錯與常見問題</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/GLOSSARY"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">術語表</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#這個平台是什麼" class="table-of-contents__link toc-highlight">這個平台是什麼</a></li><li><a href="#第一次連線" class="table-of-contents__link toc-highlight">第一次連線</a></li><li><a href="#模型怎麼選" class="table-of-contents__link toc-highlight">模型怎麼選</a></li><li><a href="#還可以做什麼" class="table-of-contents__link toc-highlight">還可以做什麼</a></li><li><a href="#哪些資料不要貼" class="table-of-contents__link toc-highlight">哪些資料不要貼</a></li><li><a href="#你的提問會留下什麼紀錄" class="table-of-contents__link toc-highlight">你的提問會留下什麼紀錄</a></li><li><a href="#常見問題" class="table-of-contents__link toc-highlight">常見問題</a></li><li><a href="#開帳號時交給使用者的說明範本" class="table-of-contents__link toc-highlight">開帳號時交給使用者的說明範本</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/TASK-troubleshooting"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">排錯與常見問題</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/GLOSSARY"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">術語表</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#這個平台是什麼" class="table-of-contents__link toc-highlight">這個平台是什麼</a></li><li><a href="#第一次連線" class="table-of-contents__link toc-highlight">第一次連線</a><ul><li><a href="#1-向管理員拿到三樣東西" class="table-of-contents__link toc-highlight">1. 向管理員拿到三樣東西</a></li><li><a href="#2-讓你的電腦找得到這個網址" class="table-of-contents__link toc-highlight">2. 讓你的電腦找得到這個網址</a></li><li><a href="#3-處理憑證警告" class="table-of-contents__link toc-highlight">3. 處理憑證警告</a></li><li><a href="#4-登入並改密碼" class="table-of-contents__link toc-highlight">4. 登入並改密碼</a></li><li><a href="#5-問第一句話" class="table-of-contents__link toc-highlight">5. 問第一句話</a></li></ul></li><li><a href="#模型怎麼選" class="table-of-contents__link toc-highlight">模型怎麼選</a></li><li><a href="#還可以做什麼" class="table-of-contents__link toc-highlight">還可以做什麼</a></li><li><a href="#哪些資料不要貼" class="table-of-contents__link toc-highlight">哪些資料不要貼</a></li><li><a href="#你的提問會留下什麼紀錄" class="table-of-contents__link toc-highlight">你的提問會留下什麼紀錄</a></li><li><a href="#常見問題" class="table-of-contents__link toc-highlight">常見問題</a><ul><li><a href="#為什麼我選了雲端經敏感檢查還是公司內的模型回答" class="table-of-contents__link toc-highlight">為什麼我選了「雲端（經敏感檢查）」，還是公司內的模型回答？</a></li><li><a href="#為什麼有時候要等二十幾秒才開始回答" class="table-of-contents__link toc-highlight">為什麼有時候要等二十幾秒才開始回答？</a></li><li><a href="#我怎麼知 道這一則是不是雲端回答的" class="table-of-contents__link toc-highlight">我怎麼知道這一則是不是雲端回答的？</a></li><li><a href="#我想要上雲權限找誰" class="table-of-contents__link toc-highlight">我想要上雲權限，找誰？</a></li><li><a href="#忘記密碼怎麼辦" class="table-of-contents__link toc-highlight">忘記密碼怎麼辦？</a></li><li><a href="#連不上畫面怪怪的" class="table-of-contents__link toc-highlight">連不上、畫面怪怪的？</a></li></ul></li><li><a href="#開帳號時交給使用者的說明範本" class="table-of-contents__link toc-highlight">開帳號時交給使用者的說明範本</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>
