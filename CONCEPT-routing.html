@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">上雲判斷 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-routing"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="上雲判斷 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-routing"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"上雲判斷","item":"https://braveantony.github.io/banyandocs/CONCEPT-routing"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.688f0dd0.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.9edf7934.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.7f49869e.js" defer="defer"></script>
 </head>
 <body>
@@ -39,7 +39,7 @@
 <ul>
 <li class="">判斷不確定時算複雜。</li>
 <li class="">敏感與否另外判斷，兩者都過才上雲。</li>
-<li class="">判斷的準確率與測試結果見 <a class="" href="/banyandocs/STATUS">STATUS.md</a>；定義調整的經過見 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a>。</li>
+<li class="">判斷的準確率與測試結果見 <a class="" href="/banyandocs/STATUS">目前狀態</a>；定義調整的經過見 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a>。</li>
 </ul>
 <p><strong>其他一律留在地端的情況</strong>：含圖片、超過 20,000 字、內容為空，或檢查程式本身出錯。</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="三個例子">三個例子<a href="#三個例子" class="hash-link" aria-label="三個例子的直接連結" title="三個例子的直接連結" translate="no">​</a></h4>
@@ -59,7 +59,7 @@
 <p>每家逾時 10 秒，不重試。兩家雲端都沒回應時，使用者要等約 22 秒，才改由地端回答。</p>
 <p>備援到 Cloudflare 已在<a title="驗證這份手冊用的機器，不是正式環境。" class="" href="/banyandocs/GLOSSARY#test-machine">測試機</a>實測（2026-11-30）：把 Groq 的金鑰暫時換成無效值，<a title="回答邊產生邊顯示，不必等整段完成。" class="" href="/banyandocs/GLOSSARY#streaming">串流</a>與非串流的請求都改由 Cloudflare 回答。要看某一則是不是備援回答的，看回應標頭 <code>x-litellm-model-api-base</code> 是不是 Cloudflare 的網址。</p>
 <p>事後要查某一則提問有沒有上雲、原因是什麼，見 <a class="" href="/banyandocs/TASK-trace-request">查某個提問去了哪裡</a>。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-知識庫問答">5. 知識庫問答<a href="#5-知識庫問答" class="hash-link" aria-label="5. 知識庫問答的直  接連結" title="5. 知識庫問答的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-知識庫問答">5. 知識庫問答<a href="#5-知識庫問答" class="hash-link" aria-label="5. 知識庫問答的  直接連結" title="5. 知識庫問答的直接連結" translate="no">​</a></h3>
 <ol>
 <li class="">Open WebUI 先透過 LiteLLM 呼叫 <code>vllm-embed</code> 找出候選段落，再呼叫 <code>vllm-rerank</code> 重新排序。</li>
 <li class="">Open WebUI 把這些段落連同問題送出，送出的內容帶有<a title="加在知識庫內容前的固定文字，第 1 關靠它留在地端。" class="" href="/banyandocs/GLOSSARY#kb-marker">知識庫標記</a>。</li>
