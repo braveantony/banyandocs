@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">重開機後檢查 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-reboot-check"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="重開機後檢查 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-reboot-check"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-reboot-check" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-reboot-check" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"重開機後檢查","item":"https://braveantony.github.io/banyandocs/TASK-reboot-check"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.18b7ca0a.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.a49ae05d.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.dd53dee2.js" defer="defer"></script>
 </head>
 <body>
@@ -51,6 +51,14 @@
 <li class="">前六行是各服務的健康檢查；<code>langfuse</code> 那一行只有做完 BUILD-4 的平台才會出現。</li>
 <li class="">最後一行「對話請求」是實際問主力模型一句話的結果。</li>
 </ul>
+<p>有做 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6（擋住 container 連到主機的防火牆規則）的話，再確認規則已經自動載入：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">systemctl is-active host-guard.service; sudo nft list table inet host_guard | grep -c reject   # 防火牆規則（有做 BUILD-1 2-6 才檢查）：預期 active 與 1</span><br></div></code></pre></div></div>
+<p>執行結果：</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">active</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">1</span><br></div></code></pre></div></div>
+<ul>
+<li class=""><strong>成功</strong>：第一行是 <code>active</code>，第二行是 <code>1</code>（表裡有一條 <code>reject</code> 規則）。2026-11-30 在測試機重開機兩次，兩次都是這個結果。</li>
+<li class="">不是這個結果時，回到 BUILD-1 2-6，重貼第二格（載入規則；規則檔實測過可以重複載入）與第四格（開機自動載入）。「規則沒有載入」的情況沒有實際遇過。</li>
+</ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-少了-container-時的補救">3. 少了 container 時的補救<a href="#3-少了-container-時的補救" class="hash-link" aria-label="3. 少了 container 時的補救的直接連結" title="3. 少了 container 時的補救的直接連結" translate="no">​</a></h2>
 <p>第 1 步列出「沒有在執行」的 container 時：</p>
 <ol>
@@ -64,7 +72,8 @@
 </blockquote>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="重開機後-kv-cache-會略少">重開機後 KV cache 會略少<a href="#重開機後-kv-cache-會略少" class="hash-link" aria-label="重開機後 KV cache 會略少的直接連結" title="重開機後 KV cache 會略少的直接連結" translate="no">​</a></h2>
 <ul>
-<li class=""> 重開機後，主力模型的 <a title="主力模型在 GPU 記憶體暫存的中間計算結果。" class="" href="/banyandocs/GLOSSARY#kv-cache">KV cache</a> 容量（可同時處理的 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a> 數）會比單獨重新啟動時少約 5%，平常不影響。</li>
+<li class="">重開機後，主力模型的 <a title="主力模型在 GPU 記憶體暫存的中間計算結果。" class="" href="/banyandocs/GLOSSARY#kv-cache">KV cache</a> 容量（可同時處理的 <a title="模型處理文字的 單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a> 數）會比單獨重新啟動時少約 5%，平常不影響。</li>
+<li class="">實測三次重開機（2026-11-27 一次、2026-11-30 兩次），重開機後都是 227,191 個 token。</li>
 <li class="">需要時執行 <code>sudo podman restart vllm-main</code>（2026-11-26 實測一次，重新啟動後回到約 24 萬個 token）。重新啟動後用 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-3 的指令看一次實際的數字：2026-11-30 在其他模型都在執行時重建主力模型，得到的是約 22.3 萬，原因沒有查。</li>
 <li class="">原因見 <a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a>。</li>
 </ul>

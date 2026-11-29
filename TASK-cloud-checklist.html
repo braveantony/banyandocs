@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">開放上雲前的決策清單 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-cloud-checklist"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="開放上雲前的決策清單 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁｜日常操作"><meta data-rh="true" property="og:description" content="← 手冊首頁｜日常操作"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-cloud-checklist"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-cloud-checklist" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-cloud-checklist" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"開放上雲前的決策清單","item":"https://braveantony.github.io/banyandocs/TASK-cloud-checklist"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.18b7ca0a.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.a49ae05d.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.dd53dee2.js" defer="defer"></script>
 </head>
 <body>
@@ -40,9 +40,15 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-看過已知的風險">2. 看過已知的風險<a href="#2-看過已知的風險" class="hash-link" aria-label="2. 看過已知的風險的直接連結" title="2. 看過已知的風險的直接連結" translate="no">​</a></h2>
 <p><a class="" href="/banyandocs/STATUS">目前狀態</a> 的「風險摘要」表 有一欄「是否擋上線」，目前每一項都是「待決定」。開放之前，請核准人逐項決定。</p>
 <p><strong>和資料外洩相關的五項</strong>（細節在 STATUS 的「已知但未處理：與資料外洩相關」）：</p>
-<table><thead><tr><th>風險</th><th>白話說明</th><th>決定（接受／先處理再開放）</th></tr></thead><tbody><tr><td>第 5 關可能被<a title="在內容裡夾帶文字，誘使模型違反原本的指示。" class="" href="/banyandocs/GLOSSARY#prompt-injection">提示注入</a>誤導</td><td>提問裡夾帶特定寫法，可能讓<a title="負責對話的 Qwen3.8-27B，也負責第 5 關判斷。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>把敏感的提問判成可以上雲</td><td><code>＿＿＿＿</code></td></tr><tr><td>身分證字號拆成兩則訊息</td><td>第 2 關的規則抓不到，目前靠第 5 關擋下</td><td><code>＿＿＿＿</code></td></tr><tr><td><code>ai-net</code> 連得到主機的服務</td><td><a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 連得到主機開的服務，例如 SSH。建議用主機防火牆阻擋</td><td><code>＿＿＿＿</code></td></tr><tr><td>對外連線只依網域限制</td><td><a title="平台唯一對外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy">轉發代理</a> egress-proxy 只看網域，不檢查送出的內容。內容由五關把關</td><td><code>＿＿＿＿</code></td></tr><tr><td>使用者點了回答裡的連結</td><td>連結若夾帶對話內容，點了就會送到外部網站</td><td><code>＿＿＿＿</code></td></tr></tbody></table>
+<table><thead><tr><th>風險</th><th>白話說明</th><th>決定（接受／先處理再開放）</th></tr></thead><tbody><tr><td>第 5 關可能被<a title="在內容裡夾帶文字，誘使模型違反原本的指示。" class="" href="/banyandocs/GLOSSARY#prompt-injection">提示注入</a>誤導</td><td>提問裡夾帶特定寫法，可能讓<a title="負責對話的 Qwen3.8-27B，也負責第 5 關判斷。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>把敏感的提問判成可以上雲</td><td><code>＿＿＿＿</code></td></tr><tr><td>身分證字號拆成兩則訊息</td><td>第 2 關的規則抓不到，目前靠第 5 關擋下</td><td><code>＿＿＿＿</code></td></tr><tr><td><a title="實際給員工使用的那一套平台。" class="" href="/banyandocs/GLOSSARY#production">正式環境</a>還沒有擋住 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 連主機</td><td>沒有做 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6 的機器，四個網路的 container 都連得到主機的 SSH。2-6 的防火牆規則只在<a title="驗證這份手冊用的機器，不是正式環境。" class="" href="/banyandocs/GLOSSARY#test-machine">測試機</a>做過（含兩次重開機）；正式環境還沒有做</td><td><code>＿＿＿＿</code></td></tr><tr><td>對外連線只依網域限制</td><td><a title="平台唯一對外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy">轉發代理</a> egress-proxy 只看網域，不檢查送出的內容。內容由五關把關</td><td><code>＿＿＿＿</code></td></tr><tr><td>使用者點了回答裡的連結</td><td>連結若夾帶對話內  容，點了就會送到外部網站</td><td><code>＿＿＿＿</code></td></tr></tbody></table>
 <ul class="contains-task-list containsTaskList_mC6p">
 <li class="task-list-item"><input type="checkbox" disabled=""> 上面五項都填了決定。</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> 這台機器已經做了 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6，並用 2-6 的「確認規則有效」那一格確認過；或已決定不做。決定：<code>＿＿＿＿</code>
+<ul>
+<li class="">照舊版手冊建好的機器沒有這一節，要補做。</li>
+<li class="">還沒測的情況（全新機器照順序做、圖像生成、上傳檔案、<a title="上傳到 Open WebUI、供模型查找的企業文件。" class="" href="/banyandocs/GLOSSARY#knowledge-base">知識庫</a>）見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。</li>
+</ul>
+</li>
 <li class="task-list-item"><input type="checkbox" disabled=""> 看過 <a class="" href="/banyandocs/STATUS">目前狀態</a>「<a title="依規則決定一則提問交給哪個模型回答。" class="" href="/banyandocs/GLOSSARY#routing">路由</a>判斷的準確率」的實測結果：必須留在地端的題目被送上雲 0/155；可以上雲的題目卻留在地端 4/31；簡單題被送上雲 1/31。</li>
 <li class="task-list-item"><input type="checkbox" disabled=""> 知道這份測試集的標準答案還待使用者與資安主管確認（<a class="" href="/banyandocs/STATUS">目前狀態</a>）。確認人：<code>＿＿＿＿</code></li>
 <li class="task-list-item"><input type="checkbox" disabled=""> 知道目前沒有有害內容審核（<a class="" href="/banyandocs/STATUS">目前狀態</a>「有害內容審核」）。這和資料外洩是不同的需求。</li>
@@ -92,16 +98,27 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="6-紀錄與保存">6. 紀錄與保存<a href="#6-紀錄與保存" class="hash-link" aria-label="6. 紀錄與保存的直接連結" title="6. 紀錄與保存的直接連結" translate="no">​</a></h2>
 <ul class="contains-task-list containsTaskList_mC6p">
-<li class="task-list-item"><input type="checkbox" disabled=""> <strong><a title="實際給員工使用的那一套平台。" class="" href="/banyandocs/GLOSSARY#production">正式環境</a>已經做完 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a></strong>。
+<li class="task-list-item"><input type="checkbox" disabled=""> <strong>正式環境已經做完 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a></strong>。
 <ul>
 <li class="">沒有做的話，提問去了哪裡只寫在 LiteLLM 的 log，看不到內容與使用者，重建 container 後就消失。</li>
-<li class="">依 <a class="" href="/banyandocs/STATUS">目前狀態</a>，<a title="Langfuse 裡一則請求從進來到回應的紀錄。" class="" href="/banyandocs/GLOSSARY#trace">請求紀錄</a>目前只部署在<a title="驗證這份手冊用的機器，不是正式環境。" class="" href="/banyandocs/GLOSSARY#test-machine">測試機</a>。</li>
+<li class="">依 <a class="" href="/banyandocs/STATUS">目前狀態</a>，<a title="Langfuse 裡一則請求從進來到回應的紀錄。" class="" href="/banyandocs/GLOSSARY#trace">請求紀錄</a>目前只部署在測試機。</li>
 </ul>
 </li>
 <li class="task-list-item"><input type="checkbox" disabled=""> <strong>決定誰可以查紀錄</strong>。
 <ul>
 <li class="">能登入查詢網頁的人，看得到所有人的提問與回答。手冊的做法是只開帳號給資安主管與維運（<a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a>）。</li>
 <li class="">有查詢帳號的人：<code>＿＿＿＿</code></li>
+</ul>
+</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <strong>知道查詢網頁不會記下誰查了哪一筆</strong>。
+<ul>
+<li class=""><a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a> 免費版沒有查閱的稽核紀錄（<a class="" href="/banyandocs/STATUS">目前狀態</a>「查詢網頁沒有查閱的稽核紀錄」）。所以沒有「查閱情形」可以定期檢視，能控制的只有誰有帳號。</li>
+<li class="">唯一的痕跡是 <a title="平台唯一對外入口，處理 HTTPS  後轉給內部服務。" class="" href="/banyandocs/GLOSSARY#nginx">nginx</a> 的存取紀錄：有來源 IP 與紀錄 id，沒有帳號。</li>
+</ul>
+</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <strong>知道聊天網頁的對話沒有<a title="資料保存的期限，到期自動清空或刪除。" class="" href="/banyandocs/GLOSSARY#ttl">保存期限</a></strong>。
+<ul>
+<li class="">下一項的保存天數只管 Langfuse 的紀錄。聊天網頁裡的對話留到使用者或管理員刪除為止（<a class="" href="/banyandocs/STATUS">目前狀態</a>「聊天網頁的對話沒有保存期限」）。</li>
 </ul>
 </li>
 <li class="task-list-item"><input type="checkbox" disabled=""> <strong>保存天數符合公司的規定</strong>。
@@ -117,9 +134,9 @@
 <li class="">負責人：<code>＿＿＿＿</code>　多久看一次：<code>＿＿＿＿</code></li>
 </ul>
 </li>
-<li class="task-list-item"><input type="checkbox" disabled=""> 知道升級 <a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a> 後，要重跑 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-10 並檢查<a title="資料保存的期限，到期自動清空或刪除。" class="" href="/banyandocs/GLOSSARY#ttl">保存期限</a>。</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> 知道升級 Langfuse 後，要重跑 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-10 並檢查保存期限。</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-使用者與收回">7. 使用者與收回<a href="#7-使用者與收回" class="hash-link" aria-label="7. 使用者與收回的直接連結" title="7. 使用者與收回的直接連結" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-使用者與收回">7. 使用者與收回<a href="#7-使用者與收回" class="hash-link" aria-label="7. 使用者  與收回的直接連結" title="7. 使用者與收回的直接連結" translate="no">​</a></h2>
 <ul class="contains-task-list containsTaskList_mC6p">
 <li class="task-list-item"><input type="checkbox" disabled=""> 被開放的人看過 <a class="" href="/banyandocs/USER-GUIDE">給使用者的使用說明</a>，知道哪些資料不要貼、提問會留下紀錄。</li>
 <li class="task-list-item"><input type="checkbox" disabled=""> 維運人員知道怎麼收回某個人的權限：<a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a> 第 3 步。</li>
