@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">重開機後檢查 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-reboot-check"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="重開機後檢查 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-reboot-check"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-reboot-check" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-reboot-check" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"重開機後檢查","item":"https://braveantony.github.io/banyandocs/TASK-reboot-check"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.0b385949.css">
-<script src="/banyandocs/assets/js/runtime~main.f3d7d92d.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.2a46e4f2.js" defer="defer"></script>
+<title data-rh="true">重開機後檢查 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-reboot-check"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="重開機後檢查 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-reboot-check"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-reboot-check" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-reboot-check" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"重開機後檢查","item":"https://braveantony.github.io/banyandocs/TASK-reboot-check"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
+<script src="/banyandocs/assets/js/runtime~main.33f38222.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.dd53dee2.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -15,18 +15,18 @@
 <p><a class="" href="/banyandocs/OPERATIONS">← 操作任務</a></p>
 <p>主機重開機之後，確認所有服務都自動起來、可以正常回答。第一次建完平台，建議重開機一次照著做，確認自動啟動有效。</p>
 <ul>
-<li class="">每個 container 都設定了 <code>--restart=always</code>，開機時由 <code>podman-restart.service</code> 統一啟動（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 1-4 的設定）。</li>
+<li class="">每個 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 都設定了 <code>--restart=always</code>，開機時由 <code>podman-restart.service</code> 統一啟動（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 1-4 的設定）。</li>
 <li class="">模型載入要幾分鐘，實測從開機到全部就緒約 3.5 分鐘。</li>
-<li class="">這一頁有三步：等主力模型就緒並列出 container、確認各服務能回應、少了 container 時的補救。</li>
+<li class="">這一頁有三步：等<a title="負責對話的 Qwen3.8-27B，也負責第 5 關判斷。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>就緒並列出 container、確認各服務能回應、少了 container 時的補救。</li>
 </ul>
-<p>主力模型是 Qwen3.8-27B（container <code>vllm-main</code>，別名 <code>local-main</code>），負責對話；第 1 步先等它就緒。</p>
+<p>主力模型是 Qwen3.8-27B（container <code>vllm-main</code>，<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a> <code>local-main</code>），負責對話；第 1 步先等它就緒。</p>
 <p><strong>1. 等主力模型就緒，列出 container</strong></p>
 <p>重開機後約 1 分鐘才連得上。太早貼會看到下面兩種訊息，等 1 分鐘再貼一次即可：</p>
 <ul>
 <li class=""><code>Connection refused</code>：還連不上。</li>
 <li class="">「vllm-main 未就緒（已等 0 秒）」：container 還沒被啟動。</li>
 </ul>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/load.sh</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">waithttp vllm-main http://vllm-main:8000/health 1800   # 等主力模型就緒，最多等 1800 秒（30 分鐘）</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman ps --format &#x27;{{.Names}}&#x27; | sort | tr &#x27;\n&#x27; &#x27; &#x27;; echo   # 列出執行中的 container：排序後印成一行</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman ps -a --filter status=exited --format &#x27;{{.Names}}&#x27; | sed &#x27;s/^/沒有在執行：/&#x27;   # 已停止的 container，每個前面加上「沒有在執行：」</span><br></div></code></pre></div></div>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/load.sh</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">waithttp vllm-main http://vllm-main:8000/health 1800   # 等主力模型就  緒，最多等 1800 秒（30 分鐘）</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman ps --format &#x27;{{.Names}}&#x27; | sort | tr &#x27;\n&#x27; &#x27; &#x27;; echo   # 列出執行中的 container：排序後印成一行</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman ps -a --filter status=exited --format &#x27;{{.Names}}&#x27; | sed &#x27;s/^/沒有在執行：/&#x27;   # 已停止的 container，每個前面加上「沒有在執行：」</span><br></div></code></pre></div></div>
 <p>執行結果（等待秒數每次不同）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">.............. vllm-main 已就緒（140 秒）</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">egress-proxy langfuse-web langfuse-worker lf-clickhouse lf-redis lf-s3 litellm nginx openwebui postgres registry vllm-embed vllm-image vllm-main vllm-rerank</span><br></div></code></pre></div></div>
 <ul>
@@ -43,24 +43,24 @@
 <ul>
 <li class=""><strong>成功</strong>：每一行都是 <code>200</code>。</li>
 <li class="">前六行是各服務的健康檢查；<code>langfuse</code> 那一行只有做完 BUILD-4 的平台才會出現。</li>
-<li class="">最後一行「對話請求」是實際問主力模 型一句話的結果。</li>
+<li class="">最後一行「對話請求」是實際問主力模型一句話的結果。</li>
 </ul>
 <p><strong>3. 少了 container 時的補救</strong></p>
 <p>第 1 步列出「沒有在執行」的 container 時：</p>
 <ol>
-<li class="">先建立 GPU 裝置檔，並重新產生 CDI spec 檔（下面的前兩行）。</li>
+<li class="">先建立 GPU 裝置檔，並重新產生 <a title="描述如何把 GPU 等裝置交給 container 的規格。" class="" href="/banyandocs/GLOSSARY#cdi">CDI spec 檔</a>（下面的前兩行）。</li>
 <li class="">再把設為自動啟動的 container 全部啟動（第三行）。</li>
 <li class="">回到第 1 步重新檢查。</li>
 </ol>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo nvidia-ctk system create-device-nodes --control-devices --load-kernel-modules   # 建立 GPU 裝置檔並載入驅動程式</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml                           # 重新產生 CDI spec 檔</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman start --all --filter restart-policy=always                               # 啟動所有設為 --restart=always 的 container</span><br></div></code></pre></div></div>
 <blockquote>
-<p>這一格沒有在測試機上單獨執行過：實際重開機時所有 container 都自己起來，用不到補救。前兩行取自 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 1-4 的設定。</p>
+<p>這一格沒有在<a title="驗證這份手冊用的機器，不是正式環境。" class="" href="/banyandocs/GLOSSARY#test-machine">測試機</a>上單獨執行過：實際重開機時所有 container 都自己起來，用不到補救。前兩行取自 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 1-4 的設定。</p>
 </blockquote>
-<p><strong>重開機後 KV cache 會略少</strong></p>
+<p><strong>重開機後 <a title="主力模型在 GPU 記憶體暫存的中間計算結果。" class="" href="/banyandocs/GLOSSARY#kv-cache">KV cache</a> 會略少</strong></p>
 <ul>
-<li class="">重開機後，主力模型的 KV cache 容量（可同時處理的 token 數）會比單獨重新啟動時少約 5%，平常不影響。</li>
+<li class="">重開機後，主力模型的 KV cache 容量（可同時處理的 <a title="模型處理文字的單位，約一個字或詞的一部分。" class="" href="/banyandocs/GLOSSARY#token">token</a> 數）會比單獨重新啟動時少約 5%，平常不影響。</li>
 <li class="">需要時執行 <code>sudo podman restart vllm-main</code> 即可恢復。</li>
-<li class="">原因見 <a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模  型配置</a>。</li>
+<li class="">原因見 <a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a>。</li>
 </ul>
 <hr>
 <p><a class="" href="/banyandocs/OPERATIONS">← 操作任務</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/OPERATIONS"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">日常操作</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/TASK-cloud-access"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">開放或收回上雲權限</div></a></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
