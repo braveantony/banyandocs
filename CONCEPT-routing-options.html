@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">上雲判斷的做法選擇 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-routing-options"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="上雲判斷的做法選擇 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"上雲判斷的做法選擇","item":"https://braveantony.github.io/banyandocs/CONCEPT-routing-options"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.65e3fe83.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.6ffc3b4a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.79d673b3.js" defer="defer"></script>
 </head>
 <body>
@@ -129,9 +129,10 @@
 <li class=""><strong>限制判斷模型只能回固定的答案。</strong> <a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 可以把模型的輸出限制成幾個固定的選項。判斷模型只能回「敏感」或「不敏感」，就不會被誘導輸出別的內容。這擋不住它被誤導而選錯，但可以排除一類手法。還沒有實測。</li>
 <li class=""><strong>把已經找到的缺口補起來。</strong> 2026-11-30 讀程式與設定時找到幾個疑點，同一天晚上在測試機逐一實測。確認成立的有：請求裡有些欄位沒有被檢查、電話號碼的幾種寫法規則抓不到、建置時的測試金鑰還有效；知識庫問答的追問，經網頁時擋得到，自己組請求時只靠第 5 關。這些比換一種做法更優先，因為它們是現在就可能讓資料送出去的地方。
 <ul>
-<li class=""><strong>已經修正的</strong>：沒被檢查的欄位、電話號碼的寫法，修正後在測試機驗證，2026-12-01 凌晨換上測試機。驗證時新找到的缺口（用戶端自己送 <code>litellm_</code> 開頭的欄位時，檢查程式不看），同一天凌晨稍後也修正並換上。</li>
-<li class=""><strong>還沒處理的</strong>：驗證 <code>litellm_</code> 那一項時，又找到 11 種檢查程式看不到、內容會送到雲端的寫法（內容放在欄位的名稱裡、寫成數字型別等四類），見 <a class="" href="/banyandocs/STATUS#%E9%82%84%E6%9C%89-11-%E7%A8%AE%E5%AF%AB%E6%B3%95%E6%AA%A2%E6%9F%A5%E7%A8%8B%E5%BC%8F%E7%9C%8B%E4%B8%8D%E5%88%B0%E5%85%A7%E5%AE%B9%E6%9C%83%E9%80%81%E5%88%B0%E9%9B%B2%E7%AB%AF">目前狀態</a>；新規則仍有抓不到的市話寫法；知識庫追問沒有變化。測試金鑰經平台擁有者決定維持現狀。</li>
-<li class="">每一項的現況與實測數字見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「已知但未處理：與資料外洩相關」與「已完成」的「上雲判斷的三項修正」「<code>litellm_</code> 開頭的最上層欄位：已修正」，經過見 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a>。</li>
+<li class=""><strong>已經修正的</strong>：沒被檢查的欄位、電話號碼的寫法，修正後在測試機驗證，2026-12-01 凌晨換上測試機。驗證時新找到的缺口（用戶端自己送 <code>litellm_</code> 開頭的欄位時，檢查程式不看），同一天凌晨稍後也修正並換上。驗證 <code>litellm_</code> 那一項時又找到 11 種檢查程式看不到的寫法（內容放在欄位的名稱裡、寫成數字型別等四類），其中 10 種在 02:51 擋下並換上。</li>
+<li class=""><strong>留下的已知限制</strong>：刻意把號碼寫成請求的數字參數、拆成幾個短數字這類寫法，規則不擋，靠第 5 關與事後追查。見 <a class="" href="/banyandocs/STATUS#%E5%88%BB%E6%84%8F%E6%8B%86%E9%96%8B%E6%88%96%E7%94%A8%E6%95%B8%E5%AD%97%E5%A4%BE%E5%B8%B6%E7%9A%84%E5%AF%AB%E6%B3%95%E8%A6%8F%E5%89%87%E4%B8%8D%E6%93%8B">目前狀態</a>，要不要接受待決定。</li>
+<li class=""><strong>還沒處理的</strong>：新規則仍有抓不到的市話寫法；知識庫追問沒有變化。測試金鑰經平台擁有者決定維持現狀。</li>
+<li class="">每一項的現況與實測數字見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「已知但未處理：與資料外洩相關」與「已完成」的「上雲判斷的三項修正」「<code>litellm_</code> 開頭的最上層欄位：已修正」「欄位名稱、數字與訊息裡的其他位置」，經過見 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a>。</li>
 </ul>
 </li>
 </ul>

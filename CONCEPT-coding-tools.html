@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">用寫程式的工具接平台：實測現況 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="用寫程式的工具接平台：實測現況 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"用寫程式的工具接平台：實測現況","item":"https://braveantony.github.io/banyandocs/CONCEPT-coding-tools"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.65e3fe83.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.6ffc3b4a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.79d673b3.js" defer="defer"></script>
 </head>
 <body>
@@ -87,18 +87,19 @@
 <li class="">新版多檢查了 opencode 會帶的幾個欄位：模型上一輪的思考（<code>reasoning_content</code>）、工具呼叫的代號（<code>tool_call_id</code>）、<code>tool_choice</code>。33 則裡沒有一則因此被第 2 關誤擋。</li>
 <li class="">新版走到第 5 關時切得比較多段：關到 3 個工具的請求是 7–10 段、1.0–1.8 秒（修正之前 0.37–1.48 秒），沒有逾時。</li>
 <li class="">「複雜」改成只看對話之後，帶 8 個一般工具的複雜題可以上雲了；帶 12 個寫程式用的工具定義時仍留在地端，opencode 的請求也一樣。</li>
-<li class="">2026-12-01 凌晨稍後又換上一項修正（<code>litellm_</code> 開頭的欄位）。那一次沒有重跑 opencode，只確認 opencode 會送的 <code>tools</code>、<code>tool_choice</code> 等欄位照常被檢查。</li>
+<li class="">2026-12-01 凌晨稍後又換上一項修正（<code>litellm_</code> 開頭的欄位）。那一次沒有重跑 opencode，只確認 opencode 會送的 <code>tools</code>、<code>tool_choice</code> 等欄位照常被檢查。事後量到這一版有一個副作用：opencode 每一則請求都帶 <code>x-session-id</code> 標頭，第 5 關把這串工作階段代碼判成敏感，帶這個標頭的請求一律留在地端，標題請求也是。</li>
+<li class="">02:51 換上的最新版不再把工作階段代碼當成內容。在臨時環境重跑 opencode（每個項目 1 次，共 19 則）：太長 8 則、被第 5 關留在地端 9 則、上雲 2 則；沒有一則被第 2 關擋下。上雲的 2 則都是走 <code>ask-cloud</code> 的標題請求，和上面的結果相同。檢查程式的現況見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「已完成」的「欄位名稱、數字與訊息裡的其他位置」。</li>
 </ul>
 </li>
 <li class=""><strong>為什麼被第 5 關留在地端</strong>：帶寫程式用的工具定義時，只有工具定義的段落常被主力模型判成敏感。見 <a class="" href="/banyandocs/STATUS#%E5%B8%B6%E5%BE%88%E9%95%B7%E7%9A%84%E5%B7%A5%E5%85%B7%E5%AE%9A%E7%BE%A9%E6%99%82%E6%8F%90%E5%95%8F%E5%B9%BE%E4%B9%8E%E9%83%BD%E7%95%99%E5%9C%A8%E5%9C%B0%E7%AB%AF">目前狀態</a> 的「帶很長的工具定義時，提問幾乎都留在地端」。</li>
-<li class=""><strong>上雲白名單管不到 opencode。</strong> 白名單是用請求帶 的 email 比對的，opencode 不帶 email。這時檢查程式只看金鑰本身的設定：金鑰設了「不帶 email 也可以上雲」才有上雲權限。實測白名單是空的時，那把金鑰的標題請求照樣上雲。所以發給 opencode 的金鑰要不要有上雲權限，要另外決定。</li>
+<li class=""><strong>上雲白名單管不到 opencode。</strong> 白名單是用請求帶的 email 比對的，opencode 不帶 email。這時檢查程式只看金鑰本身的設定：金鑰設了「不帶 email 也可以上雲」才有上雲權限。實測白名單是空的時，那把金鑰的標題請求照樣上雲。所以發給 opencode 的金鑰要不要有上雲權限，要另外決定。</li>
 <li class=""><strong>樣本有限</strong>：只有一個虛構的小專案。不能據此說「一定不會上雲」。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="身分查得到是哪一把金鑰使用者欄位不可靠">身分：查得到是哪一把金鑰，使用者欄位不可靠<a href="#身分查得到是哪一把金鑰使用者欄位不可靠" class="hash-link" aria-label="身分：查得到是哪一把金鑰，使用者欄位不可靠的直接連結" title="身分：查得到是哪一把金鑰，使用者欄位不可靠的直接連結" translate="no">​</a></h2>
 <p><a title="Langfuse 裡一則請求從進來到回應的紀錄。" class="" href="/banyandocs/GLOSSARY#trace">請求紀錄</a>存在 <a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a>（見 <a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a>）。</p>
-<table><thead><tr><th>情況</th><th>Langfuse 的「使用者」欄位</th><th>金鑰的名稱</th></tr></thead><tbody><tr><td>金鑰有設使用者代號</td><td>金鑰設的代號（77/77 筆）</td><td>每一筆都有</td></tr><tr><td>金鑰沒有設</td><td>空的（18/18 筆）</td><td>每一筆都有</td></tr><tr><td>請求本體自己帶 <code>user</code></td><td><strong>變成用戶端填的值</strong></td><td>不變</td></tr><tr><td>請求自己帶 email 標頭</td><td><strong>變成用戶端填的值</strong></td><td>不變</td></tr></tbody></table>
+<table><thead><tr><th>情況</th><th>Langfuse 的「使  用者」欄位</th><th>金鑰的名稱</th></tr></thead><tbody><tr><td>金鑰有設使用者代號</td><td>金鑰設的代號（77/77 筆）</td><td>每一筆都有</td></tr><tr><td>金鑰沒有設</td><td>空的（18/18 筆）</td><td>每一筆都有</td></tr><tr><td>請求本體自己帶 <code>user</code></td><td><strong>變成用戶端填的值</strong></td><td>不變</td></tr><tr><td>請求自己帶 email 標頭</td><td><strong>變成用戶端填的值</strong></td><td>不變</td></tr></tbody></table>
 <ul>
-<li class=""><strong>金鑰的名稱改不掉。</strong> opencode 的 95 筆紀錄，每一筆都有金鑰的名稱（別名）與雜湊，由平台填入，用戶端改不了。金鑰本身不會出現在紀  錄裡。</li>
+<li class=""><strong>金鑰的名稱改不掉。</strong> opencode 的 95 筆紀錄，每一筆都有金鑰的名稱（別名）與雜湊，由平台填入，用戶端改不了。金鑰本身不會出現在紀錄裡。</li>
 <li class=""><strong>「使用者」欄位可以被蓋掉。</strong> 用戶端在請求裡自己帶 <code>user</code> 或 email 標頭，這一欄就變成它填的值，可以填成別人。</li>
 <li class=""><strong>所以</strong>：一人一把金鑰、名稱對應到人，事後就查得到是誰。只看「使用者」欄位則不可靠。這和聊天網頁不同：聊天網頁的使用者是網頁填的，使用者自己改不了。</li>
 <li class=""><strong>沒有測的</strong>：在 Langfuse 網頁上用金鑰名稱篩選的操作。</li>
@@ -119,7 +120,7 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="紀錄比較大">紀錄比較大<a href="#紀錄比較大" class="hash-link" aria-label="紀錄比較大的直接連結" title="紀錄比較大的直接連結" translate="no">​</a></h2>
 <ul>
-<li class=""><strong>每則 25–34 KB。</strong> 這是 ClickHouse 實際佔用的磁碟空間。物件儲存（<a title="相容 S3 的檔案儲存，放原始事件檔與附帶檔案。" class="" href="/banyandocs/GLOSSARY#seaweedfs">SeaweedFS</a>）另外約 23 KB，合計約 50–57 KB。</li>
+<li class=""><strong>每則 25–34 KB。</strong> 這是 ClickHouse 實際佔用的磁碟空間。物件儲存（<a title="相容 S3 的檔 案儲存，放原始事件檔與附帶檔案。" class="" href="/banyandocs/GLOSSARY#seaweedfs">SeaweedFS</a>）另外約 23 KB，合計約 50–57 KB。</li>
 <li class=""><strong>比推估用的數字大。</strong> <a class="" href="/banyandocs/CONCEPT-observability#%E7%A3%81%E7%A2%9F%E7%94%A8%E9%87%8F">紀錄與保存</a> 的磁碟用量是用每則 10–25 KB 估的。</li>
 <li class=""><strong>一個任務是很多則。</strong> 小任務 5–6 則，撐大請求的任務 9–16 則。</li>
 <li class=""><strong>為什麼大</strong>：每一則紀錄都存了整份工具定義，而且存了兩次。超過上限被拒絕的那幾則也會記，而且是最大的（單筆 232–339 KB，壓縮前）。</li>
@@ -134,12 +135,13 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="還要決定的事">還要決定的事<a href="#還要決定的事" class="hash-link" aria-label="還要決定的事的直接連結" title="還要決定的事的直接連結" translate="no">​</a></h2>
 <p>下面八項都還沒有決定。這裡只列問題與選項，每個選項的代價見實測紀錄的「還缺什麼」一節。</p>
-<table><thead><tr><th>問題</th><th>選項</th></tr></thead><tbody><tr><td><strong>身分</strong>：使用者欄位可以被用戶端改</td><td>A. 一人一把金鑰，事後用金鑰名稱查。B. 同 A，再給金鑰設使用者代號，讓使用者欄位有值（仍可被蓋掉）。C. 不發金鑰給個人，一律經過一個會加上身分的轉接服務</td></tr><tr><td><strong>上限</strong>：還沒做事就用掉 22%，讀兩個大檔就滿</td><td>A. 維持 32,768，手冊給一份建議設定，並說明會自動壓縮。B. 調高主力模型的單則上限（KV cache 佔用等比例變大，要重測）。C. 另開一個給程式用的別名或模型</td></tr><tr><td><strong>用不到雲端</strong>：<code>auto</code>、<code>ask-cloud</code> 等於 <code>local-main</code></td><td>A. 接受只用地端，設定檔直接用 <code>local-main</code>。B. 調整 20,000 字的規則（例如不算工具定義）。C. 另設一個明講「會上雲」的別名，只發給核准的人。另外要決定：發給這類工具的金鑰要不要有上雲權限</td></tr><tr><td><strong>容量</strong>：一個任務約等於 5 到 40 個聊天使用者</td><td>A. 每把金鑰設速率與同時請求數的上限。B. 限制人數或時段。C. 加顯示卡或另開一個模型。D. 產生標題改用不思考的設定或較小的模型</td></tr><tr><td><strong>紀錄量</strong>：每則 25–34 KB，一個任務 5–16 則</td><td>A. 照這次的數字重算磁碟用量（要先估每天幾個任務）。B. 這類金鑰的紀錄少記一些（例如不記工具定義）。C. 這類紀錄的保存天數另訂</td></tr><tr><td><strong>員工電腦怎麼連</strong></td><td>A. 員工電腦設定名稱解析、信任<a title="自己簽發的憑證，能加密但瀏覽器會先警告。" class="" href="/banyandocs/GLOSSARY#self-signed-cert">自簽憑證</a>，發一份現成的設定檔。B. 換成內部憑證中心簽的憑證。C. 發轉接程式給員工</td></tr><tr><td><strong>員工端的權限與提示詞</strong>：實測時模型被拒絕執行某個指令後，自己改寫成被允許的形式照樣執行</td><td>A. 手冊附一份建議的權限設定。B. 要求在容器或專用帳號裡執行。C. 視為員工自己電腦上的事</td></tr><tr><td><strong>還沒量的</strong></td><td>沒有選項，是要先補的量測：真實的大專案、互動模式與子代理、被限流（HTTP 429）時的反應、主力模型忙碌時的回應時間與第 5 關秒數、KV cache 用滿時、串流的雲端回答超過 10 秒、在 Langfuse 網頁用金鑰名稱篩選</td></tr></tbody></table>
+<table><thead><tr><th>問題</th><th>選項</th></tr></thead><tbody><tr><td><strong>身分</strong>：使用者欄位可以被用戶端改</td><td>A. 一人一把金鑰，事後用金鑰名稱查。B. 同 A，再給金鑰設使用者代號，讓使用者欄位有值（仍可被蓋掉）。C. 不  發金鑰給個人，一律經過一個會加上身分的轉接服務</td></tr><tr><td><strong>上限</strong>：還沒做事就用掉 22%，讀兩個大檔就滿</td><td>A. 維持 32,768，手冊給一份建議設定，並說明會自動壓縮。B. 調高主力模型的單則上限（KV cache 佔用等比例變大，要重測）。C. 另開一個給程式用的別名或模型</td></tr><tr><td><strong>用不到雲端</strong>：<code>auto</code>、<code>ask-cloud</code> 等於 <code>local-main</code></td><td>A. 接受只用地端，設定檔直接用 <code>local-main</code>。B. 調整 20,000 字的規則（例如不算工具定義）。C. 另設一個明講「會上雲」的別名，只發給核准的人。另外要決定：發給這類工具的金鑰要不要有上雲權限</td></tr><tr><td><strong>容量</strong>：一個任務約等於 5 到 40 個聊天使用者</td><td>A. 每把金鑰設速率與同時請求數的上限。B. 限制人數或時段。C. 加顯示卡或另開一個模型。D. 產生標題改用不思考的設定或較小的模型</td></tr><tr><td><strong>紀錄量</strong>：每則 25–34 KB，一個任務 5–16 則</td><td>A. 照這次的數字重算磁碟用量（要先估每天幾個任務）。B. 這類金鑰的紀錄少記一些（例如不記工具定義）。C. 這類紀錄的保存天數另訂</td></tr><tr><td><strong>員工電腦怎麼連</strong></td><td>A. 員工電腦設定名稱解析、信任<a title="自己簽發的憑證，能加密但瀏覽器會先警告。" class="" href="/banyandocs/GLOSSARY#self-signed-cert">自簽憑證</a>，發一份現成的設定檔。B. 換成內部憑證中心簽的憑證。C. 發轉接程式給員工</td></tr><tr><td><strong>員工端的權限與提示詞</strong>：實測時模型被拒絕執行某個指令後，自己改寫成被允許的形式照樣執行</td><td>A. 手冊附一份建議的權限設定。B. 要求在容器或專用帳號裡執行。C. 視為員工自己電腦上的事</td></tr><tr><td><strong>還沒量的</strong></td><td>沒 有選項，是要先補的量測：真實的大專案、互動模式與子代理、被限流（HTTP 429）時的反應、主力模型忙碌時的回應時間與第 5 關秒數、KV cache 用滿時、串流的雲端回答超過 10 秒、在 Langfuse 網頁用金鑰名稱篩選</td></tr></tbody></table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="證據">證據<a href="#證據" class="hash-link" aria-label="證據的直接連結" title="證據的直接連結" translate="no">​</a></h2>
 <ul>
 <li class="">opencode 接平台實測紀錄：每一項的數字、紀錄資料夾與選項的代價。</li>
-<li class="">上雲判斷三項修正的驗證紀錄 的第 6 節：檢查程式換上新版後，用 opencode 重  跑的結果。</li>
+<li class="">上雲判斷三項修正的驗證紀錄 的第 6 節：檢查程式換上新版後，用 opencode 重跑的結果。</li>
 <li class=""><code>litellm_</code> 開頭欄位修正的驗證紀錄 的第 4 節與「沒做到的」：那一次沒有重跑 opencode。</li>
+<li class="">誤擋修正的驗證紀錄 的第 2 節 (b)：最新版的檢查程式下，帶 <code>x-session-id</code> 標頭的請求與 opencode 重跑的結果。</li>
 <li class="">以 <code>verify/</code> 開頭的路徑，是手冊所在 repo 裡的實測紀錄；公開網站上沒有這些檔案。</li>
 </ul>
 <hr>
