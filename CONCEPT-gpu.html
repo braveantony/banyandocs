@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">GPU 與模型配置 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-gpu"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="GPU 與模型配置 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GPU 與模型配置","item":"https://braveantony.github.io/banyandocs/CONCEPT-gpu"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.3680be37.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.09b5f8cf.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.7f49869e.js" defer="defer"></script>
 </head>
 <body>
@@ -17,7 +17,11 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="先看結論">先看結論<a href="#先看結論" class="hash-link" aria-label="先看結論的直接連結" title="先看結論的直接連結" translate="no">​</a></h2>
 <ul>
 <li class="">GPU 0 跑三個模型：主力模型 Qwen3.8-27B（<a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> <code>vllm-main</code>，<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a> <code>local-main</code>），以及兩個<a title="上傳到 Open WebUI、供模型查找的企業文件。" class="" href="/banyandocs/GLOSSARY#knowledge-base">知識庫</a>搜尋用的小模型。GPU 1 只跑圖像生成模型。</li>
-<li class="">主力模型的 KV cache 約 24 萬個 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a>。以 15 人同時使用計算，每人約 1.6 萬個 token，約 2.2 萬～2.6 萬個中文字，夠用。</li>
+<li class="">主力模型的 KV cache 約 24 萬個 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a>。以 15 人同時使用計算，每人約 1.6 萬個 token，約 2.2 萬～2.6 萬個中文字，夠用。
+<ul>
+<li class="">「15 人」是設計時用算術推估的，假設的用法是聊天；沒有做過多人同時使用的壓力測試。用寫程式的工具（例如 opencode）接平台時，每個人佔用的量大得多，這個數字不適用  。壓力測試已決定要做，結果出來後會更新這裡。</li>
+</ul>
+</li>
 <li class="">重開機後 KV cache 會少約 5%，平常不影響。要恢復，執行 <code>sudo podman restart vllm-main</code>，之後看一次實際的數字（見下方「怎麼處理」）。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="兩個名詞">兩個名詞<a href="#兩個名詞" class="hash-link" aria-label="兩個名詞的直接連結" title="兩個名詞的直接連結" translate="no">​</a></h2>
@@ -25,7 +29,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-個-token-大約是幾個中文字">1 個 token 大約是幾個中文字<a href="#1-個-token-大約是幾個中文字" class="hash-link" aria-label="1 個 token 大約是幾個中文字的直接連結" title="1 個 token 大約是幾個中文字的直接連結" translate="no">​</a></h3>
 <table><thead><tr><th>文字的種類</th><th>1 個 token 約幾個字（含標點）</th></tr></thead><tbody><tr><td>純中文（書信、口語、會議紀錄、新聞式敘述）</td><td>1.4～1.6 個字，平均約 1.5</td></tr><tr><td>夾雜英文名詞的技術文件</td><td>1.8～2.0 個字</td></tr></tbody></table>
 <ul>
-<li class="">這是用主力模型實測的粗估（2026-11-30，6 段中文、共 2,149 字），所以都寫「約」。</li>
+<li class="">這是用主力模型實測的粗估（2026-11-30，6 段中文、共 2,149 字），所以都寫「約」 。</li>
 <li class="">上面的字數換算用的是純中文的比例：token 數 × 1.4～1.6。例如每人 1.6 萬個 token × 1.4～1.6 ≈ 2.2 萬～2.6 萬個字。</li>
 <li class="">反過來算：1,000 個中文字約 650～750 個 token。</li>
 <li class="">沒有換算成頁數，因為每頁幾個字沒有固定的定義。</li>
@@ -44,7 +48,7 @@
 <p>這些比例設定在 <code>plan.env</code> 的 <code>*_FRAC</code>，<code>GPU_INFER=0</code>、<code>GPU_IMAGE=1</code> 指定模型放在哪張 GPU，見 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 的 2-4。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="重開機後-kv-cache-略少的原因">重開機後 KV cache 略少的原因<a href="#重開機後-kv-cache-略少的原因" class="hash-link" aria-label="重開機後 KV cache 略少的原因的直接連結" title="重開機後 KV cache 略少的原因的直接連結" translate="no">​</a></h2>
 <table><thead><tr><th>情況</th><th>主力模型的 KV cache</th></tr></thead><tbody><tr><td>單獨重新啟動主力模型</td><td>約 24 萬個 token</td></tr><tr><td>主機重開機（所有模型同時啟動）</td><td>約 22.7 萬個 token，少約 5%</td></tr><tr><td>其他三個模型都在執行時，刪掉主力模型再重建（2026-11-30，1 次觀察）</td><td>約 22.3 萬個 token，少約 7%。原因沒有查</td></tr></tbody></table>
-<p>三個數字的實測值與查看的指令，見 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-3。</p>
+<p>三個數字的實測值與查看的指令， 見 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-3。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="原因">原因<a href="#原因" class="hash-link" aria-label="原因的直接連結" title="原因的直接連結" translate="no">​</a></h3>
 <ul>
 <li class="">開機時所有模型同時啟動。</li>
@@ -59,8 +63,8 @@
 <li class="">重新啟動後，用 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-3 的指令看一次實際的數字。2026-11-30 在其他模型都在執行時刪掉並重建主力模型，得到的是約 22.3 萬，沒有回到 24 萬；只有一次觀察，原因沒有查。</li>
 <li class="">之後若在 GPU 0 增加其他模型，落差可能變大，要一併評估。</li>
 </ul>
-<p>vLLM 也有參數可以固定 KV cache 的大小，目前沒有採用，因為數值要隨模型、vLLM 版本與 GPU 重新計算。拿掉<a title="已移除的 2B 小模型，原本負責第 5 關判斷。" class="" href="/banyandocs/GLOSSARY#router-model">路由小模型</a>之前的數字與當時的實測經過，見 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a>。</p>
+<p>vLLM 也有參數可以固定 KV cache 的大小，目前沒有採用，因為數值要隨模型、vLLM 版本與 GPU 重新計算。拿掉<a title="已移除的 2B 小模型，原本負責第 5 關判斷。" class="" href="/banyandocs/GLOSSARY#router-model">路由小模型</a>之前的數字與當 時的實測經過，見 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a>。</p>
 <hr>
-<p>上一頁：<a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a>｜<a class="" href="/banyandocs/ARCHITECTURE">← 平台總覽</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/CONCEPT-observability"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">紀錄與保存</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/OPERATIONS"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">日常操作</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#先看結論" class="table-of-contents__link toc-highlight">先看結論</a></li><li><a href="#兩個名詞" class="table-of-contents__link toc-highlight">兩個名詞</a><ul><li><a href="#1-個-token-大約是幾個中文字" class="table-of-contents__link toc-highlight">1 個 token 大約是幾個中文字</a></li></ul></li><li><a href="#gpu-分配" class="table-of-contents__link toc-highlight">GPU 分配</a><ul><li><a href="#為什麼這樣分" class="table-of-contents__link toc-highlight">為什麼這樣分</a></li></ul></li><li><a href="#重開機後-kv-cache-略少的原因" class="table-of-contents__link toc-highlight">重開機後 KV cache 略少的原因</a><ul><li><a href="#原因" class="table-of-contents__link toc-highlight">原因</a></li><li><a href="#怎麼處理" class="table-of-contents__link toc-highlight">怎麼處理</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
+<p>上一頁：<a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a>｜<a class="" href="/banyandocs/ARCHITECTURE">← 平台總覽</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/CONCEPT-observability"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">紀錄與保存</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/OPERATIONS"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">日常操作</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#先看結論" class="table-of-contents__link toc-highlight">先看結論</a></li><li><a href="#兩個名詞" class="table-of-contents__link toc-highlight">兩個名詞</a><ul><li><a href="#1-個-token-大約是幾個中文字" class="table-of-contents__link toc-highlight">1 個 token 大約是幾個中文字</a></li></ul></li><li><a href="#gpu-分配" class="table-of-contents__link toc-highlight">GPU 分配</a><ul><li><a href="#為什麼這樣分" class="table-of-contents__link toc-highlight">為什麼這樣分</a></li></ul></li><li><a href="#重開機後-kv-cache-略少的原因" class="table-of-contents__link toc-highlight">重開機後 KV cache 略少的原因</a><ul><li><a href="#原因" class="table-of-contents__link toc-highlight">原因</a></li><li><a href="#怎麼處理" class="table-of-contents__link toc-highlight">怎麼處理</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業 自己的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>
