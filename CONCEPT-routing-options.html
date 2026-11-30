@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">上雲判斷的做法選擇 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-routing-options"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="上雲判斷的做法選擇 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"上雲判斷的做法選擇","item":"https://braveantony.github.io/banyandocs/CONCEPT-routing-options"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.b93c7a8b.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.7ec20a86.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.1f58a897.js" defer="defer"></script>
 </head>
 <body>
@@ -127,7 +127,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="可以加強現有做法的地方">可以加強現有做法的地方<a href="#可以加強現有做法的地方" class="hash-link" aria-label="可以加強現有做法的地方的直接連結" title="可以加強現有做法的地方的直接連結" translate="no">​</a></h2>
 <ul>
 <li class=""><strong>限制判斷模型只能回固定的答案。</strong> <a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 可以把模型的輸出限制成幾個固定的選項。判斷模型只能回「敏感」或「不敏感」，就不會被誘導輸出別的內容。這擋不住它被誤導而選錯，但可以排除一類手法。還沒有實測。</li>
-<li class=""><strong>把已經找到的缺口補起來。</strong> 2026-11-30 讀程式與設定時找到幾個疑點（例如有些欄位沒有被檢查、號碼中間加空格時規則抓不到、知識庫問答的追問沒有標記），正在測試機上逐一實測。結果會寫進 <a class="" href="/banyandocs/STATUS">目前狀態</a> 與 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a>。這些比換一種做法更優先，因為它們是現在就可能讓資料送出去的地方。</li>
+<li class=""><strong>把已經找到的缺口補起來。</strong> 2026-11-30 讀程式與設定時找到幾個疑點，同一天晚上在測試機逐一實測。確認成立的有：請求裡有些欄位沒有被檢查、電話號碼的幾種寫法規則抓不到、建置時的測試金鑰還有效；知識庫問答的追問，經網頁時擋得到，自己組請求時只靠第 5 關。這些都還沒有修，修法待決定。每一項的現況與實測數字見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「已知但未處理：與資料外洩相關」，經過見 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a>。這些比換一種做法更優先，因為它們是現在就可能讓資料送出去的地方。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="之後可能要重新考慮的事">之後可能要重新考慮的事<a href="#之後可能要重新考慮的事" class="hash-link" aria-label="之後可能要重新考慮的事的直接連結" title="之後可能要重新考慮的事的直接連結" translate="no">​</a></h2>
 <p>判斷和回答綁在同一個主力模型上，在只有聊天時撐得住。平台規劃讓員工用寫程式的工具直接呼叫，這種請求又長又頻繁，會同時加重判斷和回答兩邊的負擔。如果實測顯示撐不住，就要重新考慮讓判斷的工作獨立出來。這要等實測數據，目前只是推測。</p>
