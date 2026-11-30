@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">變更紀錄 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CHANGELOG"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="變更紀錄 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁"><meta data-rh="true" property="og:description" content="← 手冊首頁"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CHANGELOG"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CHANGELOG" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CHANGELOG" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"變更紀錄","item":"https://braveantony.github.io/banyandocs/CHANGELOG"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.c430170f.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.b76c87ad.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.7f49869e.js" defer="defer"></script>
 </head>
 <body>
@@ -169,6 +169,7 @@
 <li class=""><strong>原本</strong>：Langfuse 只記內容與去處，使用者欄位是空的。</li>
 <li class=""><strong>改成</strong>：所有對話請求都記下 Open WebUI 轉送的使用者 email，可以依使用者篩選。</li>
 <li class=""><strong>影響</strong>：2026-11-30 之前的紀錄沒有使用者，無法補回。用指令查詢時，使用者欄顯示 <code>-</code>。</li>
+<li class=""><strong>是否擋上線</strong>：不擋（2026-11-30 決定）。之前的紀錄都是測試機上的測試流量，問題本身已經修掉，所以從 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的未處理清單移到這裡。</li>
 <li class=""><strong>證據</strong>：測試機實測（verify/rec/20261130-010744-tasks）。修改內容見檢查程式（hook，<code>tw_sensitivity.py</code>）檔案開頭的變更紀錄第 15 項。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="重跑-build-4-10-4-後langfuse-worker-的錯誤有一次沒有自己停">重跑 BUILD-4 10-4 後，<code>langfuse-worker</code> 的錯誤有一次沒有自己停<a href="#重跑-build-4-10-4-後langfuse-worker-的錯誤有一次沒有自己停" class="hash-link" aria-label="重跑-build-4-10-4-後langfuse-worker-的錯誤有一次沒有自己停的直接連結" title="重跑-build-4-10-4-後langfuse-worker-的錯誤有一次沒有自己停的直接連結" translate="no">​</a></h3>
@@ -179,7 +180,7 @@
 <li class=""><strong>限制</strong>：原因未查明。2026-11-29 那次重跑後，錯誤在 10 分鐘內就停了，所以不是每次都發生。</li>
 <li class=""><strong>證據</strong>：verify/rec/20261130-035548-worker-restart。現況見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="照改完的手冊在測試機重跑第二輪實測">照改完的 手冊在測試機重跑（第二輪實測）<a href="#照改完的手冊在測試機重跑第二輪實測" class="hash-link" aria-label="照改完的手冊在測試機重跑（第二輪實測）的直接連結" title="照改完的手冊在測試機重跑（第二輪實測）的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="照改完的手冊在測試機重跑第二輪實測">照改完的手冊在測試機重跑（第二輪實測）<a href="#照改完的手冊在測試機重跑第二輪實測" class="hash-link" aria-label="照改完的手冊在測試機重跑（第二輪實測）的直接連結" title="照改完的手冊在測試機重跑（第二輪實測）的直接連結" translate="no">​</a></h3>
 <p>第一輪把實測過的指令寫進手冊之後，再照手冊現在的文字在測試機整格重跑一次，確認手冊和測試機一致（2026-11-30 清晨；verify/doc-review/20261130/J-rerun.md）。</p>
 <ul>
 <li class=""><strong>Cloudflare 備援</strong>：測試機正式改用 <code>@cf/openai/gpt-oss-120b</code>，見上方「Cloudflare 備援改用 <code>@cf/openai/gpt-oss-120b</code>」那一則。</li>
@@ -201,7 +202,7 @@
 <li class=""><strong>沒有做的</strong>：BUILD-4 10-4 前三格、10-9 第二格的第一次執行（要清掉資料或帳號）。</li>
 <li class=""><strong>測試機和手冊仍不一致的</strong>：測試機的 <code>plan.env</code> 比手冊多兩行舊設定（<code>ROUTER_MODEL</code>、<code>ROUTER_FRAC</code>）；Langfuse 多了測試用的虛構帳號；測試機的時區是 UTC，備份檔名的日期在台灣時間 00:00–08:00 之間會早一天。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第三輪實測文件審核留下要有數據才能決定的事">第三輪實測：文件審核留下、要有數據才能決定的事<a href="#第三輪實測文件審核留下要有數據才能決定的事" class="hash-link" aria-label="第三輪實測：文件審核留下、要有數據才能決定的事的直接連結" title="第三輪實測：文件審核留下、要有數據才能決定的事的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第三  輪實測文件審核留下要有數據才能決定的事">第三輪實測：文件審核留下、要有數據才能決定的事<a href="#第三輪實測文件審核留下要有數據才能決定的事" class="hash-link" aria-label="第三輪實測：文件審核留下、要有數據才能決定的事的直接連結" title="第三輪實測：文件審核留下、要有數據才能決定的事的直接連結" translate="no">​</a></h3>
 <p>文件審核有幾項要先有數據才能決定。2026-11-30 04:47–05:10（台北）在測試機逐項實測，只量現況，沒有改<a title="實際給員工使用的那一套平台。" class="" href="/banyandocs/GLOSSARY#production">正式環境</a>。完整紀錄在 verify/doc-review/20261130/K-experiments.md；每次執行的輸出在 verify/rec/20261130-04*-k* 與 verify/rec/20261130-05*-k*。</p>
 <ul>
 <li class=""><strong>container 連得到主機的 SSH</strong>：
@@ -212,7 +213,7 @@
 </ul>
 </li>
 <li class=""><strong>Langfuse 沒有查閱的稽核紀錄</strong>：免費版（測試機 4.78.0）不記「誰查了哪一筆」。登入並打開一筆紀錄，前後 <code>audit_logs</code> 都是 0 筆。唯一的痕跡是 nginx 的存取紀錄，有來源 IP 與紀錄 id，沒有帳號。官方列為 Enterprise 版的功能；這句引文是 subagent 讀取後回報的，沒有再核對。</li>
-<li class=""><strong>聊天網頁的對話</strong>：使用者刪除後，<a title="開源資料庫，存放帳號、對話、金鑰與用量。" class="" href="/banyandocs/GLOSSARY#postgresql">PostgreSQL</a> 裡的資料列真的刪掉；封存的還在；沒有自動清除的設定。同一題在 Langfuse 的紀錄還在，依<a title="資料保存的期限，到期自動清  空或刪除。" class="" href="/banyandocs/GLOSSARY#ttl">保存期限</a>到期才清除。</li>
+<li class=""><strong>聊天網頁的對話</strong>：使用者刪除後，<a title="開源資料庫，存放帳號、 對話、金鑰與用量。" class="" href="/banyandocs/GLOSSARY#postgresql">PostgreSQL</a> 裡的資料列真的刪掉；封存的還在；沒有自動清除的設定。同一題在 Langfuse 的紀錄還在，依<a title="資料保存的期限，到期自動清空或刪除。" class="" href="/banyandocs/GLOSSARY#ttl">保存期限</a>到期才清除。</li>
 <li class=""><strong><code>uv run … --with pyyaml</code> 與斷網</strong>：沒有網路時，快取還在可以跑（0.1 秒）；快取是空的會失敗（結束碼 2，等 8.3 秒）。改用系統的 <code>python3</code> 與 <code>python3-yaml</code>，不靠網路也能跑，寫出的 <code>policy.yaml</code> 逐位元組相同。</li>
 <li class=""><strong>清單太長會換行</strong>：上雲白名單 4 個 email、或敏感名稱 10 個（每個 8 個中文字）就換行。換行後重貼 BUILD-3 9-6／9-7 的 <code>sed</code>，<code>policy.yaml</code> 無法解析；用它啟動臨時的 LiteLLM，20 秒內結束（結束碼 3）。<code>safe_dump</code> 加 <code>width=4096</code> 在副本上實測可以避免。任務頁的修正在第四輪完成，見下方第四輪那一則。</li>
 <li class=""><strong><a title="Langfuse 的成員單位，加入後才看得到紀錄。" class="" href="/banyandocs/GLOSSARY#langfuse-organization">組織</a>名稱 <code>banyan</code></strong>：只在 BUILD-4 10-5 的三個變數設定（<code>LANGFUSE_INIT_ORG_ID</code>、<code>LANGFUSE_INIT_ORG_NAME</code>、<code>LANGFUSE_INIT_PROJECT_ID</code>），手冊其他步驟與測試機的其他設定檔都沒有寫死。</li>
@@ -238,9 +239,9 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第四輪實測防火牆規則寫進建置步驟清單換行的修正">第四輪實測：防火牆規則寫進建置步驟、清單換行的修正<a href="#第四輪實測防火牆規則寫進建置步驟清單換行的修正" class="hash-link" aria-label="第四輪實測：防火牆規則寫進建置步驟、清單換行的修正的直接連結" title="第四輪實測：防火牆規則寫進建置步驟、清單換行的修正的直接連結" translate="no">​</a></h3>
 <p>2026-11-30 05:12–05:47（台北）在測試機實測，期間重開機兩次。只動測試機，沒有動正式環境。完整紀錄在 verify/doc-review/20261130/L-firewall-policy.md；每次執行的輸出在 verify/rec/20261130-05*-l*。</p>
 <ul>
-<li class=""><strong>主機防火牆規則寫進手冊</strong>：<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 新增 2-6，用第三輪實測過的那組 nftables 規則，擋住 container 連到主機本身。
+<li class=""><strong>主機防火牆規則寫進手冊</strong> ：<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 新增 2-6，用第三輪實測過的那組 nftables 規則，擋住 container 連到主機本身。
 <ul>
-<li class="">套用前先設「5 分鐘後自動移除」，確認 SSH 正常後取 消。</li>
+<li class="">套用前先設「5 分鐘後自動移除」，確認 SSH 正常後取消。</li>
 <li class="">用獨立的 systemd 單元 <code>host-guard.service</code> 在開機時載入。第三輪寫的單元原樣通過，不需要調整。</li>
 <li class="">規則保留在測試機上。</li>
 </ul>
@@ -255,9 +256,9 @@
 </ul>
 </li>
 <li class=""><strong>新發現</strong>：<code>openwebui</code> 每次啟動會試連主機的 11434 與 12434 兩個 port，被規則擋下，所以重開機後規則的計數是 2。主機上沒有服務在聽這兩個 port，聊天正常。原因未查。</li>
-<li class=""><strong>清單換行的修正</strong>：任務頁寫 <code>policy.yaml</code> 的三格程式，<code>safe_dump</code> 加上 <code>width=4096</code>（<a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a> 第 1、3 步，<a class="" href="/banyandocs/TASK-policy-lists">調整敏感關鍵字與敏感名稱清單</a> 第 1 步）。
+<li class=""><strong>清單換行的修正</strong>：任務頁寫 <code>policy.yaml</code> 的三格程式，<code>safe_dump</code> 加上 <code>width=4096</code>（<a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a> 第 1、3 步 ，<a class="" href="/banyandocs/TASK-policy-lists">調整敏感關鍵字與敏感名稱清單</a> 第 1 步）。
 <ul>
-<li class="">在真正使用中的 <code>policy.yaml</code> 上整格執行：5 個 email 是一行 207 個字元，12 個名稱是一行 147  個字元。</li>
+<li class="">在真正使用中的 <code>policy.yaml</code> 上整格執行：5 個 email 是一行 207 個字元，12 個名稱是一行 147 個字元。</li>
 <li class="">在這個狀態下貼 BUILD-3 9-6 兩格與 9-7 第二格，都正常。LiteLLM 重新啟動 21 次，每次 20 秒就緒。</li>
 <li class="">全部移除後，<code>policy.yaml</code> 和測試前的備份逐位元組相同。</li>
 <li class="">BUILD-3 9-6、9-7 的 <code>sed</code> 沒有改，9-6 格前加了一條注意事項。</li>
@@ -296,7 +297,7 @@
 <ul>
 <li class=""><a class="" href="/banyandocs/TASK-reboot-check">重開機後檢查</a> 第 2 步加一格，實際測入口 nginx、PostgreSQL、<a title="把文字轉成向量，意思相近的文字向量也相近。" class="" href="/banyandocs/GLOSSARY#embedding">embedding</a> 與 <a title="把找到的候選段落依相關程度重新排序。" class="" href="/banyandocs/GLOSSARY#rerank">rerank</a> 模型、egress-proxy 與兩家雲端。這一格是開機 22 分鐘後跑的，不是緊接在重開機之後。</li>
 <li class=""><a class="" href="/banyandocs/TASK-trace-request">查某個提問去了哪裡</a> 加一小節，可以指定筆數（1–1000）與起訖時間；時間直接填台灣時間。查一小時得 504 筆，和 ClickHouse 直接數的相同。</li>
-<li class=""><a class="" href="/banyandocs/TASK-langfuse-account"> 新增 Langfuse 查詢帳號</a> 加「移除成員」一節。只能在網頁上做，用無頭瀏覽器實做一次成功。</li>
+<li class=""><a class="" href="/banyandocs/TASK-langfuse-account">新增 Langfuse 查詢帳號</a> 加「移除成員」一節。只能在網頁上做，用無頭瀏覽器實做一次成功。</li>
 <li class="">同一頁加「找回管理員 <code>obs-admin</code> 的帳號密碼」一節：在 <code>$HOME/srv/env/langfuse.env</code> 的 <code>LF_ADMIN_EMAIL</code>、<code>LF_ADMIN_PASSWORD</code>，用這兩個值實際登入成功。</li>
 <li class=""><a class="" href="/banyandocs/TASK-chat-account">管理聊天網頁帳號</a> 加「列出所有帳號」「替使用者重設密碼」兩節。重設後舊密碼不能登入、新密碼能登入。</li>
 <li class=""><a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a>、<a class="" href="/banyandocs/TASK-policy-lists">調整敏感關鍵字與敏感名稱清單</a> 各加一小節，只看目前的白名單與清單，不修改。</li>
@@ -312,7 +313,7 @@
 <li class=""><strong>新增維運頁</strong>：<a class="" href="/banyandocs/TASK-maintenance">維運：憑證更新、備份、磁碟</a>，只寫這一輪實測過的步驟。
 <ul>
 <li class="">憑證：看到期日與指紋；重簽用 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-6 的重簽格，不用重貼 BUILD-2 7-2。重簽前後 <code>platform.conf</code> 都是 30 行，三個網站都在。</li>
-<li class="">備份：PostgreSQL 三個資料庫不停機匯出，再還原到暫時資料庫比對每張表的  筆數，全部相同（<code>langfuse</code> 84 張表、<code>litellm</code> 78 張、<code>openwebui</code> 44 張）。<code>env</code>、<code>policy</code>、<code>litellm</code>、<code>nginx</code>、<code>proxy</code> 打成一包，105 個項目。</li>
+<li class="">備份：PostgreSQL 三個資料庫不停機匯出，再還原到暫時資料庫比對每張表的筆數，全部相同（<code>langfuse</code> 84 張表、<code>litellm</code> 78 張、<code>openwebui</code> 44 張）。<code>env</code>、<code>policy</code>、<code>litellm</code>、<code>nginx</code>、<code>proxy</code> 打成一包，105 個項目。</li>
 <li class="">磁碟：一格印出根分割區、各目錄、<code>/var/lib/containers</code>、journald 與各資料庫的大小。</li>
 <li class="">沒有做的列在該頁的「還沒有涵蓋」：真正的還原、ClickHouse 與 SeaweedFS（S3）的備份、上傳檔案的備份、把備份複製到別台機器、金鑰更換、升級、計畫性關機、磁碟快滿時的清理、換成公司內部憑證中心簽發的憑證。</li>
 </ul>
@@ -344,7 +345,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第-5-關複雜的定義改寫">第 5 關「複雜」的定義改寫<a href="#第-5-關複雜的定義改寫" class="hash-link" aria-label="第 5 關「複雜」的定義改寫的直接連結" title="第 5 關「複雜」的定義改寫的直接連結" translate="no">​</a></h3>
 <ul>
 <li class="">
-<p><strong>原本</strong>：<a title="標好標準答案、用來量測第 5 關準確  率的題目。" class="" href="/banyandocs/GLOSSARY#labeled-test-set">標註測試集</a>第二版中，可以上雲的題目卻留在地端的有 11/34（32%），未達標準。</p>
+<p><strong>原本</strong>：<a title="標好標準答案、用來量測第 5 關準確率的題目。" class="" href="/banyandocs/GLOSSARY#labeled-test-set">標註測試集</a>第二版中，可以上雲的題目卻留在地端的有 11/34（32%），未達標準。</p>
 </li>
 <li class="">
 <p><strong>改成</strong>：採用新的「複雜」定義（現行定義見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>；檢查程式變更紀錄第 13 項），並依第二次審查改標三題。</p>
@@ -365,7 +366,7 @@
 <li class=""><strong>內容</strong>：第二版共 223 題（verify/labelset/v2.jsonl）。不敏感題改用公開資料集的真實提問。</li>
 <li class=""><strong>待確認</strong>：標準答案待使用者與資安主管確認。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="評估以-bespoke-nimble-9b-取代第-5-關不採用">評估以 Bespoke-Nimble-9B 取代第 5 關：不採用<a href="#評估以-bespoke-nimble-9b-取代第-5-關不採用" class="hash-link" aria-label="評估以 Bespoke-Nimble-9B 取代第 5 關：不採用的 直接連結" title="評估以 Bespoke-Nimble-9B 取代第 5 關：不採用的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="評  估以-bespoke-nimble-9b-取代第-5-關不採用">評估以 Bespoke-Nimble-9B 取代第 5 關：不採用<a href="#評估以-bespoke-nimble-9b-取代第-5-關不採用" class="hash-link" aria-label="評估以 Bespoke-Nimble-9B 取代第 5 關：不採用的直接連結" title="評估以 Bespoke-Nimble-9B 取代第 5 關：不採用的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>構想</strong>：改用專門的分類模型 Bespoke-Nimble-9B（Qwen3.5-9B <a title="用自己的資料繼續訓練模型，調整它的表現。" class="" href="/banyandocs/GLOSSARY#fine-tuning">微調</a>，官方只標示英文）取代第 5 關。</li>
 <li class=""><strong>結果</strong>（和主力模型用同一組題目）：
@@ -385,7 +386,7 @@
 <li class=""><strong>實測</strong>：
 <ul>
 <li class="">維運開啟機密的那一個組織，顯示 Project Not Found。</li>
-<li class="">檢查程式可以逐筆決定送到哪一個組織。但 LiteLLM 在呼叫檢查程式之前就讀好了紀錄設定，必須改動 LiteLLM 內部物件才生效，  升級時可能失效。</li>
+<li class="">檢查程式可以逐筆決定送到哪一個組織。但 LiteLLM 在呼叫檢查程式之前就讀好了紀錄設定，必須改動 LiteLLM 內部物件才生效，升級時可能失效。</li>
 </ul>
 </li>
 <li class=""><strong>另一個限制</strong>：第 5 關只在使用者有上雲權限時執行。上雲白名單空白時，幾乎所有紀錄都會落在機密的那一個組織。</li>
@@ -427,8 +428,8 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ai-網站加上-content-security-policycsp"><code>ai.</code> 網站加上 Content-Security-Policy（CSP）<a href="#ai-網站加上-content-security-policycsp" class="hash-link" aria-label="ai-網站加上-content-security-policycsp的直接連結" title="ai-網站加上-content-security-policycsp的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>改成</strong>：圖片、程式與連線只能來自本站。</li>
-<li class=""><strong>證據</strong>：測試機實測，頁面出現外部圖片時，沒有 CSP 會連到外部網站，有 CSP 會在送出前被擋下；登入、聊天、送出對話都沒有被擋（verify/rec/*-csp）。</li>
-<li class=""><strong>沒有解決的</strong>：使用者自己點連結仍可能送出內容，見 <a class="" href="/banyandocs/STATUS">  目前狀態</a>。</li>
+<li class=""><strong>證據</strong>：測試機實測，頁面出現外部圖片時，沒有 CSP 會連到外部網 站，有 CSP 會在送出前被擋下；登入、聊天、送出對話都沒有被擋（verify/rec/*-csp）。</li>
+<li class=""><strong>沒有解決的</strong>：使用者自己點連結仍可能送出內容，見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="以-build-4-加回-langfuse">以 BUILD-4 加回 Langfuse<a href="#以-build-4-加回-langfuse" class="hash-link" aria-label="以 BUILD-4 加回 Langfuse的直接連結" title="以 BUILD-4 加回 Langfuse的直接連結" translate="no">​</a></h3>
 <ul>
@@ -439,7 +440,7 @@
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="決定-langfuse-保存所有內容只開放給資安主管與維運">決定 Langfuse 保存所有內容，只開放給資安主管與維運<a href="#決定-langfuse-保存所有內容只開放給資安主管與維運" class="hash-link" aria-label="決定 Langfuse 保存所有內容，只開放給資安主管與維運的直接連結" title="決定 Langfuse 保存所有內容，只開放給資安主管與維運的直接連結" translate="no">​</a></h3>
 <ul>
-<li class=""><strong>決定</strong>：Langfuse 保存所有內容，包括含有<a title="能識別特定個人的資料，例如身分證字號、手機號碼。" class="" href="/banyandocs/GLOSSARY#personal-data">個資</a>或機密、依規則留在地端的提問。只開帳號給資安主管與維運。</li>
+<li class=""><strong>決定</strong>：Langfuse 保存所有內容，包括含有<a title="能識別特定個人的資料，例如身分 證字號、手機號碼。" class="" href="/banyandocs/GLOSSARY#personal-data">個資</a>或機密、依規則留在地端的提問。只開帳號給資安主管與維運。</li>
 <li class=""><strong>原因</strong>：見 <a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="決定保存期限">決定保存期限<a href="#決定保存期限" class="hash-link" aria-label="決定保存期限的直接連結" title="決定保存期限的直接連結" translate="no">​</a></h3>
@@ -456,7 +457,7 @@
 <li class=""><strong>實測</strong>（2026-11-23 至 11-26，同一組 50 題虛構資料）：
 <ul>
 <li class="">路由小模型有 6–7 題該留在地端的提問被送到雲端。</li>
-<li class="">改由主 力模型 Qwen3.8-27B（container <code>vllm-main</code>，別名 <code>local-main</code>）判斷後是 0 題。</li>
+<li class="">改由主力模型 Qwen3.8-27B（container <code>vllm-main</code>，別名 <code>local-main</code>）判斷後是 0 題。</li>
 <li class="">主力模型判斷一則提問約 0.3–2.4 秒，主力模型忙碌時也在 3 秒的上限內。</li>
 </ul>
 </li>
@@ -474,11 +475,11 @@
 <li class="">路由小模型可用 GPU 0 約 10% 的記憶體，是主要原因。</li>
 </ul>
 </li>
-<li class=""><strong>拿掉之後</strong>（2026-11-26，測試機重開機一次）：
+<li class=""><strong>拿掉之後</strong>（2026-11-26，測試機  重開機一次）：
 <ul>
 <li class="">KV cache 約 22.7 萬個 token，比單獨重新啟動主力模型的約 24 萬少約 5%。</li>
 <li class="">沒有啟動失敗。</li>
-<li class="">剩下的落差來自同時載入的兩個知識庫搜尋用小模 型。</li>
+<li class="">剩下的落差來自同時載入的兩個知識庫搜尋用小模型。</li>
 </ul>
 </li>
 <li class=""><strong>沒有採用的做法</strong>：用 vLLM 的參數固定 KV cache 大小。測試機實測重開機後為 235,929 個 token，但數值要隨模型、vLLM 版本與 GPU 重新計算。</li>
@@ -495,6 +496,6 @@
 <ul>
 <li class="">回到 <a class="" href="/banyandocs/">手冊首頁</a></li>
 <li class="">現況見 <a class="" href="/banyandocs/STATUS">目前狀態</a></li>
-</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/STATUS"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">目前狀態：已知缺口與尚未完成</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#2026-11-30" class="table-of-contents__link toc-highlight">2026-11-30</a><ul><li><a href="#文件審核的決定落實到手冊" class="table-of-contents__link toc-highlight">文件審核的決定落實到手冊</a></li><li><a href="#cloudflare-備援改用-cfopenaigpt-oss-120b" class="table-of-contents__link toc-highlight">Cloudflare 備援改用 <code>@cf/openai/gpt-oss-120b</code></a></li><li><a href="#open-webui-的模型能力只開必要的" class="table-of-contents__link toc-highlight">Open WebUI 的模型能力只開必要的</a></li><li><a href="#憑證與-hosts-行加入-obs" class="table-of-contents__link toc-highlight">憑證與 hosts 行加入 <code>obs.</code></a></li><li><a href="#任務頁的指令改成實測過的寫法" class="table-of-contents__link toc-highlight">任務頁的指令改成實測過的寫法</a></li><li><a href="#token-與中文字數的換算" class="table-of-contents__link toc-highlight">token 與中文字數的換算</a></li><li><a href="#langfuse-的紀錄開始記下使用者" class="table-of-contents__link toc-highlight">Langfuse 的紀錄開始記下使用者</a></li><li><a href="#重跑-build-4-10-4-後langfuse-worker-的錯誤有一次沒有自己停" class="table-of-contents__link toc-highlight">重跑 BUILD-4 10-4 後，<code>langfuse-worker</code> 的錯誤有一次沒有自己停</a></li><li><a href="#照改完的手冊在測試機重跑第二輪實測" class="table-of-contents__link toc-highlight">照改完的手冊在測試機重跑（第二輪實測）</a></li><li><a href="#第三輪實測文件審核留下要有數據才能決定的事" class="table-of-contents__link toc-highlight">第三輪實測：文件審核留下、要有數據才能決定的事</a></li><li><a href="#測試機誤清了沒有標籤的映像檔" class="table-of-contents__link toc-highlight">測試機誤清了沒有標籤的映像檔</a></li><li><a href="#第四輪實測防火牆規則寫進建置步驟清單換行的修正" class="table-of-contents__link toc-highlight">第四輪實測：防火牆規則寫進建置步驟、清單換行的修正</a></li><li><a href="#第五輪實測任務頁的缺口與維運頁" class="table-of-contents__link toc-highlight">第五輪實測：任務頁的缺口與維運頁</a></li></ul></li><li><a href="#2026-11-29" class="table-of-contents__link toc-highlight">2026-11-29</a><ul><li><a href="#第-5-關複雜的 定義改寫" class="table-of-contents__link toc-highlight">第 5 關「複雜」的定義改寫</a></li><li><a href="#標註測試集第二版完成" class="table-of-contents__link toc-highlight">標註測試集第二版完成</a></li><li><a href="#評估以-bespoke-nimble-9b-取代第-5-關不採用" class="table-of-contents__link toc-highlight">評估以 Bespoke-Nimble-9B 取代第 5 關：不採用</a></li><li><a href="#評估用兩個-langfuse-組織把紀錄分成機密與一般先不採用" class="table-of-contents__link toc-highlight">評估用兩個 Langfuse 組織把紀錄分成機密與一般：先不採用</a></li><li><a href="#加入敏感名稱清單的比對與-ask-cloud" class="table-of-contents__link toc-highlight">加入敏感名稱清單的比對與 <code>ask-cloud</code></a></li><li><a href="#langfuse-的帳號限制與保存期限在測試機完成" class="table-of-contents__link toc-highlight">Langfuse 的帳號限制與保存期限在測試機完成</a></li><li><a href="#關閉-clickhouse-的-trace_log" class="table-of-contents__link toc-highlight">關閉 ClickHouse 的 <code>trace_log</code></a></li></ul></li><li><a href="#2026-11-27" class="table-of-contents__link toc-highlight">2026-11-27</a><ul><li><a href="#對外連線改經轉發代理-egress-proxy" class="table-of-contents__link toc-highlight">對外連線改經轉發代理 egress-proxy</a></li><li><a href="#ai-網站加上-content-security-policycsp" class="table-of-contents__link toc-highlight"><code>ai.</code> 網站加上 Content-Security-Policy（CSP）</a></li><li><a href="#以-build-4-加回-langfuse" class="table-of-contents__link toc-highlight">以 BUILD-4 加回 Langfuse</a></li><li><a href="#決定-langfuse-保存所有內容只開放給資安主管與維運" class="table-of-contents__link toc-highlight">決定 Langfuse 保存所有內容，只開放給資安主管與維運</a></li><li><a href="#決定保存期限" class="table-of-contents__link toc-highlight">決定保存期限</a></li></ul></li><li><a href="#2026-11-23-至-2026-11-26" class="table-of-contents__link toc-highlight">2026-11-23 至 2026-11-26</a><ul><li><a href="#第-5-關改由主力模型判斷拿掉路由小模型" class="table-of-contents__link toc-highlight">第 5 關改由主力模型判斷，拿掉路由小模型</a></li><li><a href="#重開機後-kv-cache-變少的實測經過" class="table-of-contents__link toc-highlight">重開機後 KV cache 變少的實測經過</a></li></ul></li><li><a href="#手冊整理時拿掉的部分" class="table-of-contents__link toc-highlight">手冊整理時拿掉的部分</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/STATUS"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">目前狀態：已知缺口與尚未完成</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#2026-11-30" class="table-of-contents__link toc-highlight">2026-11-30</a><ul><li><a href="#文件審  核的決定落實到手冊" class="table-of-contents__link toc-highlight">文件審核的決定落實到手冊</a></li><li><a href="#cloudflare-備援改用-cfopenaigpt-oss-120b" class="table-of-contents__link toc-highlight">Cloudflare 備援改用 <code>@cf/openai/gpt-oss-120b</code></a></li><li><a href="#open-webui-的模型能力只開必要的" class="table-of-contents__link toc-highlight">Open WebUI 的模型能力只開必要的</a></li><li><a href="#憑證與-hosts-行加入-obs" class="table-of-contents__link toc-highlight">憑證與 hosts 行加入 <code>obs.</code></a></li><li><a href="#任務頁的指令改成實測過的寫法" class="table-of-contents__link toc-highlight">任務頁的指令改成實測過的寫法</a></li><li><a href="#token-與中文字數的換算" class="table-of-contents__link toc-highlight">token 與中文字數的換算</a></li><li><a href="#langfuse-的紀錄開始記下使用者" class="table-of-contents__link toc-highlight">Langfuse 的紀錄開始記下使用者</a></li><li><a href="#重跑-build-4-10-4-後langfuse-worker-的錯誤有一次沒有自己停" class="table-of-contents__link toc-highlight">重跑 BUILD-4 10-4 後，<code>langfuse-worker</code> 的錯誤有一次沒有自己停</a></li><li><a href="#照改完的手冊在測試機重跑第二輪實測" class="table-of-contents__link toc-highlight">照改完的手冊在測試機重跑（第二輪實測）</a></li><li><a href="#第三輪實測文件審核留下要有數據才能決定的事" class="table-of-contents__link toc-highlight">第三輪實測：文件審核留下、要有數據才能決定的事</a></li><li><a href="#測試機誤清了沒有標籤的映像檔" class="table-of-contents__link toc-highlight">測試機誤清了沒有標籤的映像檔</a></li><li><a href="#第四輪實測防火牆規則寫進建置步驟清單換行的修正" class="table-of-contents__link toc-highlight">第四輪實測：防火牆規則寫進建置步驟、清單換行的修正</a></li><li><a href="#第五輪實測任務頁 的缺口與維運頁" class="table-of-contents__link toc-highlight">第五輪實測：任務頁的缺口與維運頁</a></li></ul></li><li><a href="#2026-11-29" class="table-of-contents__link toc-highlight">2026-11-29</a><ul><li><a href="#第-5-關複雜的定義改寫" class="table-of-contents__link toc-highlight">第 5 關「複雜」的定義改寫</a></li><li><a href="#標註測試集第二版完成" class="table-of-contents__link toc-highlight">標註測試集第二版完成</a></li><li><a href="#評估以-bespoke-nimble-9b-取代第-5-關不採用" class="table-of-contents__link toc-highlight">評估以 Bespoke-Nimble-9B 取代第 5 關：不採用</a></li><li><a href="#評估用兩個-langfuse-組織把紀錄分成機密與一般先不採用" class="table-of-contents__link toc-highlight">評估用兩個 Langfuse 組織把紀錄分成機密與一般：先不採用</a></li><li><a href="#加入敏感名稱清單的比對與-ask-cloud" class="table-of-contents__link toc-highlight">加入敏感名稱清單的比對與 <code>ask-cloud</code></a></li><li><a href="#langfuse-的帳號限制與保存期限在測試機完成" class="table-of-contents__link toc-highlight">Langfuse 的帳號限制與保存期限在測試機完成</a></li><li><a href="#關閉-clickhouse-的-trace_log" class="table-of-contents__link toc-highlight">關閉 ClickHouse 的 <code>trace_log</code></a></li></ul></li><li><a href="#2026-11-27" class="table-of-contents__link toc-highlight">2026-11-27</a><ul><li><a href="#對外連線改經轉發代理-egress-proxy" class="table-of-contents__link toc-highlight">對外連線改經轉發代理 egress-proxy</a></li><li><a href="#ai-網站加上-content-security-policycsp" class="table-of-contents__link toc-highlight"><code>ai.</code> 網站加上 Content-Security-Policy（CSP）</a></li><li><a href="#以-build-4-加回-langfuse" class="table-of-contents__link toc-highlight">以 BUILD-4 加回 Langfuse</a></li><li><a href="#決定-langfuse-保存所有內容只開放給資安主管與維運" class="table-of-contents__link toc-highlight">決定 Langfuse 保存所有內容，只開放給資安主管與維運</a></li><li><a href="#決定保存期限" class="table-of-contents__link toc-highlight">決定保存期限</a></li></ul></li><li><a href="#2026-11-23-至-2026-11-26" class="table-of-contents__link toc-highlight">2026-11-23 至 2026-11-26</a><ul><li><a href="#第-5-關改由主力模型判斷拿掉路由小模型" class="table-of-contents__link toc-highlight">第 5 關改由主力模型判斷，拿掉路由小模型</a></li><li><a href="#重開機後-kv-cache-變少的實測經過" class="table-of-contents__link toc-highlight">重開機後 KV cache 變少的實測經過</a></li></ul></li><li><a href="#手冊整理時拿掉的部分" class="table-of-contents__link toc-highlight">手冊整理時拿掉的部分</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>

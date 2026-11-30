@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">開放上雲前的決策清單 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-cloud-checklist"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="開放上雲前的決策清單 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁｜日常操作"><meta data-rh="true" property="og:description" content="← 手冊首頁｜日常操作"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-cloud-checklist"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-cloud-checklist" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-cloud-checklist" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"開放上雲前的決策清單","item":"https://braveantony.github.io/banyandocs/TASK-cloud-checklist"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.c430170f.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.b76c87ad.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.7f49869e.js" defer="defer"></script>
 </head>
 <body>
@@ -108,11 +108,19 @@
 <ul>
 <li class="">能登入查詢網頁的人，看得到所有人的提問與回答。手冊的做法是只開帳號給資安主管與維運（<a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a>）。</li>
 <li class="">有查詢帳號的人：<code>＿＿＿＿</code></li>
+<li class="">這份名單要由平台擁有者核准。核准人與日期：<code>＿＿＿＿</code></li>
+</ul>
+</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <strong>訂出誰、多久查一次紀錄</strong>。
+<ul>
+<li class="">平台沒有儀表板，也不會主動通知 異常；有沒有不該上雲的提問被送出去，要有人定期登入查。</li>
+<li class="">負責查的人：<code>＿＿＿＿</code>　多久查一次：<code>＿＿＿＿</code></li>
+<li class="">查法見 <a class="" href="/banyandocs/TASK-trace-request">查某個提問去了哪裡</a>。</li>
 </ul>
 </li>
 <li class="task-list-item"><input type="checkbox" disabled=""> <strong>知道查詢網頁不會記下誰查了哪一筆</strong>。
 <ul>
-<li class=""><a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a> 免費版沒 有查閱的稽核紀錄（<a class="" href="/banyandocs/STATUS">目前狀態</a>「查詢網頁沒有查閱的稽核紀錄」）。所以沒有「查閱情形」可以定期檢視，能控制的只有誰有帳號。</li>
+<li class=""><a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a> 免費版沒有查閱的稽核紀錄（<a class="" href="/banyandocs/STATUS">目前狀態</a>「查詢網頁沒有查閱的稽核紀錄」）。所以沒有「查閱情形」可以定期檢視，能控制的只有誰有帳號。</li>
 <li class="">唯一的痕跡是 <a title="平台唯一對外入口，處理 HTTPS 後轉給內部服務。" class="" href="/banyandocs/GLOSSARY#nginx">nginx</a> 的存取紀錄：有來源 IP 與紀錄 id，沒有帳號。</li>
 </ul>
 </li>
@@ -153,6 +161,6 @@
 <ul>
 <li class="">回到 <a class="" href="/banyandocs/OPERATIONS">日常操作</a></li>
 <li class="">已知但還沒處理的問題：<a class="" href="/banyandocs/STATUS">目前狀態</a></li>
-</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/TASK-cloud-accounts"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">申請雲端帳號（Groq 與 Cloudflare Workers AI）</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/TASK-troubleshooting"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">排錯與常見問題</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#先知道現況" class="table-of-contents__link toc-highlight">先知道現況</a></li><li><a href="#1-決定與核准" class="table-of-contents__link toc-highlight">1. 決定與核准</a></li><li><a href="#2-看過已知的風險" class="table-of-contents__link toc-highlight">2. 看過已知的風險</a></li><li><a href="#3-清單都填好了" class="table-of-contents__link toc-highlight">3. 清單都填好了</a></li><li><a href="#4-雲端服務商" class="table-of-contents__link toc-highlight">4. 雲端服務商</a></li><li><a href="#5-技術確認" class="table-of-contents__link toc-highlight">5. 技術確認</a></li><li><a href="#6-紀錄與保存" class="table-of-contents__link toc-highlight">6. 紀錄與保存</a></li><li><a href="#7-使用者與收回" class="table-of-contents__link toc-highlight">7. 使用者與收回</a></li><li><a href="#全部勾完之後" class="table-of-contents__link toc-highlight">全部勾完之後</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/TASK-cloud-accounts"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">申請雲端帳號（Groq 與 Cloudflare Workers AI）</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/TASK-troubleshooting"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">排錯與常見問題</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#先知道現況" class="table-of-contents__link toc-highlight">先知道現況</a></li><li><a href="#1-決定與核准" class="table-of-contents__link toc-highlight">1. 決定與核准</a></li><li><a href="#2-看過已知的風險" class="table-of-contents__link toc-highlight">2. 看過已知的風險</a></li><li><a href="#3-清單都填好了" class="table-of-contents__link toc-highlight">3. 清單都填好了</a></li><li><a href="#4-雲端服務商" class="table-of-contents__link toc-highlight">4. 雲端服務商</a></li><li><a href="#5-技術確認" class="table-of-contents__link toc-highlight">5. 技術確認</a></li><li><a href="#6-紀錄與保存" class="table-of-contents__link toc-highlight">6. 紀錄  與保存</a></li><li><a href="#7-使用者與收回" class="table-of-contents__link toc-highlight">7. 使用者與收回</a></li><li><a href="#全部勾完之後" class="table-of-contents__link toc-highlight">全部勾完之後</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>
