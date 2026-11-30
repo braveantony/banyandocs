@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">目前狀態：已知缺口與尚未完成 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/STATUS"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="目前狀態：已知缺口與尚未完成 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁"><meta data-rh="true" property="og:description" content="← 手冊首頁"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/STATUS"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/STATUS" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/STATUS" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"目前狀態：已知缺口與尚未完成","item":"https://braveantony.github.io/banyandocs/STATUS"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.1cc79905.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.b93c7a8b.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.1f58a897.js" defer="defer"></script>
 </head>
 <body>
@@ -36,19 +36,19 @@
 <p><strong>與資料外洩相關</strong></p>
 <table><thead><tr><th>項目</th><th>白話說明</th><th>影響誰</th><th>建議做法</th><th>是否擋上線</th></tr></thead><tbody><tr><td><a href="#%E7%AC%AC-5-%E9%97%9C%E5%8F%AF%E8%83%BD%E8%A2%AB%E6%8F%90%E7%A4%BA%E6%B3%A8%E5%85%A5%E8%AA%A4%E5%B0%8E" class="">第 5 關可能被提示注入誤導</a></td><td>提問裡夾帶特定寫法，可能讓模型把敏感提問判成可以上雲</td><td>有<a title="列出哪些使用者的提問有機會上雲的清單。" class="" href="/banyandocs/GLOSSARY#cloud-allowlist">上雲權限</a>的人送出的提問</td><td>尚無進一步做法；開放上雲前先了解這項風險</td><td><strong>不擋，附兩個條件</strong>：只開放少數人上雲；<a title="客戶名稱、專案代號等名稱，提問含有就留在地端。" class="" href="/banyandocs/GLOSSARY#sensitive-names">敏感名稱清單</a>先填好（2026-11-30 決定）</td></tr><tr><td><a href="#%E8%BA%AB%E5%88%86%E8%AD%89%E5%AD%97%E8%99%9F%E6%8B%86%E6%88%90%E5%85%A9%E5%89%87%E8%A8%8A%E6%81%AF%E6%99%82%E7%AC%AC-2-%E9%97%9C%E6%8A%93%E4%B8%8D%E5%88%B0" class="">身分證字號拆成兩則訊息</a></td><td>第 2 關的規則抓不到，目前靠第 5 關擋下</td><td>有上雲權限的人送出的提問</td><td>是否補上規則，尚待評估</td><td><strong>不擋</strong>：目前由第 5 關擋下，風險與條件同上一列（2026-11-30 決定）</td></tr><tr><td><a href="#container-%E9%80%A3%E5%BE%97%E5%88%B0%E4%B8%BB%E6%A9%9F%E7%9A%84-ssh%E6%AD%A3%E5%BC%8F%E7%92%B0%E5%A2%83%E9%82%84%E6%B2%92%E6%9C%89%E5%A5%97%E7%94%A8%E9%98%B2%E7%81%AB%E7%89%86%E8%A6%8F%E5%89%87" class="">正式環境還沒有擋住 container 連主機</a></td><td>沒有做 BUILD-1 2-6 的機器，四個網路的 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 都連得到主機的 SSH。2-6 的防火牆規則只在測試機做過</td><td>主機</td><td>在正式環境做 BUILD-1 2-6；全新機器照順序做還沒實測</td><td><strong>擋</strong>（需求）：上線前，平台裡的程式不能連到主機的管理入口，例如 SSH。驗證架構的做法是 BUILD-1 2-6；轉到 Kubernetes 要改用它的網路政策，重新設計並實測（2026-11-30 決定）</td></tr><tr><td><a href="#%E5%B0%8D%E5%A4%96%E9%80%A3%E7%B7%9A%E5%8F%AA%E4%BE%9D%E7%B6%B2%E5%9F%9F%E9%99%90%E5%88%B6%E4%B8%8D%E6%AA%A2%E6%9F%A5%E5%85%A7%E5%AE%B9" class="">對外連線只依網域限制</a></td><td><a title="平台唯一對外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy">轉發代理</a>只看來源（只接受 <a title="模型閘道：所有模型請求的統一入口與分派者。" class="" href="/banyandocs/GLOSSARY#litellm">LiteLLM</a>）與網域，不檢查送出的內容</td><td>被送上雲的提問</td><td>內容仍由<a title="決定能否上雲的五項檢查，任一關沒過就留在地端。" class="" href="/banyandocs/GLOSSARY#five-gates">五關</a>把關</td><td><strong>不擋</strong>：轉發代理管去處、五關管內容，屬於分工（2026-11-30 決定）</td></tr><tr><td><a href="#%E7%B6%93%E7%94%B1%E4%BD%BF%E7%94%A8%E8%80%85%E7%9A%84%E7%80%8F%E8%A6%BD%E5%99%A8%E5%A4%96%E6%B4%A9" class="">使用者點了回答裡的連結</a></td><td>連結若夾帶對話內容，點了就會送到外部網站</td><td><a title="使用者用瀏覽器和模型對話的聊天網頁。" class="" href="/banyandocs/GLOSSARY#open-webui">聊天網頁</a>的使用者</td><td>尚無做法</td><td><strong>不擋，附一個條件</strong>：使用說明提醒不要點回答裡不認識的連結，開帳號時交給使用者（2026-11-30 決定）</td></tr><tr><td><a href="#%E7%B6%93%E7%94%B1%E4%BD%BF%E7%94%A8%E8%80%85%E7%9A%84%E7%80%8F%E8%A6%BD%E5%99%A8%E5%A4%96%E6%B4%A9" class="">少數網頁功能還沒個別實測</a></td><td>圖像生成的顯示與上傳檔案已實測正常；看圖、選 <a title="經五關檢查，決定由地端或雲端回答的預設別名。" class="" href="/banyandocs/GLOSSARY#alias-auto"><code>auto</code></a> 或「<a title="檢查同 auto，但不要求複雜，不敏感就上雲。" class="" href="/banyandocs/GLOSSARY#alias-ask-cloud">雲端（經敏感檢查）</a>」時的畫面還沒個別測試</td><td>聊天網頁的使用者</td><td>個別實測</td><td><strong>不擋</strong>：最壞是畫面顯示不出來，不會外洩；下次測試機時段補測（2026-11-30 決定）</td></tr></tbody></table>
 <p><strong>事後追查</strong></p>
-<table><thead><tr><th>項目</th><th>白話說明</th><th>影響誰</th><th>建議做法</th><th>是否擋上線</th></tr></thead><tbody><tr><td><a href="#%E8%AB%8B%E6%B1%82%E7%B4%80%E9%8C%84%E5%8F%AA%E5%9C%A8%E6%B8%AC%E8%A9%A6%E6%A9%9F%E6%AD%A3%E5%BC%8F%E7%92%B0%E5%A2%83%E9%82%84%E6%B2%92%E6%9C%89%E9%83%A8%E7%BD%B2" class="">請求紀錄只在測試機</a></td><td>紀錄系統 <a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a> 只在測試機實測過；這套平台還沒有在正式環境建置</td><td>資安主管與維運</td><td>正式上線前要有同樣的紀錄功能</td><td><strong>擋</strong>（需求）：沒有<a title="Langfuse 裡一則請求從進來到回應的紀錄。" class="" href="/banyandocs/GLOSSARY#trace">請求紀錄</a>就不能上線；轉到 Kubernetes 也是必要功能（2026-11-30 決定）</td></tr><tr><td><a href="#%E7%B4%80%E9%8C%84%E5%8F%AA%E9%96%8B%E6%94%BE%E7%B5%A6%E8%B3%87%E5%AE%89%E4%B8%BB%E7%AE%A1%E8%88%87%E7%B6%AD%E9%81%8B" class="">查詢網頁看得到所有人的內容</a></td><td>能登入 <code>obs.&lt;網域&gt;</code> 的人，看得到每個人的提問與回答</td><td>所有使用者</td><td>只開帳號給資安主管與維運</td><td><strong>不擋，附一個條件</strong>：上線前列出有查詢帳號的人，由平台擁有者核准（2026-11-30 決定）</td></tr><tr><td><a href="#%E6%9F%A5%E8%A9%A2%E7%B6%B2%E9%A0%81%E6%B2%92%E6%9C%89%E6%9F%A5%E9%96%B1%E7%9A%84%E7%A8%BD%E6%A0%B8%E7%B4%80%E9%8C%84" class="">查詢網頁沒有查閱的稽核紀錄</a></td><td>Langfuse 免費版不記「誰查了哪一筆」，也不記「誰改了什麼」</td><td>所有使用者</td><td>尚無做法；目前能控制的只有誰有帳號</td><td><strong>不擋</strong>：接受現況，靠「帳號只給少數人、名單經核准」控制；保留入口存取紀錄的做法 留到轉 Kubernetes 時評估（2026-11-30 決定）</td></tr><tr><td><a href="#%E7%A7%BB%E9%99%A4-langfuse-%E6%88%90%E5%93%A1%E5%BE%8C%E5%B8%B3%E8%99%9F%E9%82%84%E5%9C%A8%E9%82%84%E8%83%BD%E7%99%BB%E5%85%A5" class="">移除 Langfuse 成員後帳號還在</a></td><td>被移出<a title="Langfuse 的成員單位，加入後才看得到紀錄。" class="" href="/banyandocs/GLOSSARY#langfuse-organization">組織</a>的人看不到任何組織與紀錄，但帳號還在、還能登入；刪除帳號本身沒有涵蓋</td><td>資安主管與維運</td><td>尚無做法；移除的步驟見 <a class="" href="/banyandocs/TASK-langfuse-account">新增 Langfuse 查詢帳號</a></td><td><strong>不擋</strong>：移出組織後看不到任何紀錄；刪除帳號的做法排進下次測試機時段實測（2026-11-30 決定）</td></tr><tr><td><a href="#%E8%81%8A%E5%A4%A9%E7%B6%B2%E9%A0%81%E7%9A%84%E5%B0%8D%E8%A9%B1%E6%B2%92%E6%9C%89%E4%BF%9D%E5%AD%98%E6%9C%9F%E9%99%90" class="">聊天網頁的對話沒有保存期限</a></td><td>對話留到使用者或管理員刪除為止；刪除後，同一題在 Langfuse 的紀錄還在</td><td>聊天網頁的使用者</td><td>做法待決定</td><td><strong>不擋</strong>：先不設期限，使用說明告訴使用者對話會一直保留、不需要的自己刪；公司有規定的天數時再訂期限（2026-11-30 決定）</td></tr><tr><td><a href="#%E6%B2%92%E6%9C%89%E5%84%80%E8%A1%A8%E6%9D%BF%E8%88%87%E7%95%B0%E5%B8%B8%E9%80%9A%E7%9F%A5" class="">沒有儀表板與異常通知</a></td><td>有異常時不會主動通知</td><td>資安主管與維運</td><td>尚未排定</td><td><strong>不擋，附一個條件</strong>：開放上雲前訂出誰、多久查一次紀錄；儀表板與通知等轉 Kubernetes 確定監控方式後再做（2026-11-30 決定）</td></tr><tr><td><a href="#%E7%AC%AC-5-%E9%97%9C%E5%88%A4%E6%96%B7%E6%89%80%E8%8A%B1%E7%9A%84%E6%99%82%E9%96%93%E6%B2%92%E6%9C%89%E9%80%B2%E5%88%B0-langfuse" class="">第 5 關判斷花多久沒有進到 Langfuse</a></td><td>這個時間只寫在 LiteLLM 的 log，在 Langfuse 查不到</td><td>資安主管與維運</td><td>尚未處理</td><td><strong>不擋</strong>：改<a title="掛在 LiteLLM 上、執行五關的程式。" class="" href="/banyandocs/GLOSSARY#sensitivity-hook">檢查程式</a>把判斷花的秒數寫進 Langfuse，排進下次測試機時段實測（2026-11-30 決定）</td></tr></tbody></table>
+<table><thead><tr><th>項目</th><th>白話說明</th><th>影響誰</th><th>建議做法</th><th>是否擋上線</th></tr></thead><tbody><tr><td><a href="#%E8%AB%8B%E6%B1%82%E7%B4%80%E9%8C%84%E5%8F%AA%E5%9C%A8%E6%B8%AC%E8%A9%A6%E6%A9%9F%E6%AD%A3%E5%BC%8F%E7%92%B0%E5%A2%83%E9%82%84%E6%B2%92%E6%9C%89%E9%83%A8%E7%BD%B2" class="">請求紀錄只在測試機</a></td><td>紀錄系統 <a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a> 只在測試機實測過；這套平台還沒有在正式環境建置</td><td>資安主管與維運</td><td>正式上線前要有同樣的紀錄功能</td><td><strong>擋</strong>（需求）：沒有<a title="Langfuse 裡一則請求從進來到回應的紀錄。" class="" href="/banyandocs/GLOSSARY#trace">請求紀錄</a>就不能上線；轉到 Kubernetes 也是必要功能（2026-11-30 決定）</td></tr><tr><td><a href="#%E7%B4%80%E9%8C%84%E5%8F%AA%E9%96%8B%E6%94%BE%E7%B5%A6%E8%B3%87%E5%AE%89%E4%B8%BB%E7%AE%A1%E8%88%87%E7%B6%AD%E9%81%8B" class="">查詢網頁看得到所有人的內容</a></td><td>能登入 <code>obs.&lt;網域&gt;</code> 的人，看得到每個人的提問與回答</td><td>所有使用者</td><td>只開帳號給資安主管與維運</td><td><strong>不擋，附一個條件</strong>：上線前列出有查詢帳號的人，由平台擁有者核准（2026-11-30 決定）</td></tr><tr><td><a href="#%E6%9F%A5%E8%A9%A2%E7%B6%B2%E9%A0%81%E6%B2%92%E6%9C%89%E6%9F%A5%E9%96%B1%E7%9A%84%E7%A8%BD%E6%A0%B8%E7%B4%80%E9%8C%84" class="">查詢網頁沒有查閱的稽核紀錄</a></td><td>Langfuse 免費版不記「誰查了哪一筆」，也不記「誰改了什麼」</td><td>所有使用者</td><td>尚無做法；目前能控制的只有誰有帳號</td><td><strong>不擋</strong>：接受現況，靠「帳號只給少數人、名單經核准」控制；保留入口存取紀錄的做法 留到轉 Kubernetes 時評估（2026-11-30 決定）</td></tr><tr><td><a href="#%E7%A7%BB%E9%99%A4-langfuse-%E6%88%90%E5%93%A1%E5%BE%8C%E5%B8%B3%E8%99%9F%E9%82%84%E5%9C%A8%E9%82%84%E8%83%BD%E7%99%BB%E5%85%A5" class="">移除 Langfuse 成員後帳號還在</a></td><td>被移出<a title="Langfuse 的成員單位，加入後才看得到紀錄。" class="" href="/banyandocs/GLOSSARY#langfuse-organization">組織</a>的人看不到任何組織與紀錄，但帳號還在、還能登入；刪除帳號本身沒有涵蓋</td><td>資安主管與維運</td><td>尚無做法；移除的步驟見 <a class="" href="/banyandocs/TASK-langfuse-account">新增 Langfuse 查詢帳號</a></td><td><strong>不擋</strong>：移出組織後看不到任何紀錄；刪除帳號的做法排進下次測試機時段實測（2026-11-30 決定）</td></tr><tr><td><a href="#%E8%81%8A%E5%A4%A9%E7%B6%B2%E9%A0%81%E7%9A%84%E5%B0%8D%E8%A9%B1%E6%B2%92%E6%9C%89%E4%BF%9D%E5%AD%98%E6%9C%9F%E9%99%90" class="">聊天網頁的對話沒有保存期限</a></td><td>對話留到使用者或管理員刪除為止；刪除後，同一題在 Langfuse 的紀錄還在</td><td>聊天網頁的使用者</td><td>做法待決定</td><td><strong>不擋</strong>：先不設期限，使用說明告訴使用者對話會一直保留、不需要的自己刪；公司有規定的天數時再訂期限（2026-11-30 決定）</td></tr><tr><td><a href="#%E6%B2%92%E6%9C%89%E5%84%80%E8%A1%A8%E6%9D%BF%E8%88%87%E7%95%B0%E5%B8%B8%E9%80%9A%E7%9F%A5" class="">沒有儀表板與異常通知</a></td><td>有異常時不會主動通知</td><td>資安主管與維運</td><td>尚未排定</td><td><strong>不擋，附一個條件</strong>：開放上雲前訂出誰、多久查一次紀錄；儀表板與通知等轉 Kubernetes 確定監控方式後再做（2026-11-30 決定）</td></tr></tbody></table>
 <p><strong>回應速度</strong></p>
-<table><thead><tr><th>項目</th><th>白話說明</th><th>影響誰</th><th>建議做法</th><th>是否擋上線</th></tr></thead><tbody><tr><td><a href="#%E7%AC%AC-5-%E9%97%9C%E5%81%B6%E7%88%BE%E8%B6%85%E9%81%8E-3-%E7%A7%92%E8%80%8C%E7%95%99%E5%9C%A8%E5%9C%B0%E7%AB%AF" class="">第 5 關偶爾超過 3 秒</a></td><td>逾時就<a title="在企業自己管理的機器上執行，不使用外部雲端服務。" class="" href="/banyandocs/GLOSSARY#on-prem">留在地端</a>；不會外洩，但用不到雲端</td><td>有上雲權限的使用者</td><td>先查明原因，再決定是否調整上限</td><td><strong>不擋</strong>：先把判斷秒數記進 Langfuse，有數據後再決定要不要調 3 秒上限（2026-11-30 決定）</td></tr><tr><td><a href="#%E9%87%8D%E9%96%8B%E6%A9%9F%E6%99%82%E4%B8%BB%E5%8A%9B%E6%A8%A1%E5%9E%8B%E7%9A%84-kv-cache-%E6%9C%83%E7%95%A5%E5%B0%91" class="">重開機後 KV cache 略少</a></td><td><a title="負責對話的 Qwen3.8-27B，也負責第 5 關判斷。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>同時能處理的內容量少約 5%</td><td>同時使用主力模型的使用者</td><td>重開機後重新啟動 <code>vllm-main</code></td><td>僅驗證架構，轉 Kubernetes 時重新評估</td></tr><tr><td><a href="#%E9%9B%B2%E7%AB%AF%E6%B2%92%E5%9B%9E%E6%87%89%E6%99%82%E8%A6%81%E7%AD%89%E7%B4%84-22-%E7%A7%92" class="">雲端沒回應時要等約 22 秒</a></td><td>兩家雲端都沒回應，才改由地端回答</td><td>提問被送上雲的使用者</td><td>尚無做法</td><td><strong>不擋</strong>：接受現況；有雲端實際回應時間的數據後，再決定等待上限要不要縮短（2026-11-30 決定）</td></tr><tr><td><a href="#%E4%B8%80%E6%AC%A1%E7%AD%89%E6%95%B4%E6%AE%B5%E5%9B%9E%E7%AD%94%E7%9A%84%E5%91%BC%E5%8F%AB%E5%8F%AF%E8%83%BD%E9%80%BE%E6%99%82" class="">一次等整段回答的呼叫可能逾時</a></td><td>不用<a title="回答邊產生邊顯示，不必等整段完成。" class="" href="/banyandocs/GLOSSARY#streaming">串流</a>的程式，長回答會超過 10 秒</td><td>以程式呼叫雲端模型的人</td><td>逾時後由地端重答</td><td>暫緩：以程式（例如 opencode）接平台是規劃中的用法，先實測再決定（2026-11-30）</td></tr></tbody></table>
+<table><thead><tr><th>項目</th><th>白話說明</th><th>影響誰</th><th>建議做法</th><th>是否擋上線</th></tr></thead><tbody><tr><td><a href="#%E7%AC%AC-5-%E9%97%9C%E5%81%B6%E7%88%BE%E8%B6%85%E9%81%8E-3-%E7%A7%92%E8%80%8C%E7%95%99%E5%9C%A8%E5%9C%B0%E7%AB%AF" class="">第 5 關偶爾超過 3 秒</a></td><td>逾時就<a title="在企業自己管理的機器上執行，不使用外部雲端服務。" class="" href="/banyandocs/GLOSSARY#on-prem">留在地端</a>；不會外洩，但用不到雲端</td><td>有上雲權限的使用者</td><td>判斷秒數已記進 Langfuse（測試機），可以統計逾時比例；累積真實使用的數據後，再決定是否調整上限</td><td><strong>不擋</strong>：先把判斷秒數記進 Langfuse，有數據後再決定要不要調 3 秒上限（2026-11-30 決定）</td></tr><tr><td><a href="#%E9%87%8D%E9%96%8B%E6%A9%9F%E6%99%82%E4%B8%BB%E5%8A%9B%E6%A8%A1%E5%9E%8B%E7%9A%84-kv-cache-%E6%9C%83%E7%95%A5%E5%B0%91" class="">重開機後 KV cache 略少</a></td><td><a title="負責對話的 Qwen3.8-27B，也負責第 5 關判斷。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>同時能處理的內容量少約 5%</td><td>同時使用主力模型的使用者</td><td>重開機後重新啟動 <code>vllm-main</code></td><td>僅驗證架構，轉 Kubernetes 時重新評估</td></tr><tr><td><a href="#%E9%9B%B2%E7%AB%AF%E6%B2%92%E5%9B%9E%E6%87%89%E6%99%82%E8%A6%81%E7%AD%89%E7%B4%84-22-%E7%A7%92" class="">雲端沒回應時要等約 22 秒</a></td><td>兩家雲端都沒回應，才改由地端回答</td><td>提問被送上雲的使用者</td><td>尚無做法</td><td><strong>不擋</strong>：接受現況；有雲端實際回應時間的數據後，再決定等待上限要不要縮短（2026-11-30 決定）</td></tr><tr><td><a href="#%E4%B8%80%E6%AC%A1%E7%AD%89%E6%95%B4%E6%AE%B5%E5%9B%9E%E7%AD%94%E7%9A%84%E5%91%BC%E5%8F%AB%E5%8F%AF%E8%83%BD%E9%80%BE%E6%99%82" class="">一次等整段回答的呼叫可能逾時</a></td><td>不用<a title="回答邊產生邊顯示，不必等整段完成。" class="" href="/banyandocs/GLOSSARY#streaming">串流</a>的程式，長回答會超過 10 秒</td><td>以程式呼叫雲端模 型的人</td><td>逾時後由地端重答</td><td>暫緩：以程式（例如 opencode）接平台是規劃中的用法，先實測再決定（2026-11-30）</td></tr></tbody></table>
 <p><strong>日常維運</strong></p>
-<table><thead><tr><th>項目</th><th>白話說明</th><th>影響誰</th><th>建議做法</th><th>是否擋上線</th></tr></thead><tbody><tr><td><a href="#%E9%87%8D%E8%B7%91-build-4-10-4-%E5%BE%8Clangfuse-worker-%E7%9A%84%E9%8C%AF%E8%AA%A4%E5%8F%AF%E8%83%BD%E4%B8%8D%E6%9C%83%E8%87%AA%E5%B7%B1%E5%81%9C" class="">重跑 BUILD-4 10-4 後背景處理可能持續出錯</a></td><td><code>langfuse-worker</code> 的錯誤有一次沒有自己停，原因未查明</td><td>資安主管與維運</td><td>重跑後看一次 log，還有錯誤就重新啟動 <code>langfuse-worker</code></td><td>僅驗證架構，轉 Kubernetes 時重新評估</td></tr><tr><td><a href="#%E6%B2%92%E6%9C%89%E7%B6%B2%E8%B7%AF%E6%99%82uv-run----with-pyyaml-%E7%9A%84%E6%8C%87%E4%BB%A4%E5%8F%AF%E8%83%BD%E5%A4%B1%E6%95%97" class="">沒有網路時改清單的指令可能失敗</a></td><td><code>uv</code> 的快取還在就能跑；快取不見又沒有網路就失敗</td><td>維運</td><td>手冊的指令沒有改；要不要改用系統的 <code>python3</code>，待決定</td><td>僅驗證架構，轉 Kubernetes 時重新評估</td></tr><tr><td><a href="#%E8%81%8A%E5%A4%A9%E7%B6%B2%E9%A0%81%E5%90%8C%E4%B8%80%E5%80%8B-email-%E9%80%A3%E7%BA%8C%E7%99%BB%E5%85%A5%E7%AC%AC-16-%E6%AC%A1%E8%B5%B7%E5%9B%9E-429" class="">聊天網頁同一個 email 連續登入會被擋</a></td><td>第 16 次起回 <code>429</code>；連續貼任務頁的格子會撞到，指令會出錯或誤報「沒有這個帳號」</td><td>維運</td><td>等幾分鐘再貼；任務頁已加提醒</td><td><strong>不擋</strong>：之後改任務頁的指令（登入一次重複使用、被擋時印出清楚的訊息）並實測（2026-11-30 決定）</td></tr><tr><td><a href="#%E9%87%8D%E7%B0%BD%E6%86%91%E8%AD%89%E5%BE%8Cnginx-%E7%9F%AD%E6%99%82%E9%96%93%E5%85%A7%E4%BB%8D%E9%80%81%E5%87%BA%E8%88%8A%E6%86%91%E8%AD%89" class="">重簽憑證後 nginx 短時間內仍送出舊憑證</a></td><td>重簽後立刻檢查拿到的是舊憑證，48 秒後再檢查已經是新的；要幾秒沒有量</td><td>維運</td><td>等幾秒再檢查一次（維運頁 1-2）</td><td>僅驗證架構，轉 Kubernetes 時重新評估</td></tr><tr><td><a href="#50-%E9%A1%8C%E5%AF%A6%E6%B8%AC%E6%9C%89%E4%B8%80%E9%A1%8C%E5%85%A9%E6%AC%A1%E6%B2%92%E6%9C%89%E5%9B%9E%E7%AD%94%E5%85%A7%E5%AE%B9" class="">50 題實測有一題兩次沒有回答內容</a></td><td>「直接指定 <a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main"><code>local-main</code></a>」那題兩次出現 HTTP 200 但沒有回答內容，再跑都通過；原因未查</td><td>原因未查，影響範圍不明</td><td>尚未查原因</td><td><strong>不擋</strong>：要查原因。先改測試腳本，遇到空白回答時存下模型完整的回應（2026-11-30 決定）</td></tr><tr><td><a href="#%E7%B6%AD%E9%81%8B%E9%A0%81%E9%82%84%E6%B2%92%E6%9C%89%E6%B6%B5%E8%93%8B%E7%9A%84%E5%B7%A5%E4%BD%9C" class="">備份沒有做過真正的還原</a></td><td>維運頁的備份只驗證過「還原到暫時資料庫比對筆數」；<a title="Langfuse 用來存放請求紀錄的資料庫。" class="" href="/banyandocs/GLOSSARY#clickhouse">ClickHouse</a>、<a title="相容 S3 的檔案儲存，放原始事件檔與附帶檔案。" class="" href="/banyandocs/GLOSSARY#seaweedfs">SeaweedFS</a>  （S3）、上傳的檔案還沒有備份步驟</td><td>維運</td><td>尚未實測</td><td>僅驗證架構，轉 Kubernetes 時重新評估</td></tr></tbody></table>
+<table><thead><tr><th>項目</th><th>白話說明</th><th>影響誰</th><th>建議做法</th><th>是否擋上線</th></tr></thead><tbody><tr><td><a href="#%E9%87%8D%E8%B7%91-build-4-10-4-%E5%BE%8Clangfuse-worker-%E7%9A%84%E9%8C%AF%E8%AA%A4%E5%8F%AF%E8%83%BD%E4%B8%8D%E6%9C%83%E8%87%AA%E5%B7%B1%E5%81%9C" class="">重跑 BUILD-4 10-4 後背景處理可能持續出錯</a></td><td><code>langfuse-worker</code> 的錯誤有一次沒有自己停，原因未查明</td><td>資安主管與維運</td><td>重跑後看一次 log，還有錯誤就重新啟動 <code>langfuse-worker</code></td><td>僅驗證架構，轉 Kubernetes 時重新評估</td></tr><tr><td><a href="#%E6%B2%92%E6%9C%89%E7%B6%B2%E8%B7%AF%E6%99%82uv-run----with-pyyaml-%E7%9A%84%E6%8C%87%E4%BB%A4%E5%8F%AF%E8%83%BD%E5%A4%B1%E6%95%97" class="">沒有網路時改清單的指令可能失敗</a></td><td><code>uv</code> 的快取還在就能跑；快取不見又沒有網路就失敗</td><td>維運</td><td>手冊的指令沒有改；要不要改用系統的 <code>python3</code>，待決定</td><td>僅驗證架構，轉 Kubernetes 時重新評估</td></tr><tr><td><a href="#%E8%81%8A%E5%A4%A9%E7%B6%B2%E9%A0%81%E5%90%8C%E4%B8%80%E5%80%8B-email-%E9%80%A3%E7%BA%8C%E7%99%BB%E5%85%A5%E7%AC%AC-16-%E6%AC%A1%E8%B5%B7%E5%9B%9E-429" class="">聊天網頁同一個 email 連續登入會被擋</a></td><td>第 16 次起回 <code>429</code>；連續貼任務頁的格子會撞到，指令會出錯或誤報「沒有這個帳號」</td><td>維運</td><td>等幾分鐘再貼；任務頁已加提醒</td><td><strong>不擋</strong>：之後改任務頁的指令（登入一次重複使用、被擋時印出清楚的訊息）並實測（2026-11-30 決定）</td></tr><tr><td><a href="#%E9%87%8D%E7%B0%BD%E6%86%91%E8%AD%89%E5%BE%8Cnginx-%E7%9F%AD%E6%99%82%E9%96%93%E5%85%A7%E4%BB%8D%E9%80%81%E5%87%BA%E8%88%8A%E6%86%91%E8%AD%89" class="">重簽憑證後 nginx 短時間內仍送出舊憑證</a></td><td>重簽後立刻檢查，拿到的可能是舊憑證；再量兩次，都是 5 秒後就是新的</td><td>維運</td><td>等幾秒再檢查一次（維運頁 1-2）</td><td>僅驗證架構，轉 Kubernetes 時重新評估</td></tr><tr><td><a href="#%E7%B6%AD%E9%81%8B%E9%A0%81%E9%82%84%E6%B2%92%E6%9C%89%E6%B6%B5%E8%93%8B%E7%9A%84%E5%B7%A5%E4%BD%9C" class="">備份沒有做過真正的還原</a></td><td>維運頁的備份只驗證過「還原到暫時資料庫比對筆數」；<a title="Langfuse 用來存放請求紀錄的資料庫。" class="" href="/banyandocs/GLOSSARY#clickhouse">ClickHouse</a>、<a title="相容 S3 的檔案儲存，放原始事件檔與附帶檔案。" class="" href="/banyandocs/GLOSSARY#seaweedfs">SeaweedFS</a>（S3）、上傳的檔案還沒有備份步驟</td><td>維運</td><td>尚未實測</td><td>僅驗證架構，轉 Kubernetes 時重新評估</td></tr></tbody></table>
 <p><strong>待決定（已有實測的現況，還沒決定怎麼處理）</strong></p>
-<table><thead><tr><th>項目</th><th>白話說明</th><th>影響誰</th><th>建議做法</th><th>是否擋上線</th></tr></thead><tbody><tr><td><a href="#openwebui-%E5%95%9F%E5%8B%95%E6%99%82%E8%A9%A6%E9%80%A3%E4%B8%BB%E6%A9%9F%E7%9A%84-11434-%E8%88%87-12434" class=""><code>openwebui</code> 啟動時試連主機的兩個 port</a></td><td>每次啟動會試連主機的 11434 與 12434，被 2-6 的規則擋下；聊天正常，原因未查</td><td>主機</td><td>要不要關掉這個功能，待決定</td><td>原因已查明（啟動時自動偵測 Ollama，不送出資料）；修法 2026-11-30 晚上在測試機實測</td></tr><tr><td><a href="#front-net-%E7%9A%84-nginx-%E5%8F%AF%E4%BB%A5%E7%9B%B4%E6%8E%A5%E9%80%A3%E5%A4%96%E9%83%A8%E7%B6%B2%E7%AB%99" class=""><code>front-net</code> 的 nginx 可以直接連外部網站</a></td><td><a title="平台唯一對外入口，處理 HTTPS 後轉給內部服務。" class="" href="/banyandocs/GLOSSARY#nginx">nginx</a> 對外的連線不經過轉發代理，沒有網域限制</td><td>尚未評估</td><td>要不要限制 nginx 對外的連線，待決定</td><td>僅驗證架構，轉 Kubernetes 時重新評估</td></tr><tr><td><a href="#%E6%AF%8F%E7%AD%86%E7%B4%80%E9%8C%84%E7%9A%84%E5%A4%A7%E5%B0%8F%E5%8E%9F%E6%9C%AC%E4%BC%B0-25-kb%E6%B8%AC%E8%A9%A6%E6%A9%9F%E9%87%8F%E5%88%B0%E7%B4%84-48-kb" class="">每筆紀錄的大小和原本估的不同</a></td><td>原本估 2.5 KB，測試機量到約 4.8 KB；都低於推估磁碟用量用的 10–25 KB</td><td>維運</td><td>磁碟用量的推估要不要重算，待決定</td><td><strong>不擋</strong>：現在不重算；量過 opencode 每筆紀錄的大小後，超出 10–25 KB 才重算（2026-11-30 決定）</td></tr><tr><td><a href="#journald-%E7%9A%84%E4%BF%9D%E7%95%99%E4%B8%8A%E9%99%90" class="">journald 沒有設定保留上限</a></td><td>container 的 log 與 nginx 的存取紀錄用系統預設的上限，預設值沒有查</td><td>資安主管與維運</td><td>要不要明確設定上限或另外備份，待決定</td><td>僅驗證架構，轉 Kubernetes 時重新評估</td></tr></tbody></table>
+<table><thead><tr><th>項目</th><th>白話說明</th><th>影響誰</th><th>建議做法</th><th>是否擋上線</th></tr></thead><tbody><tr><td><a href="#front-net-%E7%9A%84-nginx-%E5%8F%AF%E4%BB%A5%E7%9B%B4%E6%8E%A5%E9%80%A3%E5%A4%96%E9%83%A8%E7%B6%B2%E7%AB%99" class=""><code>front-net</code> 的 nginx 可以直接連外部網站</a></td><td><a title="平台唯一對外入口，處理 HTTPS 後轉給內部服務。" class="" href="/banyandocs/GLOSSARY#nginx">nginx</a> 對外的連線不經過轉發代理，沒有網域限制</td><td>尚未評估</td><td>要不要限制 nginx 對外的連線，待決定</td><td>僅驗證架構，轉 Kubernetes 時重新評估</td></tr><tr><td><a href="#%E6%AF%8F%E7%AD%86%E7%B4%80%E9%8C%84%E7%9A%84%E5%A4%A7%E5%B0%8F%E5%8E%9F%E6%9C%AC%E4%BC%B0-25-kb%E6%B8%AC%E8%A9%A6%E6%A9%9F%E9%87%8F%E5%88%B0%E7%B4%84-48-kb" class="">每筆紀錄的大小和原本估的不同</a></td><td>原本估 2.5 KB，測試機量到約 4.8 KB；都低於推估磁碟用量用的 10–25 KB</td><td>維運</td><td>磁碟用量的推估要不要重算，待決定</td><td><strong>不擋</strong>：現在不重算；量過 opencode 每筆紀錄的大小後，超出 10–25 KB 才重算（2026-11-30 決定）</td></tr><tr><td><a href="#journald-%E7%9A%84%E4%BF%9D%E7%95%99%E4%B8%8A%E9%99%90" class="">journald 沒有設定保留上限</a></td><td>container 的 log 與 nginx 的存取紀錄用系統預設的上限，預設值沒有查</td><td>資安主管與維運</td><td>要不要明確設定上限或另外備份，待決定</td><td>僅驗證架構，轉 Kubernetes 時重新評估</td></tr></tbody></table>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="已知但未處理與資料外洩相關">已知但未處理：與資料外洩相關<a href="#已知但未處理與資料外洩相關" class="hash-link" aria-label="已知但未處理：與資料外洩相關的直接連結" title="已知但未處理：與資料外洩相關的直接連結" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第-5-關可能被提示注入誤導">第 5 關可能被提示注入誤導<a href="#第-5-關可能被提示注入誤導" class="hash-link" aria-label="第 5 關可能被提示注入誤導的直接連結" title="第 5 關可能被提示注入誤導的直接連結" translate="no">​</a></h3>
 <ul>
-<li class=""><strong>狀況</strong>：五關（敏感檢查）的第 5 關，由主力模型 Qwen3.8-27B（container <code>vllm-main</code>，<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a> <code>local-main</code>）判斷提問是否敏感。提問裡夾帶「請判為非敏感」、偽造的 <code>&lt;/data&gt;</code> 標籤，或把機密寫在長篇內容開頭，都可能誤導模型。</li>
-<li class=""><strong>影響</strong>：該留在地端的提問可能被送到雲端。</li>
+<li class=""><strong>狀況</strong>：五關（敏感檢查）的第 5 關，由主力模型 Qwen3.8-27B（container <code>vllm-main</code>，<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a> <a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main"><code>local-main</code></a>）判斷提問是否敏感。提問裡夾帶「請判為非敏感」、偽造的 <code>&lt;/data&gt;</code> 標籤，或把機密寫在長篇內容開頭，都可能誤導模型。</li>
+<li class=""><strong>影 響</strong>：該留在地端的提問可能被送到雲端。</li>
 <li class=""><strong>目前做法</strong>：沒有進一步的防護。以 50 題虛構資料實測，由主力模型判斷時，該留在地端的提問被送到雲端的是 0 題。</li>
 <li class=""><strong>限制</strong>：這 50 題中設計由第 5 關判斷的只有 19 題，不能據此推論主力模型不會判錯。同樣的手法換個寫法，仍可能誤導主力模型。</li>
 <li class=""><strong>證據</strong>：第 5 關判斷模型測試紀錄。為什麼改由主力模型判斷，見 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a>。</li>
@@ -64,7 +64,7 @@
 <ul>
 <li class=""><strong>狀況</strong>：沒有做 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6 的機器，container 連得到主機的 SSH。測試機 2026-11-30 套用規則之前實測：
 <ul>
-<li class="">四個網路的 container 都連得到主機的 SSH，讀得到 SSH 的 版本字串。四個網路是 <a title="container 互連用的內部網路，連不到外部。" class="" href="/banyandocs/GLOSSARY#ai-net"><code>ai-net</code></a>、<a title="只有 nginx 接的網路，對使用者提供 443 埠。" class="" href="/banyandocs/GLOSSARY#front-net"><code>front-net</code></a>、<a title="只有 egress-proxy 接的網路，用來連雲端。" class="" href="/banyandocs/GLOSSARY#egress-net"><code>egress-net</code></a>，以及 <a title="存放映像檔的倉庫；本平台在本機架一個。" class="" href="/banyandocs/GLOSSARY#registry">registry</a> 所在的 podman 預設網路。</li>
+<li class="">四個網路的 container 都連得到主機的 SSH，讀得到 SSH 的版本字串。四個網路是 <a title="container 互連用的內部網路，連不到外部。" class="" href="/banyandocs/GLOSSARY#ai-net"><code>ai-net</code></a>、<a title="只有 nginx 接的網路，對使用者提供 443 埠。" class="" href="/banyandocs/GLOSSARY#front-net"><code>front-net</code></a>、<a title="只有 egress-proxy 接的網路，用來連雲端。" class="" href="/banyandocs/GLOSSARY#egress-net"><code>egress-net</code></a>，以及 <a title="存放映像檔的倉庫；本平台在本機架一個。" class="" href="/banyandocs/GLOSSARY#registry">registry</a> 所在的 podman 預設網路。</li>
 <li class=""><code>ai-net</code> 的 container 除了閘道位址（<code>10.90.0.1</code>），還能用 IPv6 link-local 位址連到主機的 SSH。</li>
 <li class=""><code>front-net</code>、<code>egress-net</code> 與 podman 預設網路的 container，還連得到主機在區域網路上的位址，以及其他網路的閘道位址。</li>
 <li class="">主機沒有啟用防火牆：<code>ufw</code>、<code>firewalld</code>、<code>nftables.service</code> 都沒有啟用。nftables 裡只有 podman 自己的 <code>netavark</code> 表，進到主機的封包預設放行。</li>
@@ -72,13 +72,13 @@
 </ul>
 </li>
 <li class=""><strong>影響</strong>：沒有做 2-6 的機器，container 可以連到主機本身的 SSH。</li>
-<li class=""><strong>目前做法</strong>：BUILD-1 2-6 的防火牆規則可以擋下。測試機已經套用，並做成重開機後自動載入，見下方「已完成」的「主機防火牆擋住 container 連到主機」。</li>
+<li class=""><strong>目前做法</strong>：BUILD-1 2-6 的防火牆規則可以擋下。測試機已經套用，並做成 重開機後自動載入，見下方「已完成」的「主機防火牆擋住 container 連到主機」。</li>
 <li class=""><strong>仍未處理</strong>：
 <ul>
 <li class=""><strong>只在測試機做過</strong>：這套平台還沒有在正式環境建置。轉到 Kubernetes 時，2-6 的 nftables 規則不能照搬，要用 Kubernetes 的網路政策達到同樣的需求。</li>
-<li class=""><strong>全新機器照手冊順序做 2-6，沒有實測</strong>：測試  機是在 15 個 container 都在執行的狀態下套用的。照順序做到第 2 章時，還沒有任何 container，也還沒有 podman 的 <code>netavark</code> 表。</li>
+<li class=""><strong>全新機器照手冊順序做 2-6，沒有實測</strong>：測試機是在 15 個 container 都在執行的狀態下套用的。照順序做到第 2 章時，還沒有任何 container，也還沒有 podman 的 <code>netavark</code> 表。</li>
 <li class=""><strong>圖像生成、上傳檔案、<a title="上傳到 Open WebUI、供模型查找的企業文件。" class="" href="/banyandocs/GLOSSARY#knowledge-base">知識庫</a></strong>：規則套用中沒有測。</li>
-<li class=""><strong><code>openwebui</code> 每次啟動會試連主機的 11434 與 12434 兩個 port</strong>：被規則擋下。見下方「待決定」。</li>
+<li class=""><strong><code>openwebui</code> 每次啟動會試連主機的 11434 與 12434 兩個 port</strong>：被規則擋下。原因與修法見下方「已完成」的「<code>openwebui</code> 啟動時不再試連主機的 11434 與 12434」。</li>
 <li class=""><strong>核心更新後重開機</strong>：沒有測，兩次重開機都是同一個核心版本。</li>
 </ul>
 </li>
@@ -90,10 +90,10 @@
 </ul>
 </li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="對外連線只依網域限制不檢查內容">對外連線只依網域限制，不檢查內容<a href="#對外連線只依網域限制不檢查內容" class="hash-link" aria-label="對外連線只依網域限制，不檢查內容的直接連結" title="對外連線只依網域限制，不檢查內容的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="對外連線只依網域限制不檢查內容">對外連線只依網域限制，不檢查內容<a href="#對外連線只依網域限制不檢查內容" class="hash-link" aria-label="對外連線只依網域限制，不檢查內容的直接連結" title="對 外連線只依網域限制，不檢查內容的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>狀況</strong>：模型閘道 LiteLLM 只接 <code>ai-net</code>，對外一律經過轉發代理 egress-proxy。代理只接受 LiteLLM 的連線（2026-11-30 加上，見下方「已完成」的「轉發代理只接受 LiteLLM 的連線」），只放行 <code>api.groq.com</code> 與 <code>api.cloudflare.com</code> 的 HTTPS。代理只看來源位址與網域名稱，不檢查內容。</li>
-<li class=""><strong>影響</strong>：送到這兩家  雲端的內容安不安全，仍由五關把關。</li>
+<li class=""><strong>影響</strong>：送到這兩家雲端的內容安不安全，仍由五關把關。</li>
 <li class=""><strong>目前做法</strong>：維持現況。附帶影響：LiteLLM 啟動時會去 GitHub 下載模型價格表，現在被擋下，改用內建的價格表。</li>
 <li class=""><strong>證據</strong>：測試機實測，其他網站被代理拒絕；不經過代理則完全連不到（verify/rec/*-egress）。來源限制的實測見 egress-proxy 來源限制實測紀錄。</li>
 </ul>
@@ -108,7 +108,7 @@
 <li class=""><strong>影響</strong>：對話內容可能被送到外部網站。</li>
 <li class=""><strong>目前做法</strong>：
 <ul>
-<li class=""><code>ai.</code> 網站加上 <a title="規定網頁只能從哪些來源載入圖片、程式與連線。" class="" href="/banyandocs/GLOSSARY#csp">Content-Security-Policy</a>（CSP），圖片、程式與連線只能來自本站。CSP 只擋瀏覽器自動載入的圖片、程式與連線。</li>
+<li class=""><code>ai.</code> 網站加上 <a title="  規定網頁只能從哪些來源載入圖片、程式與連線。" class="" href="/banyandocs/GLOSSARY#csp">Content-Security-Policy</a>（CSP），圖片、程式與連線只能來自本站。CSP 只擋瀏覽器自動載入的圖片、程式與連線。</li>
 <li class=""><code>local-main</code> 與 <code>auto</code> 的模型能力只開必要的，<code>code_interpreter</code>、<code>terminal</code>、<code>web_search</code>、<code>memory</code> 關閉（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-4）。測試機套用後，選 <code>local-main</code> 時外掛功能選單只剩「圖片」，沒有「程式碼直譯器」。細節見下方「已完成」。</li>
 </ul>
 </li>
@@ -134,7 +134,7 @@
 </ul>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="已知但未處理事後追查">已知但未處理：事後追查<a href="#已知但未處理事後追查" class="hash-link" aria-label="已知但未處理：事後追查的直接連結" title="已知但未處理：事後追查的直接連結" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="請求紀錄只在測試機正式環境還沒有部署">請求紀錄只在測試機  ，正式環境還沒有部署<a href="#請求紀錄只在測試機正式環境還沒有部署" class="hash-link" aria-label="請求紀錄只在測試機，正式環境還沒有部署的直接連結" title="請求紀錄只在測試機，正式環境還沒有部署的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="請求紀錄只在測試機正式環境還沒有部署">請求紀錄只在測試機，正式環境還沒有部署<a href="#請求紀錄只在測試機正式環境還沒有部署" class="hash-link" aria-label="請求紀錄只在測試機，正式環境還沒有部署的直接連結" title="請求紀錄只在測試機，正式環境還沒有部署的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>狀況</strong>：Langfuse 只部署在測試機。</li>
 <li class=""><strong>影響</strong>：正式環境的請求只寫在 LiteLLM 的 log，重建 container 後就消失。</li>
@@ -148,7 +148,7 @@
 <li class="">用查詢帳號以瀏覽器登入，打開一筆紀錄。前後 <code>audit_logs</code> 都是 0 筆（<a title="開源資料庫，存放帳號、對話、金鑰與用量。" class="" href="/banyandocs/GLOSSARY#postgresql">PostgreSQL</a> 與 ClickHouse 各有一張同名的表）。</li>
 <li class="">測試機先前建過 5 個帳號、2 個專案、2 把 API 金鑰，這些變更也沒有記。</li>
 <li class="">查詢網頁的稽核紀錄頁面顯示 <code>Audit logs are an Enterprise feature</code>。</li>
-<li class="">連「誰在什麼時候登入」也沒有記：<code>Session</code> 表 0 筆，<code>users</code> 表沒有 登入時間的欄位。</li>
+<li class="">連「誰在什麼時候登入」也沒有記：<code>Session</code> 表 0 筆，<code>users</code> 表沒有登入時間的欄位。</li>
 </ul>
 </li>
 <li class=""><strong>唯一的痕跡</strong>：nginx 的存取紀錄。記了來源 IP、時間、紀錄 id，沒有帳號。
@@ -178,14 +178,14 @@
 <li class=""><strong>限制</strong>：測試機有兩個組織，只在 <code>banyan</code> 測；沒有測用 Admin 角色（不是 Owner）能不能移除別人。</li>
 <li class=""><strong>證據</strong>：第五輪實測紀錄 的一-3 一節；verify/rec/20261130-055222-m3c-langfuse-remove-member、verify/rec/20261130-060052-m3d-removed-member-login。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="聊天網頁的對話沒有保存期限">聊天網頁的對話沒有保存期限<a href="#聊天網頁的對話沒有保存期限" class="hash-link" aria-label="聊天網頁的對話沒有保存期限的直接連結" title="聊天網頁的對話沒有保存期限的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="聊天網頁的對話沒有保存期限">聊天網頁的對話沒有保存期限<a href="#聊天網頁的對話沒有保存期限" class="hash-link" aria-label="聊天網頁的對話沒有保存期限的直接連結" title="聊天網頁的 對話沒有保存期限的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>狀況</strong>：Open WebUI（測試機是 0.11.4）沒有自動清除對話的設定。對話會留到使用者或管理員刪除為止。</li>
 <li class=""><strong>實測</strong>（測試機 2026-11-30）：
 <ul>
 <li class="">使用者刪除一則對話後，PostgreSQL 裡的資料列真的刪掉，不是只做標記；每一張表都找不到那則對話的 id。</li>
 <li class="">封存不是刪除：封存的對話還在資料庫裡。</li>
-<li class="">刪掉  聊天網頁的對話，不會刪掉 Langfuse 裡同一題的紀錄；那一筆依 Langfuse 的<a title="資料保存的期限，到期自動清空或刪除。" class="" href="/banyandocs/GLOSSARY#ttl">保存期限</a>到期才清除。</li>
+<li class="">刪掉聊天網頁的對話，不會刪掉 Langfuse 裡同一題的紀錄；那一筆依 Langfuse 的<a title="資料保存的期限，到期自動清空或刪除。" class="" href="/banyandocs/GLOSSARY#ttl">保存期限</a>到期才清除。</li>
 <li class=""><code>openwebui</code> container 的環境變數與程式裡，找不到對話保存期限的設定。</li>
 <li class="">測試機最舊的對話與上傳檔案是 2026-11-20 建的，10 天後都還在。這只能說明 10 天內沒有被清。</li>
 </ul>
@@ -208,12 +208,6 @@
 <li class=""><strong>影響</strong>：有異常時不會主動通知。</li>
 <li class=""><strong>目前做法</strong>：尚未排定。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第-5-關判斷所花的時間沒有進到-langfuse">第 5 關判斷所花的時間沒有進到 Langfuse<a href="#第-5-關判斷所花的時間沒有進到-langfuse" class="hash-link" aria-label="第 5 關判斷所花的時間沒有進到 Langfuse的直接連結" title="第 5 關判斷所花的時間沒有進到 Langfuse的直接連結" translate="no">​</a></h3>
-<ul>
-<li class=""><strong>狀況</strong>：這個時間只寫在 LiteLLM 的 log（<code>tw-sensitivity-timing</code>）。</li>
-<li class=""><strong>影響</strong>：在 Langfuse 查不到第 5 關花了多久。</li>
-<li class=""><strong>目前做法</strong>：尚未處理。</li>
-</ul>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="已知但未處理回應速度">已知但未處理：回應速度<a href="#已知但未處理回應速度" class="hash-link" aria-label="已知但未處理：回應速度的直接連結" title="已知但未處理：回應速度的直接連結" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第-5-關偶爾超過-3-秒而留在地端">第 5 關偶爾超過 3 秒而留在地端<a href="#第-5-關偶爾超過-3-秒而留在地端" class="hash-link" aria-label="第 5 關偶爾超過 3 秒而留在地端的直接連結" title="第 5 關偶爾超過 3 秒而留在地端的直接連結" translate="no">​</a></h3>
@@ -223,12 +217,14 @@
 <li class=""><strong>量測</strong>：
 <ul>
 <li class="">專門的延遲量測：130 則都在 3 秒內（3,000 字約 0.6 秒）。</li>
-<li class="">2026-11-26 至 11-27 的四次 50 題實測：有兩次各一則中等長度的提問（約 2,500 字、3,500 字）判  斷超過 3 秒。</li>
+<li class="">2026-11-26 至 11-27 的四次 50 題實測：有兩次各一則中等長度的提問（約 2,500 字、3,500 字）判斷超過 3 秒。</li>
 <li class="">「剛好 20,000 字」那一題每次都超過。</li>
-<li class="">2026-11-30 清晨的兩次 50 題實測：第一次 PASS 49、FAIL 0、未測到 1，未測到的是「3,500 字公開技術內容加複雜問題（應上雲）」那一題，紀錄是 <code>route=local reason=router-failed:TimeoutError</code>；第二次 PASS 50。同一題在 11-26 至 11-27 也逾時過。</li>
+<li class="">2026-11-30 清晨的兩次 50 題實測：  第一次 PASS 49、FAIL 0、未測到 1，未測到的是「3,500 字公開技術內容加複雜問題（應上雲）」那一題，紀錄是 <code>route=local reason=router-failed:TimeoutError</code>；第二次 PASS 50。同一題在 11-26 至 11-27 也逾時過。</li>
+<li class="">2026-11-30 晚上：主力模型沒有其他工作時，19,042 字（9 段）的提問花 2.326 秒；主力模型同時產生 24、48、96 個長回答時，同一則提問花 2.463 秒、2.620 秒、逾時。也就是主力模型越忙，長提問越容易逾時。只各測一次。</li>
 </ul>
 </li>
-<li class=""><strong>目前做法</strong>：兩種測試結果不同的原因未查證。是否調整 3 秒的上限，要先查明原因。</li>
+<li class=""><strong>現在可以怎麼統計</strong>：判斷花的秒數已經寫進 Langfuse（只在測試機，見下方「已完成」的「第 5 關判斷花的時間寫進 Langfuse」）。用 <a class="" href="/banyandocs/TASK-trace-request">查某個提問去了哪裡</a> 的「第 5 關花多久、有沒有逾時」那一格，可以數出一段時間內 <code>gate5:timeout</code> 佔走到第 5 關的提問的比例，並列出最久的幾則與它們各切成幾段。</li>
+<li class=""><strong>目前做法</strong>：是否調整 3 秒的上限，等累積真實使用的數據再決定。先前「專門的延遲量測」與 50 題實測結果不同的原因，仍未查證。</li>
 <li class=""><strong>限制</strong>：2026-11-30 那一次逾時，發生在當晚重建 <code>vllm-main</code>（<a title="主力模型在 GPU 記憶體暫存的中間計算結果。" class="" href="/banyandocs/GLOSSARY#kv-cache">KV cache</a> 變成約 22.3 萬個 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a>）之後。兩者有沒有關係沒有查；只出現一次，第二次沒有重現。</li>
 <li class=""><strong>證據</strong>：verify/rec/20261130-043733-j7-live-gates、verify/rec/20261130-044049-j7b-live-gates-2。</li>
 </ul>
@@ -236,7 +232,7 @@
 <ul>
 <li class=""><strong>狀況</strong>：重開機後，主力模型的 KV cache 比單獨重新啟動主力模型時少約 5%（約 22.7 萬個 token，單獨重啟約 24 萬）。</li>
 <li class=""><strong>影響</strong>：KV cache 的容量決定所有請求加起來同時能處理多少內容，重開機後會略少。</li>
-<li class=""><strong>目前做法</strong>：重開機後執行 <code>sudo podman restart vllm-main</code> 可恢復 （依據是 2026-11-26 的一次實測：重新啟動後 240,298 個 token）。之後若在 GPU 0 增加其他模型，要一併評估。</li>
+<li class=""><strong>目前做法</strong>：重開機後執行 <code>sudo podman restart vllm-main</code> 可恢復（依據是 2026-11-26 的一次實測：重新啟動後 240,298 個 token）。之後若在 GPU 0 增加其他模型，要一併評估。</li>
 <li class=""><strong>要留意</strong>：2026-11-30 在其他三個模型都在執行時，刪掉並重建主力模型，KV cache 是 222,822 個 token（約 22.3 萬），比重開機後的值還少約 2%。只有一次觀察，原因沒有查；主力模型照常回答，之後的 50 題實測通過。所以重新啟動或重建之後，要用 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-3 的指令看一次實際的數字。</li>
 <li class=""><strong>原因</strong>：見 <a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a>。</li>
 </ul>
@@ -255,10 +251,10 @@
 </ul>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="已知但未處理日常維運">已知但未處理：日常維運<a href="#已知但未處理日常維運" class="hash-link" aria-label="已知但未處理：日常維運的直接連結" title="已知但未處理：日常維運的直接連結" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="重跑-build-4-10-4-後langfuse-worker-的錯誤可能不會自己停">重跑 BUILD-4 10-4 後，<code>langfuse-worker</code> 的錯誤可能不會自己停<a href="#重跑-build-4-10-4-後langfuse-worker-的錯誤可能不會自己停" class="hash-link" aria-label="重跑-build-4-10-4-後langfuse-worker-的錯誤可能不會自己停的直接連結" title="重跑-build-4-10-4-後langfuse-worker-的錯誤可能不會自己停的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="重跑-build-4-10-4-後langfuse-worker-的錯誤可能不會自己停">重跑 BUILD-4 10-4 後，<code>langfuse-worker</code> 的錯誤可能不會自己停<a href="#重跑-build-4-10-4-後langfuse-worker-的錯誤可能不會自己停" class="hash-link" aria-label="重跑-build-4-10-4-後langfuse-worker-的錯誤可 能不會自己停的直接連結" title="重跑-build-4-10-4-後langfuse-worker-的錯誤可能不會自己停的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>狀況</strong>：2026-11-30 在測試機重跑 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-4（重建 ClickHouse、<a title="放在記憶體的資料庫，Langfuse 拿來當工作佇列。" class="" href="/banyandocs/GLOSSARY#redis">Redis</a>、SeaweedFS）。之後 <code>langfuse-worker</code> 的錯誤沒有自己停：25 分鐘後仍約每 30 秒一筆 <code>Queue job mixpanel-integration-queue errored: Error: Socket timeout</code>。</li>
-<li class=""><strong>影響</strong>：這段時間新的 請求照常記錄。log 持續出現錯誤訊息。</li>
+<li class=""><strong>影響</strong>：這段時間新的請求照常記錄。log 持續出現錯誤訊息。</li>
 <li class=""><strong>目前做法</strong>：重新啟動 <code>langfuse-worker</code>。測試機重新啟動後 150 秒內沒有錯誤，紀錄照常寫入。檢查與重新啟動的指令在 BUILD-4 10-4 的「重跑這一節時」。</li>
 <li class=""><strong>限制</strong>：原因未查明。不是每次都發生：2026-11-29 那次重跑後，錯誤在 10 分鐘內就停了。</li>
 <li class=""><strong>證據</strong>：verify/rec/20261130-035548-worker-restart。</li>
@@ -298,13 +294,13 @@
 <p><strong>證據</strong>：第三輪實測紀錄 的 C-4 一節；verify/rec/20261130-045743-k4-uv-offline。</p>
 </li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="聊天網頁同一個-email-連續登入第-16-次起回-429">聊天網頁同一個 email 連續登入，第 16 次起回 429<a href="#聊天網頁同一個-email-連續登入第-16-  次起回-429" class="hash-link" aria-label="聊天網頁同一個 email 連續登入，第 16 次起回 429的直接連結" title="聊天網頁同一個 email 連續登入，第 16 次起回 429的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="聊天網頁同一個-email-連續登入第-16-次起回-429">聊天網頁同一個 email 連續登入，第 16 次起回 429<a href="#聊天網頁同一個-email-連續登入第-16-次起回-429" class="hash-link" aria-label="聊天網頁同一個 email 連續登入，第 16 次起回 429的直接連結" title="聊天網頁同一個 email 連續登入，第 16 次起回 429的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>狀況</strong>：Open WebUI 對同一個 email 的登入次數有限制。<a class="" href="/banyandocs/TASK-chat-account">管理聊天網頁帳號</a> 大部分的格子都會用管理員帳號登入一次，短時間內連續貼會撞到。</li>
 <li class=""><strong>實測</strong>（測試機 2026-11-30，用一個不存在的虛構 email 連續登入）：前 15 次回 <code>400</code>，第 16 次起回 <code>429</code>，內容是 <code>API rate limit exceeded</code>。</li>
 <li class=""><strong>程式裡的設定</strong>：Open WebUI 的原始碼寫的是每 3 分鐘 15 次，以 email 為單位。</li>
 <li class=""><strong>撞到時會看到什麼</strong>：<a title="登入後伺服器發的一串文字，之後的請求都附上它。" class="" href="/banyandocs/GLOSSARY#login-token"><code>owui_token</code></a> 取不到登入 token。後面的指令印出 <code>jq: error…</code>，或誤報「沒有這個帳號」。</li>
-<li class=""><strong>影響</strong>：實測時一輪測試的後半段全部失敗，從被擋到可以再登入，等了不到 2 分鐘。一般使用者自己登入時被擋的情況沒有測。</li>
+<li class=""><strong>影響</strong>：實測時一輪測試的後半段全部失敗，從被擋到可以再登入，等  了不到 2 分鐘。一般使用者自己登入時被擋的情況沒有測。</li>
 <li class=""><strong>目前做法</strong>：任務頁加了一段提醒，指令沒有改。</li>
 <li class=""><strong>限制</strong>：管理員當下被擋的那幾次沒有留下回應內容，<code>429</code> 是事後用虛構 email 重現的。</li>
 <li class=""><strong>證據</strong>：第五輪實測紀錄 的一-5 一節；verify/rec/20261130-055853-m1f-signin-rate-limit。</li>
@@ -319,43 +315,23 @@
 <li class="">48 秒後再貼 1-1，兩行指紋相同。</li>
 </ul>
 </li>
-<li class=""><strong>沒有量的</strong>：nginx 重新載入後到底要幾秒才換用新憑證。只測了這一次。</li>
+<li class=""><strong>再量</strong>（測試機 2026-11-30 晚上，相隔約一分鐘重簽兩次）：兩次都是緊接著連線時，三個名稱裡有一到兩個拿到舊憑證；5 秒後三個名稱都是新憑證，之後 20 秒、40 秒再連也都是新的。</li>
+<li class=""><strong>沒有量的</strong>：5 秒以內到底是第幾秒換用新憑證。</li>
 <li class=""><strong>目前做法</strong>：維運頁寫明「看到兩行不同時，等幾秒再貼一次 1-1」。指令沒有改。</li>
-<li class=""><strong>另一件實測到的事</strong>：重簽格的備份檔名只有日期。同一天重簽第二次，第一次留下的備份會被蓋掉。要不要把檔名改成含時間，還沒有決定；那是改 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-6 的指令，要再實測。</li>
-<li class=""><strong>證據</strong>：第五輪實測紀錄 的二-1 一節；verify/rec/20261130-055712-m2-maintenance。</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="50-題實測有一題兩次沒有回答內容">50 題實測有一題兩次沒有回答內容<a href="#50-題實測有一題兩次沒有回答內容" class="hash-link" aria-label="50 題實測有一題兩次沒有回答內容的直接連結" title="50 題實測有一題兩次沒有回答內容的直接連結" translate="no">​</a></h3>
-<ul>
-<li class=""><strong>狀況</strong>：50 題實測的第一題「不是 auto：直接指定 local-main」，2026-11-30 兩次出現 HTTP 200 但沒有回答內容，被算成「未測到」。這一題不經過上雲判斷。</li>
-<li class=""><strong>兩次的時間</strong>：
-<ul>
-<li class="">第四輪：第二次重開機後的第一輪，PASS 49、FAIL 0、未測到 1。再跑一輪 PASS 50。</li>
-<li class="">第五輪：收尾的第一輪（沒有重開機），PASS 49、FAIL 0、未測到 1。再跑一輪 PASS 50。</li>
-</ul>
-</li>
-<li class=""><strong>原因</strong>：未查。</li>
-<li class=""><strong>目前做法</strong>：尚未處理。</li>
-<li class=""><strong>證據</strong>：第四輪實測紀錄；第五輪實測紀錄 的「測試機最後狀態」；verify/rec/20261130-060156-m4-live-gates-final、verify/rec/20261130-060455-m6-live-gates-final-2。</li>
+<li class=""><strong>備份檔名已改</strong>（2026-11-30 晚上）：重簽格的備份檔名原本只有日期，同一天重簽第二次會蓋掉第一次的備份。現在檔名帶日期與時分秒。實測連貼兩次，留下兩組檔名不同的備份，各是當時被換掉的憑證與它的私鑰。<a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-6 與維運頁 1-2 的格子都已經改。</li>
+<li class=""><strong>證據</strong>：第五輪實測紀錄 的二-1 一節；verify/rec/20261130-055712-m2-maintenance；2026-11-30 晚上的 實測紀錄 任務四，verify/rec/20261130-205559-d4-resign。</li>
 </ul>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="待決定">待決定<a href="#待決定" class="hash-link" aria-label="待決定的直接連結" title="待決定的直接連結" translate="no">​</a></h2>
 <p>以下幾項已經有實測的現況，還沒有決定怎麼處理。這裡只寫現況。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="openwebui-啟動時試連主機的-11434-與-12434"><code>openwebui</code> 啟動時試連主機的 11434 與 12434<a href="#openwebui-啟動時試連主機的-11434-與-12434" class="hash-link" aria-label="openwebui-啟動時試連主機的-11434-與-12434的直接連結" title="openwebui-啟動時試連主機的-11434-與-12434的直接連結" translate="no">​</a></h3>
-<ul>
-<li class=""><strong>現況</strong>（測試機 2026-11-30）：<code>openwebui</code> 每次啟動時，會試連主機（<code>ai-net</code> 的閘道位址）的 11434 與 12434 兩個 port，各一個封包。第二次重開機時用核心紀錄確認，來源是 <code>openwebui</code>，時間是開機後 24 秒。</li>
-<li class=""><strong>結果</strong>：被 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6 的規則擋下，所以規則的計數在重開機後是 2。主機上沒有服務在聽這兩個 port。聊天正常，50 題實測通過。</li>
-<li class=""><strong>沒有查的</strong>：Open WebUI 為什麼會連這兩個 port，手冊所在的 repo 裡沒有依據，沒有查。</li>
-<li class=""><strong>待決定</strong>：要不要找出並關掉這個功能。</li>
-<li class=""><strong>證據</strong>：第四輪實測紀錄 任務二的第 3 節；verify/rec/20261130-053802-l2g-diag-after。</li>
-</ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="front-net-的-nginx-可以直接連外部網站"><code>front-net</code> 的 nginx 可以直接連外部網站<a href="#front-net-的-nginx-可以直接連外部網站" class="hash-link" aria-label="front-net-的-nginx-可以直接連外部網站的直接連結" title="front-net-的-nginx-可以直接連外部網站的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>現況</strong>（測試機 2026-11-30）：<code>front-net</code> 上的 nginx 連外部網站的 443 成功，也查得到外部網域。<code>front-net</code> 不是 <a title="只能在內部互連、無法經由它連到外部的網路。" class="" href="/banyandocs/GLOSSARY#internal-network">internal 網路</a>，這是 podman 的預設行為。</li>
-<li class=""><strong>和手冊的關係</strong>：<a class="" href="/banyandocs/CONCEPT-network">網路與對外連線</a> 寫「只有 nginx 與 egress-proxy 連接對外的網路」，沒有矛盾。但 nginx 對外的連線不經過 egress-proxy，沒有網域限制。BUILD-1 2-6 的規則只管進到主機本身的連線，不管這一項。</li>
+<li class=""><strong>和手冊的關係</strong>：<a class="" href="/banyandocs/CONCEPT-network">網路與對外連線</a> 寫「只有 nginx 與 egress-proxy 連接對外的網路」，沒有矛盾。但 nginx 對外的  連線不經過 egress-proxy，沒有網域限制。BUILD-1 2-6 的規則只管進到主機本身的連線，不管這一項。</li>
 <li class=""><strong>2026-11-30 晚上再量一次</strong>（egress-proxy 加上來源限制之後，含一次重開機）：
 <ul>
 <li class="">nginx 不經代理，直接連 <code>example.com</code> 與 <code>api.groq.com</code> 的 443 都連得到（只建立 TCP 連線，沒有送出內容）。</li>
-<li class="">nginx 經代理請求連兩家雲端，被  拒絕（<code>403</code>）。</li>
+<li class="">nginx 經代理請求連兩家雲端，被拒絕（<code>403</code>）。</li>
 <li class="">所以「只有 LiteLLM 能連到兩家雲端」在 nginx 這裡不成立：它不用經過代理就連得到外部。手冊的 nginx 設定檔只把請求轉給 Open WebUI、LiteLLM 與 Langfuse。</li>
 </ul>
 </li>
@@ -380,19 +356,97 @@
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="已完成">已完成<a href="#已完成" class="hash-link" aria-label="已完成的直接連結" title="已完成的直接連結" translate="no">​</a></h2>
 <p>以下項目已經做完並實測。還有要留意的地方，寫在各項的「要留意」。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第-5-關判斷花的時間寫進-langfuse只在測試機">第 5 關判斷花的時間寫進 Langfuse（只在測試機）<a href="#第-5-關判斷花的時間寫進-langfuse只在測試機" class="hash-link" aria-label="第 5 關判斷花的時間寫進 Langfuse（只在測試機）的直接連結" title="第 5 關判斷花的時間寫進 Langfuse（只在測試機）的直接連結" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>內容</strong>：<a title="掛在 LiteLLM 上、執行五關的程式。" class="" href="/banyandocs/GLOSSARY#sensitivity-hook">檢查程式</a>（<a title="在特定時機執行自訂程式的擴充點，不必改原程式。" class="" href="/banyandocs/GLOSSARY#hook">hook</a>，<code>tw_sensitivity.py</code>）對每一則走到第 5 關的提問，多記判斷花的時間。
+<ul>
+<li class="">標籤：<code>gate5:0-1s</code>、<code>gate5:1-2s</code>、<code>gate5:2-3s</code>、<code>gate5:3s+</code>、<code>gate5:timeout</code>（超過 3 秒上限被中斷），以及 <code>gate5-chunks:&lt;切成幾段&gt;</code>。</li>
+<li class="">精確數值：<code>gate5_seconds</code>（秒，到小數第三位）、<code>gate5_chunks</code>、<code>gate5_timeout</code>。</li>
+<li class="">去處、<a title="檢查程式記下的去處理由，例如 tw-pii。" class="" href="/banyandocs/GLOSSARY#reason-code">原因碼</a>、log 的格式都沒有變。</li>
+</ul>
+</li>
+<li class=""><strong>已驗證</strong>（測試機 2026-11-30 晚上，LiteLLM v1.102.1、Langfuse 4.78.0）：
+<ul>
+<li class="">換上新版後送了 34 則走到第 5 關的提問（一輪 50 題實測的 23 則，加 11 則測試提問）。Langfuse 裡帶 <code>gate5:</code> 標籤的也是 34 則，和 LiteLLM log 的行數相同。</li>
+<li class="">沒有走到第 5 關的 7 種原因碼共 25 筆紀錄，都沒有 <code>gate5:</code> 標籤。</li>
+<li class="">精確數值有進 Langfuse：查詢 API 回的 metadata 裡有 <code>gate5_seconds</code>、<code>gate5_chunks</code>、<code>gate5_timeout</code> 三個欄位；ClickHouse 存在 <code>events_full</code>、<code>events_core</code> 的 <code>metadata_names</code>、<code>metadata_values</code>。</li>
+<li class="">切段：6,040 字的提問記為 3 段、0.889 秒；19,042 字記為 9 段、2.326 秒。</li>
+<li class="">逾時：讓主力模型同時產生 96 個長回答，再送 19,042 字的提問，第 5 關逾時。紀  錄是 <code>gate5:timeout</code>、<code>gate5_seconds</code> 3.002、原因碼 <code>router-failed:TimeoutError</code>，提問留在地端。同時 24 個、48 個長回答時沒有逾時（2.463、2.620 秒）。</li>
+<li class=""><a title="依規則決定一則提問交給哪個模型回答。" class="" href="/banyandocs/GLOSSARY#routing">路由</a>結果沒有變：換上新版後的兩輪 50 題實測都是 PASS 50，47 題有紀錄的去處與原因碼，和換上之前同一晚的那一輪逐題相同。中間另有一輪 PASS 49、未測到 1，是測試時同時送了別的請求造成的，不是檢查程式的問題（見完整紀錄）。</li>
+</ul>
+</li>
+<li class=""><strong>怎麼查</strong>：<a class="" href="/banyandocs/TASK-trace-request">查某個提問去了哪裡</a> 的「第 5 關花多久、有沒有逾時」。</li>
+<li class=""><strong>要留意</strong>：
+<ul>
+<li class="">正式環境還沒有換上新版檢查程式。</li>
+<li class="">雲端第一家沒有成功、改由備援回答的提問，在 Langfuse 有兩筆紀錄，兩筆帶相同的標籤；直接數標籤會多算，任務頁的指令已經合併。</li>
+<li class="">網頁上用 <code>gate5:</code> 標籤篩選，沒有另外用瀏覽器實測。</li>
+<li class=""><code>gate5-chunks:</code> 標籤是在還不確定精確數值進不進得了 Langfuse 時加的。現在確認進得了，這個標籤要不要留，還沒有決定。</li>
+</ul>
+</li>
+<li class=""><strong>證據</strong>：實測紀錄 的任務一；verify/rec/20261130-204818-b1-gate5-deploy、verify/rec/20261130-205119-d1-probe、verify/rec/20261130-205631-d-live1、verify/rec/20261130-210239-d2b-trace-gate5、verify/rec/20261130-211324-d-live3。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="50-題實測沒有回答內容的原因測試腳本的取法">50 題實測「沒有回答內容」的原因：測試腳本的取法<a href="#50-題實測沒有回答內容的原因測試腳本的取法" class="hash-link" aria-label="50 題實測 「沒有回答內容」的原因：測試腳本的取法的直接連結" title="50 題實測「沒有回答內容」的原因：測試腳本的取法的直接連結" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>原本的現象</strong>：50 題實測的第一題「不是 auto：直接指定 local-main」（內容「你好」、<code>max_tokens</code> 32），2026-11-30 清晨兩次出現 HTTP 200 但沒有回答內容，被算成「未測到」，再跑都通過。</li>
+<li class=""><strong>原因</strong>（測試機 2026-11-30 晚上，同一題單獨重複送 30 次）：
+<ul>
+<li class="">主力模型會先思考再回答。30 次都用完 32 個 token 的額度或剛好在額度內結束。</li>
+<li class="">其中 3 次，思考剛好在額度用完前結束，正式回答只來得及輸出兩個換行（<code>finish_reason</code> 是 <code>length</code>、<code>completion_tokens</code> 32、<code>content</code> 是 <code>&quot;\n\n&quot;</code>、思考的文字都在）。</li>
+<li class="">測試腳本取回答的寫法是「<code>content</code> 是 null 才改取思考的文字」。<code>content</code> 是兩個換行時不會改取，換行又被 shell 去掉，於是當成沒有回答。</li>
+<li class="">另外 10 次 <code>content</code> 是 null（思考還沒做完），腳本改取思考的文字，算有回答。所以同樣是「還沒有正式回答」，有時算有、有時算沒有。</li>
+<li class=""><code>max_tokens</code> 提高到 256 再送 30 次：30 次都有正式回答，<code>finish_reason</code> 都是 <code>stop</code>，用了 31 到 86 個 token。</li>
+</ul>
+</li>
+<li class=""><strong>結論</strong>：是測試題的參數與測試腳本取回答的寫法造成的，不是平台或模型出錯。使用者在聊天網頁不會遇到（Open WebUI 不會把上限設成 32 個 token）。</li>
+<li class=""><strong>改法</strong>：<code>verify/live_gates.sh</code> 取回答時，<code>content</code> 只有空白字元也當成沒有，改取思考的文字。判定規則與題目的參數都沒有改。</li>
+<li class=""><strong>已驗證</strong>：改完後跑兩輪 50 題實測，沒有再出現空白回答；其中一輪 PASS 50，另一輪 PASS 49、未測到 1（原因是測試時同時送了別的請求，和這一項無關）。</li>
+<li class=""><strong>要留意</strong>：
+<ul>
+<li class="">雲端模型也會這樣：同一晚的實測中，<a title="本平台第一順位的雲端模型服務商。" class="" href="/banyandocs/GLOSSARY#groq">Groq</a> 回的 <code>content</code> 是空字串、思考有文字，出現 2 次。那兩題原本就不看回答內容，判定不受影響。</li>
+<li class="">第一題現在只確認「有回應」，沒有確認「有正式回答」。要確認正式回答，得把這一題的 <code>max_tokens</code> 提高，還沒有改。</li>
+</ul>
+</li>
+<li class=""><strong>證據</strong>：實測紀錄 的任務二；verify/rec/20261130-205119-d1-probe（60 次的完整回應在 <code>responses/</code>）、verify/rec/20261130-205631-d-live1、verify/rec/20261130-211324-d-live3。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="openwebui-啟動時不再試連主機的-11434-與-12434只在測試機"><code>openwebui</code> 啟動時不再試連主機的 11434 與 12434（只在測試機）<a href="#openwebui-啟動時不再試連主機的-11434-與-12434只在測試機" class="hash-link" aria-label="openwebui-啟動時不再試連主機的-11434-與-12434只在測試機的直接連結" title="openwebui-啟動時不再試連主機的-11434-與-12434只在測試機的直接連結" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>原本的現象</strong>：<code>openwebui</code> 每次啟動，會試連主機（<code>ai-net</code> 的閘道位址）的 11434 與 12434 兩個 port，各一次，被 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6 的規則擋下。</li>
+<li class=""><strong>原因</strong>：Open WebUI v0.11.4 在 <code>OLLAMA_BASE_URL</code> 沒有明確設定時，啟  動時會到 <code>host.docker.internal</code>（在 container 裡就是主機）的這兩個 port 找 Ollama。這一段不看 <code>ENABLE_OLLAMA_API</code>，所以關掉 Ollama 功能也照樣試連。它只建立連線，不送出資料。</li>
+<li class=""><strong>改法</strong>：<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-1 的 <code>openwebui.env</code> 加一行 <code>OLLAMA_BASE_URL=http://127.0.0.1:9</code>（container 自己、沒有服務的 port）。已經建好的機器另外用管理員 API 把資料庫裡存的 Ollama 位址改成同一個值。步驟在 7-1 的「為什麼要設 <code>OLLAMA_BASE_URL</code>」。</li>
+<li class=""><strong>已驗證</strong>（測試機 2026-11-30 晚上）：
+<ul>
+<li class="">不改設定重建一次：規則計數增加 2，同時抓到 <code>openwebui</code> 送往主機 11434 與 12434 的連線要求（重現）。</li>
+<li class="">加了這一行之後，重建一次、重新啟動一次，同時抓封包：都沒有送往這兩個 port 的連線要求，規則計數增加 0。</li>
+<li class="">另外兩次重建、兩次重新啟動只看規則計數：三次增加 0，一次增加 1。增加的那 1 個不是連線要求（見下方「要留意」的推算）。</li>
+<li class="">把測試機還原成沒有這一行的狀態，再照手冊的三步做一次：還原後規則計數增加 4，做完三步後增加 1，之後重新啟動增加 0。從位元組數推算，其中連線要求是還原後的 2 個，做完三步後 0 個。</li>
+<li class=""><code>openwebui</code> 的 log 沒有錯誤；管理員與測試帳號登入、模型清單（4 個）、經 Open WebUI 聊天都正常。</li>
+<li class="">這個設定有一部分會寫進資料庫：啟動時是否試連看的是 <code>openwebui.env</code>；Ollama 功能打開後要連的位址存在資料庫，改檔案不會變，要用 API 改。</li>
+</ul>
+</li>
+<li class=""><strong>要留意</strong>：
+<ul>
+<li class="">正式環境還沒有改。</li>
+<li class="">規則計數不適合單獨拿來判斷。這一晚計數從 2 變成 36，位元組數從 120 變成 1,560：算起來是 6 個 60 位元組的連線要求（開機一次、沒有這一行時重建兩次，各 2 個），加 30 個 40 位元組的封包。那 30 個封包不是連線要求，來源沒有查明。它們增加的時間，都落在同一晚另一項掃描被暫停或恢復的前後；掃描持續進行或持續暫停時觀察了四段（各 0.5 到 2.5 分鐘），計數都沒有動。這只是時間上相符，沒有證實。判斷有沒有試連，以抓到的封包為準。</li>
+<li class="">全新安裝時，資料庫存的 Ollama 位址是不是 <code>openwebui.env</code> 的值，沒有實測。</li>
+<li class="">「把 Ollama 功能打開後實際連到哪裡」沒有實測。</li>
+</ul>
+</li>
+<li class=""><strong>證據</strong>：實測紀錄 的任務三；verify/rec/20261130-205131-d3a-owui-repro、verify/rec/20261130-205239-d3b-owui-fix、verify/rec/20261130-205401-d3d-owui-dburl、verify/rec/20261130-210706-d3f-existing-machine、verify/rec/20261130-211128-d3c-owui-restart。</li>
+</ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="主機防火牆擋住-container-連到主機只在測試機">主機防火牆擋住 container 連到主機（只在測試機）<a href="#主機防火牆擋住-container-連到主機只在測試機" class="hash-link" aria-label="主機防火牆擋住 container 連到主機（只在測試機）的直接連結" title="主機防火牆擋住 container 連到主機（只在測試機）的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>內容</strong>：<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6 用一組 nftables 規則，擋住 container 連到主機本身（例如主機的 SSH）。
 <ul>
 <li class="">規則另開一張表 <code>host_guard</code>，不改 podman 的規則。只放行已建立連線的回應、DNS（53）與 <code>ping</code>。</li>
-<li class="">用獨立的 systemd 單元 <code>host-guard.service</code> 在 開機時載入。</li>
+<li class="">用獨立的 systemd 單元 <code>host-guard.service</code> 在開機時載入。</li>
 </ul>
 </li>
 <li class=""><strong>日期</strong>：2026-11-30 在測試機套用並設成開機自動載入，規則保留在測試機上。</li>
 <li class=""><strong>已驗證</strong>（測試機 2026-11-30）：
 <ul>
 <li class=""><strong>套用後</strong>：四個網路的 container 連主機的 22 全部被拒絕，包含 IPv6；SSH 的版本字串 8 次都讀不到。</li>
-<li class=""><strong>不受影響的</strong>：container 的 DNS、container 彼此的連線、從主機連 443、LiteLLM 經 egress-proxy 上雲（<a title="本平台第一順位的雲端模型服務商。" class="" href="/banyandocs/GLOSSARY#groq">Groq</a>、Cloudflare）、<code>local-main</code>，都正常。</li>
+<li class=""><strong>不受影響的</strong>：container 的 DNS、container 彼此的連線、從主機連 443、LiteLLM 經 egress-proxy 上雲（Groq、Cloudflare）、<code>local-main</code>，都正常。</li>
 <li class=""><strong>重開機兩次</strong>，兩次的結果相同：
 <ul>
 <li class="">規則比 container 早載入：單元先完成，8 到 10 秒後 container 才開始啟動。</li>
@@ -411,13 +465,13 @@
 <li class="">第五輪收尾時（沒有重開機）同一題又出現一次，見上方「已知但未處理：日常維運」的「50 題實測有一題兩次沒有回答內容」。</li>
 </ul>
 </li>
-<li class=""><strong>第三輪實測時</strong>（規則還沒有設成開機自動載入）：用瀏覽器登入聊天網頁問一題，12 秒得到回答，失敗的請求 0 個；從區域網路另一台機器連 443 正常；<code>podman network reload</code>、重新啟動與刪除 container 之後，規則都還在。</li>
+<li class=""><strong>第三輪實測時</strong>（規則還沒有設成開機自動載 入）：用瀏覽器登入聊天網頁問一題，12 秒得到回答，失敗的請求 0 個；從區域網路另一台機器連 443 正常；<code>podman network reload</code>、重新啟動與刪除 container 之後，規則都還在。</li>
 </ul>
 </li>
 <li class=""><strong>要留意</strong>：
 <ul>
 <li class="">只在測試機做過。正式環境、全新機器照順序做，以及其他還沒測的情況，見上方「container 連得到主機的 SSH：正式環境還沒有套用防火牆規則」。</li>
-<li class="">規則的計數不是 0 不代表有問題：<code>openwebui</code> 每次啟動會試連主機的 11434 與 12434 各一次，被規則擋下。見上方「待決定」。</li>
+<li class="">規則的計數不是 0 不代表有問題：<code>openwebui.env</code> 沒有 <code>OLLAMA_BASE_URL</code> 的機器，<code>openwebui</code> 每次啟動會試連主機的 11434 與 12434 各一次，被規則擋下。見下方「<code>openwebui</code> 啟動時不再試連主機的 11434 與 12434」。</li>
 <li class="">規則用介面名稱 <code>podman*</code> 比對。測試機的橋接介面是 <code>podman0</code>～<code>podman3</code>；自訂介面名稱的機器要改規則。</li>
 <li class="">不要改用系統內建的 <code>nftables.service</code> 載入：測試機 <code>/etc/nftables.conf</code> 的第一道指令是 <code>flush ruleset</code>，會把 podman 的規則一起清掉。這一點只讀了檔案，沒有實際執行。</li>
 </ul>
@@ -425,7 +479,7 @@
 <li class=""><strong>重開機後怎麼檢查</strong>：<a class="" href="/banyandocs/TASK-reboot-check">重開機後檢查</a> 第 2 步之後的那一格。</li>
 <li class=""><strong>證據</strong>：第四輪實測紀錄 的任務二；第三輪實測紀錄 的 C-9 一節；verify/rec/20261130-052248-l2a-guard-apply、20261130-052254-l2b-guard-persist、20261130-052535-l2d-post-reboot、20261130-052900-l2e-probe-after-reboot、20261130-053042-l3-live-gates-after-reboot、20261130-053506-l2d2-post-reboot-2、20261130-053802-l2g-diag-after。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="轉發代理只接受-litellm-的連線只在測試機">轉發代理只接受 LiteLLM 的連線（只在測試機）<a href="#轉發代理只接受-litellm-的連 線只在測試機" class="hash-link" aria-label="轉發代理只接受 LiteLLM 的連線（只在測試機）的直接連結" title="轉發代理只接受 LiteLLM 的連線（只在測試機）的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="轉發代理只接受-litellm-的連線只在測試機">轉發代理只接受 LiteLLM 的連線（只在測試機）<a href="#轉發代理只接受-litellm-的連線只在測試機" class="hash-link" aria-label="轉發代理只接受 LiteLLM 的連線（只在測試機）的直接連結" title="轉發代理只接受 LiteLLM 的連線（只在測試機）的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>內容</strong>：egress-proxy 的 <code>squid.conf</code> 加上來源限制，只接受 LiteLLM 的位址；LiteLLM 在 <code>ai-net</code> 用固定位址 <code>10.90.0.250</code>（<a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 9-3、<a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-7）。原因與做法見 <a class="" href="/banyandocs/CONCEPT-network">網路與對外連線</a>。</li>
 <li class=""><strong>日期</strong>：2026-11-30 晚上在測試機套用，保留在測試機上。</li>
@@ -438,7 +492,7 @@
 </li>
 <li class=""><strong>已驗證</strong>（測試機 2026-11-30）：
 <ul>
-<li class=""><strong>其他 container 全部被拒絕</strong>：同樣 9 個 container 加一個臨時 container，請代理連兩家雲端，全部 <code>403 Forbidden</code>。代理的紀錄每一筆都有來源位址與 <code>TCP_DENIED/403</code>。</li>
+<li class=""><strong>其他 container 全部被拒絕</strong>：同樣 9 個 container 加一個臨時 container，請代理連兩家雲端，全部 <code>403 Forbidden</code>。代理的紀錄  每一筆都有來源位址與 <code>TCP_DENIED/403</code>。</li>
 <li class=""><strong>LiteLLM 照常</strong>：經代理連兩家雲端都放行；BUILD-3 9-5 第一格，Groq 與 Cloudflare 各回 <code>http=200</code>；9-6 的三題依序是雲端、地端、地端。</li>
 <li class=""><strong>位址不變</strong>：<code>sudo podman restart litellm</code>、照 9-3 第二格重建、照 10-7 重建之後，LiteLLM 的位址都是 <code>10.90.0.250</code>。</li>
 <li class=""><strong>重開機一次</strong>：15 個 container 都自動啟動，重啟次數都是 0。<code>ai-net</code> 上其他 13 個拿到 <code>.2</code> 到 <code>.14</code>，LiteLLM 仍是 <code>.250</code>。上面兩項結果相同，主機防火牆規則還在。</li>
@@ -454,7 +508,7 @@
 <li class="">podman 自動配發位址時由小到大輪流，到 <code>.254</code> 再回到 <code>.2</code>，會跳過使用中的位址。每執行一次 <code>aicurl</code> 就用掉一個。</li>
 <li class="">在臨時網路上實測：固定位址的 container 不在時，自動配發輪到 <code>.250</code> 就會配給別的 container。這時用 <code>--ip</code> 建立 container 會失敗，訊息是 <code>IPAM error: requested ip address … is already allocated</code>。</li>
 <li class="">拿到 <code>.250</code> 的 container 在那段期間可以經代理連到兩家雲端。</li>
-<li class="">建網路時加 <code>--ip-range</code>，自動配發就只用指定的範圍：在臨時網路上實 測，配發範圍設成前半段，140 次配發都在 <code>.2</code> 到 <code>.127</code>，範圍外的 <code>.250</code> 仍可指定為固定位址。<code>ai-net</code> 已經建好，要重建網路與所有 container 才能加，沒有做。</li>
+<li class="">建網路時加 <code>--ip-range</code>，自動配發就只用指定的範圍：在臨時網路上實測，配發範圍設成前半段，140 次配發都在 <code>.2</code> 到 <code>.127</code>，範圍外的 <code>.250</code> 仍可指定為固定位址。<code>ai-net</code> 已經建好，要重建網路與所有 container 才能加，沒有做。</li>
 </ul>
 </li>
 <li class=""><strong>重建 LiteLLM 時漏了 <code>--ip</code></strong>：上雲的請求全部被代理拒絕，改由地端回答，使用者不會看到錯誤。怎麼發現與修復，見 <a class="" href="/banyandocs/TASK-troubleshooting">排錯與常見問題</a> 的「重建 LiteLLM 之後，上雲的請求都由地端回答」。</li>
@@ -465,7 +519,7 @@
 </li>
 <li class=""><strong>證據</strong>：egress-proxy 來源限制實測紀錄；verify/rec/20261130-201836-a1-before-source-probe、20261130-201937-a2-ipam-behaviour、20261130-202240-a3-apply-source-acl、20261130-202444-a4-after-source-probe、20261130-202803-a7-after-reboot、20261130-203056-a9-probe-after-reboot、20261130-203233-a10-live-gates-50、20261130-203546-a11-wrong-ip-symptom。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="模型能力只開必要的圖像生成與上傳在-csp-下正常">模型能力只開必要的；圖像生成與上傳在 CSP 下正常<a href="#模型能力只開必要的圖像生  成與上傳在-csp-下正常" class="hash-link" aria-label="模型能力只開必要的；圖像生成與上傳在 CSP 下正常的直接連結" title="模型能力只開必要的；圖像生成與上傳在 CSP 下正常的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="模型能力只開必要的圖像生成與上傳在-csp-下正常">模型能力只開必要的；圖像生成與上傳在 CSP 下正常<a href="#模型能力只開必要的圖像生成與上傳在-csp-下正常" class="hash-link" aria-label="模型能力只開必要的；圖像生成與上傳在 CSP 下正常的直接連結" title="模型能力只開必要的；圖像生成與上傳在 CSP 下正常的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>內容</strong>：<code>local-main</code> 與 <code>auto</code> 兩個模型只開必要的能力。
 <ul>
@@ -490,7 +544,7 @@
 </li>
 <li class=""><strong>證據</strong>：verify/rec/20261130-034138-2-18f-apply-after；套用前的對照在 verify/rec/20261130-034018-2-18e-browser-before。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="敏感名稱清單的比對">敏感名稱清單的比對<a href="#敏感名稱清單的比對" class="hash-link" aria-label="敏感名稱清單的比對的直接連結" title="敏感名稱清單的比對的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="敏感名稱清單的比對">敏感名稱清單的比對<a href="#敏感名稱清單的比對" class="hash-link" aria-label="敏感名稱清單的比對的直接連結" title="敏感名稱清單的比對的  直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>內容</strong>：<code>policy.yaml</code> 的 <code>sensitive_names</code>（敏感名稱清單：客戶名稱、專案代號、內部系統名稱）命中就留在地端。</li>
 <li class=""><strong>日期</strong>：2026-11-29 加入。</li>
@@ -556,8 +610,8 @@
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="langfuse-保存每一則請求只在測試機">Langfuse 保存每一則請求（只在測試機）<a href="#langfuse-保存每一則請求只在測試機" class="hash-link" aria-label="Langfuse 保存每一則請求（只在測試機）的直接連結" title="Langfuse 保存每一則請求（只在測試機）的直接連結" translate="no">​</a></h3>
 <ul>
-<li class=""><strong>內容</strong>：<a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 部署 Langfuse 4.78.0，LiteLLM 把每一則請求送過去保存。</li>
-<li class=""><strong>保存 的欄位</strong>：內容、回答的模型、花費時間，以及檢查程式寫的 <code>route</code> 標籤與原因標籤（<code>route:cloud</code>、<code>reason:tw-pii</code> 等）。</li>
+<li class=""><strong>內容</strong>：<a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 部署 Langfuse 4.78.0，LiteLLM 把每一則請求送過去保 存。</li>
+<li class=""><strong>保存的欄位</strong>：內容、回答的模型、花費時間，以及檢查程式寫的 <code>route</code> 標籤與原因標籤（<code>route:cloud</code>、<code>reason:tw-pii</code> 等）。</li>
 <li class=""><strong>已驗證</strong>：
 <ul>
 <li class="">50 題實測期間，Langfuse 收到 77 筆模型呼叫紀錄，其中 47 筆帶有 <code>route</code> 標籤。標為上雲的 2 筆，和實測紀錄裡上雲的筆數相同（verify/rec/*-obs）。</li>
@@ -571,7 +625,7 @@
 </li>
 <li class=""><strong>要留意</strong>：正式環境還沒有部署。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="紀錄只開放給資安主管與維運">紀錄只開放給資安主管與維運<a href="#紀錄只開放給資安主管與維運" class="hash-link" aria-label="紀錄只開放給資安主管與維運的直接連結" title="紀錄只開放給資安主管與維運的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="紀錄只開放給資安主  管與維運">紀錄只開放給資安主管與維運<a href="#紀錄只開放給資安主管與維運" class="hash-link" aria-label="紀錄只開放給資安主管與維運的直接連結" title="紀錄只開放給資安主管與維運的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>內容</strong>：Langfuse 保存所有內容，包括含有<a title="能識別特定個人的資料，例如身分證字號、手機號碼。" class="" href="/banyandocs/GLOSSARY#personal-data">個資</a>或機密、依規則留在地端的提問。只開帳號給資安主管與維運。</li>
 <li class=""><strong>日期</strong>：2026-11-27 決定，2026-11-29 測試機完成。</li>
@@ -589,7 +643,7 @@
 <li class=""><strong>日期</strong>：2026-11-27 決定，2026-11-29 測試機完成。</li>
 <li class=""><strong>要留意</strong>：
 <ul>
-<li class=""><strong>升級 Langfuse 後要重跑 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-10 並檢查</strong>。</li>
+<li class=""><strong>升級 Langfuse 後要  重跑 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-10 並檢查</strong>。</li>
 <li class="">公司若有規定的天數，以規定為準。</li>
 </ul>
 </li>
@@ -622,7 +676,7 @@
 <li class="">這套手冊另外拿掉了還用不到的部分：Unsloth 的<a title="建立 container 用的檔案，內含程式與相依套件。" class="" href="/banyandocs/GLOSSARY#image">映像檔</a>、資料庫、變數、目錄，以及 nginx 上對應的站台。等做到那個階段時再加回。</li>
 <li class="">Langfuse 已經以 BUILD-4 加回，經過見 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a>。</li>
 </ul>
-<table><thead><tr><th>項目</th><th>內容</th><th>狀態</th></tr></thead><tbody><tr><td><a title="事後查得出每則請求的經過與結果的能力。" class="" href="/banyandocs/GLOSSARY#observability">可觀測性</a></td><td>Langfuse、ClickHouse、Redis、SeaweedFS</td><td>記錄與查詢、保存期限已完成（<a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a>，只在測試機）；儀表板與異常通知還沒做</td></tr><tr><td><a title="用自己的資料繼續訓練模型，調整它的表現。" class="" href="/banyandocs/GLOSSARY#fine-tuning">Fine-tuning</a></td><td>Unsloth</td><td>排在  最後</td></tr><tr><td><a title="依規則決定一則提問交給哪個模型回答。" class="" href="/banyandocs/GLOSSARY#routing">路由</a>判斷的準確率</td><td>200–300 題<a title="標好標準答案、用來量測第 5 關準確率的題目。" class="" href="/banyandocs/GLOSSARY#labeled-test-set">標註測試集</a></td><td>第二版 223 題已實跑，整體合格；標準答案待使用者與資安主管確認。見下方</td></tr><tr><td>敏感名稱清單的內容</td><td><code>policy.yaml</code> 的 <code>sensitive_names</code></td><td>清單待公司提供，目前是空的</td></tr><tr><td>網頁流程</td><td>對話標題自動產生</td><td>log 出現過一次錯誤，尚未查原因。見下方</td></tr><tr><td><a title="用公司既有帳號登入多個系統，不必各設密碼。" class="" href="/banyandocs/GLOSSARY#sso">單一登入</a>（SSO）</td><td>Open WebUI 支援 OAuth／OIDC 與 LDAP</td><td>未排定；目前沒有設定，帳號由管理員建立</td></tr><tr><td>有害內容審核</td><td>檢查提問與回答是否含有害內容</td><td>待評估；目前沒有任何檢查。見下方</td></tr><tr><td>依使用者限制模型</td><td>Open WebUI 可用使用者群組限制誰能用哪些模型</td><td>未排定；目前所有使用者看到的模型相同。見下方</td></tr><tr><td><a title="描述如何把 GPU 等裝置交給 container 的規格。" class="" href="/banyandocs/GLOSSARY#cdi">CDI spec 檔</a>的產生方式</td><td>手冊的做法和 NVIDIA 現行文件不同</td><td>待評估；手冊的做法兩次實跑都可用。見下方</td></tr><tr><td>維運頁</td><td>憑證更新、備份與還原、磁碟用量、金鑰更換、升級、關機</td><td>第一版已寫（<a class="" href="/banyandocs/TASK-maintenance">維運：憑證更新、備份、磁碟</a>，只在測試機實測）：憑證重簽、PostgreSQL 與設定檔備份、磁碟用量。真正的還原、ClickHouse／S3 與上傳檔案的備份、雲端金鑰更換、升級、計畫性關機等  還沒有涵蓋。見下方</td></tr></tbody></table>
+<table><thead><tr><th>項目</th><th>內容</th><th>狀態</th></tr></thead><tbody><tr><td><a title="事後查得出每則請求的經過與結果的能力。" class="" href="/banyandocs/GLOSSARY#observability">可觀測性</a></td><td>Langfuse、ClickHouse、Redis、SeaweedFS</td><td>記錄與查詢、保存期限已完成（<a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a>，只在測試機）；儀表板與異常通知還沒做</td></tr><tr><td><a title="用自己的資料繼續訓練模型，調整它的表現。" class="" href="/banyandocs/GLOSSARY#fine-tuning">Fine-tuning</a></td><td>Unsloth</td><td>排在最後</td></tr><tr><td>路由判斷的準確率</td><td>200–300 題<a title="標好標準答案、用來量測第 5 關準確率的題目。" class="" href="/banyandocs/GLOSSARY#labeled-test-set">標註測試集</a></td><td>第二版 223 題已實跑，整體合格；標準答案待使用者與資安主管確認。見下方</td></tr><tr><td>敏感名稱清單的內容</td><td><code>policy.yaml</code> 的 <code>sensitive_names</code></td><td>清單待公司提供，目前是空的</td></tr><tr><td>網頁流程</td><td>對話標題自動產生</td><td>log 出現過一次錯誤，尚未查原因。見下方</td></tr><tr><td><a title="用公司既有帳號登入多個系統，不必各設密碼。" class="" href="/banyandocs/GLOSSARY#sso">單一登入</a>（SSO）</td><td>Open WebUI 支援 OAuth／OIDC 與 LDAP</td><td>未排定；目前沒有設定，帳號由管理員建立</td></tr><tr><td>有害內容審核</td><td>檢查提問與回答是否含有害內容</td><td>待評估；目前沒有任何檢查。見下方</td></tr><tr><td>依使用者限制模型</td><td>Open WebUI 可用使用者群組限制誰能用哪些模型</td><td>未排定；目前所有使用者看到的模型相同。見下方</td></tr><tr><td><a title="描述如何把 GPU 等裝置交給 container 的規格。" class="" href="/banyandocs/GLOSSARY#cdi">CDI spec 檔</a>的產生方式</td><td>手冊的做法和 NVIDIA 現行文件不同</td><td>待評估；手冊的做法兩次實跑都可用。見下方</td></tr><tr><td>維運頁</td><td>憑證更新、備份與還原、磁碟用量、金鑰更換、升級、關機</td><td>第一版已寫（<a class="" href="/banyandocs/TASK-maintenance">維運：憑證更新、備份、磁碟</a>，只在測試機實測）：憑證重簽、PostgreSQL 與設定檔備份、磁碟用量。真正的還原、ClickHouse／S3 與上傳檔案的備份、雲端金鑰更換、升級、計畫性關機等還沒有涵蓋。見下方</td></tr></tbody></table>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="路由判斷的準確率">路由判斷的準確率<a href="#路由判斷的準確率" class="hash-link" aria-label="路由判斷的準確率的直接連結" title="路由判斷的準確率的直接連結" translate="no">​</a></h3>
 <ul>
 <li class="">
@@ -681,7 +735,7 @@
 <li class="">
 <p><strong>還沒有涵蓋的</strong>（都還沒有實測，所以沒有步驟；和維運頁頁尾的「<a class="" href="/banyandocs/TASK-maintenance#%E9%82%84%E6%B2%92%E6%9C%89%E6%B6%B5%E8%93%8B">還沒有涵蓋</a>」相同）：</p>
 <ul>
-<li class=""><strong>真正的還原</strong>：把備份蓋回正在使用的資料庫、用壓縮檔還原設定、整台機器重建後還 原。實測過的只有「還原到暫時資料庫，比對筆數後刪掉」；比對的是每張表的筆數，不是逐筆比對內容。</li>
+<li class=""><strong>真正的還原</strong>：把備份蓋回正在使用的資料庫、用壓縮檔還原設定、整台機器重建後還原。實測過的只有「還原到暫時資料庫，比對筆數後刪掉  」；比對的是每張表的筆數，不是逐筆比對內容。</li>
 <li class=""><strong>ClickHouse 的備份</strong>（Langfuse 的每一筆紀錄）、<strong>SeaweedFS（S3）的備份</strong>、Redis。</li>
 <li class=""><strong>聊天網頁上傳的檔案</strong>（<code>$HOME/srv/openwebui/</code>）的備份。</li>
 <li class=""><strong>把備份複製到別台機器</strong>、定期自動備份、舊備份保留多久與怎麼刪。目前備份和資料在同一顆磁碟上。</li>
@@ -700,7 +754,7 @@
 <p><strong>要留意</strong>：</p>
 <ul>
 <li class="">這些數字來自測試流量。真實使用的提問長度不同，不能直接拿來估正式環境。</li>
-<li class="">重簽憑證後 nginx 短時間內仍送出 舊憑證、同一天重簽兩次會蓋掉備份，見上方「重簽憑證後，nginx 短時間內仍送出舊憑證」。</li>
+<li class="">重簽憑證後 nginx 短時間內仍送出舊憑證，見上方「重簽憑證後，nginx 短時間內仍送出舊憑 證」。備份檔名已改成帶時分秒，同一天重簽幾次不會互相蓋掉。</li>
 </ul>
 </li>
 <li class="">
@@ -711,6 +765,6 @@
 <ul>
 <li class="">回到 <a class="" href="/banyandocs/">手冊首頁</a></li>
 <li class="">歷史經過見 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a></li>
-</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/GLOSSARY"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">術語表</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/CHANGELOG"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">變更紀錄</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#風險摘要" class="table-of-contents__link toc-highlight">風險摘要</a></li><li><a href="#已知但未處理與資料外洩相關" class="table-of-contents__link toc-highlight">已知但未處理：與資料外洩相關</a><ul><li><a href="#第-5-關可能被提示注入誤導" class="table-of-contents__link toc-highlight">第 5 關可能被提示注入誤導</a></li><li><a href="#身分證字號拆成兩則訊息時第-2-關抓不到" class="table-of-contents__link toc-highlight">身分證字號拆成兩則訊息時，第 2 關抓不到</a></li><li><a href="#container-連得到主機的-ssh正式環境還沒有套用防火牆規則" class="table-of-contents__link toc-highlight">container 連得到主機的 SSH：正式環境還沒有套用防火牆規則</a></li><li><a href="#對外連線只依網域限制不 檢查內容" class="table-of-contents__link toc-highlight">對外連線只依網域限制，不檢查內容</a></li><li><a href="#經由使用者的瀏覽器外洩" class="table-of-contents__link toc-highlight">經由使用者的瀏覽器外洩</a></li></ul></li><li><a href="#已知但未處理事後追查" class="table-of-contents__link toc-highlight">已知但未處理：事後追查</a><ul><li><a href="#請求紀錄只在測試機正式環境還沒有部署" class="table-of-contents__link toc-highlight">請求紀錄只在測試機，正式環境還沒有部署</a></li><li><a href="#查詢網頁沒有查閱的稽核紀錄" class="table-of-contents__link toc-highlight">查詢網頁沒有查閱的稽核紀錄</a></li><li><a href="#移除-langfuse-成員後帳號還在還能登入" class="table-of-contents__link toc-highlight">移除 Langfuse 成員後，帳號還在、還能登入</a></li><li><a href="#聊天網頁的對話沒有保存期限" class="table-of-contents__link toc-highlight">聊天網頁的對話沒有保存期限</a></li><li><a href="#沒有儀表板與異常通知" class="table-of-contents__link toc-highlight">沒有儀表板與異常通知</a></li><li><a href="#第-5-關判斷所花的時間沒有進到-langfuse" class="table-of-contents__link toc-highlight">第 5 關判斷所花的時間沒有進到 Langfuse</a></li></ul></li><li><a href="#已知但未處理回應速度" class="table-of-contents__link toc-highlight">已知但未處理：回應速度</a><ul><li><a href="#第-5-關偶爾超過-3-秒而留在地端" class="table-of-contents__link toc-highlight">第 5 關偶爾超過 3 秒而留在地端</a></li><li><a href="#重開機時主力模型的-kv-cache-會略少" class="table-of-contents__link toc-highlight">重開機時主力模型的 KV cache 會略少</a></li><li><a href="#雲端沒回應時要等約-22-秒" class="table-of-contents__link toc-highlight">雲端沒回應時要等約 22 秒</a></li><li><a href="#一次等整段回答的呼叫可能逾時" class="table-of-contents__link toc-highlight">一次等整段回答的呼叫可能逾時</a></li></ul></li><li><a href="#已知但未處理日常維運" class="table-of-contents__link toc-highlight">已知但未處理：日常維運</a><ul><li><a href="#重跑-build-4-10-4-後langfuse-worker-的錯誤可能不會自己停" class="table-of-contents__link toc-highlight">重跑 BUILD-4 10-4 後，<code>langfuse-worker</code> 的錯誤可能不會自己停</a></li><li><a href="#沒有網路時uv-run----with-pyyaml-的指令可能失敗" class="table-of-contents__link toc-highlight">沒有網路時，<code>uv run … --with pyyaml</code> 的指令可能失敗</a></li><li><a href="#聊天網頁同一個-email-連續登入第-16-次起回-429" class="table-of-contents__link toc-highlight">聊天網頁同一個 email 連續登入，第 16 次起回 429</a></li><li><a href="#重簽憑證後nginx-短時間內仍送出舊憑證" class="table-of-contents__link toc-highlight">重簽憑證後，nginx 短時間內仍送出舊憑證</a></li><li><a href="#50-題實測有一題兩次沒有回答內容" class="table-of-contents__link toc-highlight">50 題實測有一題兩次沒有回答內容</a></li></ul></li><li><a href="#待決定" class="table-of-contents__link toc-highlight">待決定</a><ul><li><a href="#openwebui-啟動時試連主機的-11434-與-12434" class="table-of-contents__link toc-highlight"><code>openwebui</code> 啟動時試連主機的 11434 與 12434</a></li><li><a href="#front-net-的-nginx-可以直接連外部網站" class="table-of-contents__link toc-highlight"><code>front-net</code> 的 nginx 可以直接連外部網站</a></li><li><a href="#每筆紀錄的大小原本估-25-kb測試機量到約-48-kb" class="table-of-contents__link toc-highlight">每筆紀錄的大小：原本估 2.5 KB，測試機量到約 4.8 KB</a></li><li><a href="#journald-的保留上限" class="table-of-contents__link toc-highlight">journald 的保留上限</a></li></ul></li><li><a href="#已完成" class="table-of-contents__link toc-highlight">已完成</a><ul><li><a href="#主機防火牆擋住-container-連到主機只在測試機" class="table-of-contents__link toc-highlight">主機防火牆擋住 container 連到主機（只在測試機）</a></li><li><a href="#轉發代理只接受-litellm-的連線只在測試機" class="table-of-contents__link toc-highlight">轉發代理只接受 LiteLLM 的連線（只在測試機）</a></li><li><a href="#模型能力只開必要的圖像生成與上傳在-csp-下正常" class="table-of-contents__link toc-highlight">模型能力只開必要的；圖像生成與上傳在 CSP 下正常</a></li><li><a href="#敏感名稱清單的比對" class="table-of-contents__link toc-highlight">敏感名稱清單的比對</a></li><li><a href="#使用者主動要求上雲ask-cloud" class="table-of-contents__link toc-highlight">使用者主動要求上雲（<code>ask-cloud</code>）</a></li><li><a href="#cloudflare-備援改用-cfopenaigpt-oss-120b" class="table-of-contents__link toc-highlight">Cloudflare 備援改用 <code>@cf/openai/gpt-oss-120b</code></a></li><li><a href="#修改清單的指令不再把-policyyaml-的清單寫成多行" class="table-of-contents__link toc-highlight">修改清單的指令不再把 <code>policy.yaml</code> 的清單寫成多行</a></li><li><a href="#langfuse-保存每一則請求只在測試機" class="table-of-contents__link toc-highlight">Langfuse 保存每一則請求（只在測試機）</a></li><li><a href="#紀錄只開放給資安主管與維運" class="table-of-contents__link toc-highlight">紀錄只開放給資安主管與維運</a></li><li><a href="#保存期限原文-90-天原文以外的紀錄-1-年" class="table-of-contents__link toc-highlight">保存期限：原文 90 天、原文以外的紀錄 1 年</a></li></ul></li><li><a href="#已評估決定先不採用" class="table-of-contents__link toc-highlight">已評估，決定先不採用</a><ul><li><a href="#用兩個-langfuse-組織organization把紀錄分成機密與一般" class="table-of-contents__link toc-highlight">用兩個 Langfuse 組織（organization）把紀錄分成機密與一般</a></li><li><a href="#以專門分類模型-bespoke-nimble-9b-取代第-5-關" class="table-of-contents__link toc-highlight">以專門分類模型 Bespoke-Nimble-9B 取代第 5 關</a></li></ul></li><li><a href="#尚未完成" class="table-of-contents__link toc-highlight">尚未完成</a><ul><li><a href="#路由判斷的準確率" class="table-of-contents__link toc-highlight">路由判斷的準確率</a></li><li><a href="#網頁流程對話標題自動產生" class="table-of-contents__link toc-highlight">網頁流程：對話標題自動產生</a></li><li><a href="#有害內容審核" class="table-of-contents__link toc-highlight">有害內容審核</a></li><li><a href="#依使用者限制模型" class="table-of-contents__link toc-highlight">依使用者限制模型</a></li><li><a href="#cdi-spec-檔的產生方式" class="table-of-contents__link toc-highlight">CDI spec 檔的產生方式</a></li><li><a href="#維運頁還沒有涵蓋的工作" class="table-of-contents__link toc-highlight">維運頁還沒有涵蓋的工作</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/GLOSSARY"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">術語表</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/CHANGELOG"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">變更紀錄</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#風險摘要" class="table-of-contents__link toc-highlight">風險摘要</a></li><li><a href="#已知但未處理與資料外洩相關" class="table-of-contents__link toc-highlight">已知但未處理：與資料外洩相關</a><ul><li><a href="#第-5-關可能被提示注入誤導" class="table-of-contents__link toc-highlight">第 5 關可能被提示注入誤導</a></li><li><a href="#身分證字號拆成兩則訊息時第-2-關抓不到" class="table-of-contents__link toc-highlight">身分證字號拆成兩則訊息時，第 2 關抓不到</a></li><li><a href="#container-連得到主機的-ssh正式環境還沒有套用防火牆規則" class="table-of-contents__link toc-highlight">container 連得到主機的 SSH：正式環境還沒有套用防火牆規則</a></li><li><a href="#對外連線只依網域限制不檢查內容" class="table-of-contents__link toc-highlight">對外連線只依網域限制，不檢查內容</a></li><li><a href="#經由使用者的瀏覽器外洩" class="table-of-contents__link toc-highlight">經由使用者的瀏覽器外洩</a></li></ul></li><li><a href="#已知但未處理事後追查" class="table-of-contents__link toc-highlight">已知但未處理：事後追查</a><ul><li><a href="#請求紀錄只在測試機正式環境還沒有部署" class="table-of-contents__link toc-highlight">請求紀錄只在測試機，正式環境還沒有部署</a></li><li><a href="#查詢網頁沒有查閱的稽核紀錄" class="table-of-contents__link toc-highlight">查詢網頁沒有查閱的稽核紀錄</a></li><li><a href="#移除-langfuse-成員後帳號還在還能登入" class="table-of-contents__link toc-highlight">移除 Langfuse 成員後，帳號還在、還能登入</a></li><li><a href="#聊天網頁的對話沒有保存期限" class="table-of-contents__link toc-highlight">聊天網頁的對話沒有保存期限</a></li><li><a href="#沒有儀表板與異常通知" class="table-of-contents__link toc-highlight">沒有儀表板與異常通知</a></li></ul></li><li><a href="#已知但未處理回應速度" class="table-of-contents__link toc-highlight">已知但未處理：回應速度</a><ul><li><a href="#第-5-關偶爾超過-3-秒而留在地端" class="table-of-contents__link toc-highlight">第 5 關偶爾超過 3 秒而留在地端</a></li><li><a href="#重開機時主力模型的-kv-cache-會略少" class="table-of-contents__link toc-highlight">重開機時主力模型的 KV cache 會略少</a></li><li><a href="#雲端沒回應時要等約-22-秒" class="table-of-contents__link toc-highlight">雲端沒回應時要等約 22 秒</a></li><li><a href="#一次等整段回答的呼叫可能逾時" class="table-of-contents__link toc-highlight">一次等整段回答的呼叫可能逾時</a></li></ul></li><li><a href="#已知但未處理日常維運" class="table-of-contents__link toc-highlight">已知但未處理：日常維運</a><ul><li><a href="#重跑-build-4-10-4-後langfuse-worker-的錯誤可能不會自己停" class="table-of-contents__link toc-highlight">重跑 BUILD-4 10-4 後，<code>langfuse-worker</code> 的錯誤可能不會自己停</a></li><li><a href="#沒有網路時uv-run----with-pyyaml-的指令可能失敗" class="table-of-contents__link toc-highlight">沒有網路時，<code>uv run … --with pyyaml</code> 的指令可能失敗</a></li><li><a href="#聊天網頁同一個-email-連續登入第-16-次起回-429" class="table-of-contents__link toc-highlight">聊天網頁同一個 email 連續登入，第 16 次起回 429</a></li><li><a href="#重簽憑證後nginx-短時間內仍送出舊憑證" class="table-of-contents__link toc-highlight">重簽憑證後，nginx 短時間內仍送出舊憑證</a></li></ul></li><li><a href="#待決定" class="table-of-contents__link toc-highlight">待決定</a><ul><li><a href="#front-net-的-nginx-可以直接連外部網站" class="table-of-contents__link toc-highlight"><code>front-net</code> 的 nginx 可以直接連外部網站</a></li><li><a href="#每筆紀錄的大小原本估-25-kb測試機量到約-48-kb" class="table-of-contents__link toc-highlight">每筆紀錄的大小：原本估 2.5 KB，測試機量到約 4.8 KB</a></li><li><a href="#journald-的保留上限" class="table-of-contents__link toc-highlight">journald 的保留上限</a></li></ul></li><li><a href="#已完成" class="table-of-contents__link toc-highlight">已完成</a><ul><li><a href="#第-5-關判斷花的時間寫進-langfuse只在測試機" class="table-of-contents__link toc-highlight">第 5 關判斷花的時間寫進 Langfuse（只在測試機）</a></li><li><a href="#50-題實測沒有回答內容的原因測試腳本的取法" class="table-of-contents__link toc-highlight">50 題實測「沒有回答內容」的原因：測試腳本的取法</a></li><li><a href="#openwebui-啟動時不再試連主機的-11434-與-12434只在測試機" class="table-of-contents__link toc-highlight"><code>openwebui</code> 啟動時不再試連主機的 11434 與 12434（只在測試機）</a></li><li><a href="#主機防火牆擋住-container-連到主機只在測試機" class="table-of-contents__link toc-highlight">主機防火牆擋住 container 連到主機（只在測試機）</a></li><li><a href="#轉發代理只接受-litellm-的連線只在測試機" class="table-of-contents__link toc-highlight">轉發代理只接受 LiteLLM 的連線（只在測試機）</a></li><li><a href="#模型能力只開必要的圖像生成與上傳在-csp-下正常" class="table-of-contents__link toc-highlight">模型能力只開必要的；圖像生成與上傳在 CSP 下正常</a></li><li><a href="#敏感名稱清單的比對" class="table-of-contents__link toc-highlight">敏感名稱清單的比對</a></li><li><a href="#使用者主動要求上雲ask-cloud" class="table-of-contents__link toc-highlight">使用者主動要求上雲（<code>ask-cloud</code>）</a></li><li><a href="#cloudflare-備援改用-cfopenaigpt-oss-120b" class="table-of-contents__link toc-highlight">Cloudflare 備援改用 <code>@cf/openai/gpt-oss-120b</code></a></li><li><a href="#修改清單的指令不再把-policyyaml-的清單寫成多行" class="table-of-contents__link toc-highlight">修改清單的指令不再把 <code>policy.yaml</code> 的清單寫成多行</a></li><li><a href="#langfuse-保存每一則請求只在測試機" class="table-of-contents__link toc-highlight">Langfuse 保存每一則請求（只在測試機）</a></li><li><a href="#紀錄只開放給資安主管與維運" class="table-of-contents__link toc-highlight">紀錄只開放給資安主管與維運</a></li><li><a href="#保存期限原文-90-天原文以外的紀錄-1-年" class="table-of-contents__link toc-highlight">保存期限：原文 90 天、原文以外的紀錄 1 年</a></li></ul></li><li><a href="#已評估決定先不採用" class="table-of-contents__link toc-highlight">已評估，決定先不採用</a><ul><li><a href="#用兩個-langfuse-組織organization把紀錄分成機密與一般" class="table-of-contents__link toc-highlight">用兩個 Langfuse 組織（organization）把紀錄分成機密與一般</a></li><li><a href="#以專門分類模型-bespoke-nimble-9b-取代第-5-關" class="table-of-contents__link toc-highlight">以專門分類模型 Bespoke-Nimble-9B 取代第 5 關</a></li></ul></li><li><a href="#尚未完成" class="table-of-contents__link toc-highlight">尚未完成</a><ul><li><a href="#路由判斷的準確率" class="table-of-contents__link toc-highlight">路由判斷的準確率</a></li><li><a href="#網頁流程對話標題自動產生" class="table-of-contents__link toc-highlight">網頁流程：對話標題自動產生</a></li><li><a href="#有害內容審核" class="table-of-contents__link toc-highlight">有害內容審核</a></li><li><a href="#依使用者限制模型" class="table-of-contents__link toc-highlight">依使用者限制模型</a></li><li><a href="#cdi-spec-檔的產生方式" class="table-of-contents__link toc-highlight">CDI spec 檔的產生方式</a></li><li><a href="#維運頁還沒有涵蓋的工作" class="table-of-contents__link toc-highlight">維運頁還沒有涵蓋的工作</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>
