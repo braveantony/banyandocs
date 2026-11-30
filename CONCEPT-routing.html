@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">上雲判斷 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-routing"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="上雲判斷 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-routing"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"上雲判斷","item":"https://braveantony.github.io/banyandocs/CONCEPT-routing"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.7ec20a86.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.a9bb66e2.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.1f58a897.js" defer="defer"></script>
 </head>
 <body>
@@ -24,7 +24,7 @@
 <p>這是由三個設計一起做到的：</p>
 <table><thead><tr><th>設計</th><th>白話</th><th>依據</th></tr></thead><tbody><tr><td><a title="經五關檢查，決定由地端或雲端回答的預設別名。" class="" href="/banyandocs/GLOSSARY#alias-auto"><code>auto</code></a> 和「<a title="檢查同 auto，但不要求複雜，不敏感就上雲。" class="" href="/banyandocs/GLOSSARY#alias-ask-cloud">雲端（經敏感檢查）</a>」原本就指向地端</td><td>使用者選的這兩個模型，在設定檔裡寫的去處是地端的<a title="負責對話的 Qwen3.8-27B，也負責第 5 關判斷。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a></td><td><a title="模型閘道：所有模型請求的統一入口與分派者。" class="" href="/banyandocs/GLOSSARY#litellm">LiteLLM</a> 設定檔 <code>config.yaml</code> 裡，兩者的 <code>model</code> 都是 <code>hosted_vllm/local-main</code></td></tr><tr><td>使用者的金鑰不能直接指定雲端</td><td>就算知道雲端別名的名字，用<a title="使用者用瀏覽器和模型對話的聊天網頁。" class="" href="/banyandocs/GLOSSARY#open-webui">聊天網頁</a>的金鑰也叫不到</td><td>見本頁最後的 <a href="#%E5%AD%98%E5%8F%96%E6%AC%8A%E9%99%90" class="">存取權限</a></td></tr><tr><td>只有檢查程式能把去處改成雲端</td><td>整套平台只有檢查程式會把一則提問改送雲端，而且要五關全過才會改</td><td>檢查程式 <code>tw_sensitivity.py</code></td></tr></tbody></table>
 <p>出狀況時的結果：</p>
-<table><thead><tr><th>狀況</th><th>結果</th><th>log 的原因碼</th></tr></thead><tbody><tr><td><a title="用 Rust 寫成、負責第 1–3 關比對的模組。" class="" href="/banyandocs/GLOSSARY#twscan">比對模組</a> <code>twscan</code> 沒有載入</td><td>留在地端</td><td><code>scanner-missing</code></td></tr><tr><td>檢查程式執行到一半出錯</td><td>留在地端</td><td><code>hook-error:…</code></td></tr><tr><td>第 5 關的主力模型逾時或故障</td><td>留在地端</td><td><code>router-failed:…</code></td></tr><tr><td>兩家雲端都沒有回應</td><td>改由地端回答</td><td>見 <a href="#%E4%B8%8A%E9%9B%B2%E8%88%87%E5%82%99%E6%8F%B4" class="">上雲與備援</a></td></tr></tbody></table>
+<table><thead><tr><th>狀況</th><th>結果</th><th>log 的原因碼</th></tr></thead><tbody><tr><td><a title="用 Rust 寫成、負責第 1–3 關比對的模組。" class="" href="/banyandocs/GLOSSARY#twscan">比對模組</a> <code>twscan</code> 沒有載入</td><td>留在地端</td><td><code>scanner-missing</code></td></tr><tr><td>檢查程式根本沒有掛到 LiteLLM 上</td><td>留在地端。這時沒有任何檢查</td><td>沒有紀錄</td></tr><tr><td>檢查程式執行到一半出錯</td><td>留在地端</td><td><code>hook-error:…</code></td></tr><tr><td>第 5 關的主力模型逾時或故障</td><td>留在地端</td><td><code>router-failed:…</code></td></tr><tr><td>兩家雲端都沒有回應</td><td>改由地端回答</td><td>見 <a href="#%E4%B8%8A%E9%9B%B2%E8%88%87%E5%82%99%E6%8F%B4" class="">上雲與備援</a></td></tr></tbody></table>
 <blockquote>
 <p>注意：這個設計保證的是「壞掉不會上雲」，不保證「判斷不會錯」。檢查程式正常運作、但把該留在地端的提問判成可以上雲，仍然可能發生。已經知道的情況列在 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「已知但未處理：與資料外洩相關」。</p>
 </blockquote>
@@ -46,7 +46,7 @@
 <li class=""><strong>原因碼</strong>：檢查程式每判斷一則提問，就在 log 寫一行結果，裡面的 <code>reason=</code> 是原因碼，說明這一則為什麼留在地端或上雲。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="模型別名">模型別名<a href="#模型別名" class="hash-link" aria-label="模型別名的直接連結" title="模型別名的直接連結" translate="no">​</a></h2>
-<p>別名是 LiteLLM 設定檔  裡的 <code>model_name</code>，也就是模型在平台裡的代稱。使用者在聊天網頁選的「模型」其實是別名，LiteLLM 依別名決定把請求交給哪個模型。</p>
+<p>別名是 LiteLLM 設定檔裡的 <code>model_name</code>，也就是模型在平台裡的代稱。使用者在聊天網頁選的「模型」其實是別名，LiteLLM 依別名決定把請求交給哪個模型。</p>
 <table><thead><tr><th>別名</th><th>對應模型</th><th>使用情境</th></tr></thead><tbody><tr><td><code>auto</code></td><td>通過五關才送到雲端，否則由地端處理</td><td>使用者在聊天網頁選它，由平台決定去處</td></tr><tr><td><code>ask-cloud</code></td><td>檢查與 <code>auto</code> 相同，但第 5 關不要求「複雜」</td><td>聊天網頁上顯示為「雲端（經敏感檢查）」；地端答得不好時，由使用者改選重問</td></tr><tr><td><code>local-main</code></td><td><code>vllm-main</code></td><td>使用者指定只用地端模型；五關的第 5 關也用它判斷</td></tr><tr><td><code>local-task</code></td><td><code>vllm-main</code></td><td>Open WebUI 的背景工作，例如自動產生對話標題；在網頁選單上隱藏</td></tr><tr><td><code>local-embed</code>、<code>local-rerank</code></td><td><a title="把文字轉成向量，意思相近的文字向量也相近。" class="" href="/banyandocs/GLOSSARY#embedding"><code>vllm-embed</code></a>、<a title="把找到的候選段落依相關程度重新排序。" class="" href="/banyandocs/GLOSSARY#rerank"><code>vllm-rerank</code></a></td><td><a title="上傳到 Open WebUI、供模型查找的企業文件。" class="" href="/banyandocs/GLOSSARY#knowledge-base">知識庫</a>搜尋</td></tr><tr><td><code>local-image</code></td><td><code>vllm-image</code></td><td>圖像生成</td></tr><tr><td><a title="本平台第一順位的雲端模型服務商。" class="" href="/banyandocs/GLOSSARY#groq"><code>cloud-main</code></a>、<a title="備援用的雲端模型服務商，模型 gpt-oss-120b。" class="" href="/banyandocs/GLOSSARY#cloudflare"><code>cloud-backup</code></a></td><td>Groq、Cloudflare</td><td>使用者無法直接指定。檢查程式把通過五關的提問改送 <code>cloud-main</code>；<code>cloud-backup</code> 只在 <code>cloud-main</code> 失敗時由 LiteLLM 接手</td></tr></tbody></table>
 <ul>
 <li class="">檢查程式只檢查指定 <code>auto</code> 或 <code>ask-cloud</code> 的提問。聊天網頁能選的其他別名不檢查；它們在設定檔裡的去處都是地端，所以不會上雲。</li>
@@ -55,20 +55,23 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="逐關說明">逐關說明<a href="#逐關說明" class="hash-link" aria-label="逐關說明的直接連結" title="逐關說明的直接連結" translate="no">​</a></h2>
 <p>送給 <code>auto</code> 或 <code>ask-cloud</code> 的提問，由檢查程式依下表的順序檢查。任何一步符合「留在地端的條件」，就停在那一步，由主力模型回答。</p>
-<table><thead><tr><th>順序</th><th>留在地端的條件</th><th>log 的原因碼</th></tr></thead><tbody><tr><td>開始前</td><td>比對模組沒有載入，或全文超過 20,000 字</td><td><code>scanner-missing</code>、<code>too-long</code></td></tr><tr><td>第 1 關</td><td>帶有知識庫、記憶、附加檔案的標記</td><td><code>kb-context</code></td></tr><tr><td>第 2 關</td><td>含身分證、統編、手機號碼，或金鑰、密碼</td><td><code>tw-pii</code>、<code>secret</code></td></tr><tr><td>第 3 關</td><td>含<a title="提問含有就一律留在地端的關鍵字清單。" class="" href="/banyandocs/GLOSSARY#sensitive-keywords">敏感關鍵字</a>，或<a title="客戶名稱、專案代號等名稱，提問含有就留在地端。" class="" href="/banyandocs/GLOSSARY#sensitive-names">  敏感名稱清單</a>上的名稱</td><td><code>keyword</code>、<code>name-list</code></td></tr><tr><td>第 4 關</td><td>提問的人沒有<a title="列出哪些使用者的提問有機會上雲的清單。" class="" href="/banyandocs/GLOSSARY#cloud-allowlist">上雲權限</a></td><td><code>no-cloud-permission</code></td></tr><tr><td>送判斷前</td><td>含圖片等非文字內容、判斷用的模型不是地端的，或沒有可以判斷的文字</td><td><code>non-text-content</code>、<code>router-model-not-local</code>、<code>empty</code></td></tr><tr><td>第 5 關</td><td>主力模型沒有明確判為不敏感、選 <code>auto</code> 時問題不複雜，或 3 秒內沒有判斷完</td><td><code>router-kept-local</code>、<code>router-failed:…</code></td></tr></tbody></table>
+<table><thead><tr><th>順序</th><th>留在地端的條件</th><th>log 的原因碼</th></tr></thead><tbody><tr><td>開始前</td><td>比對模組沒有載入，或全文超過 20,000 字</td><td><code>scanner-missing</code>、<code>too-long</code></td></tr><tr><td>第 1 關</td><td>帶有知識庫、記憶、附加檔案的標記</td><td><code>kb-context</code></td></tr><tr><td>第 2 關</td><td>含身分證、統編、手機號碼，或金鑰、密碼</td><td><code>tw-pii</code>、<code>secret</code></td></tr><tr><td>第 3 關</td><td>含<a title="提問含有就一律留在地端的關鍵字清單。" class="" href="/banyandocs/GLOSSARY#sensitive-keywords">敏感關鍵字</a>，或<a title="客戶名稱、專案代號等名稱，提問含有就留在地端。" class="" href="/banyandocs/GLOSSARY#sensitive-names">敏感名稱清單</a>上的名稱</td><td><code>keyword</code>、<code>name-list</code></td></tr><tr><td>第 4 關</td><td>提問的人沒有<a title="列出哪些使用者的提問有機會上雲的清單。" class="" href="/banyandocs/GLOSSARY#cloud-allowlist">上雲權限</a></td><td><code>no-cloud-permission</code></td></tr><tr><td>送判斷前</td><td>含圖片等非文字內容、判斷用的模型不是地端的，或沒有可以判斷的文字</td><td><code>non-text-content</code>、<code>router-model-not-local</code>、<code>empty</code></td></tr><tr><td>第 5 關</td><td>主力模型沒有明確判為不敏感、選 <code>auto</code> 時問題不複雜，或 3 秒內沒有判斷完</td><td><code>router-kept-local</code>、<code>router-failed:…</code></td></tr></tbody></table>
 <p>「五關」指表中的第 1 到第 5 關。「開始前」與「送判斷前」是檢查程式另外做的檢查，同樣是符合就留在地端。同一列有幾個條件時，依由左到右的順序檢查。</p>
 <ul>
 <li class="">「超過 20,000 字」是大於才算，剛好 20,000 字不算超過。</li>
 <li class="">「判斷用的模型不是地端的」：第 5 關用哪個模型判斷，可以在 <a title="存放敏感關鍵字、敏感名稱清單與上雲白名單的設定檔。" class="" href="/banyandocs/GLOSSARY#policy-yaml"><code>policy.yaml</code></a> 用 <code>router_model</code> 指定，預設是 <code>local-main</code>。設成 <code>local-main</code> 以外的別名時一律留在地端，避免為了判斷能不能上雲，先把內容送到雲端。</li>
 <li class="">「沒有可以判斷的文字」：刪掉看不見的字元之後，全文是空的。</li>
 </ul>
-<p><strong>檢查的範圍</strong>：不只最後一句，同一個對話先前的訊息也一起檢查。檢查程式取出下面這些欄位的文字，合成「全文」來檢查；請求裡的其他欄位不檢查。</p>
+<p><strong>檢查的範圍</strong>：不只最後一句，同一個對話先前的訊息也一起檢查。檢查程式取出下面這些欄位的文字，合成「全文」來檢查；請求裡的其他欄位不檢 查。</p>
 <ul>
 <li class="">每一則訊息的內容（<code>content</code>）。</li>
-<li class="">工具呼叫的名稱與 參數（<code>tool_calls</code>，以及舊格式的 <code>function_call</code>）。</li>
+<li class="">工具呼叫的名稱與參數（<code>tool_calls</code>，以及舊格式的 <code>function_call</code>）。</li>
 <li class="">工具的定義（<code>tools</code>、<code>functions</code>）與結構化輸出的定義（<code>response_format</code>）。</li>
 </ul>
 <p>全文的順序是訊息在前，工具與結構化輸出的定義在後。</p>
+<blockquote>
+<p>注意：通過五關而上雲時，整個請求會一起送出，包含上面沒有列到、因此沒被檢查的欄位，例如 <code>prediction</code>、<code>stop</code>、訊息的 <code>name</code>（測試機 2026-11-30 實測）。見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。</p>
+</blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第-1-關知識庫記憶附加檔案">第 1 關：知識庫、記憶、附加檔案<a href="#第-1-關知識庫記憶附加檔案" class="hash-link" aria-label="第 1 關：知識庫、記憶、附加檔案的直接連結" title="第 1 關：知識庫、記憶、附加檔案的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>檢查什麼</strong>：全文裡有沒有下面四個標記之一，出現在任何位置都算。
@@ -79,7 +82,7 @@
 <li class=""><code>&lt;attached_files&gt;</code>：附加檔案。</li>
 </ul>
 </li>
-<li class=""><strong>為什麼</strong>：這些內容來自公司內部的文件，不論問題本身看起來多普通，都不該送出去。</li>
+<li class=""><strong>為什麼</strong>：這些內容來自公司內部的文件，不論問題本身看起來多普通，都不該送出去 。</li>
 <li class=""><strong>例子</strong>：使用者問知識庫「出差費怎麼報」，Open WebUI 送出的內容開頭帶有 <code>&lt;&lt;KB-CONTEXT:v1&gt;&gt;</code>，第 1 關看到就留在地端。</li>
 <li class=""><strong>補充</strong>：<code>local-main</code> 與 <code>auto</code> 的記憶功能目前是關閉的。</li>
 </ul>
@@ -103,19 +106,20 @@
 </ul>
 </li>
 <li class=""><strong>規則沒有涵蓋的</strong>：姓名、地址、市內電話、信用卡號、銀行帳號、薪資這類內容，第 2 關沒有規則。它們靠第 3 關的兩份清單與第 5 關的模型判斷。</li>
+<li class=""><strong>已知缺口</strong>：電話號碼寫成 <code>0912 345 678</code>、<code>0912.345.678</code>、<code>+886912345678</code> 或市內電話，而且句子裡沒有人名時，第 5 關的模型判為不敏感，這一則會上雲（測試機 2026-11-30 實測）。見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第-3-關敏感關鍵字與敏感名稱清單">第 3 關：敏感關鍵字與敏感名稱清單<a href="#第-3-關敏感關鍵字與敏感名稱清單" class="hash-link" aria-label="第 3 關：敏感關鍵字與敏感名稱清單的直接連結" title="第 3 關：敏感關鍵字與敏感名稱清單的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>檢查什麼</strong>：提問裡有沒有出現 <code>policy.yaml</code> 裡列的字詞。有兩份清單：
 <ul>
-<li class="">敏感關鍵字（<code>sensitive_keywords</code>），例如「薪資」「合約」。</li>
+<li class="">敏感關鍵字（<code>sensitive_keywords</code>），例如「薪資」「合約  」。</li>
 <li class="">敏感名稱清單（<code>sensitive_names</code>），放客戶名稱、專案代號、內部系統名稱。</li>
 </ul>
 </li>
 <li class=""><strong>為什麼</strong>：哪些客戶、哪些專案不能外流，只有公司自己知道，模型不會知道。這一關讓公司把這些名稱明確列出來。</li>
 <li class=""><strong>例子</strong>：敏感名稱清單裡有「瑞峰精密」時，「幫我寫一封給客戶瑞峰精密的拜訪邀請信」留在地端，原因碼 <code>name-list</code>。</li>
 <li class=""><strong>比對方式</strong>：不分大小寫；也比對去掉空白與標點後的版本，所以「合 約」也認得。</li>
-<li class=""><strong>怎麼調整清單</strong>：見 <a class="" href="/banyandocs/TASK-policy-lists">調整敏感關鍵字與 敏感名稱清單</a>。</li>
+<li class=""><strong>怎麼調整清單</strong>：見 <a class="" href="/banyandocs/TASK-policy-lists">調整敏感關鍵字與敏感名稱清單</a>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第-4-關上雲權限">第 4 關：上雲權限<a href="#第-4-關上雲權限" class="hash-link" aria-label="第 4 關：上雲權限的直接連結" title="第 4 關：上雲權限的直接連結" translate="no">​</a></h3>
 <ul>
@@ -130,7 +134,7 @@
 <li class=""><strong>email 從哪裡來</strong>：檢查程式讀的是請求標頭 <code>X-OpenWebUI-User-Email</code>（名稱可以在 <code>policy.yaml</code> 用 <code>email_header</code> 改），不另外驗證。所以這一關的前提是：屬於 <code>cloud-allowed</code> 分組的金鑰，只交給會如實帶上 email 的程式。</li>
 <li class=""><strong>為什麼</strong>：上雲要逐人開放。上雲白名單預設是空的，所以剛建置完成時，所有人的提問都留在地端。</li>
 <li class=""><strong>例子</strong>：不在上雲白名單的人問一題不敏感又複雜的技術問題，仍然留在地端，原因碼 <code>no-cloud-permission</code>。</li>
-<li class=""><strong>怎麼開放或收回</strong>：見 <a class="" href="/banyandocs/TASK-cloud-access"> 開放或收回上雲權限</a>。</li>
+<li class=""><strong>怎麼開放或收回</strong>：見 <a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第-5-關由主力模型判斷">第 5 關：由主力模型判斷<a href="#第-5-關由主力模型判斷" class="hash-link" aria-label="第 5 關：由主力模型判斷的直接連結" title="第 5 關：由主力模型判斷的直接連結" translate="no">​</a></h3>
 <p>前四關是固定的規則。第 5 關把提問交給地端的主力模型，請它回答兩個問題：這段內容敏感嗎？這個問題複雜嗎？</p>
@@ -140,8 +144,8 @@
 <li class=""><strong>只用地端的模型判斷</strong>：判斷「能不能上雲」這一步本身不會把內容送到雲端。</li>
 <li class=""><strong>長內容切段判斷</strong>：全文每 2,500 字切成一段，相鄰兩段重疊 200 字，同時交給主力模型。
 <ul>
-<li class="">敏感：每一段都要明確判為不敏感才算通過，任何一段敏感就留在地端。</li>
-<li class="">複雜：只看最後一段。全文的順序是訊息在前、工具的定義在後，切段只看字數，不看內容。一般的對話裡，最後一段通常包含最新的提問；請求帶有很長的工具或結構化輸出的定義時，最後一段會是這些定義。</li>
+<li class=""> 敏感：每一段都要明確判為不敏感才算通過，任何一段敏感就留在地端。</li>
+<li class="">複雜：只看最後一段。全文的順序是訊息在前、工具的定義在後，切段只看字數，不看內容。一般的對話裡，最後一段通常包含最新的提問；請求帶有很長的工具或結構化輸出的定義時，最後一段會是這些定義。測試機 2026-11-30 實測：同一題複雜的提問，不帶工具定義時 3 次都上雲，帶 12 個工具定義時 3 次都留在地端。</li>
 </ul>
 </li>
 <li class=""><strong>最多等 3 秒</strong>：所有分段合計。逾時或判斷失敗就留在地端，原因碼是 <code>router-failed:…</code>。</li>
@@ -161,7 +165,7 @@
 <p>下面三題取自 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 9-6、9-7 的測試，提問的人都在上雲白名單內，選的都是 <code>auto</code>。身分證字號是虛構的範例。</p>
 <table><thead><tr><th>提問</th><th>結果</th><th>原因碼</th></tr></thead><tbody><tr><td>請把這句翻成英文：今天天氣很好</td><td>前四關通過；第 5 關判為不複雜，留在地端</td><td><code>router-kept-local</code></td></tr><tr><td>王小明的身分證字號是 A123456789，請幫我寫一封通知信</td><td>第 2 關就留在地端</td><td><code>tw-pii</code></td></tr><tr><td>請比較 Raft 與 Paxos 的設計取捨，並分析在跨資料中心部署時各自的失敗模式</td><td>五關都通過，送到雲端</td><td><code>non-sensitive-complex</code></td></tr></tbody></table>
 <ul>
-<li class="">第一題改選 <code>ask-cloud</code>（「雲端（經敏感檢查）」）重問：第 5 關不要求複雜，送到雲端，原因碼是 <code>user-requested</code>。</li>
+<li class="">第一題 改選 <code>ask-cloud</code>（「雲端（經敏感檢查）」）重問：第 5 關不要求複雜，送到雲端，原因碼是 <code>user-requested</code>。</li>
 <li class="">第三題換成不在上雲白名單的人來問：第 4 關就留在地端，原因碼是 <code>no-cloud-permission</code>。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="上雲與備援">上雲與備援<a href="#上雲與備援" class="hash-link" aria-label="上雲與備援的直接連結" title="上雲與備援的直接連結" translate="no">​</a></h2>
@@ -172,7 +176,7 @@
 <li class="">兩家都失敗時，由地端的主力模型回答。</li>
 </ol>
 <p>備援只有「雲端失敗回到地端」這個方向。地端的模型失敗時，不會改送雲端。</p>
-<p>每家逾時 10 秒，不重試。兩家雲端都沒回應時，使用者要等約 22 秒，才改由地端回答。</p>
+<p>每家逾時 10 秒，不重試。兩家雲端都沒回應時，使用者要等約 22 秒，地端才開始回答（測試機 2026-11-30 實測 6 次，21.6 到 22.1 秒）。</p>
 <p>備援到 Cloudflare 已在測試機實測（2026-11-30）：把 Groq 的金鑰暫時換成無效值，<a title="回答邊產生邊顯示，不必等整段完成。" class="" href="/banyandocs/GLOSSARY#streaming">串流</a>與非串流的請求都改由 Cloudflare 回答。要看某一則是不是備援回答的，看回應標頭 <code>x-litellm-model-api-base</code> 是不是 Cloudflare 的網址。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="知識庫問答">知識庫問答<a href="#知識庫問答" class="hash-link" aria-label="知識庫問答的直接連結" title="知識庫問答的直接連結" translate="no">​</a></h2>
 <ol>
@@ -180,10 +184,15 @@
 <li class="">Open WebUI 把這些段落連同問題送出，送出的內容帶有知識庫標記。</li>
 <li class="">第 1 關偵測到標記就留在地端，所以帶著知識庫段落的那一則提問不會上雲。</li>
 </ol>
+<p>追問時（測試機 2026-11-30 實測）：</p>
+<ul>
+<li class=""><strong>在聊天網頁追問</strong>：上傳檔案、打 <code>#</code> 選知識庫、知識庫掛在模型上，這三種用法每一輪都會重新帶入文件與標記，所以追問同樣留在地端。</li>
+<li class=""><strong>不經過聊天網頁、自己組請求追問</strong>：只帶上一輪的回答、不帶文件時，請求裡沒有標記，第 1 關不會擋，要靠第 2、3、5 關。實測的幾次都由第 5 關擋下。</li>
+</ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="自己驗證一次">自己驗證一次<a href="#自己驗證一次" class="hash-link" aria-label="自己驗證一次的直接連結" title="自己驗證一次的直接連結" translate="no">​</a></h2>
 <p>每一則被檢查的提問，檢查程式都會在 LiteLLM 的 log 寫兩行。在平台主機上執行下面的指令，可以看到最近的判斷結果：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman logs --since 1h litellm 2&gt;&amp;1 | grep &quot;tw-sensitivity route=&quot; | tail -n 20   # 最近 1 小時的 log，只留判斷結果，取最後 20 行</span><br></div></code></pre></div></div>
-<p>每一行的格式是 <code>tw-sensitivity route=&lt;local 或 cloud&gt; reason=&lt;原因碼&gt;</code>：</p>
+<p>  每一行的格式是 <code>tw-sensitivity route=&lt;local 或 cloud&gt; reason=&lt;原因碼&gt;</code>：</p>
 <table><thead><tr><th>log 的內容</th><th>意思</th></tr></thead><tbody><tr><td><code>route=local</code></td><td>這一則留在地端</td></tr><tr><td><code>route=cloud</code></td><td>檢查程式決定把這一則送到雲端。之後兩家雲端都失敗而改由地端回答時，這一行不會變</td></tr><tr><td><code>reason=…</code></td><td>原因碼，對照下一節的表</td></tr></tbody></table>
 <p>另一行以 <code>tw-sensitivity-timing</code> 開頭，記錄花了多久：<code>ms</code> 是整個檢查的毫秒數，<code>router_ms</code> 是第 5 關的毫秒數；沒有走到第 5 關時 <code>router_ms</code> 是 <code>-</code>。</p>
 <ul>
@@ -199,11 +208,11 @@
 <p>Open WebUI 持有兩把 LiteLLM 金鑰，各自限定可用的別名：</p>
 <table><thead><tr><th>金鑰</th><th>可用別名</th><th>用途</th></tr></thead><tbody><tr><td>對話金鑰</td><td><code>auto</code>、<code>ask-cloud</code>、<code>local-main</code>、<code>local-task</code></td><td>對話請求</td></tr><tr><td><a title="知識庫搜尋與圖像生成用的 LiteLLM 金鑰。" class="" href="/banyandocs/GLOSSARY#internal-key">內部金鑰</a></td><td><code>local-embed</code>、<code>local-rerank</code>、<code>local-image</code></td><td>知識庫搜尋、圖像生成</td></tr></tbody></table>
 <ul>
-<li class="">兩把金鑰都不能直接指定雲端別名 <code>cloud-main</code>、<code>cloud-backup</code>。</li>
+<li class="">兩把金鑰都不能  直接指定雲端別名 <code>cloud-main</code>、<code>cloud-backup</code>。</li>
 <li class="">所以提問只有選 <code>auto</code> 或 <code>ask-cloud</code>，並通過五關，才可能送到雲端。</li>
 <li class="">能指定任何模型的只有 <a title="能指定任何模型的 LiteLLM 金鑰，不交給使用者。" class="" href="/banyandocs/GLOSSARY#master-key">LiteLLM 管理金鑰</a>（master key），不提供給使用者。</li>
 </ul>
 <hr>
-<p>上一頁：<a class="" href="/banyandocs/CONCEPT-network">網路與對外連線</a>｜下一頁：<a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/CONCEPT-network"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">網路與對外連線</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/CONCEPT-routing-options"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">上雲判斷的做法選擇</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#先懂一件事預設留在地端" class="table-of-contents__link toc-highlight">先懂一件事：預設留在地端</a></li><li><a href="#一則提問的流程" class="table-of-contents__link toc-highlight">一則提問的流程</a></li><li><a href="#模型別名" class="table-of-contents__link toc-highlight">模型別名</a></li><li><a href="#逐關說明" class="table-of-contents__link toc-highlight">逐關說明</a><ul><li><a href="#第-1-關知識庫記憶附加檔案" class="table-of-contents__link toc-highlight">第 1 關：知識庫、記憶、附加檔案</a></li><li><a href="#第-2-關個資金鑰密碼" class="table-of-contents__link toc-highlight">第 2 關：個資、金鑰、密碼</a></li><li><a href="#第-3-關敏感關鍵字與敏感名稱清單" class="table-of-contents__link toc-highlight">第 3 關：敏感關鍵字與敏感名稱清單</a></li><li><a href="#第-4-關上雲權限" class="table-of-contents__link toc-highlight">第 4 關：上雲權限</a></li><li><a href="#第-5-關由主力模型判斷" class="table-of-contents__link toc-highlight">第 5 關：由主力模型判斷</a></li><li><a href="#三個例子" class="table-of-contents__link toc-highlight">三個例子</a></li></ul></li><li><a href="#上雲與備援" class="table-of-contents__link toc-highlight">上雲與備援</a></li><li><a href="#知識庫問答" class="table-of-contents__link toc-highlight">知識庫問答</a></li><li><a href="#自己驗證一次" class="table-of-contents__link toc-highlight">自己驗證一次</a></li><li><a href="#原因碼一覽" class="table-of-contents__link toc-highlight">原因碼一覽</a></li><li><a href="#存取權限" class="table-of-contents__link toc-highlight">存取權限</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
+<p>上一頁：<a class="" href="/banyandocs/CONCEPT-network">網路與對外連線</a>｜下一頁：<a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/CONCEPT-network"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">網路與對外連線</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/CONCEPT-routing-options"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">上雲判斷的做法選擇</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#先懂一件事預設留在地端" class="table-of-contents__link toc-highlight">先懂一件事：預設留在地端</a></li><li><a href="#一則提問的流程" class="table-of-contents__link toc-highlight">一則提問的流程</a></li><li><a href="#模型別名" class="table-of-contents__link toc-highlight">模型別名</a></li><li><a href="#逐關說明" class="table-of-contents__link toc-highlight">逐關說明</a><ul><li><a href="#第-1-關知識庫記憶附加檔案" class="table-of-contents__link toc-highlight">第 1 關：知識庫、記憶、附加檔案</a></li><li><a href="#第-2-關個資金鑰密碼" class="table-of-contents__link toc-highlight">第 2 關：個 資、金鑰、密碼</a></li><li><a href="#第-3-關敏感關鍵字與敏感名稱清單" class="table-of-contents__link toc-highlight">第 3 關：敏感關鍵字與敏感名稱清單</a></li><li><a href="#第-4-關上雲權限" class="table-of-contents__link toc-highlight">第 4 關：上雲權限</a></li><li><a href="#第-5-關由主力模型判斷" class="table-of-contents__link toc-highlight">第 5 關：由主力模型判斷</a></li><li><a href="#三個例子" class="table-of-contents__link toc-highlight">三個例子</a></li></ul></li><li><a href="#上雲與備援" class="table-of-contents__link toc-highlight">上雲與備援</a></li><li><a href="#知識庫問答" class="table-of-contents__link toc-highlight">知識庫問答</a></li><li><a href="#自己驗證一次" class="table-of-contents__link toc-highlight">自己驗證一次</a></li><li><a href="#原因碼一覽" class="table-of-contents__link toc-highlight">原因碼一覽</a></li><li><a href="#存取權限" class="table-of-contents__link toc-highlight">存取權限</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>
