@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">上雲判斷 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-routing"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="上雲判斷 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-routing"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"上雲判斷","item":"https://braveantony.github.io/banyandocs/CONCEPT-routing"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.271c794f.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.5ef1f5c6.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.56e23e4c.js" defer="defer"></script>
 </head>
 <body>
@@ -94,7 +94,7 @@
 <li class=""><strong>檢查什麼</strong>：用固定的規則比對下面幾種內容。
 <ul>
 <li class="">身分證字號：1 個英文字母加 9 碼數字，數字的第 1 碼是 1、2（國民身分證）或 8、9（2021 年起的新式外來人口統一證號），並驗算檢查碼。大小寫都認得，字元之間有空格或連字號（例如 <code>A 123456789</code>）也認得。</li>
-<li class="">舊式外來人口統一證號：2 個英文字母（第 2 個是 A 到 D）加 8 碼數字，例如 <code>AC01234567</code>。官方沒有公布它的檢查碼算法，所以只在前後 30 個字內寫了「居留證」「統一證號」「統號」，或號碼前面緊接著證件標籤 ARC（例如 <code>ARC: AD 0123 4567</code>）時才算，避免把發票號碼、日期 、技術文章裡的 Arc 當成<a title="能識別特定個人的資料，例如身分證字號、手機號碼。" class="" href="/banyandocs/GLOSSARY#personal-data">個資</a>。</li>
+<li class="">舊式外來人口統一證號：2 個英文字母（第 2 個是 A 到 D）加 8 碼數字，例如 <code>AC01234567</code>。官方沒有公布它的檢查碼算法，所以只在前後 30 個字內寫了「居留證」「統一證號」「統號」，或號碼前面寫了證件標籤 ARC（例如 <code>ARC: AD 0123 4567</code>、<code>My ARC is AC01234567</code>）時才算 ，避免把發票號碼、日期、技術文章裡的 Arc 當成<a title="能識別特定個人的資料，例如身分證字號、手機號碼。" class="" href="/banyandocs/GLOSSARY#personal-data">個資</a>。數字可以兩碼一組分開寫；寫成日期分法（例如 <code>2025-01-15</code>）的不算。</li>
 <li class="">統一編號：8 碼數字，並驗算檢查碼；長得像日期的（例如 <code>20261122</code>）不算，除非前後文寫明是統編。</li>
 <li class="">手機號碼：<code>09</code> 開頭的 10 碼，第 4 碼與第 7 碼後面可以有連字號、句點或空格，例如 <code>0912-345-678</code>、<code>0912 345 678</code>。<code>+886</code> 或 <code>886</code> 開頭的寫法也認得。</li>
 <li class="">市內電話：區碼加 6 到 8 碼，例如 <code>(02)2345-6789</code>、<code>02-23456789</code>。區碼要用括號括起來，或後面有分隔符號；連在一起的一串數字（<code>0223456789</code>）不算。</li>
@@ -124,7 +124,7 @@
 </li>
 <li class=""><strong>為什麼</strong>：哪些客戶、哪些專案不能外流，只有公司自己知道，模型不會知道。這一關讓公司把這些名稱明確列出來。</li>
 <li class=""><strong>例子</strong>：敏感名稱清單裡有「瑞峰精密」時，「幫我寫一封給客戶瑞峰精密的拜訪邀請信」留在地端，原因碼 <code>name-list</code>。</li>
-<li class=""><strong>比對方式</strong>：不分大小寫；也比對去掉空白與標點後的版本，所以「合   約」也認得。</li>
+<li class=""><strong>比對方式</strong>：不分大小寫；也比對去掉空白與標點後的版本，所以「合 約」也認得。</li>
 <li class=""><strong>怎麼調整清單</strong>：見 <a class="" href="/banyandocs/TASK-policy-lists">調整敏感關鍵字與敏感名稱清單</a>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第-4-關上雲權限">第 4 關：上雲權限<a href="#第-4-關上雲權限" class="hash-link" aria-label="第 4 關：上雲權限的直接連結" title="第 4 關：上雲權限的直接連結" translate="no">​</a></h3>
@@ -137,7 +137,7 @@
 </ol>
 </li>
 <li class=""><strong>第 2、3 項的例外</strong>：金鑰的 metadata 標了 <code>cloud_without_email: true</code> 時，沒帶 email 的請求不比對白名單，也算有上雲權限。這是留給不經過聊天網頁的程式用的；照手冊建置出來的金鑰都沒有這個標記。</li>
-<li class=""><strong>email 從哪裡來</strong>：檢查程式讀的是請求標頭 <code>X-OpenWebUI-User-Email</code>（名稱可以在 <code>policy.yaml</code> 用 <code>email_header</code> 改），不另外驗證。所以這一關的 前提是：<code>models</code> 裡有 <code>cloud-allowed</code> 的金鑰，只交給會如實帶上 email 的程式。</li>
+<li class=""><strong>email 從哪裡來</strong>：檢查程式讀的是請求標頭 <code>X-OpenWebUI-User-Email</code>（名稱可以在 <code>policy.yaml</code> 用 <code>email_header</code> 改），不另外驗證。所以這一關的前提是：<code>models</code> 裡有 <code>cloud-allowed</code> 的金鑰，只交給會如實帶上 email 的程式。</li>
 <li class=""><strong>為什麼</strong>：上雲要逐人開放。上雲白名單預設是空的，所以剛建置完成時，所有人的提問都留在地端。</li>
 <li class=""><strong>例子</strong>：不在上雲白名單的人問一題不敏感又複雜的技術問題，仍然留在地端，原因碼 <code>no-cloud-permission</code>。</li>
 <li class=""><strong>怎麼開放或收回</strong>：見 <a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a>。</li>
@@ -150,7 +150,7 @@
 <li class=""><strong>只用地端的模型判斷</strong>：判斷「能不能上雲」這一步本身不會把內容送到雲端。</li>
 <li class=""><strong>長內容切段判斷</strong>：對話與其他欄位分開切段（設定類欄位不送），每 2,500 字一段，相鄰兩段重疊 200 字，同時交給主力模型。
 <ul>
-<li class="">敏感：每一段都要明確判為不敏感才算通過，任何一段敏感就留在地端。</li>
+<li class="">敏感：每一段都要明確判為不敏感才 算通過，任何一段敏感就留在地端。</li>
 <li class="">複雜：只看對話的最後一段，通常就是最新的提問。工具的定義等其他欄位不影響複雜的判斷。</li>
 </ul>
 </li>
@@ -174,7 +174,7 @@
 <li class="">第一題改選 <code>ask-cloud</code>（「雲端（經敏感檢查）」）重問：第 5 關不要求複雜，送到雲端，原因碼是 <code>user-requested</code>。</li>
 <li class="">第三題換成不在上雲白名單的人來問：第 4 關就留在地端，原因碼是 <code>no-cloud-permission</code>。</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="上雲與備援">上雲與備援<a href="#上雲與備援" class="hash-link" aria-label="上雲與備援的 直接連結" title="上雲與備援的直接連結" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="上雲與備援">上雲與備援<a href="#上雲與備援" class="hash-link" aria-label="上雲與備援的直接連結" title="上雲與備援的直接連結" translate="no">​</a></h2>
 <p>五關都通過才送到雲端。雲端失敗時依序改用下一個，這個做法稱為<a title="雲端沒回應時，改用下一家雲端或地端回答。" class="" href="/banyandocs/GLOSSARY#fallback">備援</a>（fallback）：</p>
 <ol>
 <li class="">優先使用 Groq（別名 <code>cloud-main</code>，模型 <code>openai/gpt-oss-120b</code>）。</li>
@@ -215,8 +215,8 @@
 <table><thead><tr><th>金鑰</th><th>可用別名</th><th>用途</th></tr></thead><tbody><tr><td>對話金鑰</td><td><code>auto</code>、<code>ask-cloud</code>、<code>local-main</code>、<code>local-task</code></td><td>對話請求</td></tr><tr><td><a title="知識庫搜尋與圖像生成用的 LiteLLM 金鑰。" class="" href="/banyandocs/GLOSSARY#internal-key">內部金鑰</a></td><td><code>local-embed</code>、<code>local-rerank</code>、<code>local-image</code></td><td>知識庫搜尋、圖像生成</td></tr></tbody></table>
 <ul>
 <li class="">兩把金鑰都不能直接指定雲端別名 <code>cloud-main</code>、<code>cloud-backup</code>。</li>
-<li class="">所以提問只有選 <code>auto</code> 或 <code>ask-cloud</code>，並通過五關，才可能送到雲端。</li>
-<li class="">能指定任何模型的只有 <a title="能指定任何模型的 LiteLLM 金鑰，不交給 使用者。" class="" href="/banyandocs/GLOSSARY#master-key">LiteLLM 管理金鑰</a>（master key），不提供給使用者。</li>
+<li class="">所以提問只有選 <code>auto</code> 或 <code>ask-cloud</code>，並通過五關，才 可能送到雲端。</li>
+<li class="">能指定任何模型的只有 <a title="能指定任何模型的 LiteLLM 金鑰，不交給使用者。" class="" href="/banyandocs/GLOSSARY#master-key">LiteLLM 管理金鑰</a>（master key），不提供給使用者。</li>
 </ul>
 <hr>
 <p>上一頁：<a class="" href="/banyandocs/CONCEPT-network">網路與對外連線</a>｜下一頁：<a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/CONCEPT-network"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">網路與對外連線</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/CONCEPT-routing-options"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">上雲判斷的做法選擇</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#先懂一件事預設留在地端" class="table-of-contents__link toc-highlight">先懂一件事：預設留在地端</a></li><li><a href="#一則提問的流程" class="table-of-contents__link toc-highlight">一則提問的流程</a></li><li><a href="#模型別名" class="table-of-contents__link toc-highlight">模型別名</a></li><li><a href="#逐關說明" class="table-of-contents__link toc-highlight">逐關說明</a><ul><li><a href="#第-1-關知識庫記憶附加檔案" class="table-of-contents__link toc-highlight">第 1 關：知識庫、記憶、附加檔案</a></li><li><a href="#第-2-關個資金鑰密碼" class="table-of-contents__link toc-highlight">第 2 關：個資、金鑰、密碼</a></li><li><a href="#第-3-關敏感關鍵字與敏感名稱清單" class="table-of-contents__link toc-highlight">第 3 關：敏感關鍵字與敏感名稱清單</a></li><li><a href="#第-4-關上雲權限" class="table-of-contents__link toc-highlight">第 4 關：上雲權限</a></li><li><a href="#第-5-關由主力模型判斷" class="table-of-contents__link toc-highlight">第 5 關：由主力模型判斷</a></li><li><a href="#三個例子" class="table-of-contents__link toc-highlight">三個例子</a></li></ul></li><li><a href="#上雲與備援" class="table-of-contents__link toc-highlight">上雲與備援</a></li><li><a href="#知識庫問答" class="table-of-contents__link toc-highlight">知識庫問答</a></li><li><a href="#自己驗證一次" class="table-of-contents__link toc-highlight">自己驗證一次</a></li><li><a href="#原因碼一覽" class="table-of-contents__link toc-highlight">原因碼一覽</a></li><li><a href="#存取權限" class="table-of-contents__link toc-highlight">存取權限</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
