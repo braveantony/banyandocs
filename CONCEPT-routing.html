@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">上雲判斷 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-routing"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="上雲判斷 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-routing"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"上雲判斷","item":"https://braveantony.github.io/banyandocs/CONCEPT-routing"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.ab2106c1.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.38ed4125.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.56e23e4c.js" defer="defer"></script>
 </head>
 <body>
@@ -131,15 +131,15 @@
 <ul>
 <li class=""><strong>檢查什麼</strong>：下面三項同時成立，才算有上雲權限。
 <ol>
-<li class="">這次請求用的 LiteLLM 金鑰屬於 <code>cloud-allowed</code> 分組。聊天網頁用的<a title="Open WebUI 對話用的 LiteLLM 金鑰。" class="" href="/banyandocs/GLOSSARY#chat-key">對話金鑰</a>屬於這個分組。</li>
+<li class="">這次請求用的 LiteLLM 金鑰，它的 <code>models</code> 清單裡有 <code>cloud-allowed</code>（金鑰所屬團隊的清單裡有也算）。<code>cloud-allowed</code> 是 LiteLLM 的模型存取群組（Model Access Group，<a href="https://docs.litellm.ai/docs/proxy/model_access_groups" target="_blank" rel="noopener noreferrer" class="">官方說明</a>）：在設定檔替幾個模型取一個共同的名字，金鑰的 <code>models</code> 列了這個名字，就能用這幾個模型。聊天網頁用的<a title="Open WebUI 對話用的 LiteLLM 金鑰。" class="" href="/banyandocs/GLOSSARY#chat-key">對話金鑰</a>列了它。</li>
 <li class="">請求帶有使用者的 email。聊天網頁會自動帶上登入者的 email。</li>
 <li class="">這個 email 在上雲白名單（<code>policy.yaml</code> 的 <code>cloud_allowed_emails</code>）裡。比對不分大小寫。</li>
 </ol>
 </li>
 <li class=""><strong>第 2、3 項的例外</strong>：金鑰的 metadata 標了 <code>cloud_without_email: true</code> 時，沒帶 email 的請求不比對白名單，也算有上雲權限。這是留給不經過聊天網頁的程式用的；照手冊建置出來的金鑰都沒有這個標記。</li>
-<li class=""><strong>email 從哪裡來</strong>：檢查程式讀的是請求標頭 <code>X-OpenWebUI-User-Email</code>（名稱可以在 <code>policy.yaml</code> 用 <code>email_header</code> 改），不另外驗證。所以這一關的前提是：屬於 <code>cloud-allowed</code> 分組的金鑰，只交給會如實帶上 email 的程式。</li>
+<li class=""><strong>email 從哪裡來</strong>：檢查程式讀的是請求標頭 <code>X-OpenWebUI-User-Email</code>（名稱可以在 <code>policy.yaml</code> 用 <code>email_header</code> 改），不另外驗證。所以這一關的前提是：<code>models</code> 裡有 <code>cloud-allowed</code> 的金鑰，只交給會如實帶上 email 的程式。</li>
 <li class=""><strong>為什麼</strong>：上雲要逐人開放。上雲白名單預設是空的，所以剛建置完成時，所有人的提問都留在地端。</li>
-<li class=""><strong>例子</strong>：不在上雲白名單的人問一題不敏感又複雜的技術問題，仍然留在地端，原因碼 <code>no-cloud-permission</code>。</li>
+<li class=""><strong>例子</strong>：不在上雲白名單的人問一題不 敏感又複雜的技術問題，仍然留在地端，原因碼 <code>no-cloud-permission</code>。</li>
 <li class=""><strong>怎麼開放或收回</strong>：見 <a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第-5-關由主力模型判斷">第 5 關：由主力模型判斷<a href="#第-5-關由主力模型判斷" class="hash-link" aria-label="第 5 關：由主力模型判斷的直接連結" title="第 5 關：由主力模型判斷的直接連結" translate="no">​</a></h3>
@@ -165,7 +165,7 @@
 <ul>
 <li class="">判斷不確定時算複雜。這是給主力模型的指示；選 <code>auto</code> 時，主力模型沒有明確回答「複雜」，檢查程式就留在地端。</li>
 <li class="">敏感與否另外判斷，兩者都過才上雲。</li>
-<li class="">判斷的準確率與測試結果見 <a class="" href="/banyandocs/STATUS">目前狀態</a>；定義調整的經過見 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a>。</li>
+<li class="">判斷的準確率與測試結果見 <a class="" href="/banyandocs/STATUS">目前狀態</a> ；定義調整的經過見 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="三個例子">三個例子<a href="#三個例子" class="hash-link" aria-label="三個例子的直接連結" title="三個例子的直接連結" translate="no">​</a></h3>
 <p>下面三題取自 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 9-6、9-7 的測試，提問的人都在上雲白名單內，選的都是 <code>auto</code>。身分證字號是虛構的範例。</p>
@@ -181,7 +181,7 @@
 <li class="">Groq 失敗時，改用 Cloudflare（別名 <code>cloud-backup</code>，模型 <code>@cf/openai/gpt-oss-120b</code>）。兩家用的是同一個模型 gpt-oss-120b。</li>
 <li class="">兩家都失敗時，由地端的主力模型回答。</li>
 </ol>
-<p>備援只有「雲端失敗回到地端」這個方向。地端的模型失敗時，不會改 送雲端。</p>
+<p>備援只有「雲端失敗回到地端」這個方向。地端的模型失敗時，不會改送雲端。</p>
 <p>每家逾時 10 秒，不重試。兩家雲端都沒回應時，使用者要等約 22 秒，地端才開始回答（測試機 2026-11-30 實測 6 次，21.6 到 22.1 秒）。</p>
 <p>備援到 Cloudflare 已在測試機實測（2026-11-30）：把 Groq 的金鑰暫時換成無效值，<a title="回答邊產生邊顯示，不必等整段完成。" class="" href="/banyandocs/GLOSSARY#streaming">串流</a>與非串流的請求都改由 Cloudflare 回答。要看某一則是不是備援回答的，看回應標頭 <code>x-litellm-model-api-base</code> 是不是 Cloudflare 的網址。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="知識庫問答">知識庫問答<a href="#知識庫問答" class="hash-link" aria-label="知識庫問答的直接連結" title="知識庫問答的直接連結" translate="no">​</a></h2>
@@ -193,7 +193,7 @@
 <p>追問時（測試機 2026-11-30 實測）：</p>
 <ul>
 <li class=""><strong>在聊天網頁追問</strong>：上傳檔案、打 <code>#</code> 選知識庫、知識庫掛在模型上，這三種用法每一輪都會重新帶入文件與標記，所以追問同樣留在地端。</li>
-<li class=""><strong>不經過聊天網頁、自己組請求追問</strong>：只帶上一輪的回答、不帶文件也不帶工具的紀錄時，請求裡沒有任何訊號，第 1 關不會擋，要靠第 2、3、5 關。帶了上一輪讀知識庫的工具紀錄時，第 1 關會擋。</li>
+<li class=""><strong>不經過聊天網頁、自己組請求追問</strong>：只帶上 一輪的回答、不帶文件也不帶工具的紀錄時，請求裡沒有任何訊號，第 1 關不會擋，要靠第 2、3、5 關。帶了上一輪讀知識庫的工具紀錄時，第 1 關會擋。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="自己驗證一次">自己驗證一次<a href="#自己驗證一次" class="hash-link" aria-label="自己驗證一次的直接連結" title="自己驗證一次的直接連結" translate="no">​</a></h2>
 <p>每一則被檢查的提問，檢查程式都會在 LiteLLM 的 log 寫兩行。在平台主機上執行下面的指令，可以看到最近的判斷結果：</p>
