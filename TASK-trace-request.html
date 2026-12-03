@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">查某個提問去了哪裡 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-trace-request"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="查某個提問去了哪裡 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-trace-request"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-trace-request" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-trace-request" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"查某個提問去了哪裡","item":"https://braveantony.github.io/banyandocs/TASK-trace-request"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.1d112b63.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.642cc2f9.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e123eedd.js" defer="defer"></script>
 </head>
 <body>
@@ -90,7 +90,7 @@
 <p>執行結果：前四格都沒有輸出。</p>
 <p>第五格把台灣時間換算成查詢用的 UTC 時間，印出查詢範圍：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">F=$(date -u -d &quot;TZ=\&quot;Asia/Taipei\&quot; $FROM&quot; +%Y-%m-%dT%H:%M:%SZ)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">T=$(date -u -d &quot;TZ=\&quot;Asia/Taipei\&quot; $TO&quot; +%Y-%m-%dT%H:%M:%SZ)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">echo &quot;查詢範圍（UTC）：$F 到 $T，最多 $N 筆&quot;</span><br></div></code></pre></div></div>
-<p>成功時印出「查詢範圍（UTC）：…」，見下面執行結果的第一行。</p>
+<p>成功時印出一行「查詢範圍（UTC）：&lt;起&gt; 到 &lt;訖&gt;，最多 <n> 筆」，起訖時間比你填的台灣時間早 8 小時。</n></p>
 <p>第六格查詢並列出紀錄。四欄和上一段相同；多了筆數（<code>limit</code>）與起訖時間（<code>fromStartTime</code>、<code>toStartTime</code>）。最後一行印出筆數；筆數等於 <code>N</code> 時，這段時間可能還有更多，把 <code>N</code> 調大，或把時間範圍縮小：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">R=$(aicurl -u &quot;$LF_PUBLIC_KEY:$LF_SECRET_KEY&quot; \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  &quot;http://langfuse-web:3000/api/public/v2/observations?limit=$N&amp;type=GENERATION&amp;fields=core,basic,metadata&amp;fromStartTime=$F&amp;toStartTime=$T${WHO:+&amp;userId=$WHO}&quot; | \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  jq -r &#x27;.data[] | [.startTime[0:19], (if (.userId // &quot;&quot;) == &quot;&quot; then &quot;-&quot; else .userId end),</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">                    ((.metadata[&quot;attributes.langfuse.trace.tags&quot;] // []) | join(&quot; &quot;)),</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">                    .metadata[&quot;attributes.llm.model_name&quot;]] | @tsv&#x27;)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">[ -n &quot;$R&quot; ] &amp;&amp; echo &quot;$R&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">echo &quot;共 $(echo &quot;$R&quot; | grep -c .) 筆&quot;</span><br></div></code></pre></div></div>
 <p>第五、六格合起來的執行結果（2026-11-30 在測試機第一次執行的輸出；email 都是測試用的虛構帳號）：</p>
@@ -98,9 +98,9 @@
 <ul>
 <li class=""><strong>成功</strong>：第一行印出換算後的查詢範圍，接著是紀錄（新的在前，四欄的意思和上一段相同），最後一行是筆數。</li>
 <li class=""><strong>最後一行的筆數等於 <code>N</code></strong>：這段時間的紀錄可能不只這些，只列出最新的 <code>N</code> 筆。把 <code>N</code> 調大，或把時間範圍縮小再查。</li>
-<li class=""><strong><code>共 0 筆</code></strong>：這段時間沒有紀錄，或 <code>WHO</code> 的 email 打錯。</li>
+<li class=""><strong><code>共 0 筆</code></strong>：這段時間沒有紀錄，或 <code>WHO</code> 的 email 打 錯。</li>
 </ul>
-<p>2026-11-30 在測試機用同樣這六格另  外測了四種情況：</p>
+<p>2026-11-30 在測試機用同樣這六格另外測了四種情況：</p>
 <table><thead><tr><th>改了什麼</th><th>結果</th></tr></thead><tbody><tr><td><code>N=5</code>，範圍改成台灣時間 00:00 到 01:00（這一小時有 504 筆）</td><td>列出最新的 5 筆，<code>共 5 筆</code></td></tr><tr><td><code>N=1000</code>，同一小時</td><td><code>共 504 筆</code>，和直接在 <a title="Langfuse 用來存放請求紀錄的資料庫。" class="" href="/banyandocs/GLOSSARY#clickhouse">ClickHouse</a> 數到的筆數相同</td></tr><tr><td><code>WHO=&quot;admin@example.local&quot;</code>，範圍不變</td><td>只列出這個人的 4 筆</td></tr><tr><td>範圍改成沒有紀錄的 2026-01-01</td><td>只印查詢範圍與 <code>共 0 筆</code></td></tr></tbody></table>
 <p>一次最多只能列 1000 筆。一段時間的紀錄超過 1000 筆時，把時間切成幾段分開查；自動接續往下查的做法沒有實測。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第-5-關花多久有沒有逾時">第 5 關花多久、有沒有逾時<a href="#第-5-關花多久有沒有逾時" class="hash-link" aria-label="第 5 關花多久、有沒有逾時的直接連結" title="第 5 關花多久、有沒有逾時的直接連結" translate="no">​</a></h3>
@@ -123,7 +123,7 @@
 <p>執行結果：前三格都沒有輸出。</p>
 <p>第四格把台灣時間換算成查詢用的 UTC 時間，印出查詢範圍：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">F=$(date -u -d &quot;TZ=\&quot;Asia/Taipei\&quot; $FROM&quot; +%Y-%m-%dT%H:%M:%SZ)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">T=$(date -u -d &quot;TZ=\&quot;Asia/Taipei\&quot; $TO&quot; +%Y-%m-%dT%H:%M:%SZ)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">echo &quot;查詢範圍（UTC）：$F 到 $T&quot;</span><br></div></code></pre></div></div>
-<p>成功時印出「查詢範圍（UTC）：…」，見下面執行結果的第一行。</p>
+<p>成功時印出一行「查詢範圍（UTC）：&lt;起&gt; 到 &lt;訖&gt;」，起訖時間比你填的台灣時間早 8 小時。</p>
 <p>第五格取這段時間的模型呼叫（最多 1000 筆），只留帶 <code>gate5:</code> 標籤的，也就是走到第 5 關的提問，再印出則數與各分桶的則數。</p>
 <ul>
 <li class=""><code>unique_by(…litellm.trace_id)</code>：同一則提問只算一次（雲端第一家沒成功、改由<a title="雲端沒回應時，改用下一家雲端或地端回答。" class="" href="/banyandocs/GLOSSARY#fallback">備援</a>回答時，一則提問會有兩筆紀錄）。</li>
@@ -144,9 +144,9 @@
 </ul>
 <p>在 ClickHouse，這三個數值存在 <code>events_full</code> 與 <code>events_core</code> 兩張表的 <code>metadata_names</code>、<code>metadata_values</code> 兩個欄位（測試機實測：LiteLLM v1.102.1、Langfuse 4.78.0）。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="沒有-langfuse-時">沒有 Langfuse 時<a href="#沒有-langfuse-時" class="hash-link" aria-label="沒有 Langfuse 時的直接連結" title="沒有 Langfuse 時的直接連結" translate="no">​</a></h2>
-<p>只做到 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 的平台，只能從 LiteLLM 的 log 查：</p>
+<p>只做到 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a>  的平台，只能從 LiteLLM 的 log 查：</p>
 <ul>
-<li class="">查得到去處與原因，看不到內容  與使用者。</li>
+<li class="">查得到去處與原因，看不到內容與使用者。</li>
 <li class="">log 在重建 LiteLLM 的 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 後就會消失。</li>
 </ul>
 <p>下面的指令列出最近 1 小時 log 裡的判斷結果，只列最後 20 行：</p>

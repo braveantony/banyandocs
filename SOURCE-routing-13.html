@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">原始碼分析 13：出問題時怎麼查 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/SOURCE-routing-13"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="原始碼分析 13：出問題時怎麼查 | Banyan"><meta data-rh="true" name="description" content="- 這篇講什麼：從一句「我的提問為什麼沒上雲」出發，找到那一則請求、看懂原因碼、追到程式的哪一行。"><meta data-rh="true" property="og:description" content="- 這篇講什麼：從一句「我的提問為什麼沒上雲」出發，找到那一則請求、看懂原因碼、追到程式的哪一行。"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/SOURCE-routing-13"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/SOURCE-routing-13" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/SOURCE-routing-13" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"原始碼分析 13：出問題時怎麼查","item":"https://braveantony.github.io/banyandocs/SOURCE-routing-13"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.1d112b63.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.642cc2f9.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e123eedd.js" defer="defer"></script>
 </head>
 <body>
@@ -187,10 +187,9 @@
 <li class="">第一行印 <code>OK</code> 是同一版，<code>FAILED</code> 是不同版。</li>
 <li class="">後兩行：檔案最後修改的時間比 LiteLLM 這次啟動的時間晚，跑的就還是舊版。</li>
 </ul>
-<p>印 FAILED 時，在 repo 根目錄找出平台上是哪一版（只讀）。先在平台主機執行 <code>sha256sum $HOME/srv/litellm/tw_sensitivity.py</code>，把 <code>H=</code> 換成它印出的第一欄：</p>
+<p>印 FAILED 時，在 repo 根目錄找出平台上是哪一版（只讀）。先在平台主機執行 <code>sha256sum $HOME/srv/litellm/tw_sensitivity.py</code>，把 <code>H=</code> 換成它印出的第一欄。迴圈從新到舊逐一取出每一版 <code>tw_sensitivity.py</code> 算 sha256，相同就印出那一版的 commit、日期、說明。</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">H=&lt;平台上印出的 sha256&gt;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">for c in $(git log --format=%h -- tw_sensitivity.py); do</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  [ &quot;$(git show $c:tw_sensitivity.py | sha256sum | cut -d&#x27; &#x27; -f1)&quot; = &quot;$H&quot; ] &amp;&amp; { git log -1 --format=&#x27;%h %ad %s&#x27; --date=short $c; break; }</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">done</span><br></div></code></pre></div></div>
 <table><thead><tr><th>變數</th><th>意思</th><th>值從哪裡來</th></tr></thead><tbody><tr><td><code>H</code></td><td>平台上那支 <code>tw_sensitivity.py</code> 的 sha256</td><td>在平台主機執行 <code>sha256sum $HOME/srv/litellm/tw_sensitivity.py</code>，取第一欄</td></tr></tbody></table>
-<p>迴圈從新到舊逐一取出每一版 <code>tw_sensitivity.py</code> 算 sha256，相同就印出那一版的 commit、日期、說明。</p>
 <ul>
 <li class="">沒有輸出：平台上的檔案不是 repo 裡任何一版的 <code>tw_sensitivity.py</code>。試驗版就是這種情況，拿 <code>sha256sum verify/n3test/e_tw_sensitivity.py</code> 比。</li>
 </ul>
@@ -224,7 +223,7 @@
 <p>執行結果（審核 E 的本機實驗，用系統的 python3 跑相同內容；<code>uv run</code> 的寫法未實測）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">cloud non-sensitive-complex [&#x27;route:cloud&#x27;, &#x27;reason:non-sensitive-complex&#x27;, &#x27;gate5:0-1s&#x27;, &#x27;gate5-chunks:1&#x27;]</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">[&#x27;&lt;data&gt;\n請比較 Raft 與 Paxos 的設計取捨\n&lt;/data&gt;&#x27;]</span><br></div></code></pre></div></div>
 <ul>
-<li class="">第二行只有一段，而且沒有 <code>user-1234</code>：<code>user</code> 是<a title="請求裡只放設定值、不放內容的欄位，例如 seed。" class="" href="/banyandocs/GLOSSARY#setting-fields">設定類欄位</a>，不送第 5 關。</li>
+<li class="">第二行只有一段，而且沒有 <code>user-1234</code>：<code>user</code> 是<a title="請求裡只放設定值  、不放內容的欄位，例如 seed。" class="" href="/banyandocs/GLOSSARY#setting-fields">設定類欄位</a>，不送第 5 關。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="重現手上的請求">重現手上的請求<a href="#重現手上的請求" class="hash-link" aria-label="重現手上的請求的直接連結" title="重現手上的請求的直接連結" translate="no">​</a></h3>
 <ul>
