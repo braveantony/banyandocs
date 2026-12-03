@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">查某個提問去了哪裡 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-trace-request"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="查某個提問去了哪裡 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-trace-request"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-trace-request" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-trace-request" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"查某個提問去了哪裡","item":"https://braveantony.github.io/banyandocs/TASK-trace-request"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.04decedc.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.1d112b63.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e123eedd.js" defer="defer"></script>
 </head>
 <body>
@@ -43,9 +43,9 @@
 <blockquote>
 <p><strong>時間是 UTC。台灣時間＝UTC＋8。</strong> 例如輸出的 <code>2026-11-30T12:58:59</code>，是台灣時間 11 月 30 日 20:58:59。</p>
 </blockquote>
-<p>第一格載入平台的環境變數：</p>
+<p>第一格載入平台的環境變數（第二格的 <code>set -a</code> 到 <code>set +a</code> 之間讀進來的變數會自動匯出，後面的 <code>curl</code> 才讀得到）：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/load.sh</span><br></div></code></pre></div></div>
-<p>第二格載入 Langfuse 的查詢金鑰（變數 <code>LF_PUBLIC_KEY</code>、<code>LF_SECRET_KEY</code>）：</p>
+<p>第二格載入 Langfuse 的 API 金鑰（公開金鑰 <code>LF_PUBLIC_KEY</code>、秘密金鑰 <code>LF_SECRET_KEY</code>）：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">set -a</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/langfuse.env</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">set +a</span><br></div></code></pre></div></div>
 <p>執行結果：這兩格都沒有輸出。</p>
 <p>第三格設定要查誰，再查最近 20 筆模型呼叫（<code>type=GENERATION</code>）。</p>
@@ -68,18 +68,19 @@
 </ul>
 <p>上例是測試機的實測結果，email 都是測試用的虛構帳號。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="指定筆數與起訖時間">指定筆數與起訖時間<a href="#指定筆數與起訖時間" class="hash-link" aria-label="指定筆數與起訖時間的直接連結" title="指定筆數與起訖時間的直接連結" translate="no">​</a></h3>
-<p>要查某一段時間（例如上週、某一天的下午）時，用下面六格。先改第三、四格裡的 <code>WHO</code>、<code>N</code>、<code>FROM</code>、<code>TO</code>：</p>
+<p>要查某一段時間（例如上週、某一天的下午）時，用下面六格（第一、二格和上一段相同）。先改第三、四格裡的 <code>WHO</code>、<code>N</code>、<code>FROM</code>、<code>TO</code>：</p>
 <ul>
 <li class=""><code>WHO</code>：和上一段相同。</li>
-<li class=""><code>N</code>：最多列幾筆，1 到 1000。超過 1000 時 Langfuse 會拒絕（測試機實測  ：1001 回 <code>Invalid request data</code>，什麼都不列）。</li>
+<li class=""><code>N</code>：最多列幾筆，1 到 1000。超過 1000 時 Langfuse 會拒絕（測試機實測：1001 回 <code>Invalid request data</code>，什麼都不列）。</li>
 <li class=""><code>FROM</code>、<code>TO</code>：起訖時間，<strong>直接填台灣時間</strong>，格式是 <code>年-月-日 時:分</code>。第五格會自己換算成 UTC 去查。</li>
 </ul>
 <blockquote>
 <p><strong>輸出的時間仍然是 UTC。台灣時間＝UTC＋8。</strong> 下面的例子查台灣時間 11 月 30 日 01:10 到 01:13，輸出的時間是 <code>2026-11-29T17:10</code> 到 <code>17:12</code>。</p>
 </blockquote>
+<p>在同一個終端機已經貼過「用指令查」的第一、二格，可以從第三格開始。</p>
 <p>第一格載入平台的環境變數：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/load.sh</span><br></div></code></pre></div></div>
-<p>第二格載入 Langfuse 的查詢金鑰（變數 <code>LF_PUBLIC_KEY</code>、<code>LF_SECRET_KEY</code>）：</p>
+<p>第二格載入 Langfuse 的 API 金鑰（公開金鑰 <code>LF_PUBLIC_KEY</code>、秘密金鑰 <code>LF_SECRET_KEY</code>）：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">set -a</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/langfuse.env</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">set +a</span><br></div></code></pre></div></div>
 <p>第三格設定要查誰、最多列幾筆：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">WHO=&quot;&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">N=100</span><br></div></code></pre></div></div>
@@ -99,7 +100,7 @@
 <li class=""><strong>最後一行的筆數等於 <code>N</code></strong>：這段時間的紀錄可能不只這些，只列出最新的 <code>N</code> 筆。把 <code>N</code> 調大，或把時間範圍縮小再查。</li>
 <li class=""><strong><code>共 0 筆</code></strong>：這段時間沒有紀錄，或 <code>WHO</code> 的 email 打錯。</li>
 </ul>
-<p>2026-11-30 在測試機用同樣這六格另外測了四種情況：</p>
+<p>2026-11-30 在測試機用同樣這六格另  外測了四種情況：</p>
 <table><thead><tr><th>改了什麼</th><th>結果</th></tr></thead><tbody><tr><td><code>N=5</code>，範圍改成台灣時間 00:00 到 01:00（這一小時有 504 筆）</td><td>列出最新的 5 筆，<code>共 5 筆</code></td></tr><tr><td><code>N=1000</code>，同一小時</td><td><code>共 504 筆</code>，和直接在 <a title="Langfuse 用來存放請求紀錄的資料庫。" class="" href="/banyandocs/GLOSSARY#clickhouse">ClickHouse</a> 數到的筆數相同</td></tr><tr><td><code>WHO=&quot;admin@example.local&quot;</code>，範圍不變</td><td>只列出這個人的 4 筆</td></tr><tr><td>範圍改成沒有紀錄的 2026-01-01</td><td>只印查詢範圍與 <code>共 0 筆</code></td></tr></tbody></table>
 <p>一次最多只能列 1000 筆。一段時間的紀錄超過 1000 筆時，把時間切成幾段分開查；自動接續往下查的做法沒有實測。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第-5-關花多久有沒有逾時">第 5 關花多久、有沒有逾時<a href="#第-5-關花多久有沒有逾時" class="hash-link" aria-label="第 5 關花多久、有沒有逾時的直接連結" title="第 5 關花多久、有沒有逾時的直接連結" translate="no">​</a></h3>
@@ -111,9 +112,10 @@
 <li class="">這些紀錄從 2026-11-30 晚上換上新版檢查程式之後才有；之前的提問沒有。</li>
 </ul>
 <p>下面六格統計一段時間內，走到第 5 關的提問各花多久，並列出最久的 5 則。先改第三格的 <code>FROM</code>、<code>TO</code>（台灣時間）。</p>
+<p>在同一個終端機已經貼過「用指令查」的第一、二格，可以從第三格開始。</p>
 <p>第一格載入平台的環境變數：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/load.sh</span><br></div></code></pre></div></div>
-<p>第二格載入 Langfuse 的查詢金鑰（變數 <code>LF_PUBLIC_KEY</code>、<code>LF_SECRET_KEY</code>）：</p>
+<p>第二格載入 Langfuse 的 API 金鑰（公開金鑰 <code>LF_PUBLIC_KEY</code>、秘密金鑰 <code>LF_SECRET_KEY</code>）：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">set -a</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/langfuse.env</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">set +a</span><br></div></code></pre></div></div>
 <p>第三格設定起訖時間：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">FROM=&quot;2026-11-30 20:50&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">TO=&quot;2026-11-30 21:00&quot;</span><br></div></code></pre></div></div>
@@ -135,7 +137,7 @@
 <ul>
 <li class=""><strong>第一段</strong>：每個分桶有幾則。<code>gate5:timeout</code> 的則數除以總則數，就是這段時間第 5 關逾時的比例（上例是 34 則中 2 則）。</li>
 <li class=""><strong>第二段</strong>：最久的 5 則，五欄依序是時間（UTC）、分桶、精確秒數、切成幾段、原因碼。</li>
-<li class=""><strong><code>走到第 5 關的提問：0 則</code></strong>：這段時 間沒有人有<a title="列出哪些使用者的提問有機會上雲的清單。" class="" href="/banyandocs/GLOSSARY#cloud-allowlist">上雲權限</a>（白名單是空的時，提問在第 4 關就留在地端，不會走到第 5 關），或時間範圍填錯。</li>
+<li class=""><strong><code>走到第 5 關的提問：0 則</code></strong>：這段時間沒有人有<a title="列出哪些使用者的提問有機會上雲的清單。" class="" href="/banyandocs/GLOSSARY#cloud-allowlist">上雲權限</a>（白名單是空的時，提問在第 4 關就留在地端，不會走到第 5 關），或時間範圍填錯。</li>
 <li class="">則數和同一段時間 LiteLLM log 裡 <code>tw-sensitivity-timing … router_ms=&lt;數字&gt;</code> 的行數相同（測試機實測都是 34）。</li>
 <li class="">一次最多取 1000 筆模型呼叫（含第 5 關自己對主力模型的呼叫）。使用量大時把時間範圍縮小，分段統計。</li>
 <li class="">雲端第一家沒有成功、改由備援回答的提問，在 Langfuse 會有兩筆紀錄，兩筆帶相同的標籤；這裡的第五格已經把它們算成一則。上面「用指令查」與「指定筆數與起訖時間」的查法沒有合併，會看到兩行。</li>
@@ -144,7 +146,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="沒有-langfuse-時">沒有 Langfuse 時<a href="#沒有-langfuse-時" class="hash-link" aria-label="沒有 Langfuse 時的直接連結" title="沒有 Langfuse 時的直接連結" translate="no">​</a></h2>
 <p>只做到 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 的平台，只能從 LiteLLM 的 log 查：</p>
 <ul>
-<li class="">查得到去處與原因，看不到內容與使用者。</li>
+<li class="">查得到去處與原因，看不到內容  與使用者。</li>
 <li class="">log 在重建 LiteLLM 的 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 後就會消失。</li>
 </ul>
 <p>下面的指令列出最近 1 小時 log 裡的判斷結果，只列最後 20 行：</p>

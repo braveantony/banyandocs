@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">新增 Langfuse 查詢帳號 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-langfuse-account"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="新增 Langfuse 查詢帳號 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-langfuse-account"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-langfuse-account" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-langfuse-account" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"新增 Langfuse 查詢帳號","item":"https://braveantony.github.io/banyandocs/TASK-langfuse-account"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.04decedc.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.1d112b63.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e123eedd.js" defer="defer"></script>
 </head>
 <body>
@@ -51,13 +51,13 @@
 <p>執行結果：沒有輸出。</p>
 <p>第五格暫時打開註冊，再從內部網路建立新帳號：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sed -i &#x27;s/^AUTH_DISABLE_SIGNUP=true$/AUTH_DISABLE_SIGNUP=false/&#x27; $E/langfuse-app.env</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">web</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">aicurl -w &#x27; %{http_code}\n&#x27; -X POST http://langfuse-web:3000/api/auth/signup -H &#x27;Content-Type: application/json&#x27; \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  -d &quot;{\&quot;name\&quot;:\&quot;$NEW_NAME\&quot;,\&quot;email\&quot;:\&quot;$NEW_EMAIL\&quot;,\&quot;password\&quot;:\&quot;$(cat $D/$NEW_EMAIL)\&quot;}&quot;</span><br></div></code></pre></div></div>
-<p>成功時印出 <code>langfuse-web 已就緒</code> 與 <code>{&quot;message&quot;:&quot;User created&quot;} 200</code>。完整的輸出在第七格後面。</p>
-<p>第六格立刻關回註  冊，再檢查設定檔：</p>
+<p>印出 <code>langfuse-web 已就緒</code> 與 <code>{&quot;message&quot;:&quot;User created&quot;} 200</code> 代表帳號建好了，<strong>但註冊現在還開著</strong>。不要停， 馬上貼第六格。完整的輸出在第七格後面。</p>
+<p>第六格關回註冊，再檢查設定檔。這一格做完，註冊才真正關上：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sed -i &#x27;s/^AUTH_DISABLE_SIGNUP=false$/AUTH_DISABLE_SIGNUP=true/&#x27; $E/langfuse-app.env</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">web</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">grep -c &#x27;^AUTH_DISABLE_SIGNUP=true$&#x27; $E/langfuse-app.env</span><br></div></code></pre></div></div>
 <p>成功時印出 <code>langfuse-web 已就緒</code> 與 <code>1</code>。<code>1</code> 代表設定檔已經關回。</p>
 <p>第七格用一個測試 email 再註冊一次，確認已經被拒絕（422）：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">aicurl -w &#x27; %{http_code}\n&#x27; -X POST http://langfuse-web:3000/api/auth/signup -H &#x27;Content-Type: application/json&#x27; \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  -d &#x27;{&quot;name&quot;:&quot;x&quot;,&quot;email&quot;:&quot;signup-test@example.local&quot;,&quot;password&quot;:&quot;Test-12345678&quot;}&#x27;</span><br></div></code></pre></div></div>
-<p>第五格到第七格的執行結果（2026-11-30 在<a title="驗證這份手冊用的機器，不是正式環境。" class="" href="/banyandocs/GLOSSARY#test-machine">測試機</a>第一  次執行的輸出；等待秒數每次不同）：</p>
+<p>第五格到第七格的執行結果（2026-11-30 在<a title="  驗證這份手冊用的機器，不是正式環境。" class="" href="/banyandocs/GLOSSARY#test-machine">測試機</a>第一次執行的輸出；等待秒數每次不同）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">. langfuse-web 已就緒（10 秒）</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">{&quot;message&quot;:&quot;User created&quot;} 200</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">. langfuse-web 已就緒（10 秒）</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">1</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">{&quot;message&quot;:&quot;Sign up is disabled.&quot;} 422</span><br></div></code></pre></div></div>
 <p>每一行的意思：</p>
 <ul>
@@ -69,8 +69,8 @@
 </ul>
 <p>最後兩行都對，才算完成。</p>
 <ul>
-<li class="">同一個 email 再照這七格做一次時，第二行會變成 <code>{&quot;message&quot;:&quot;Signup: Error creating user: User with email already exists. Please sign in.&quot;} 422</code>，其餘相同，註冊一樣會關回（測試機實測）。</li>
-<li class="">剛建好的帳號不屬於任何<a title="Langfuse 的成 員單位，加入後才看得到紀錄。" class="" href="/banyandocs/GLOSSARY#langfuse-organization">組織</a>（測試機實測），所以還看不到紀錄，要接著做第 2 步。</li>
+<li class="">同一個 email 再照這七格做一次時，第二行會變成 <code>{&quot;message&quot;:&quot;Signup: Error creating user: User with email already exists. Please sign in.&quot;} 422</code>，其餘相同 ，註冊一樣會關回（測試機實測）。</li>
+<li class="">剛建好的帳號不屬於任何<a title="Langfuse 的成員單位，加入後才看得到紀錄。" class="" href="/banyandocs/GLOSSARY#langfuse-organization">組織</a>（測試機實測），所以還看不到紀錄，要接著做第 2 步。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="中斷時把註冊關回">中斷時把註冊關回<a href="#中斷時把註冊關回" class="hash-link" aria-label="中斷時把註冊關回的直接連結" title="中斷時把註冊關回的直接連結" translate="no">​</a></h3>
 <p>上面那幾格跑到一半就中斷時，重新連線後依序貼下面兩格。新的連線登入時會自動載入 <code>load.sh</code> 的共用指令（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-5），所以可以直接貼。</p>
@@ -81,8 +81,8 @@
 <p>第二格的執行結果（等待秒數每次不同）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">. langfuse-web 已就緒（10 秒）</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">1</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">{&quot;message&quot;:&quot;Sign up is disabled.&quot;} 422</span><br></div></code></pre></div></div>
 <ul>
-<li class=""><code>1</code>：設定檔裡的註冊開關是關的。</li>
-<li class=""><code>{&quot;message&quot;:&quot;Sign up is disabled.&quot;} 422</code>：註冊被拒絕。兩行都 對，才算關回。</li>
+<li class=""><code>1</code>：設定檔裡的註冊開關是關  的。</li>
+<li class=""><code>{&quot;message&quot;:&quot;Sign up is disabled.&quot;} 422</code>：註冊被拒絕。兩行都對，才算關回。</li>
 <li class="">這兩格合起來和 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-9 的還原指令相同。2026-11-30 在測試機實測：只做到「打開註冊」就把連線關掉，在新的連線只貼這幾道還原指令，註冊關回。</li>
 <li class="">中斷前帳號有沒有建好，看上面第五格有沒有印出 <code>User created</code>。沒有的話，關回之後從上面第一格起重新貼一次。</li>
 </ul>
@@ -110,7 +110,7 @@
 <p>要注意的事（2026-11-30 在測試機用虛構帳號 <code>new-user@example.com</code> 實測，Langfuse 4.78.0）：</p>
 <ul>
 <li class=""><strong>成功</strong>：成員頁重新整理後，名單上沒有這個人。</li>
-<li class=""><strong>每個組織要各移除一次。</strong> 成員是照組織分開的。平台有兩個以上的組織時（左上角的組織名稱可以切換），到每一個組織的 Members 各做一次。測試機只在一個組織裡實測。</li>
+<li class=""><strong>每個組織要各移除一次。</strong> 成員是照組織分開的。平台有兩個以上的組織時（左上角的組織名稱可以切換），到每一個組織的 Members 各做一次。測 試機只在一個組織裡實測。</li>
 <li class=""><strong>移除成員不會刪除他的帳號。</strong> 實測移除之後，他仍然可以用原本的密碼登入，但登入後看到的是「Welcome to Langfuse」的空白起始頁，沒有任何組織；直接開紀錄頁的網址，會看到「Project Not Found」。</li>
 <li class="">要把帳號本身刪掉、讓他不能登入，接著做下一節「刪除帳號本身」。</li>
 <li class=""><code>$HOME/srv/env/langfuse-users/</code> 底下以他的 email 命名的密碼檔不會自動刪除；不再需要時自己刪掉。</li>
@@ -167,7 +167,7 @@
 <p>執行結果：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">COPY 1</span><br></div></code></pre></div></div>
 <ul>
-<li class=""><strong>成功</strong>：印出 <code>COPY 1</code>。測試機實測：還原後，他可以用原本的密碼登入；同一個備份檔再還原一次會印出 <code>ERROR:  duplicate key value violates unique constraint &quot;users_pkey&quot;</code>，不會改到任何東  西。</li>
+<li class=""><strong>成功</strong>：印出 <code>COPY 1</code>。測試機實測：還原後，他可以用原本的密碼登入；同一個備份檔再還原一  次會印出 <code>ERROR:  duplicate key value violates unique constraint &quot;users_pkey&quot;</code>，不會改到任何東西。</li>
 <li class="">還原的只有帳號本身（email、名稱、密碼）。他原本就不屬於任何組織，要再讓他看紀錄，照第 2 步加回組織。</li>
 <li class="">備份檔裡有密碼的雜湊值，確定不需要還原之後自己刪掉。</li>
 </ul>

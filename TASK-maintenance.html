@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">維運：憑證更新、備份、磁碟 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-maintenance"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="維運：憑證更新、備份、磁碟 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-maintenance"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-maintenance" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-maintenance" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"維運：憑證更新、備份、磁碟","item":"https://braveantony.github.io/banyandocs/TASK-maintenance"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.04decedc.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.1d112b63.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e123eedd.js" defer="defer"></script>
 </head>
 <body>
@@ -171,16 +171,16 @@
 <ul>
 <li class="">根分割區的總容量、已用、可用、使用率</li>
 <li class=""><code>$HOME/srv</code> 底下各目錄的大小，由大到小</li>
-<li class="">podman 的映像檔與 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 的可寫層佔多少</li>
+<li class=""><a title="建立與執行 container 的程式。" class="" href="/banyandocs/GLOSSARY#podman">Podman</a> 的映像檔與 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 的可寫層佔多少</li>
 </ul>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">df -h / | tail -n 1</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo du -sh $HOME/srv/* 2&gt;/dev/null | sort -rh</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo du -sh /var/lib/containers</span><br></div></code></pre></div></div>
-<p>第二格依 序印出 container 的 log（存在 journald）佔多少，與 PostgreSQL 各資料庫的大小：</p>
+<p>第二格依序印出 container 的 log（存在 journald）佔多少，與 PostgreSQL 各資料庫的大小：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">journalctl --disk-usage</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman exec postgres psql -U postgres -tAc &quot;select datname || &#x27; &#x27; || pg_size_pretty(pg_database_size(datname)) from pg_database where not datistemplate order by pg_database_size(datname) desc&quot;</span><br></div></code></pre></div></div>
 <p>兩格的執行結果（<strong>測試機 2026-11-30 的數字</strong>，不是<a title="實際給員工使用的那一套平台。" class="" href="/banyandocs/GLOSSARY#production">正式環境</a>的估計；家目錄路徑以 <code>&lt;使用者&gt;</code> 代替）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">/dev/sda2       492G  214G  253G  46% /</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">152G	/home/&lt;使用者&gt;/srv/models</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">12G	/home/&lt;使用者&gt;/srv/registry</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">1.8G	/home/&lt;使用者&gt;/srv/temp</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">1.1G	/home/&lt;使用者&gt;/srv/obs</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">128M	/home/&lt;使用者&gt;/srv/postgres</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">22M	/home/&lt;使用者&gt;/srv/openwebui</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">12M	/home/&lt;使用者&gt;/srv/litellm</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">160K	/home/&lt;使用者&gt;/srv/env</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">116K	/home/&lt;使用者&gt;/srv/policy</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">56K	/home/&lt;使用者&gt;/srv/nginx</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">12K	/home/&lt;使用者&gt;/srv/proxy</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">4.0K	/home/&lt;使用者&gt;/srv/adapters</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">114G	/var/lib/containers</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">Archived and active journals take up 450.4M in the file system.</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">litellm 30 MB</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">langfuse 15 MB</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">openwebui 11 MB</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">postgres 7550 kB</span><br></div></code></pre></div></div>
 <p>怎麼讀：</p>
 <ul>
-<li class="">第一行：根分割區總共 492 GB，已用 214 GB，還有 253 GB，使用率 46%。這兩格只是把數字印出來，沒有「成功或失敗」；要看的是第一行的可用空  間與使用率。</li>
+<li class="">第一行：根分割區總共 492 GB，已用 214 GB，還有 253 GB，使用率 46%。這 兩格只是把數字印出來，沒有「成功或失敗」；要看的是第一行的可用空間與使用率。</li>
 <li class="">會隨使用成長的是 <code>obs</code>（Langfuse 的紀錄）、<code>postgres</code>（對話與花費紀錄）、<code>openwebui</code>（上傳的檔案）、<code>temp</code>（這一頁的備份也放在這裡）與 journald 的 log。成長多快沒有量過：測試機只有測試流量。</li>
 <li class=""><code>models</code> 的 152 GB 裡有 36 GB 是測試機做實驗留下的模型，<code>temp</code> 的 1.8 GB 也是測試留下的；照手冊建的新機器不會有。</li>
 <li class=""><code>/var/lib/containers</code> 是 podman 存映像檔與 container 可寫層的地方。</li>
@@ -193,9 +193,9 @@
 <ul>
 <li class=""><code>llm.&lt;網域&gt;</code> 原本把所有請求原樣轉給 LiteLLM。開放的不只是管理網頁，連對話用的 API 也開放。</li>
 <li class="">拿到任何一把 LiteLLM 金鑰的人，可以不經聊天網頁直接呼叫模型，還可以在請求裡自己填別人的 email，冒充別人。</li>
-<li class="">改成通道之後，只有能 SSH 登入主機的人連得到。員工用的聊天網頁 <code>ai.&lt;網域&gt;</code> 不受影響。</li>
+<li class="">改成通道之後，只有能 SSH 登入主機的人連得到。員 工用的聊天網頁 <code>ai.&lt;網域&gt;</code> 不受影響。</li>
 </ul>
-<p><strong>SSH   通道</strong>（<code>ssh -L</code>）是什麼：把自己電腦上的一個埠，經過 SSH 連線，轉到主機那一端的另一個位址。瀏覽器連自己電腦的那個埠，實際上連到的是主機上的 LiteLLM。通道本身是加密的。</p>
+<p><strong>SSH 通道</strong>（<code>ssh -L</code>）是什麼：把自己電腦上的一個埠，經過 SSH 連線，轉到主機那一端的另一個位址。瀏覽器連自己電腦的那個埠，實際上連到的是主機上的 LiteLLM。通道本身是加密的。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-1-開通道">4-1 開通道<a href="#4-1-開通道" class="hash-link" aria-label="4-1 開通道的直接連結" title="4-1 開通道的直接連結" translate="no">​</a></h3>
 <blockquote>
 <p>這一格在<strong>你自己的電腦</strong>上執行，不是在主機上。<code>&lt;帳號&gt;@&lt;主機&gt;</code> 換成你平常 SSH 登入主機用的帳號與位址。</p>
@@ -203,7 +203,7 @@
 </blockquote>
 <p>這一格把自己電腦的 4000 埠，經 SSH 轉到主機上 LiteLLM 的內部位址：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">ssh -N -L 127.0.0.1:4000:10.90.0.250:4000 &lt;帳號&gt;@&lt;主機&gt;</span><br></div></code></pre></div></div>
-<table><thead><tr><th>參數</th><th>意思</th><th>值從哪裡來</th></tr></thead><tbody><tr><td><code>-N</code></td><td>只開通道，不開指令列</td><td>固定值</td></tr><tr><td><code>127.0.0.1:4000</code></td><td>自己電腦上的 4000 埠</td><td>固定值</td></tr><tr><td><code>10.90.0.250:4000</code></td><td>主機上 LiteLLM 的內部位址</td><td><a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 9-3 固定的位址</td></tr><tr><td><code>&lt;帳號&gt;@&lt;主機&gt;</code></td><td>平常 SSH 登入主機用的帳號與位址</td><td>換成你自己的</td></tr></tbody></table>
+<table><thead><tr><th>參數</th><th>意思</th><th>值從哪裡來</th></tr></thead><tbody><tr><td><code>-N</code></td><td>只開通道，不開指令列</td><td>固定值</td></tr><tr><td><code>127.0.0.1:4000</code></td><td>自己電腦上的 4000 埠</td><td>固定值</td></tr><tr><td><code>10.90.0.250:4000</code></td><td>主機上 LiteLLM 的內部位址</td><td><a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 9-3 固定的位址</td></tr><tr><td><code>&lt;帳號&gt;@&lt;主機&gt;</code></td><td>平常 SSH 登入主機用的帳 號與位址</td><td>換成你自己的</td></tr></tbody></table>
 <p>執行結果：沒有任何輸出，游標停在下一行，代表通道開好了（如果 SSH 平常會問密碼，會先問密碼）。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-2-確認通道">4-2 確認通道<a href="#4-2-確認通道" class="hash-link" aria-label="4-2 確認通道的直接連結" title="4-2 確認通道的直接連結" translate="no">​</a></h3>
 <p>在自己的電腦另開一個終端機，貼這一格。它經通道問 LiteLLM 是否正常（這個網址不用金鑰）：</p>
@@ -213,7 +213,7 @@
 <p>印出 <code>&quot;I&#x27;m alive!&quot;</code> 就是通了。什麼都沒印，代表通道沒開或已經關掉：回到 4-1 的視窗看有沒有錯誤訊息。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-3-登入管理網頁">4-3 登入管理網頁<a href="#4-3-登入管理網頁" class="hash-link" aria-label="4-3 登入管理網頁的直接連結" title="4-3 登入管理網頁的直接連結" translate="no">​</a></h3>
 <ol>
-<li class="">瀏覽  器開 <code>http://localhost:4000/ui</code>。</li>
+<li class="">瀏覽器開 <code>http://localhost:4000/ui</code>。</li>
 <li class="">帳號填 <code>admin</code>。密碼是 LiteLLM 的<a title="能指定任何模型的 LiteLLM 金鑰，不交給使用者。" class="" href="/banyandocs/GLOSSARY#master-key">管理金鑰</a>（master key）：<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-5 印出的第三行最後那一串；也存在主機的 <code>$HOME/srv/env/platform.env</code>（變數 <code>LITELLM_MASTER_KEY</code>）。</li>
 <li class="">登入後看到「Virtual Keys」（金鑰清單），就成功了。</li>
 </ol>
@@ -227,7 +227,7 @@
 <ul>
 <li class="">網址是 <code>http://</code>，沒有加密，但這段連線只在你自己的電腦裡（<code>localhost</code>），出了電腦就走加密的 SSH 通道。</li>
 <li class="">登入後頁面最上方有一段紅色警告「Environment-credential login is enabled」。意思是：任何知道 master key 的人都能用 <code>admin</code> 登入。LiteLLM 建議另建一個有自己密碼的管理員帳號，再關掉這種登入方式。這一項目前沒有處理，見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。</li>
-<li class="">主機防火牆 host_guard（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6）擋的是「container 連到主機」，不影響「主機連到 container」，所以通道不受它影響。</li>
+<li class="">主機防火牆 host_guard（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6）擋的是「container 連到主機」，不影響「主機連到 container」，所以通道 不受它影響。</li>
 <li class=""><code>https://llm.&lt;網域&gt;</code> 現在會直接斷線（瀏覽器顯示「沒有回應」），這是預期的。</li>
 <li class="">用完記得關掉 4-1 的視窗（Ctrl+C）。關掉之後再貼 4-2，什麼都不會印。</li>
 </ul>

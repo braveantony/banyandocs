@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">申請雲端帳號（Groq 與 Cloudflare Workers AI） | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-cloud-accounts"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="申請雲端帳號（Groq 與 Cloudflare Workers AI） | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁｜日常操作"><meta data-rh="true" property="og:description" content="← 手冊首頁｜日常操作"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-cloud-accounts"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-cloud-accounts" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-cloud-accounts" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"申請雲端帳號（Groq 與 Cloudflare Workers AI）","item":"https://braveantony.github.io/banyandocs/TASK-cloud-accounts"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.04decedc.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.1d112b63.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e123eedd.js" defer="defer"></script>
 </head>
 <body>
@@ -114,8 +114,8 @@
 <li class="">做到 9-5 的第一格時，兩家都印出 <code>http=200</code>，就代表金鑰與權杖可以用。這是手冊裡唯一驗證這三個值的地方。</li>
 <li class="">金鑰寫在主機的 <code>$HOME/srv/env/platform.env</code> 與 <code>litellm.env</code>（9-1）。不要把這兩個檔案的內容貼到聊天或工單裡。</li>
 </ol>
-<p>日後更換金鑰的做法還沒有寫成獨立的頁面。BUILD-3 9-1 的說明是：重貼 9-1 之後，要接著重貼 9-3 重建 LiteLLM，新的金鑰才會生效。</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="給決策者的重點">給決策者的重點<a href="#給決策者的重點" class="hash-link" aria-label="給決策者的重點的直接連結" title="給決策者的重點的直接連結" translate="no">​</a></h2>
+<p>日後更換金鑰的做法還沒有寫成獨立的頁面。BUILD-3 9-1 的說明是：重貼 9-1 之後，要接著重貼 9-3「重建 LiteLLM」的兩格，新的金鑰才會生效。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="給決策者的重點">給決策者的重點<a href="#給決策者的重點" class="hash-link" aria-label="給決策者的重點的直 接連結" title="給決策者的重點的直接連結" translate="no">​</a></h2>
 <table><thead><tr><th>問題</th><th>Groq</th><th>Cloudflare Workers AI</th></tr></thead><tbody><tr><td>提問會被拿去訓練嗎</td><td>服務合約寫明不得用於訓練，除非客戶同意</td><td>官方文件寫明不會</td></tr><tr><td>提問會被保存嗎</td><td>預設不保存；例外最長 30 天，可開啟 ZDR 關掉例外</td><td>一般推論請求處理完就不保存</td></tr><tr><td>怎麼收費</td><td>依 token 計費，每月結算</td><td>每天 10,000 Neurons 免費，超過的部分依用量計費（要 Workers Paid）</td></tr><tr><td>可以設花費上限嗎</td><td>付費方案可以</td><td>未查到，請以官方頁面為準</td></tr></tbody></table>
 <p>每一格的來源與查閱日期見上面各節。要不要開放<a title="把單一則提問送給外部雲端模型回答。" class="" href="/banyandocs/GLOSSARY#to-cloud">上雲</a>，見 <a class="" href="/banyandocs/TASK-cloud-checklist">開放上雲前的決策清單</a>。</p>
 <hr>
