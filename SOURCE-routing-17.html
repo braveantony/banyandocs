@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">原始碼分析 17：附錄 D 版本與引用規則 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/SOURCE-routing-17"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="原始碼分析 17：附錄 D 版本與引用規則 | Banyan"><meta data-rh="true" name="description" content="- 這篇講什麼：這系列對照的是哪一版程式、怎麼確認手上的程式還是這一版，以及引用行號與依據的寫法。"><meta data-rh="true" property="og:description" content="- 這篇講什麼：這系列對照的是哪一版程式、怎麼確認手上的程式還是這一版，以及引用行號與依據的寫法。"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/SOURCE-routing-17"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/SOURCE-routing-17" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/SOURCE-routing-17" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"原始碼分析 17：附錄 D 版本與引用規則","item":"https://braveantony.github.io/banyandocs/SOURCE-routing-17"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.6a9e9b27.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.bf6b7792.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e123eedd.js" defer="defer"></script>
 </head>
 <body>
@@ -54,7 +54,7 @@
 <li class=""><code>e89833f</code> （變更紀錄第 26 項）：比對模組 0.3.0，補回幾種寫明居留證的舊式統號寫法；檢查程式要求 0.3.0 以上。</li>
 <li class=""><code>3ea5b37</code>（變更紀錄第 27 項）：設定類欄位的值要符合規格的樣子（<code>SETTING_SHAPES</code>），才不送第 5 關。</li>
 <li class=""><code>9707062</code>（變更紀錄第 28 項）：第 27 項的補強：地名最多 3 個英文字、補上規格內的合法值、第 1–3 關的全文照欄位名稱分組（<code>text_of.gate13</code>）。</li>
-<li class=""><code>aae2a4a</code>（變更紀錄第 29 項）：印 log 改用 <code>_log</code>，stdout 寫不進去時請求照常回傳（形式化驗證的發現 F1）。</li>
+<li class=""><code>aae2a4a</code>（變更紀錄第 29 項）：印 log 改用 <code>_log</code>，stdout 寫不進去時請求照常回傳。F1 是<a title="自動產生大量輸入，逐一檢查規則有沒有被違反的測試。" class="" href="/banyandocs/GLOSSARY#property-based-testing">性質測試</a>（property-based testing：用 Hypothesis 自動產生 3,000 組輸入逐一檢查，不是數學證明）找到的。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="平台上現在跑的是哪一版">平台上現在跑的是哪一版<a href="#平台上現在跑的是哪一版" class="hash-link" aria-label="平台上現在跑的是哪一版的直接連結" title="平台上現在跑的是哪一版的直接連結" translate="no">​</a></h3>
 <ul>
@@ -89,7 +89,7 @@
 <ul>
 <li class=""><code>tw_sensitivity.py:156</code> 是「那支檔案的第 156 行」；<code>tw_sensitivity.py:300–332</code> 是一段範圍。</li>
 <li class=""><code>lib.rs</code> 指 <code>twscan/src/lib.rs</code>。</li>
-<li class="">沒寫檔 名的「第 N 行」，指那一節標題提到的程式；標題沒提到時指 <code>tw_sensitivity.py</code>。</li>
+<li class="">沒寫檔名的「第 N 行」，指那一節標題提到的程式；標題沒提到時指 <code>tw_sensitivity.py</code>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="程式片段">程式片段<a href="#程式片段" class="hash-link" aria-label="程式片段的直接連結" title="程式片段的直接連結" translate="no">​</a></h3>
 <ul>
@@ -118,7 +118,7 @@
 <li class=""><strong>R1</strong>：<code>verify/doc-review/20261202/R1-thinking-root-cause.md</code>，<a title="負責對話的 Qwen3.8-27B，也負責第 5 關判斷。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>換成 Inkling-2-Mini 後，第 5 關為什麼回答是空的。</li>
 <li class=""><strong>R2</strong>：<code>verify/doc-review/20261202/R2-kb-followup-root-cause.md</code>，知識庫的追問為什麼被送到雲端。</li>
 <li class=""><strong>R3</strong>：<code>verify/doc-review/20261202/R3-false-block-root-cause.md</code>，正常請求為什麼被誤擋在地端。</li>
-<li class=""><strong>2026-12-03 的實測</strong>：<code>verify/doc-review/20261203/</code> 底下的報告，例如 BR（設定類欄位）、I（知識庫追問換模型）、K（<a title="在內容裡夾帶文字，誘使模型違反原本的指示。" class="" href="/banyandocs/GLOSSARY#prompt-injection">提示注入</a> before／after）、FV（形式化驗證）、G4、G5（比對模組 0.3.0）、Z（收尾與平台現況）。</li>
+<li class=""><strong>2026-12-03 的實測</strong>：<code>verify/doc-review/20261203/</code> 底下的報告，例如 BR（設定類欄位）、I（知識庫追問換模型）、K（<a title="在內容裡夾帶文字，誘使模型違反原本的指示。" class="" href="/banyandocs/GLOSSARY#prompt-injection">提示注入</a> before／after）、FV（性質測試）、G4、G5（比對模組 0.3.0）、Z（收尾與平台現況）。FV 的程式在 <code>verify/formal/</code>，skill 是 <code>.claude/skills/verify-routing-formal/</code>。資料夾與 skill 名稱沿用 pstack <code>create-formal-verification-skill</code>   的命名，內容是性質測試，不是數學證明。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="代號">代號<a href="#代號" class="hash-link" aria-label="代號的直接連結" title="代號的直接連結" translate="no">​</a></h3>
 <ul>
@@ -131,7 +131,7 @@
 <li class=""><strong>測試機</strong>：做實測用的機器（GLOSSARY「測試機」）。</li>
 <li class=""><strong>假雲端</strong>：測試機上的臨時環境。「<a title="把單一則提問送給外部雲端模型回答。" class="" href="/banyandocs/GLOSSARY#to-cloud">上雲</a>」的請求只會送到一個假的服務、存成請求檔，不會真的出去，用來數「有幾則會被送出去」。</li>
 <li class=""><strong>主力模型</strong>：在 <code>vllm-main</code> 上跑、<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a> <a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main"><code>local-main</code></a> 的模型。現在是 Qwen3.8-27B（Inkling-2-Mini 試驗中）。</li>
-<li class=""><strong>Qwen3.8-27B</strong>：原本的主力模型。<strong>Inkling-2-Mini</strong>：2026-12-01 起在測試機試驗的主力模型。</li>
+<li class=""><strong>Qwen3.8-27B</strong>：原本的主力模型。<strong>Inkling-2-Mini</strong>：2026-12-01 起在測試  機試驗的主力模型。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="例子裡的資料">例子裡的資料<a href="#例子裡的資料" class="hash-link" aria-label="例子裡的資料的直接連結" title="例子裡的資料的直接連結" translate="no">​</a></h3>
 <ul>

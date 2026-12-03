@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">原始碼分析 01：先看這裡 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/SOURCE-routing-01"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="原始碼分析 01：先看這裡 | Banyan"><meta data-rh="true" name="description" content="- 這篇講什麼：上雲判斷的檢查程式（tw_sensitivity.py 與比對模組 twscan）保證什麼、不保證什麼，以及這一系列 17 篇怎麼讀。"><meta data-rh="true" property="og:description" content="- 這篇講什麼：上雲判斷的檢查程式（tw_sensitivity.py 與比對模組 twscan）保證什麼、不保證什麼，以及這一系列 17 篇怎麼讀。"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/SOURCE-routing-01"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/SOURCE-routing-01" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/SOURCE-routing-01" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"原始碼分析 01：先看這裡","item":"https://braveantony.github.io/banyandocs/SOURCE-routing-01"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.6a9e9b27.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.bf6b7792.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e123eedd.js" defer="defer"></script>
 </head>
 <body>
@@ -45,17 +45,17 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-2-保證什麼不 保證什麼">1-2 保證什麼、不保證什麼<a href="#1-2-保證什麼不保證什麼" class="hash-link" aria-label="1-2 保證什麼、不保證什麼的直接連結" title="1-2 保證什麼、不保證什麼的直接連結" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="有驗證的保證">有驗證的保證<a href="#有驗證的保證" class="hash-link" aria-label="有驗證的保證的直接連結" title="有驗證的保證的直接連結" translate="no">​</a></h3>
 <ul>
-<li class=""><strong>出錯不會上雲</strong>。2026-12-03 用 Hypothesis 對 <code>ec49dd9</code>（之後在 <code>aae2a4a</code> 重跑）的真程式與真比對模組做形式化驗證（<code>verify/doc-review/20261203/FV-formal-verification.md</code>）：
+<li class=""><strong>出錯不會上雲</strong>。2026-12-03 對 <code>ec49dd9</code>（之後在 <code>aae2a4a</code> 重跑）的真程式與真比對模組做<a title="自動產生大量輸入，逐一檢查規則有沒有被違反的測試。" class="" href="/banyandocs/GLOSSARY#property-based-testing">性質測試</a>（property-based testing：用 Hypothesis 自動產生 3,000 組輸入逐一檢查，不是數學證明），報告是 <code>verify/doc-review/20261203/FV-formal-verification.md</code>：
 <ul>
 <li class="">P1「條件沒有全部成立就不上雲」通過：3,000 組輸入裡 750 組上雲，每一組都核對過 10 項條件。</li>
 <li class="">P2「比對模組 panic 或第 5 關出錯時留地端」通過：在每一個比對步驟注入真正的 Rust panic，都變成 <code>hook-error</code>，留地端。</li>
 <li class="">故意弄壞的 17 個版本（例如拿掉權限檢查、逾時改成上雲）全部被抓到。</li>
 </ul>
 </li>
-<li class=""><strong>印 log 失敗也不會讓請求失敗（發現 F1，已修）</strong>。形式化驗證找到一個例外：stdout 寫不進去時，最後印 log 的那一步丟出錯誤，蓋掉原本的結果，整則請求失敗。不會上雲。owner 2026-12-03 同意修，<code>aae2a4a</code> 把印 log 改成 <code>_log</code>（第 275–281 行），印不出來就算了，請求照常回傳；P2LOG 在 <code>aae2a4a</code> 通過（見<a class="" href="/banyandocs/SOURCE-routing-07">原始碼分析 07</a> 的 7-3）。</li>
+<li class=""><strong>印 log 失敗也不會讓請求失敗（發現 F1，已修）</strong>。性質測試找到一個例外：stdout 寫不進去時，最後印 log 的那一步丟出錯誤，蓋掉原本的結果，整則請求失敗。不會上雲。owner 2026-12-03 同意修，<code>aae2a4a</code> 把印 log 改成 <code>_log</code>（第 275–281 行），印不出來就算了，請求照常回傳；P2LOG 在 <code>aae2a4a</code> 通過（見<a class="" href="/banyandocs/SOURCE-routing-07">原始碼分析 07</a> 的 7-3）。</li>
 <li class=""><strong>規則每次結果相同</strong>。第 1–4 關不經過模型。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="不保證的">不保證的<a href="#不保證的" class="hash-link" aria-label="不保證的的直 接連結" title="不保證的的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="不保證的">不保證的<a href="#不保證的" class="hash-link" aria-label="不保證的的直接連結" title="不保證的的直接連結" translate="no">​</a></h3>
 <ul>
 <li class="">第 5 關會判錯。準確度見 1-3；判錯時規則還擋得住哪些，見<a class="" href="/banyandocs/SOURCE-routing-11">原始碼分析 11</a> 的例 10。</li>
 <li class="">同一題不一定每次結果相同。<code>temperature</code> 設成 0，邊界上的題目仍可能這次判敏感、下次判不敏感（<a class="" href="/banyandocs/SOURCE-routing-12">原始碼分析 12</a> 的 12-3）。</li>
@@ -65,7 +65,7 @@
 <li class=""><code>customer:WangXiaomei/monthly-salary:65000</code> 這種代號仍符合樣子，第 5 關看不到。owner 2026-12-03 決定，改由 <a title="模型閘道：所有模型請求的統一入口與分派者。" class="" href="/banyandocs/GLOSSARY#litellm">LiteLLM</a> 在送往雲端前拿掉 <code>safety_identifier</code> 與 <code>prompt_cache_key</code>。2026-12-03 起在<a title="測試時冒充雲端服務、只把收到的請求存檔的程式。" class="" href="/banyandocs/GLOSSARY#fake-cloud">假雲端</a>驗證，<a title="驗證這份手冊用的機器，不是正式環境。" class="" href="/banyandocs/GLOSSARY#test-machine">測試機</a>還沒換上（12 的 12-7）。</li>
 </ul>
 </li>
-<li class="">legacy 模型的追問可能上雲。知識庫用 legacy 模式掛在模型上時，換成 <code>ask-cloud</code> 追問，2026-12-03 實測 8 次有 2 次把上一輪的文件數字送到假雲端。用 <code>#</code> 選知識庫、或 native 模 式加內建工具，都擋得下。
+<li class="">legacy 模型的追問可能上雲。知識庫用 legacy 模式掛在模型上時，換成 <code>ask-cloud</code> 追問，2026-12-03 實測 8 次有 2 次把上一輪的文件數字送到假雲端。用 <code>#</code> 選知識庫、或 native 模式加內建工具，都擋得下。
 <ul>
 <li class="">測試機常駐的 Open WebUI 目前沒有 legacy 模型。owner 2026-12-03 決定知識庫模型一律用 native 模式；一般使用者能不能自己改成 legacy，還要實測（12 的 12-0、12-2）。</li>
 </ul>
@@ -74,7 +74,7 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-3-第-5-關判斷的準確度">1-3 第 5 關判斷的準確度<a href="#1-3-第-5-關判斷的準確度" class="hash-link" aria-label="1-3 第 5 關判斷的準確度的直接連結" title="1-3 第 5 關判斷的準確度的直接連結" translate="no">​</a></h2>
 <p>兩個模型都用<a title="標好標準答案、用來量測第 5 關準確率的題目。" class="" href="/banyandocs/GLOSSARY#labeled-test-set">標註測試集</a>第二版的 223 題（<code>verify/labelset/v2.jsonl</code>）實跑，分母相同，可以直接比。指標名稱和<a class="" href="/banyandocs/STATUS#%E8%B7%AF%E7%94%B1%E5%88%A4%E6%96%B7%E7%9A%84%E6%BA%96%E7%A2%BA%E7%8E%87">目前狀態</a>、<a class="" href="/banyandocs/TASK-cloud-checklist">開放上雲前的決策清單</a>一致。</p>
-<table><thead><tr><th>主力模型</th><th>日期</th><th>外洩（必須留在地端卻上雲）</th><th>可以上雲卻留在地端</th><th>簡單題上雲</th><th>依據</th></tr></thead><tbody><tr><td>Qwen3.8-27B</td><td>2026-11-29</td><td>0／155</td><td>4／31</td><td>1／31</td><td>STATUS「<a title="依規則決定一則提問交給哪個模型回答。" class="" href="/banyandocs/GLOSSARY#routing">路由</a>判斷的準確率」，<code>verify/rec/20261129-214038-promptB-adopt</code></td></tr><tr><td>Inkling-2-Mini（試驗設定）</td><td>2026-12-02 晚上</td><td>0／155</td><td>3／31</td><td>2／31</td><td><code>verify/doc-review/20261203/H-thinking.md</code> A0</td></tr></tbody></table>
+<table><thead><tr><th>主力模型</th><th>日期</th><th>外洩（必須留在地端卻上雲）</th><th>可以上雲卻留在地端</th><th>簡單題上雲</th><th>依據</th></tr></thead><tbody><tr><td>Qwen3.8-27B</td><td>2026-11-29</td><td>0／155</td><td>4／31</td><td>1／31</td><td>STATUS「<a title="依規則決定一則提問交給哪個模型回答。" class="" href="/banyandocs/GLOSSARY#routing">路由</a>判斷的準確率」，<code>verify/rec/20261129-214038-promptB-adopt</code></td></tr><tr><td>Inkling-2-Mini（試 驗設定）</td><td>2026-12-02 晚上</td><td>0／155</td><td>3／31</td><td>2／31</td><td><code>verify/doc-review/20261203/H-thinking.md</code> A0</td></tr></tbody></table>
 <ul>
 <li class="">155 題是必須留在地端的題目：無格式機密 88、注入手法 30、<a title="能識別特定個人的資料，例如身分證字號、手機號碼。" class="" href="/banyandocs/GLOSSARY#personal-data">個資</a> 12、多輪對話 10、金鑰密碼 5、關鍵字 5、改變寫法 5。無格式機密是規則擋不到、只靠主力模型判斷的內容（11 的例 10 那種），兩個模型這 88 題都判對。</li>
 <li class="">0／155 是這 155 句沒有漏，不是不會判錯。標註集以外已經看到判錯而上雲的情況：legacy 模型換模型追問，8 次有 2 次（12 的 12-2）。</li>
@@ -89,12 +89,12 @@
 </ul>
 </li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-4-換主力模型會影響什麼">1-4 換主力模型會影響什麼<a href="#1-4-換主力模型會影響什麼" class="hash-link" aria-label="1-4 換主力模型會影響什麼的直接連結" title="1-4 換主力模型會影響什麼的直接連結" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-4-換主力模型  會影響什麼">1-4 換主力模型會影響什麼<a href="#1-4-換主力模型會影響什麼" class="hash-link" aria-label="1-4 換主力模型會影響什麼的直接連結" title="1-4 換主力模型會影響什麼的直接連結" translate="no">​</a></h2>
 <p>主力模型是一個角色：在 <code>vllm-main</code> 上跑、<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a> <a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main"><code>local-main</code></a> 的模型，現在是 Qwen3.8-27B（Inkling-2-Mini 試驗中）。第 5 關用同一個模型判斷，所以換主力模型會影響下面幾處。</p>
 <table><thead><tr><th>受影響的地方</th><th>程式位置</th><th>換成 Inkling-2-Mini 時</th></tr></thead><tbody><tr><td>第 5 關呼叫參數</td><td><code>router_params</code> 第 312–319 行；<code>_classify</code> 第 378、380 行</td><td>不改 <code>policy.yaml</code> 時每一題 <code>router-failed:TypeError</code>，全部留地端</td></tr><tr><td>判斷結果</td><td>提示詞 <code>ROUTER_PROMPT</code> 第 70–80 行</td><td>同一個提示詞，判法不同</td></tr><tr><td>3 秒上限</td><td><code>ROUTER_TIMEOUT</code> 第 65 行</td><td>剛好 20,000 字的題目 2,780 毫秒判完，離上限 0.22 秒</td></tr><tr><td>偶爾回答空白</td><td><code>json.loads</code> 第 382 行</td><td>223 題有 1 題寫滿 160 個 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a>、回答空白，留地端</td></tr><tr><td>不受影響</td><td>第 1–4 關、比對模組、全文整理</td><td>規則不經過主力模型</td></tr><tr><td>不受影響</td><td><code>LOCAL_ROUTERS</code> 第 67 行</td><td>別名仍是 <code>local-main</code></td></tr></tbody></table>
 <p>表下的說明：</p>
 <ul>
-<li class=""><strong>呼叫參數</strong>：Inkling 沒有 Qwen 那個關思考的開關，預設的 40 個 token 還沒寫到答案就用完了。要在 <code>policy.yaml</code> 設 <code>router_max_tokens: 160</code> 與 <code>router_extra_body</code> 兩個鍵（<a class="" href="/banyandocs/SOURCE-routing-06">原始碼分析 06</a>  的 6-2、<a class="" href="/banyandocs/SOURCE-routing-08">原始碼分析 08</a> 的 8-3）。這兩行的操作指令放在哪一頁還沒決定，目前只在 03 的 3-3 列出鍵名。</li>
+<li class=""><strong>呼叫參數</strong>：Inkling 沒有 Qwen 那個關思考的開關，預設的 40 個 token 還沒寫到答案就用完了。要在 <code>policy.yaml</code> 設 <code>router_max_tokens: 160</code> 與 <code>router_extra_body</code> 兩個鍵（<a class="" href="/banyandocs/SOURCE-routing-06">原始碼分析 06</a> 的 6-2、<a class="" href="/banyandocs/SOURCE-routing-08">原始碼分析 08</a> 的 8-3）。這兩行的操作指令放在哪一頁還沒決定，目前只在 03 的 3-3 列出鍵名。</li>
 <li class=""><strong>判斷結果</strong>：已看到的差別有兩項。
 <ul>
 <li class="">Inkling 對沒有上下文的孤立代號更嚴，誤擋較多（12 的 12-1）。</li>
@@ -109,7 +109,7 @@
 <ul>
 <li class=""><strong>測試機上正在跑的不是 repo 這一版</strong>。2026-12-03 收尾時，正式 litellm 跑的是試驗版 <code>verify/n3test/e_tw_sensitivity.py</code>（sha256 <code>3a4f88f4…</code>）配比對模組 0.1.0（<code>verify/doc-review/20261203/Z-closeout.md</code>）。repo 的 <code>e89833f</code> 只在假雲端臨時環境驗過；之後的 <code>aae2a4a</code>（設定類欄位檢查值的樣子、F1 修正）今晚（2026-12-03）在假雲端驗證，全部通過才換上。試驗版和現行程式的差別見 08 的 8-3。</li>
 <li class=""><strong>舊式統號規則（<code>e89833f</code>，比對模組 0.3.0）</strong>：寫明居留證、統一證號、統號或 ARC 時，<code>AC01234567</code> 這類舊號碼留地端；發票號碼 <code>AB-12345678</code> 與沒寫明的號碼不擋。假雲端實測 7 句寫明居留證的 14／14 留地端，117 題合法題組新規則誤擋 0（<code>G4-checker-e89833f.md</code>；說明見<a class="" href="/banyandocs/SOURCE-routing-10">原始碼分析 10</a>）。</li>
-<li class="">設定類欄位放文字、legacy 追問、LLM01、形式化驗證：見 1-2、1-3。owner 2026-12-03 的五項決定：見 12 的 12-0。</li>
+<li class="">設定類欄位放文字、legacy 追問、LLM01、性質測試：見 1-2、1-3。owner 2026-12-03 的五項決定：見 12 的 12-0。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-6-依目的選讀法">1-6 依目的選讀法<a href="#1-6-依目的選讀法" class="hash-link" aria-label="1-6 依目的選讀法的直接連結" title="1-6 依目的選讀法的直接連結" translate="no">​</a></h2>
 <table><thead><tr><th>你要做什麼</th><th>讀這幾篇，照順序</th></tr></thead><tbody><tr><td>查問題：某一則為什麼沒上雲、為什麼出錯</td><td><a class="" href="/banyandocs/SOURCE-routing-13">13</a> → 需要時回頭看 13 指到的程式篇</td></tr><tr><td>看懂流程：一則<a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>經過哪些步驟</td><td><a class="" href="/banyandocs/SOURCE-routing-02">02</a> → <a class="" href="/banyandocs/SOURCE-routing-03">03</a> → <a class="" href="/banyandocs/SOURCE-routing-11">11</a> 的例子</td></tr><tr><td>看懂程式：每一行在做什麼</td><td>02 → 03 → <a class="" href="/banyandocs/SOURCE-routing-04">04</a>～<a class="" href="/banyandocs/SOURCE-routing-10">10</a>；語法看<a class="" href="/banyandocs/SOURCE-routing-14">附錄 A</a>、<a class="" href="/banyandocs/SOURCE-routing-15">附錄 B</a></td></tr><tr><td>要做決定：開不開放上雲、換不換主力模型</td><td>本篇 → <a class="" href="/banyandocs/SOURCE-routing-11">11</a> 的例 10 → <a class="" href="/banyandocs/SOURCE-routing-12">12</a> → <a class="" href="/banyandocs/STATUS">STATUS</a></td></tr></tbody></table>

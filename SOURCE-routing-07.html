@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">原始碼分析 07：第 4、5 關與進入點 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/SOURCE-routing-07"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="原始碼分析 07：第 4、5 關與進入點 | Banyan"><meta data-rh="true" name="description" content="- 這篇講什麼：第 4 關怎麼判斷上雲權限、第 5 關怎麼問主力模型，以及 LiteLLM 呼叫檢查程式的入口。"><meta data-rh="true" property="og:description" content="- 這篇講什麼：第 4 關怎麼判斷上雲權限、第 5 關怎麼問主力模型，以及 LiteLLM 呼叫檢查程式的入口。"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/SOURCE-routing-07"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/SOURCE-routing-07" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/SOURCE-routing-07" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"原始碼分析 07：第 4、5 關與進入點","item":"https://braveantony.github.io/banyandocs/SOURCE-routing-07"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.6a9e9b27.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.bf6b7792.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e123eedd.js" defer="defer"></script>
 </head>
 <body>
@@ -18,7 +18,7 @@
 <ul>
 <li class=""><code>cloud-allowed</code>、<code>cloud_allowed_emails</code>、<code>cloud_without_email</code> 三個名字各管什麼。</li>
 <li class="">第 5 關送給主力模型的實際請求長什麼樣、回答壞掉時會怎樣。</li>
-<li class="">檢查程式出錯時為什麼還是留<a title="在企業自己管理的機器上執行，不使用外部雲端服務。" class="" href="/banyandocs/GLOSSARY#on-prem">地端</a>，以及印 log 失敗為什麼不再讓整則請求失敗（2026-12-03 形式化驗證的發現 F1，已修）。</li>
+<li class="">檢查程式出錯時為什麼還是留<a title="在企業自己管理的機器上執行，不使用外部雲端服務。" class="" href="/banyandocs/GLOSSARY#on-prem">地端</a>，以及印 log 失敗為什麼不再讓整則請求失敗。後者是 2026-12-03 <a title="自動產生大量輸入，逐一檢查規則有沒有被違反的測試。" class="" href="/banyandocs/GLOSSARY#property-based-testing">性質測試</a>（property-based testing：用 Hypothesis 自動產生 3,000 組輸入逐一檢查，不是數學證明）的發現 F1，已修。</li>
 </ul>
 </li>
 <li class=""><strong>上一篇</strong>：<a class="" href="/banyandocs/SOURCE-routing-06">原始碼分析 06：切段、讀設定與寫下結果</a></li>
@@ -32,7 +32,7 @@
 <table><thead><tr><th>名字</th><th>寫在哪裡</th><th>管什麼</th></tr></thead><tbody><tr><td><code>cloud-allowed</code></td><td>LiteLLM 設定檔的模型存取群組；金鑰的 <code>models</code></td><td>這把金鑰能不能用<a title="把單一則提問送給外部雲端模型回答。" class="" href="/banyandocs/GLOSSARY#to-cloud">上雲</a>的<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a></td></tr><tr><td><code>cloud_allowed_emails</code></td><td><a title="存放敏感關鍵字、敏感名稱清單與上雲白名單的設定檔。" class="" href="/banyandocs/GLOSSARY#policy-yaml"><code>policy.yaml</code></a></td><td>上雲白名單：哪些 email 可以上雲</td></tr><tr><td><code>cloud_without_email</code></td><td>金鑰的 metadata</td><td>例外：沒帶 email 也放行</td></tr></tbody></table>
 <ul>
 <li class="">模型存取群組（Model Access Group，<a href="https://docs.litellm.ai/docs/proxy/model_access_groups" target="_blank" rel="noopener noreferrer" class="">LiteLLM 官方說明</a>）：在設定檔替幾個模型取一個共同的名字，金鑰的 <code>models</code> 列了這個名字，就能用這幾個模型。</li>
-<li class=""><a title="經五關檢查，決定由地端或雲端回答的預設別名。" class="" href="/banyandocs/GLOSSARY#alias-auto"><code>auto</code></a> 的 <code>access_groups</code> 是 <code>[onprem-only, cloud-allowed]</code>，<a title="檢查同 auto，但不要求複雜，不敏感就上雲。" class="" href="/banyandocs/GLOSSARY#alias-ask-cloud"><code>ask-cloud</code></a> 是 <code>[&quot;cloud-allowed&quot;]</code>（<a class="" href="/banyandocs/SOURCE-routing-03">原始碼分析 03</a> 的 3-4）。</li>
+<li class=""><a title="經五關檢查，決定由地端  或雲端回答的預設別名。" class="" href="/banyandocs/GLOSSARY#alias-auto"><code>auto</code></a> 的 <code>access_groups</code> 是 <code>[onprem-only, cloud-allowed]</code>，<a title="檢查同 auto，但不要求複雜，不敏感就上雲。" class="" href="/banyandocs/GLOSSARY#alias-ask-cloud"><code>ask-cloud</code></a> 是 <code>[&quot;cloud-allowed&quot;]</code>（<a class="" href="/banyandocs/SOURCE-routing-03">原始碼分析 03</a> 的 3-4）。</li>
 <li class="">第 4 關檢查的是「金鑰的 <code>models</code> 裡有 <code>cloud-allowed</code>」，再加上 email 在白名單（或金鑰有例外標記）。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="_email取出使用者的-email">_email：取出使用者的 email<a href="#_email取出使用者的-email" class="hash-link" aria-label="_email：取出使用者的 email的直接連結" title="_email：取出使用者的 email的直接連結" translate="no">​</a></h3>
@@ -145,7 +145,7 @@
 </li>
 <li class="">
 <p>第 371–381 行：呼叫模型，<code>await</code> 等它回答（<a class="" href="/banyandocs/SOURCE-routing-14">原始碼分析 14</a> 的 A-14）。送出的參數：</p>
-<table><thead><tr><th>參數</th><th>值</th></tr></thead><tbody><tr><td><code>model</code></td><td><code>router_model()</code>，預設 <a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main"><code>local-main</code></a></td></tr><tr><td><code>messages</code></td><td>系 統訊息 <code>ROUTER_PROMPT</code>；使用者訊息 <code>&lt;data&gt;</code>＋這一段＋<code>&lt;/data&gt;</code></td></tr><tr><td><code>temperature</code></td><td>0</td></tr><tr><td><code>max_tokens</code></td><td><code>router_params()[0]</code>，預設 40</td></tr><tr><td><code>response_format</code></td><td><code>{&quot;type&quot;: &quot;json_object&quot;}</code></td></tr><tr><td><code>extra_body</code></td><td><code>router_params()[1]</code>，預設 Qwen 的設定</td></tr></tbody></table>
+<table><thead><tr><th>參數</th><th>值</th></tr></thead><tbody><tr><td><code>model</code></td><td><code>router_model()</code>，預設 <a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main"><code>local-main</code></a></td></tr><tr><td><code>messages</code></td><td>系統訊息 <code>ROUTER_PROMPT</code>；使用者訊息 <code>&lt;data&gt;</code>＋這一段＋<code>&lt;/data&gt;</code></td></tr><tr><td><code>temperature</code></td><td>0</td></tr><tr><td><code>max_tokens</code></td><td><code>router_params()[0]</code>，預設 40</td></tr><tr><td><code>response_format</code></td><td><code>{&quot;type&quot;: &quot;json_object&quot;}</code></td></tr><tr><td><code>extra_body</code></td><td><code>router_params()[1]</code>，預設 Qwen 的設定</td></tr></tbody></table>
 <ul>
 <li class=""><code>messages</code>：第 5 關看到的就只有這兩則訊息。提示詞見<a class="" href="/banyandocs/SOURCE-routing-04">原始碼分析 04</a> 的 4-4。</li>
 <li class=""><code>temperature</code> 0：每次選機率最高的字，讓結果盡量固定。同一題重問仍可能不同（<a class="" href="/banyandocs/SOURCE-routing-12">原始碼分析 12</a> 的 12-3）。</li>
@@ -180,7 +180,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-記下使用者第-385394-行">1. 記下使用者（第 385–394 行）<a href="#1-記下使用者第-385394-行" class="hash-link" aria-label="1. 記下使用者（第 385–394 行）的直接連結" title="1. 記下使用者（第 385–394 行）的直接連結" translate="no">​</a></h3>
 <ul>
 <li class="">只要請求裡有 <code>messages</code>（不論選哪個別名），就把 email 寫進 <code>metadata.trace_user_id</code>。Langfuse 靠它知道是誰問的（變更紀錄第 15 項）。</li>
-<li class="">整段包在 <code>try</code> 裡，出錯就算了 （<code>pass</code>），不影響請求。</li>
+<li class="">整段包在 <code>try</code> 裡，出錯就算了（<code>pass</code>），不影響請求。</li>
 <li class="">測試 <code>Logging.test_trace_user</code>：選 <code>local-main</code> 也有記。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-決定要不要檢查第-395396-行">2. 決定要不要檢查（第 395–396 行）<a href="#2-決定要不要檢查第-395396-行" class="hash-link" aria-label="2. 決定要不要檢查（第 395–396 行）的直接連結" title="2. 決定要不要檢查（第 395–396 行）的直接連結" translate="no">​</a></h3>
@@ -193,7 +193,7 @@
 <ul>
 <li class="">記下原本選的別名 <code>requested</code>、開始計時 <code>t0</code>、把這則請求的 <code>_GATE5</code> 清成 <code>None</code>。</li>
 <li class="">呼叫 <code>_route</code> 並等它做完，回傳它的結果。</li>
-<li class=""><strong><code>_route</code> 裡任何錯誤都在這裡接住</strong>，包括<a title="用 Rust 寫成、負責第 1–3 關比對的模組。" class="" href="/banyandocs/GLOSSARY#twscan">比對模組</a> panic：
+<li class=""><strong><code>_route</code> 裡任何錯誤都在這裡接住</strong>，包括<a title="用 Rust 寫成、  負責第 1–3 關比對的模組。" class="" href="/banyandocs/GLOSSARY#twscan">比對模組</a> panic：
 <ul>
 <li class=""><code>model</code> 還原成原本的別名（已經改成 <a title="本平台第一順位的雲端模型服務商。" class="" href="/banyandocs/GLOSSARY#groq"><code>cloud-main</code></a> 也改回來）。</li>
 <li class="">標記 <code>local</code>，原因碼是 <code>hook-error:&lt;錯誤種類&gt;</code>。</li>
@@ -232,7 +232,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-收尾第-409417-行">4. 收尾（第 409–417 行）<a href="#4-收尾第-409417-行" class="hash-link" aria-label="4. 收尾（第 409–417 行）的直接連結" title="4. 收尾（第 409–417 行）的直接連結" translate="no">​</a></h3>
 <p><code>finally</code> 不論成功或出錯都做：</p>
 <ul>
-<li class="">有走到第 5 關（<code>_GATE5</code> 有值）就寫第 5 關的時間（<code>_note_gate5</code>，<a class="" href="/banyandocs/SOURCE-routing-06">原始碼分析 06</a> 的 6-3）。寫不進去就算了。</li>
+<li class="">有走到第 5 關（<code>_GATE5</code> 有值）就寫第 5 關的時間（<code>_note_gate5</code>，<a class="" href="/banyandocs/SOURCE-routing-06">原始碼分析 06</a> 的 6-3）。寫不進 去就算了。</li>
 <li class="">用 <code>_log</code> 印 log 的第二行（第 416–417 行）：
 <ul>
 <li class=""><code>ms</code>：從 <code>t0</code> 到現在的毫秒數。</li>
@@ -254,7 +254,7 @@
 <li class="">吞掉的只有 <code>Exception</code> 這一層，取消請求、程式結束這類 <code>BaseException</code> 照常往外丟（「為什麼是 BaseException」那一小節）。</li>
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="改之前的問題發現-f1">改之前的問題：發現 F1<a href="#改之前的問題發現-f1" class="hash-link" aria-label="改之前的問題：發現 F1的直接連結" title="改之前的問題：發現 F1的直接連結" translate="no">​</a></h4>
-<p><code>aae2a4a</code> 之前，這兩處直接呼叫 <code>print</code>。2026-12-03 的形式化驗證（下一小節）找到這個反例：</p>
+<p><code>aae2a4a</code> 之前，這兩處直接呼叫 <code>print</code>。2026-12-03 的性質測試（下一小節）找到這個反例：</p>
 <ol>
 <li class="">請求走到某一關被判留地端，<code>_mark</code> 印出 <code>tw-sensitivity route=local reason=...</code>。</li>
 <li class="">走到 <code>finally</code>，要印 <code>tw-sensitivity-timing ms=...</code>。</li>
@@ -275,9 +275,9 @@
 <p>依據：</p>
 <ul>
 <li class="">測試 <code>DefaultLocal.test_log_failure_does_not_fail_request</code>：把 <code>print</code> 換成一定丟 <code>OSError</code> 的假函式，再送三則。該上雲的照樣上雲，<code>A123456789</code> 照樣 <code>tw-pii</code> 留地端，檢查程式出錯時照樣記成 <code>hook-error</code>。</li>
-<li class="">形式化驗證：P2LOG 在 <code>aae2a4a</code> 通過，<code>verify/formal/run.sh</code> 結束碼 0（<code>.claude/skills/verify-routing-formal/SKILL.md</code>「發現 F1（已修）」，a85f1e9）。</li>
+<li class="">性質測試：P2LOG 在 <code>aae2a4a</code> 通過，<code>verify/formal/run.sh</code> 結束碼 0（<code>.claude/skills/verify-routing-formal/SKILL.md</code>「發現 F1（已修）」，a85f1e9）。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="形式化驗證的結果2026-12-03">形式化驗證的結果（2026-12-03）<a href="#形式化驗證的結果2026-12-03" class="hash-link" aria-label="形式化驗證的結果（2026-12-03）的直接連結" title="形式化驗證的結果（2026-12-03）的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="性質測試的結果2026-12-03">性質測試的結果（2026-12-03）<a href="#性質測試的結果2026-12-03" class="hash-link" aria-label="性質測試的結果（2026-12-03）的直接連結" title="性質測試的結果（2026-12-03）的直接連結" translate="no">​</a></h3>
 <p>2026-12-03 用 Hypothesis（Python 的生成輸入測試工具）直接跑真的 <code>tw_sensitivity.py</code> 與真的比對模組，檢查三條性質。第一次跑的是 ec49dd9（e89833f 的 <code>tw_sensitivity.py</code> 只多改了版本常數與變更紀錄）。依據：<code>verify/doc-review/20261203/FV-formal-verification.md</code>。</p>
 <ul>
 <li class=""><strong>P1 不外洩：通過。</strong> 只有全部條件都成立才上雲。3,000 組輸入裡 750 組上雲，每一組都核對過 10 項條件；16 種原因碼都有例子走到。</li>
@@ -285,6 +285,6 @@
 <li class=""><strong>P2LOG 印 log 出錯時留地端：</strong> ec49dd9 不通過，這是發現 F1（上一小節）。修好後在 <code>aae2a4a</code> 重跑，通過。</li>
 <li class="">另外故意弄壞 17 個版本（例如外層只接 <code>Exception</code>、出錯時不把別名改回來），17 個都被抓到。</li>
 </ul>
-<p>例子：<a class="" href="/banyandocs/SOURCE-routing-11">原始碼分析 11</a> 的例 7（第 5 關逾時或失敗）。</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/SOURCE-routing-06"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">原始碼分析 06：切段、讀設定與寫下結果</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/SOURCE-routing-08"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">原始碼分析 08：五關的順序與原因碼</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#7-1-第-4-關_email_cloud_ok第-343360-行" class="table-of-contents__link toc-highlight">7-1 第 4 關：_email、_cloud_ok（第 343–360 行）</a><ul><li><a href="#先分清楚三個名字" class="table-of-contents__link toc-highlight">先分清楚三個名字</a></li><li><a href="#_email取出使用者的-email" class="table-of-contents__link toc-highlight">_email：取出使用者的 email</a></li><li><a href="#_cloud_ok三個條件依序檢查" class="table-of-contents__link toc-highlight">_cloud_ok：三個條件依序檢查</a></li></ul></li><li><a href="#7-2-第-5-關問一段_classify第-362382-行" class="table-of-contents__link toc-highlight">7-2 第 5 關問一段：_classify（第 362–382 行）</a><ul><li><a href="#先懂幾個詞" class="table-of-contents__link toc-highlight">先懂幾個詞</a></li><li><a href="#輸入與輸出" class="table-of-contents__link toc-highlight">輸入與輸出</a></li><li><a href="#逐行" class="table-of-contents__link toc-highlight">逐行</a></li><li><a href="#這個呼叫不經過-hook" class="table-of-contents__link toc-highlight">這個呼叫不經過 hook</a></li></ul></li><li><a href="#7-3-進入點async_pre_call_hook第-384417-行" class="table-of-contents__link toc-highlight">7-3 進入點：async_pre_call_hook（第 384–417 行）</a><ul><li><a href="#1-記下使用者第-385394-行" class="table-of-contents__link toc-highlight">1. 記下使用者（第 385–394 行）</a></li><li><a href="#2-決定要不要檢查第-395396-行" class="table-of-contents__link toc-highlight">2. 決定要不要檢查（第 395–396 行）</a></li><li><a href="#3-檢查出錯就留地端第-397408-行" class="table-of-contents__link toc-highlight">3. 檢查，出錯就留地端（第 397–408 行）</a></li><li><a href="#為什麼是-baseexception變更紀錄第-24-項7ab3308" class="table-of-contents__link toc-highlight">為什麼是 BaseException（變更紀錄第 24 項，7ab3308）</a></li><li><a href="#4-收尾第-409417-行" class="table-of-contents__link toc-highlight">4. 收尾（第 409–417 行）</a></li><li><a href="#_log印-log-失敗不再讓請求失敗第-275281-行" class="table-of-contents__link toc-highlight">_log：印 log 失敗不再讓請求失敗（第 275–281 行）</a></li><li><a href="#形式化驗證的結果2026-12-03" class="table-of-contents__link toc-highlight">形式化驗證的結果（2026-12-03）</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
+<p>例子：<a class="" href="/banyandocs/SOURCE-routing-11">原始碼分析 11</a> 的例 7（第 5 關逾時或失敗）。</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/SOURCE-routing-06"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">原始碼分析 06：切段、讀設定與寫下結果</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/SOURCE-routing-08"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">原始碼分析 08：五關的順序與原因碼</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#7-1-第-4-關_email_cloud_ok第-343360-行" class="table-of-contents__link toc-highlight">7-1 第 4 關：_email、_cloud_ok（第 343–360 行）</a><ul><li><a href="#先  分清楚三個名字" class="table-of-contents__link toc-highlight">先分清楚三個名字</a></li><li><a href="#_email取出使用者的-email" class="table-of-contents__link toc-highlight">_email：取出使用者的 email</a></li><li><a href="#_cloud_ok三個條件依序檢查" class="table-of-contents__link toc-highlight">_cloud_ok：三個條件依序檢查</a></li></ul></li><li><a href="#7-2-第-5-關問一段_classify第-362382-行" class="table-of-contents__link toc-highlight">7-2 第 5 關問一段：_classify（第 362–382 行）</a><ul><li><a href="#先懂幾個詞" class="table-of-contents__link toc-highlight">先懂幾個詞</a></li><li><a href="#輸入與輸出" class="table-of-contents__link toc-highlight">輸入與輸出</a></li><li><a href="#逐行" class="table-of-contents__link toc-highlight">逐行</a></li><li><a href="#這個呼叫不經過-hook" class="table-of-contents__link toc-highlight">這個呼叫不經過 hook</a></li></ul></li><li><a href="#7-3-進入點async_pre_call_hook第-384417-行" class="table-of-contents__link toc-highlight">7-3 進入點：async_pre_call_hook（第 384–417 行）</a><ul><li><a href="#1-記下使用者第-385394-行" class="table-of-contents__link toc-highlight">1. 記下使用者（第 385–394 行）</a></li><li><a href="#2-決定要不要檢查第-395396-行" class="table-of-contents__link toc-highlight">2. 決定要不要檢查（第 395–396 行）</a></li><li><a href="#3-檢查出錯就留地端第-397408-行" class="table-of-contents__link toc-highlight">3. 檢查，出錯就留地端（第 397–408 行）</a></li><li><a href="#為什麼是-baseexception變更紀錄第-24-項7ab3308" class="table-of-contents__link toc-highlight">為什麼是 BaseException（變更紀錄第 24 項，7ab3308）</a></li><li><a href="#4-收尾第-409417-行" class="table-of-contents__link toc-highlight">4. 收尾（第 409–417 行）</a></li><li><a href="#_log印-log-失敗不再讓請求失敗第-275281-行" class="table-of-contents__link toc-highlight">_log  ：印 log 失敗不再讓請求失敗（第 275–281 行）</a></li><li><a href="#性質測試的結果2026-12-03" class="table-of-contents__link toc-highlight">性質測試的結果（2026-12-03）</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>
