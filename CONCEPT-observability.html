@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">紀錄與保存 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-observability"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="紀錄與保存 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-observability"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-observability" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-observability" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"紀錄與保存","item":"https://braveantony.github.io/banyandocs/CONCEPT-observability"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.bf6b7792.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.4755e699.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e123eedd.js" defer="defer"></script>
 </head>
 <body>
@@ -16,7 +16,7 @@
 <p>每一則<a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>留下哪些紀錄、誰看得到、保存多久，以及大約要多少磁碟空間。</p>
 <p>紀錄存在 <a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a>。Langfuse 是記錄  與查詢 AI 請求的開源平台，做完 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 才有；它的查詢網頁是 <code>obs.&lt;網域&gt;</code>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="留下哪些紀錄">留下哪些紀錄<a href="#留下哪些紀錄" class="hash-link" aria-label="留下哪些紀錄的直接連結" title="留下哪些紀錄的直接連結" translate="no">​</a></h2>
-<table><thead><tr><th>紀錄在哪裡</th><th>記了什麼</th><th>留多久</th></tr></thead><tbody><tr><td><a title="模型閘道：所有模型請求的統一入口與分派者。" class="" href="/banyandocs/GLOSSARY#litellm">LiteLLM</a> 的 log</td><td>每次判斷的去處與原因，格式如 <code>tw-sensitivity route=cloud reason=non-sensitive-complex</code></td><td>重建 LiteLLM 的 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 後就消失</td></tr><tr><td>Langfuse</td><td>使用者（<a title="使用者用瀏覽器和模型對話的聊天網頁。" class="" href="/banyandocs/GLOSSARY#open-webui">Open WebUI</a> 轉送的 email）、內容、回答的模型、花費時間，以及標籤 <code>route:&lt;local 或 cloud&gt;</code>、<code>reason:&lt;原因碼&gt;</code></td><td>依下方的<a title="資料保存的期限，到期自動清空或刪除。" class="" href="/banyandocs/GLOSSARY#ttl">保存期限</a></td></tr></tbody></table>
+<table><thead><tr><th>紀錄在哪裡</th><th>記了什麼</th><th>留多久</th></tr></thead><tbody><tr><td><a title="模型閘道：所有模型請求的統一入口與分派者。" class="" href="/banyandocs/GLOSSARY#litellm">LiteLLM</a> 的 log</td><td>每次判斷的<a title="本專案的叫法：提問送到哪裡，local 或 cloud。" class="" href="/banyandocs/GLOSSARY#route">去處</a>與原因，格式如 <code>tw-sensitivity route=cloud reason=non-sensitive-complex</code></td><td>重建 LiteLLM 的 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 後就消失</td></tr><tr><td>Langfuse</td><td>使用者（<a title="使用者用瀏覽器和模型對話的聊天網頁。" class="" href="/banyandocs/GLOSSARY#open-webui">Open WebUI</a> 轉送的 email）、內容、回答的模型、花費時間，以及標籤 <code>route:&lt;local 或 cloud&gt;</code>、<code>reason:&lt;原因碼&gt;</code></td><td>依下方的<a title="資料保存的期限，到期自動清空或刪除。" class="" href="/banyandocs/GLOSSARY#ttl">保存期限</a></td></tr></tbody></table>
 <ul>
 <li class="">只做到 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 的平台只有 LiteLLM 的 log，查詢指令見 BUILD-3 的 9-5、9-6。</li>
 <li class=""><a title="檢查程式記下的去處理由，例如 tw-pii。" class="" href="/banyandocs/GLOSSARY#reason-code">原因碼</a>的意思見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>。</li>
@@ -35,7 +35,7 @@
 <li class="">Langfuse 免費版沒有「誰查了哪一筆」的稽核紀錄，也不記錄誰改了什麼設定。<a title="驗證這份手冊用的機器，不是正式環境。" class="" href="/banyandocs/GLOSSARY#test-machine">測試機</a>（4.78.0）2026-11-30 實測：用查詢帳號登入並打開一筆紀錄，前後 <code>audit_logs</code> 都是 0 筆。</li>
 <li class="">官方把稽核紀錄列為 Enterprise 版的功能。這一項是實測時交給 subagent 讀官方文件後回報的，沒有再開網頁核對。</li>
 <li class="">唯一的痕跡是 <a title="平台唯一對外入口，處理 HTTPS 後轉給內部服務。" class="" href="/banyandocs/GLOSSARY#nginx">nginx</a> 的存取紀錄：有來源 IP、時間、紀錄 id，沒有帳號。</li>
-<li class="">所 以目前能控制的只有「誰有查詢帳號」。細節見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「查詢網頁沒有查閱的稽核紀錄」。</li>
+<li class="">所以目前能控制的只有「誰有查詢帳號」。細節見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「查詢網頁沒有查閱的稽核紀錄」。</li>
 </ul>
 <p>資料不會離開這台機器。日後要開帳號給其他人，做法見 <a class="" href="/banyandocs/TASK-langfuse-account">新增 Langfuse 查詢帳號</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="保存期限">保存期限<a href="#保存期限" class="hash-link" aria-label="保存期限的直接連結" title="保存期限的直接連結" translate="no">​</a></h2>
@@ -43,7 +43,7 @@
 <ul>
 <li class=""><strong>在哪裡設定</strong>：Langfuse 免費版沒有自動刪除，所以改在 ClickHouse 與 SeaweedFS 設定（<a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-4、10-10）。</li>
 <li class=""><strong>依據</strong>：個資法第 11 條第 3 項，以及大廠企業版常見的設定。公司若有規定的天數，以規定為準。</li>
-<li class=""><strong>驗證</strong>：測試機用縮短的期限實測過：到期後原文被 清空、原文以外的紀錄保留，超過期限的整筆刪除，網頁與查詢照常。經過見 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a>。</li>
+<li class=""><strong>驗證</strong>：測試機用縮短的期限實測過：到期後原文被清空、原文以外的紀錄保留，超過期限的整筆刪除，網頁與查詢照常。經過見 <a class="" href="/banyandocs/CHANGELOG">變更紀錄</a>。</li>
 </ul>
 <blockquote>
 <p><strong>升級 Langfuse 後要重跑 BUILD-4 的 10-10 並檢查</strong>：期限加在 Langfuse 自己的資料表上。</p>
@@ -55,7 +55,7 @@
 <li class="">聊天網頁的對話要不要設期限，還沒有決定，見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「聊天網頁的對話沒有保存期限」。</li>
 <li class="">沒有測的：刪除對話時，附帶的上傳檔案會不會一起刪。</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="磁碟用量">磁碟用量<a href="#磁碟用量" class="hash-link" aria-label="磁碟用量的直接連結" title="磁碟用量的直接連結" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="磁碟用量">磁碟用量<a href="#磁碟用量" class="hash-link" aria-label="磁碟用量的直接連 結" title="磁碟用量的直接連結" translate="no">​</a></h2>
 <p>以每天 1,000 則、每則 10–25 KB 推估：</p>
 <table><thead><tr><th>項目</th><th>估計用量</th></tr></thead><tbody><tr><td>原文（90 天）</td><td>約 0.9–2.3 GB</td></tr><tr><td>原文以外的紀錄（1 年）</td><td>約 0.2 GB</td></tr><tr><td>ClickHouse 自己的系統紀錄（7 天）</td><td>約 0.6 GB</td></tr></tbody></table>
 <ul>
@@ -82,7 +82,7 @@
 <li class="">測試機 2026-11-30 實際量到的各目錄大小，見 <a class="" href="/banyandocs/TASK-maintenance#3-%E7%A3%81%E7%A2%9F%E7%94%A8%E9%87%8F">維運：憑證更新、備份、磁碟</a> 第 3 節。<code>obs/</code> 底下 ClickHouse、<a title="放在記憶體的資料庫，Langfuse 拿來當工作佇列。" class="" href="/banyandocs/GLOSSARY#redis">Redis</a>、SeaweedFS 各佔多少，見 <a class="" href="/banyandocs/STATUS#%E7%B6%AD%E9%81%8B%E9%A0%81%E9%82%84%E6%B2%92%E6%9C%89%E6%B6%B5%E8%93%8B%E7%9A%84%E5%B7%A5%E4%BD%9C">目前狀態</a>。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="組織與專案的名稱">組織與專案的名稱<a href="#組織與專案的名稱" class="hash-link" aria-label="組織與專案的名稱的直接連結" title="組織與專案的名稱的直接連結" translate="no">​</a></h2>
-<p>Langfuse 的<a title="Langfuse 的成員單位，加入後才看得到紀錄。" class="" href="/banyandocs/GLOSSARY#langfuse-organization">組織</a> id <code>banyan</code>、組織名稱 <code>Banyan</code>、專案 id <code>banyan-platform</code>，只在 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-5 的三個變數設定：<code>LANGFUSE_INIT_ORG_ID</code>、<code>LANGFUSE_INIT_ORG_NAME</code>、<code>LANGFUSE_INIT_PROJECT_ID</code>。手冊其他步驟與測試機的其他設定檔都沒有寫到這幾個值（測試機 2026-11-30 實測）。把這三個值改成別的再從頭建一次，沒有實測。</p>
+<p>Langfuse 的<a title="Langfuse 的成員單位，加入後才看得到紀錄。" class="" href="/banyandocs/GLOSSARY#langfuse-organization">組織</a> id <code>banyan</code>、組織名稱 <code>Banyan</code>、專案 id <code>banyan-platform</code>，只在 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-5 的三個變數設定：<code>LANGFUSE_INIT_ORG_ID</code>、<code>LANGFUSE_INIT_ORG_NAME</code>、<code>LANGFUSE_INIT_PROJECT_ID</code>。手冊其他步驟與測試機的其他設定檔都沒有寫到這幾 個值（測試機 2026-11-30 實測）。把這三個值改成別的再從頭建一次，沒有實測。</p>
 <hr>
 <p>上一頁：<a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>｜下一頁：<a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/CONCEPT-routing-options"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">上雲判斷的做法選擇</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/CONCEPT-gpu"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">GPU 與模型配置</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#留下哪些紀錄" class="table-of-contents__link toc-highlight">留下哪些紀錄</a></li><li><a href="#誰看得到" class="table-of-contents__link toc-highlight">誰看得到</a></li><li><a href="#保存期限" class="table-of-contents__link toc-highlight">保存期限</a><ul><li><a href="#聊天網頁的對話不在上表" class="table-of-contents__link toc-highlight">聊天網頁的對話不在上表</a></li></ul></li><li><a href="#磁碟用量" class="table-of-contents__link toc-highlight">磁碟用量</a></li><li><a href="#組織與專案的名稱" class="table-of-contents__link toc-highlight">組織與專案的名稱</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
 </body>

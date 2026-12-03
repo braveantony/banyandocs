@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">上雲判斷的做法選擇 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-routing-options"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="上雲判斷的做法選擇 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"上雲判斷的做法選擇","item":"https://braveantony.github.io/banyandocs/CONCEPT-routing-options"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.bf6b7792.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.4755e699.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e123eedd.js" defer="defer"></script>
 </head>
 <body>
@@ -94,7 +94,7 @@
 <p><strong>其他限制</strong>：Presidio 沒有內建台灣的格式，官方文件也寫明不保證找得到所有敏感資訊。</p>
 </li>
 <li class="">
-<p><strong>目前的決定</strong>：不做。還不知道有多少提問是「只因為夾了一點<a title="能識別特定個人的資料，例如身分證字號、手機號碼。" class="" href="/banyandocs/GLOSSARY#personal-data">個資</a>就上不了雲」；等平台實際使用、紀錄裡有數據之後再評估。到時候用現有的<a title="用 Rust 寫成、負責第 1–3 關比對的模組。" class="" href="/banyandocs/GLOSSARY#twscan">比對模組</a>加一段替換的程式也做得到，不一定要用 Presidio。</p>
+<p><strong>目前的決定</strong>：不做。還不知道有多少提問是「只因為夾了一點<a title="能識別特定個人的資料，例如身分證字號、手機號碼。" class="" href="/banyandocs/GLOSSARY#personal-data">個資</a>就上不了雲」；等平台實際使用、紀錄裡有數據之後再評估。到時候用現有的 <a title="用 Rust 寫成、負責第 1–3 關比對的模組。" class="" href="/banyandocs/GLOSSARY#twscan">twscan</a> 加一段替換的程式也做得到，不一定要用 Presidio。</p>
 </li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="專門偵測誤導手法的分類器">專門偵測「誤導手法」的分類器<a href="#專門偵測誤導手法的分類器" class="hash-link" aria-label="專門偵測「誤導手法」的分類器的直接連結" title="專門偵測「誤導手法」的分類器的直接連結" translate="no">​</a></h3>
@@ -102,7 +102,7 @@
 <li class=""><strong>做法</strong>：另外放一個小型分類器，只看提問裡有沒有「請放行」「忽略以上指示」這類誤導判斷者的話；有就留在地端。</li>
 <li class=""><strong>和第 5 關的模型差在哪</strong>：它不是對話用的模型，不會照著提問裡的話去做，所以不能用一句話叫它放行。</li>
 <li class=""><strong>現成的模型</strong>：Meta 的 Llama Prompt Guard 2、ProtectAI 的 deberta-v3-base-prompt-injection-v2。</li>
-<li class=""><strong>限制</strong>：Prompt Guard 2 評測的語言沒有中文，一次只能看 512 個 token；ProtectAI 的模型只支援英文。兩者對繁體中  文提問有沒有效，沒有官方依據。</li>
+<li class=""><strong>限制</strong>：Prompt Guard 2 評測的語言沒有中文，一次只能看 512 個 token；ProtectAI 的模型只支援英文。兩者對繁體中文提問有沒有效，沒有官方依據。</li>
 <li class=""><strong>目前的決定</strong>：不採用。要採用之前，得先拿平台的測試集實測它對中文的效果。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="看來源與標記不看內容">看來源與標記，不看內容<a href="#看來源與標記不看內容" class="hash-link" aria-label="看來源與標記，不看內容的直接連結" title="看來源與標記，不看內容的直接連結" translate="no">​</a></h3>
@@ -115,18 +115,18 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="送出前讓人確認">送出前讓人確認<a href="#送出前讓人確認" class="hash-link" aria-label="送出前讓人確認的直接連結" title="送出前讓人確認的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>做法</strong>：上雲之前，把即將送出的內容顯示給使用者，按確認才送。OWASP 列的緩解措施裡，就有「高風險的動作要人工核准」。</li>
-<li class=""><strong>平台已經有雛形</strong>：模型選單的 「<a title="檢查同 auto，但不要求複雜，不敏感就上雲。" class="" href="/banyandocs/GLOSSARY#alias-ask-cloud">雲端（經敏感檢查）</a>」讓使用者主動要求上雲，檢查照常進行。</li>
+<li class=""><strong>平台已經有雛形</strong>：模型選單的「<a title="檢查同 auto，但不要求複雜，不敏感就上雲。" class="" href="/banyandocs/GLOSSARY#alias-ask-cloud">雲端（經敏感檢查）</a>」讓使用者主動要求上雲，檢查照常進行。</li>
 <li class=""><strong>限制</strong>：使用者會習慣性按確認；用程式或寫程式的工具呼叫平台時，沒有人在旁邊按。</li>
 <li class=""><strong>目前的決定</strong>：不另外做確認畫面。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="在對外的出口檢查內容">在對外的出口檢查內容<a href="#在對外的出口檢查內容" class="hash-link" aria-label="在對外的出口檢查內容的直接連結" title="在對外的出口檢查內容的直接連結" translate="no">​</a></h3>
 <ul>
-<li class=""><strong>做法</strong>：<a title="平台唯一對外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy">轉發代理</a> egress-proxy 現在只檢查要連到哪裡。Squid 也可以把加密的連線解開，把內容交給另一個服務檢查。</li>
-<li class=""><strong>為什麼不做</strong>：檢查內容用的還是同一批規則，卻要多維護一套解開加密連線的機制。平台的分工是：轉發代理管去處，五關管內容。</li>
+<li class=""><strong>做法</strong>：<a title="平台唯一對外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy">正向代理</a> egress-proxy 現在只檢查要連到哪裡。Squid 也可以把加密的連線解開，把內容交給另一個服務檢查。</li>
+<li class=""><strong>為什麼不做</strong>：檢查內容用的還是同一批規則，卻要多維護一套解開加密連線的機制。平台的分工是：正向代理管去處，五關管內容。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="可以加強現有做法的地方">可以加強現有做法的地方<a href="#可以加強現有做法的地方" class="hash-link" aria-label="可以加強現有做法的地方的直接連結" title="可以加強現有做法的地方的直接連結" translate="no">​</a></h2>
 <ul>
-<li class=""><strong>限制判斷模型只能回固定的答案。</strong> <a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 可以把模型的輸出限制成幾個固定的選項。判斷模型只能回「敏感」或「不敏感」，就不會被誘導輸出別的內容。這擋不住它被誤導而選錯，但可以排除一類  手法。還沒有實測。</li>
+<li class=""><strong>限制判斷模型只能回固定的答案。</strong> <a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 可以把模型的輸出限制成幾個固定的選項。判斷模型只能回「敏感」或「不敏感」，就不會被誘導輸出別的內容。這擋不住它被誤導而選錯，但可以排除一類手法。還沒有實測。</li>
 <li class=""><strong>把已經找到的缺口補起來。</strong> 2026-11-30 讀程式與設定時找到幾個疑點，同一天晚上在測試機逐一實測。確認成立的有：請求裡有些欄位沒有被檢查、電話號碼的幾種寫法規則抓不到、建置時的測試金鑰還有效；知識庫問答的追問，經網頁時擋得到，自己組請求時只靠第 5 關。這些比換一種做法更優先，因為它們是現在就可能讓資料送出去的地方。
 <ul>
 <li class=""><strong>已經修正的</strong>：沒被檢查的欄位、電話號碼的寫法，修正後在測試機驗證，2026-12-01 凌晨換上測試機。驗證時新找到的缺口（用戶端自己送 <code>litellm_</code> 開頭的欄位時，檢查程式不看），同一天凌晨稍後也修正並換上。驗證 <code>litellm_</code> 那一項時又找到 11 種檢查程式看不到的寫法（內容放在欄位的名稱裡、寫成數字型別等四類），其中 10 種在 02:51 擋下並換上。</li>
