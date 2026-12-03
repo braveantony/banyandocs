@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">查某個提問去了哪裡 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-trace-request"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="查某個提問去了哪裡 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-trace-request"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-trace-request" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-trace-request" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"查某個提問去了哪裡","item":"https://braveantony.github.io/banyandocs/TASK-trace-request"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.483497b1.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.69334394.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e123eedd.js" defer="defer"></script>
 </head>
 <body>
@@ -147,7 +147,8 @@
 <li class="">查得到去處與原因，看不到內容與使用者。</li>
 <li class="">log 在重建 LiteLLM 的 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 後就會消失。</li>
 </ul>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman logs --since 1h litellm 2&gt;&amp;1 | grep &quot;tw-sensitivity route=&quot; | tail -n 20   # 最近 1 小時的 log，只留判斷結果，取最後 20 行</span><br></div></code></pre></div></div>
+<p>下面的指令列出最近 1 小時 log 裡的判斷結果，只列最後 20 行：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman logs --since 1h litellm 2&gt;&amp;1 | grep &quot;tw-sensitivity route=&quot; | tail -n 20</span><br></div></code></pre></div></div>
 <p>每一行的格式是 <code>tw-sensitivity route=&lt;local 或 cloud&gt; reason=&lt;原因碼&gt;</code>，原因碼的意思見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>。</p>
 <p>第 5 關花多久在緊接著的下一行 <code>tw-sensitivity-timing ms=&lt;整個檢查的毫秒數&gt; router_ms=&lt;第 5 關的毫秒數&gt;</code>；沒有走到第 5 關時，<code>router_ms</code> 是 <code>-</code>。</p>
 <hr>
