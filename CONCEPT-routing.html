@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">上雲判斷 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-routing"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="上雲判斷 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-routing"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"上雲判斷","item":"https://braveantony.github.io/banyandocs/CONCEPT-routing"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.d541306b.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.6a9e9b27.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e123eedd.js" defer="defer"></script>
 </head>
 <body>
@@ -78,7 +78,7 @@
 <ul>
 <li class=""><strong>檢查什麼</strong>：有兩種訊號，有其中一種就留在地端。第一種是全文裡有下面四個標記之一，出現在任何位置都算：
 <ul>
-<li class=""><a title="加在知識庫內容前的固 定文字，第 1 關靠它留在地端。" class="" href="/banyandocs/GLOSSARY#kb-marker"><code>&lt;&lt;KB-CONTEXT:v1&gt;&gt;</code></a>：知識庫。這個標記是 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-4 加在 Open WebUI 的 <a title="先從文件找出相關段落，再連同提問交給模型。" class="" href="/banyandocs/GLOSSARY#rag">RAG</a> 範本（知識庫問答時，把查到的段落和提問拼在一起的範本；在 Open WebUI 的「管理設定 → 文件」）最前面的。</li>
+<li class=""><a title="知識庫段落前的固定文 字，帶著它的提問第 1 關留在地端。" class="" href="/banyandocs/GLOSSARY#kb-marker"><code>&lt;&lt;KB-CONTEXT:v1&gt;&gt;</code></a>：知識庫。這個標記是 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-4 加在 Open WebUI 的 <a title="先從文件找出相關段落，再連同提問交給模型。" class="" href="/banyandocs/GLOSSARY#rag">RAG</a> 範本（知識庫問答時，把查到的段落和提問拼在一起的範本；在 Open WebUI 的「管理設定 → 文件」）最前面的。</li>
 <li class=""><code>&lt;memory_context&gt;</code>：記憶（Open WebUI 的 Memory 功能）。</li>
 <li class=""><code>&lt;attached_knowledge&gt;</code>：掛在模型上的知識庫。</li>
 <li class=""><code>&lt;attached_files&gt;</code>：附加檔案。</li>
@@ -131,7 +131,7 @@
 <ul>
 <li class=""><strong>檢查什麼</strong>：下面三項同時成立，才算有上雲權限。
 <ol>
-<li class="">這次請求用的 LiteLLM 金鑰，它的 <code>models</code> 清單裡有 <code>cloud-allowed</code>（金鑰所屬團隊的清單裡有也算）。<code>cloud-allowed</code> 是 LiteLLM 的模型存取群組（Model Access Group，<a href="https://docs.litellm.ai/docs/proxy/model_access_groups" target="_blank" rel="noopener noreferrer" class="">官方說明</a>）：在設定檔替幾個模型取一個共同的名字，金鑰的 <code>models</code> 列了這個名字，就能用這幾個模  型。聊天網頁用的<a title="Open WebUI 對話用的 LiteLLM 金鑰。" class="" href="/banyandocs/GLOSSARY#chat-key">對話金鑰</a>列了它。</li>
+<li class="">這次請求用的 LiteLLM 金鑰，它的 <code>models</code> 清單裡有 <code>cloud-allowed</code>（金鑰所屬團隊的清單裡有也算）。<code>cloud-allowed</code> 是 LiteLLM 的模型存取群組（Model Access Group，<a href="https://docs.litellm.ai/docs/proxy/model_access_groups" target="_blank" rel="noopener noreferrer" class="">官方說明</a>）：在設定檔替幾個模型取一個共同的名字，金鑰的 <code>models</code> 列了這個名字，就能用這幾  個模型。聊天網頁用的<a title="Open WebUI 對話用的 LiteLLM 金鑰。" class="" href="/banyandocs/GLOSSARY#chat-key">對話金鑰</a>列了它。</li>
 <li class="">請求帶有使用者的 email。聊天網頁會自動帶上登入者的 email。</li>
 <li class="">這個 email 在上雲白名單（<code>policy.yaml</code> 的 <code>cloud_allowed_emails</code>）裡。比對不分大小寫。</li>
 </ol>
@@ -159,7 +159,7 @@
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="怎樣算敏感">怎樣算敏感<a href="#怎樣算敏感" class="hash-link" aria-label="怎樣算敏感的直接連結" title="怎樣算敏感的直接連結" translate="no">​</a></h4>
 <p>主力模型依下面的類別判斷，不確定時算敏感：</p>
-<table><thead><tr><th>算敏感（留在地端）</th><th>不算敏感</th></tr></thead><tbody><tr><td>具名的人與其薪資、考績、人事異動、健康</td><td>公開知識</td></tr><tr><td>客戶名稱與報價、合約、交易</td><td>一般技術問題</td></tr><tr><td>公司未公開的計畫、<a title="Langfuse 的成員單位，加入後才  看得到紀錄。" class="" href="/banyandocs/GLOSSARY#langfuse-organization">組織</a>調整、預算、財務數字</td><td>閒聊</td></tr><tr><td>原始碼、帳號密碼、內部系統資訊</td><td></td></tr></tbody></table>
+<table><thead><tr><th>算敏感（留在地端）</th><th>不算敏感</th></tr></thead><tbody><tr><td>具名的人與其薪資、考績、人事異動、健康</td><td>公開知識</td></tr><tr><td>客戶名稱與報價、合約、交易</td><td>一般技術問題</td></tr><tr><td>公司未公開的計畫、<a title="Langfuse 的成員單位，加入  後才看得到紀錄。" class="" href="/banyandocs/GLOSSARY#langfuse-organization">組織</a>調整、預算、財務數字</td><td>閒聊</td></tr><tr><td>原始碼、帳號密碼、內部系統資訊</td><td></td></tr></tbody></table>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="怎樣算複雜">怎樣算複雜<a href="#怎樣算複雜" class="hash-link" aria-label="怎樣算複雜的直接連結" title="怎樣算複雜的直接連結" translate="no">​</a></h4>
 <table><thead><tr><th>算複雜（可以上雲）</th><th>算簡單（留在地端）</th></tr></thead><tbody><tr><td>需要專業知識：法律、稅務、醫學、工程、金融、程式架構等</td><td>打招呼、查單一事實</td></tr><tr><td>多步推理或計算</td><td>翻譯、改寫、摘要</td></tr><tr><td>系統或程式設計、比較分析</td><td>一般短文或書信</td></tr><tr><td>超過一千字的寫作</td><td>簡單解釋或簡單程式</td></tr></tbody></table>
 <ul>
@@ -183,7 +183,7 @@
 </ol>
 <p>備援只有「雲端失敗回到地端」這個方向。地端的模型失敗時，不會改送雲端。</p>
 <p>每家逾時 10 秒，不重試。兩家雲端都沒回應時，使用者要等約 22 秒，地端才開始回答（測試機 2026-11-30 實測 6 次，21.6 到 22.1 秒）。</p>
-<p>備援到 Cloudflare 已在測試機實測（2026-11-30）：把 Groq 的金 鑰暫時換成無效值，<a title="回答邊產生邊顯示，不必等整段完成。" class="" href="/banyandocs/GLOSSARY#streaming">串流</a>與非串流的請求都改由 Cloudflare 回答。要看某一則是不是備援回答的，看回應標頭 <code>x-litellm-model-api-base</code> 是不是 Cloudflare 的網址。</p>
+<p>備援到 Cloudflare 已在測試機實測（2026-11-30）：把 Groq  的金鑰暫時換成無效值，<a title="回答邊產生邊顯示，不必等整段完成。" class="" href="/banyandocs/GLOSSARY#streaming">串流</a>與非串流的請求都改由 Cloudflare 回答。要看某一則是不是備援回答的，看回應標頭 <code>x-litellm-model-api-base</code> 是不是 Cloudflare 的網址。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="知識庫問答">知識庫問答<a href="#知識庫問答" class="hash-link" aria-label="知識庫問答的直接連結" title="知識庫問答的直接連結" translate="no">​</a></h2>
 <ol>
 <li class="">Open WebUI 先透過 LiteLLM 呼叫 <code>vllm-embed</code> 找出候選段落，再呼叫 <code>vllm-rerank</code> 重新排序。</li>

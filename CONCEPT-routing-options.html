@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">上雲判斷的做法選擇 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-routing-options"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="上雲判斷的做法選擇 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"上雲判斷的做法選擇","item":"https://braveantony.github.io/banyandocs/CONCEPT-routing-options"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.46c5e078.css">
-<script src="/banyandocs/assets/js/runtime~main.d541306b.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.6a9e9b27.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e123eedd.js" defer="defer"></script>
 </head>
 <body>
@@ -108,14 +108,14 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="看來源與標記不看內容">看來源與標記，不看內容<a href="#看來源與標記不看內容" class="hash-link" aria-label="看來源與標記，不看內容的直接連結" title="看來源與標記，不看內容的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>做法</strong>：不去判斷這段文字敏不敏感，而是看它從哪裡來。來自<a title="上傳到 Open WebUI、供模型查找的企業文件。" class="" href="/banyandocs/GLOSSARY#knowledge-base">知識庫</a>的、來自標成機密的文件的，一律留在地端。</li>
-<li class=""><strong>平台已經做了一部分</strong>：五關的第 1 關就是這種做法，帶有<a title="加在知識庫內容前的固定文字，第 1 關靠它留在地端。" class="" href="/banyandocs/GLOSSARY#kb-marker">知識庫標記</a>的請求直接留在地端。</li>
+<li class=""><strong>平台已經做了一部分</strong>：五關的第 1 關就是這種做法，帶有<a title="知識庫段落前的固定文字，帶著它的提問第 1 關留在地端。" class="" href="/banyandocs/GLOSSARY#kb-marker">知識庫標記</a>的請求直接留在地端。</li>
 <li class=""><strong>限制</strong>：使用者自己貼上的內容沒有標記，這種做法管不到。商用的同類產品（例如 Microsoft Purview）需要資料經過廠商的雲端，不適合這個平台。</li>
 <li class=""><strong>目前的決定</strong>：繼續用，並把它補完整。這是幾種做法裡結果最確定的一種。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="送出前讓人確認">送出前讓人確認<a href="#送出前讓人確認" class="hash-link" aria-label="送出前讓人確認的直接連結" title="送出前讓人確認的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>做法</strong>：上雲之前，把即將送出的內容顯示給使用者，按確認才送。OWASP 列的緩解措施裡，就有「高風險的動作要人工核准」。</li>
-<li class=""><strong>平台已經有雛形</strong>：模型選單的「<a title="檢查同 auto，但不要求複雜，不敏感就上雲。" class="" href="/banyandocs/GLOSSARY#alias-ask-cloud">雲端（經敏感檢查）</a>」讓使用者主動要求上雲，檢查照常進行。</li>
+<li class=""><strong>平台已經有雛形</strong>：模型選單的 「<a title="檢查同 auto，但不要求複雜，不敏感就上雲。" class="" href="/banyandocs/GLOSSARY#alias-ask-cloud">雲端（經敏感檢查）</a>」讓使用者主動要求上雲，檢查照常進行。</li>
 <li class=""><strong>限制</strong>：使用者會習慣性按確認；用程式或寫程式的工具呼叫平台時，沒有人在旁邊按。</li>
 <li class=""><strong>目前的決定</strong>：不另外做確認畫面。</li>
 </ul>
@@ -126,7 +126,7 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="可以加強現有做法的地方">可以加強現有做法的地方<a href="#可以加強現有做法的地方" class="hash-link" aria-label="可以加強現有做法的地方的直接連結" title="可以加強現有做法的地方的直接連結" translate="no">​</a></h2>
 <ul>
-<li class=""><strong>限制判斷模型只能回固定的答案。</strong> <a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 可以把模型的輸出限制成幾個固定的選項。判斷模型只能回「敏感」或「不敏感」，就不會被誘導輸出別的內容。這擋不住它被誤導而選錯，但可以排除一類手法。還沒有實測。</li>
+<li class=""><strong>限制判斷模型只能回固定的答案。</strong> <a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 可以把模型的輸出限制成幾個固定的選項。判斷模型只能回「敏感」或「不敏感」，就不會被誘導輸出別的內容。這擋不住它被誤導而選錯，但可以排除一類  手法。還沒有實測。</li>
 <li class=""><strong>把已經找到的缺口補起來。</strong> 2026-11-30 讀程式與設定時找到幾個疑點，同一天晚上在測試機逐一實測。確認成立的有：請求裡有些欄位沒有被檢查、電話號碼的幾種寫法規則抓不到、建置時的測試金鑰還有效；知識庫問答的追問，經網頁時擋得到，自己組請求時只靠第 5 關。這些比換一種做法更優先，因為它們是現在就可能讓資料送出去的地方。
 <ul>
 <li class=""><strong>已經修正的</strong>：沒被檢查的欄位、電話號碼的寫法，修正後在測試機驗證，2026-12-01 凌晨換上測試機。驗證時新找到的缺口（用戶端自己送 <code>litellm_</code> 開頭的欄位時，檢查程式不看），同一天凌晨稍後也修正並換上。驗證 <code>litellm_</code> 那一項時又找到 11 種檢查程式看不到的寫法（內容放在欄位的名稱裡、寫成數字型別等四類），其中 10 種在 02:51 擋下並換上。</li>
