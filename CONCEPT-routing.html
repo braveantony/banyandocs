@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">上雲判斷 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-routing"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="上雲判斷 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-routing"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"上雲判斷","item":"https://braveantony.github.io/banyandocs/CONCEPT-routing"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.c49a21f4.css">
-<script src="/banyandocs/assets/js/runtime~main.c1e2dcf4.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.2b43b8a6.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.d6f291af.js" defer="defer"></script>
 </head>
 <body>
@@ -105,11 +105,11 @@
 <ul>
 <li class=""><strong>檢查什麼</strong>：用固定的規則比對下面幾種內容。
 <ul>
-<li class="">身分證字號：1 個英文字母加 9 碼數字，數字的第 1 碼是 1、2（國民身分證）或 8、9（2021 年起的新式外來人口統一證號），並驗算檢查碼。大小寫都認得，字元之間有空格或連字號（例如 <code>A 123456789</code>）也認得。</li>
+<li class="">身分證字號：1 個英文字母加 9 碼數字，數字的第 1 碼是 1、2（國民身分證）或 8、9（2021 年起的新式外來人口統一證號），並驗算檢查碼。大小寫都認得，字元之間有空格、連字號或句點（例如 <code>A 123456789</code>、<code>A123.456.789</code>）也認得。</li>
 <li class="">舊式外來人口統一證號：2 個英文字母（第 2 個是 A 到 D）加 8 碼數字，例如 <code>AC01234567</code>。官方沒有公布它的檢查碼算法，所以只在前後 30 個字內寫了「居留證」「統一證號」「統號」，或號碼前面寫了證件標籤 ARC（例如 <code>ARC: AD 0123 4567</code>、<code>My ARC is AC01234567</code>）時才算，避免把發票號碼、日期、技術文章裡的 Arc 當成<a title="能識別特定個人的資料，例如身分證字號、手機號碼。" class="" href="/banyandocs/GLOSSARY#personal-data">個資</a>。數字可以兩碼一組分開寫；寫成日期分法（例如 <code>2025-01-15</code>）的不算。</li>
 <li class="">統一編號：8 碼數字，並驗算檢查碼；長得像日期的（例如 <code>20261122</code>）不算，除非前後文寫明是統編。</li>
 <li class="">手機號碼：<code>09</code> 開頭的 10 碼，第 4 碼與第 7 碼後面可以有連字號、句點或空格，例如 <code>0912-345-678</code>、<code>0912 345 678</code>。<code>+886</code> 或 <code>886</code> 開頭的寫法也認得。</li>
-<li class="">市內電話：區碼加 6 到 8 碼，例如 <code>(02)2345-6789</code>、<code>02-23456789</code>。區碼要用括號括起來，或後面有分隔符號；連在一起的一串數字（<code>0223456789</code>）不算。</li>
+<li class="">市內電話：區碼加 6 到 8 碼，例如 <code>(02)2345-6789</code>、<code>02-23456789</code>。區碼要用括號括起來，或後面有分隔符號；連在一起的一串數字（<code>0223456789</code>）不算。國碼寫法 <code>+886</code> 或 <code>886</code> 後面接 1 碼區碼與 7 到 8 碼也算，例如 <code>+886-2-2345-6789</code>。</li>
 <li class="">信用卡號：13 到 19 碼，開頭與長度符合常見的發卡機構（Visa、Mastercard、美國運通、JCB、Discover、銀聯），並驗算檢查碼。數字之間可以有空格或連字號。</li>
 <li class="">金鑰與密碼：常見服務的金鑰格式、私鑰、登入權杖（JWT、<code>Authorization</code> 標頭）、網址裡的帳號密碼與金鑰參數、<code>password: …</code>、「密碼是 …」這類寫法。</li>
 </ul>
@@ -137,7 +137,7 @@
 <li class=""><strong>為什麼</strong>：哪些客戶、哪些專案不能外流，只有公司自己知道，模型不會知道。這一關讓公司把這些名稱明確列出來。</li>
 <li class=""><strong>例子</strong>：敏感名稱清單裡有「瑞峰精密」時，「幫我寫一封給客戶瑞峰精密的拜訪邀請信」留在地端，原因碼 <code>name-list</code>。</li>
 <li class=""><strong>比對方式</strong>：不分大小寫；也比對去掉空白與標點後的版本，所以「合 約」也認得。</li>
-<li class=""><strong>只比對字面</strong>：「薪資」擋不到「月薪」「薪水」，「病歷」擋不到「確診」「憂鬱症」這類沒寫出「病  歷」兩字的健康資料；這些只靠第 5 關。要規則擋，就把同義詞也加進 <code>sensitive_keywords</code>，代價是<a title="沒有敏感內容的提問被判成敏感、留在地端。" class="" href="/banyandocs/GLOSSARY#false-positive">誤判</a>變多（例如加「診斷」會擋到「SQL 要怎麼診斷效能問題」）。</li>
+<li class=""><strong>只比對字面</strong>：「薪資」擋不到「月薪」「薪水」，「病歷」擋不到「確診」「憂鬱症」這類沒寫出「病歷」兩字的健康資料；這些只靠第 5 關。要規則擋，就把同義詞也加進 <code>sensitive_keywords</code>，代價是<a title="沒有敏感內容的提問被判成敏感、留在地端。" class="" href="/banyandocs/GLOSSARY#false-positive">誤判</a>變多（例如加「診斷」會擋到「SQL 要怎麼診斷效能問題」）。</li>
 <li class=""><strong>怎麼調整清單</strong>：見 <a class="" href="/banyandocs/TASK-policy-lists">調整敏感關鍵字與敏感名稱清單</a>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="第-4-關上雲權限">第 4 關：上雲權限<a href="#第-4-關上雲權限" class="hash-link" aria-label="第 4 關：上雲權限的直接連結" title="第 4 關：上雲權限的直接連結" translate="no">​</a></h3>
@@ -146,7 +146,7 @@
 <ol>
 <li class="">這次請求用的 LiteLLM 金鑰，它的 <code>models</code> 清單裡有 <code>cloud-allowed</code>（金鑰所屬團隊的清單裡有也算）。<code>cloud-allowed</code> 是 LiteLLM 的<a title="LiteLLM 把幾個別名歸成一組，金鑰可整組授權。" class="" href="/banyandocs/GLOSSARY#access-group">模型存取群組</a>（Model Access Group，<a href="https://docs.litellm.ai/docs/proxy/model_access_groups" target="_blank" rel="noopener noreferrer" class="">官方說明</a>）：在設定檔替幾個模型取一個共同的名字，金鑰的 <code>models</code> 列了這個名字，就能用這幾個模型。Open WebUI 用的<a title="Open WebUI 對話用的 LiteLLM 金鑰。" class="" href="/banyandocs/GLOSSARY#chat-key">對話金鑰</a>列了它。</li>
 <li class="">請求帶有使用者的 email。Open WebUI 會自動帶上登入者的 email。</li>
-<li class="">這個 email 在<a title="列出哪些使用者的提問有機會上雲的清單。" class="" href="/banyandocs/GLOSSARY#cloud-allowlist">上雲白名單</a>（<code>policy.yaml</code> 的 <code>cloud_allowed_emails</code>）裡  。比對不分大小寫。</li>
+<li class="">這個 email 在<a title="列出哪些使用者的提問有機會上雲的清單。" class="" href="/banyandocs/GLOSSARY#cloud-allowlist">上雲白名單</a>（<code>policy.yaml</code> 的 <code>cloud_allowed_emails</code>）裡。比對不分大小寫。</li>
 </ol>
 </li>
 <li class=""><strong>第 2、3 項的例外</strong>：金鑰的 metadata 標了 <code>cloud_without_email: true</code> 時，沒帶 email 的請求不比對白名單，也算有上雲權限。目前沒有發這種金鑰；要發須平台擁有者核准。照手冊建置出來的金鑰都沒有這個標記。</li>
@@ -172,7 +172,7 @@
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="怎樣算敏感">怎樣算敏感<a href="#怎樣算敏感" class="hash-link" aria-label="怎樣算敏感的直接連結" title="怎樣算敏感的直接連結" translate="no">​</a></h4>
 <p>主力模型依下面的類別判斷，不確定時算敏感：</p>
-<table><thead><tr><th>算敏感（留在地端）</th><th>不算敏感</th></tr></thead><tbody><tr><td>具名的人與其薪資、考績、人事異動、健康</td><td>公開知識</td></tr><tr><td>客戶名稱與報價、合約、交易</td><td>一般技術問題</td></tr><tr><td>公司未公開的計畫、<a title="Langfuse 的成員單位，加入後才看得到紀錄。" class="" href="/banyandocs/GLOSSARY#langfuse-organization">組織</a>調整、預算、財務數字</td><td>閒聊</td></tr><tr><td>原始碼、帳號密碼、 內部系統資訊</td><td></td></tr></tbody></table>
+<table><thead><tr><th>算敏感（留在地端）</th><th>不算敏感</th></tr></thead><tbody><tr><td>具名的人與其薪資、考績、人事異動、健康</td><td>公開知識</td></tr><tr><td>客戶名稱與報價、合約、交易</td><td>一般技術問題</td></tr><tr><td>公司未公開的計畫、<a title="Langfuse 的成員單位，加入後才看得到  紀錄。" class="" href="/banyandocs/GLOSSARY#langfuse-organization">組織</a>調整、預算、財務數字</td><td>閒聊</td></tr><tr><td>原始碼、帳號密碼、內部系統資訊</td><td></td></tr></tbody></table>
 <p>和某一個人的履歷、考績、表現有關的提問，即使沒有姓名，第 5 關多半判敏感而留在地端；平台擁有者 2026-12-03 決定這是合理行為。實測見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「會多留在地端的情況」。</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="怎樣算複雜">怎樣算複雜<a href="#怎樣算複雜" class="hash-link" aria-label="怎樣算複雜的直接連結" title="怎樣算複雜的直接連結" translate="no">​</a></h4>
 <table><thead><tr><th>算複雜（可以上雲）</th><th>算簡單（留在地端）</th></tr></thead><tbody><tr><td>需要專業知識：法律、稅務、醫學、工程、金融、程式架構等</td><td>打招呼、查單一事實</td></tr><tr><td>多步推理或計算</td><td>翻譯、改寫、摘要</td></tr><tr><td>系統或程式設計、比較分析</td><td>一般短文或書信</td></tr><tr><td>超過一千字的寫作</td><td>簡單解釋或簡單程式</td></tr></tbody></table>
@@ -195,7 +195,7 @@
 <li class="">Groq 失敗時，改用 Cloudflare（別名 <code>cloud-backup</code>，模型 <code>@cf/openai/gpt-oss-120b</code>）。兩家用的是同一個模型 gpt-oss-120b。</li>
 <li class="">兩家都失敗時，由地端的主力模型回答。</li>
 </ol>
-<p>備援只有「雲端失敗回到地端」這個方向。地端的模型失敗時，不會改送雲端。</p>
+<p>備援只有「雲端失敗回到地端」這個方向。地端的模型  失敗時，不會改送雲端。</p>
 <p>每家逾時 10 秒，不重試。兩家雲端都沒回應時，使用者要等約 22 秒，地端才開始回答（測試機 2026-11-30 實測 6 次，21.6 到 22.1 秒）。</p>
 <p>備援到 Cloudflare 已在測試機實測（2026-11-30）：把 Groq 的金鑰暫時換成無效值，串流與非串流的請求都改由 Cloudflare 回答。要看某一則是不是備援回答的，看回應標頭 <code>x-litellm-model-api-base</code> 是不是 Cloudflare 的網址。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="知識庫問答">知識庫問答<a href="#知識庫問答" class="hash-link" aria-label="知識庫問答的直接連結" title="知識庫問答的直接連結" translate="no">​</a></h2>
@@ -208,7 +208,7 @@
 <ul>
 <li class=""><strong>在 Open WebUI 追問</strong>：上傳檔案、打 <code>#</code> 選知識庫、知識庫掛在模型上，這三種用法每一輪都會重新帶入文件與標記，所以追問同樣留在地端。</li>
 <li class=""><strong>在 Open WebUI 把 Function Calling 改成 Legacy 再追問</strong>：這時請求只帶上一輪的問答，沒有標記也沒有<a title="對話歷史裡呼叫工具的那幾則訊息，業界稱 tool call。" class="" href="/banyandocs/GLOSSARY#tool-call-record">工具呼叫紀錄</a>。<code>tw_sensitivity.py</code> 記得這段對話用過知識庫，所以之後的每一輪都留在地端（原因碼 <code>kb-chat-history</code>），換選 <code>ask-cloud</code> 也一樣。做法見下一段。</li>
-<li class=""><strong>不經過 Open WebUI、自己組請求追問</strong>：只帶上一輪的回答、不帶文件也不帶工具呼叫紀錄、也沒有對話編號時，請求裡沒有任何訊號，第 1 關不會擋，要靠第 2、3 、5 關。這是目前擋不到的情況。帶了上一輪讀知識庫的工具呼叫紀錄時，第 1 關會擋。</li>
+<li class=""><strong>不經過 Open WebUI、自己組請求追問</strong>：只帶上一輪的回答、不帶文件也不帶工具呼叫紀錄、也沒有對話編號時，請求裡沒有任何訊號，第 1 關不會擋，要靠第 2、3、5 關。這是目前擋不到的情況。帶了上一輪讀知識庫的工具呼叫紀錄時，第 1 關會擋。</li>
 </ul>
 <p><strong>記住用過知識庫的對話</strong>：Open WebUI 送出的每一則請求，都帶著對話編號（標頭 <code>X-OpenWebUI-Chat-Id</code>）。</p>
 <ul>
@@ -230,7 +230,7 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="原因碼一覽">原因碼一覽<a href="#原因碼一覽" class="hash-link" aria-label="原因碼一覽的直接連結" title="原因碼一覽的直接連結" translate="no">​</a></h2>
 <p>留在地端：</p>
-<table><thead><tr><th>原因碼</th><th>情況</th></tr></thead><tbody><tr><td><code>scanner-missing</code></td><td><code>twscan</code> 沒有載入，或版本太舊（比 <code>tw_sensitivity.py</code> 需要的舊）</td></tr><tr><td><code>too-long</code></td><td>全文超過 20,000  字</td></tr><tr><td><code>kb-context</code></td><td>第 1 關：帶有知識庫、記憶、附加檔案的標記，或歷史裡讀過知識庫等內部資料</td></tr><tr><td><code>kb-chat-history</code></td><td>第 1 關：這段對話先前用過知識庫（<code>tw_sensitivity.py</code> 記得這個對話編號）</td></tr><tr><td><code>kb-history-unknown:…</code></td><td>第 1 關：有對話編號，但讀不到「用過知識庫的對話」紀錄（Redis 沒回應），保守留在地端。冒號後面是錯誤種類</td></tr><tr><td><code>tw-pii</code></td><td>第 2 關：含身分證、統編、電話、信用卡號</td></tr><tr><td><code>secret</code></td><td>第 2 關：含金鑰或密碼</td></tr><tr><td><code>keyword</code></td><td>第 3 關：含敏感關鍵字</td></tr><tr><td><code>name-list</code></td><td>第 3 關：含敏感名稱清單上的名稱</td></tr><tr><td><code>no-cloud-permission</code></td><td>第 4 關：提問的人沒有上雲權限</td></tr><tr><td><code>non-text-content</code></td><td>含圖片等非文字內容</td></tr><tr><td><code>router-model-not-local</code></td><td><code>policy.yaml</code> 的 <code>router_model</code> 設成 <code>local-main</code> 以外的別名</td></tr><tr><td><code>builtin-tool-history</code></td><td>對話歷史呼叫過 Open WebUI 的內建工具。上雲前會刪掉這些工具的定義，歷史卻還引用它們，雲端會拒絕，所以不送</td></tr><tr><td><code>empty</code></td><td>整理之後沒有可以判斷的文字</td></tr><tr><td><code>router-failed:…</code></td><td>第 5 關的主力模型逾時、故障，或回答不是合法的 JSON</td></tr><tr><td><code>router-kept-local</code></td><td>第 5 關：主力模型沒有明確判為不敏感，或選 <code>auto</code> 時沒有明確判為複雜</td></tr><tr><td><code>hook-error:…</code></td><td><code>tw_sensitivity.py</code> 本身出錯</td></tr></tbody></table>
+<table><thead><tr><th>原因碼</th><th>情況</th></tr></thead><tbody><tr><td><code>scanner-missing</code></td><td><code>twscan</code> 沒有載入，或版本太舊（比 <code>tw_sensitivity.py</code> 需要的舊）</td></tr><tr><td><code>too-long</code></td><td>全文超過 20,000 字</td></tr><tr><td><code>kb-context</code></td><td>第 1 關：帶有知識庫、記憶、附加檔案的標記，或歷史裡讀過知識庫等內部資料</td></tr><tr><td><code>kb-chat-history</code></td><td>第 1 關：這段對話先前用過知識庫（<code>tw_sensitivity.py</code> 記得這個對話編號）</td></tr><tr><td><code>kb-history-unknown:…</code></td><td>第 1 關：有對話編號，但讀不到「用過知識庫的對話」紀錄（Redis 沒回應），保守留在地端。冒號後面是錯誤種類</td></tr><tr><td><code>tw-pii</code></td><td>第 2 關：含身分證、統編、電話、信用卡號</td></tr><tr><td><code>secret</code></td><td>第 2 關：含金鑰或密碼</td></tr><tr><td><code>keyword</code></td><td>第 3 關：含敏感關鍵字</td></tr><tr><td><code>name-list</code></td><td>第 3 關：含敏感名稱清單上的名稱</td></tr><tr><td><code>no-cloud-permission</code></td><td>第 4 關：提問的人沒有上雲權限</td></tr><tr><td><code>non-text-content</code></td><td>含圖片等非文字內容</td></tr><tr><td><code>router-model-not-local</code></td><td><code>policy.yaml</code> 的 <code>router_model</code> 設成 <code>local-main</code> 以外的別名</td></tr><tr><td><code>builtin-tool-history</code></td><td>對話歷史呼叫過 Open WebUI 的內建工具。上雲前會刪掉這些工具的定義，歷史卻還引用它們，雲端會拒絕，所以不送</td></tr><tr><td><code>empty</code></td><td>整理之後沒有可以判斷的文字</td></tr><tr><td><code>router-failed:…</code></td><td>第 5 關的主力模型逾時、故障，或回答不是合法的 JSON</td></tr><tr><td><code>router-kept-local</code></td><td>第 5 關：主力模型沒有明確判為不敏感，或選 <code>auto</code> 時沒有明確判為複雜</td></tr><tr><td><code>hook-error:…</code></td><td><code>tw_sensitivity.py</code> 本身出錯</td></tr></tbody></table>
 <p>送到雲端：</p>
 <table><thead><tr><th>原因碼</th><th>情況</th></tr></thead><tbody><tr><td><code>non-sensitive-complex</code></td><td>選 <code>auto</code>，五關都通過</td></tr><tr><td><code>user-requested</code></td><td>選 <code>ask-cloud</code>，前四關通過，每一段都判為不敏感</td></tr></tbody></table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="存取權限">存取權限<a href="#存取權限" class="hash-link" aria-label="存取權限的直接連結" title="存取權限的直接連結" translate="no">​</a></h2>
@@ -243,7 +243,7 @@
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="用網址指定模型">用網址指定模型<a href="#用網址指定模型" class="hash-link" aria-label="用網址指定模型的直接連結" title="用網址指定模型的直接連結" translate="no">​</a></h3>
 <p>LiteLLM 除了看請求本體的 <code>model</code> 欄位，也接受在網址裡指定模型，有三種寫法：</p>
-<table><thead><tr><th>寫法</th><th>例子</th></tr></thead><tbody><tr><td>網址  參數 <code>?model=</code></td><td><code>/v1/chat/completions?model=cloud-main</code></td></tr><tr><td>Azure OpenAI 格式的路徑</td><td><code>/openai/deployments/cloud-main/chat/completions</code></td></tr><tr><td>舊版 OpenAI 格式的路徑</td><td><code>/engines/cloud-main/chat/completions</code></td></tr></tbody></table>
+<table><thead><tr><th>寫法</th><th>例子</th></tr></thead><tbody><tr><td>網址參數 <code>?model=</code></td><td><code>/v1/chat/completions?model=cloud-main</code></td></tr><tr><td>Azure OpenAI 格式的路徑</td><td><code>/openai/deployments/cloud-main/chat/completions</code></td></tr><tr><td>舊版 OpenAI 格式的路徑</td><td><code>/engines/cloud-main/chat/completions</code></td></tr></tbody></table>
 <p>網址指定的模型會蓋過本體的 <code>model</code>，但 LiteLLM 核對金鑰權限時，看的是本體的 <code>model</code>。例如本體寫對話金鑰能用的 <code>local-main</code>、網址寫 <code>cloud-main</code>：金鑰核對通過，請求卻送到 <code>cloud-main</code>。這時請求的模型已經是 <code>cloud-main</code>，不是 <code>auto</code> 或 <code>ask-cloud</code>，<code>tw_sensitivity.py</code> 不處理，提問沒經過五關就上雲。</p>
 <p>測試機實測（2026-12-03，LiteLLM v1.102.1）：用對話金鑰試 7 種寫法，7 種都送到了雲端。內部金鑰的 7 種都被擋下，因為本體的模型本來就不在它能用的別名裡。</p>
 <p>所以 LiteLLM 的 <code>callbacks</code> 清單第一個掛 <code>model_guard</code>，排在 <code>tw_sensitivity.py</code> 前面。LiteLLM 依清單順序呼叫，每一則請求都先經過它。它只看套用網址指定之後的模型，不看內容：</p>
