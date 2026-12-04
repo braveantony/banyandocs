@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">網路與對外連線 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-network"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="網路與對外連線 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-network"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-network" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-network" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"網路與對外連線","item":"https://braveantony.github.io/banyandocs/CONCEPT-network"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.c49a21f4.css">
-<script src="/banyandocs/assets/js/runtime~main.38c8b0b8.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.0e27dcfb.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.220d6a11.js" defer="defer"></script>
 </head>
 <body>
@@ -78,14 +78,14 @@
 <li class="">細節見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「正向代理只接受 LiteLLM 的連線」「正向代理加上帳號密碼」與「<code>front-net</code> 的 nginx 可以直接連外部網站」。</li>
 </ul>
 </li>
-<li class="">這是 <a title="建立與執行 container 的程式。" class="" href="/banyandocs/GLOSSARY#podman">Podman</a> 驗證架  構的做法；轉到 Kubernetes 時，同樣的需求要用網路政策寫成「只有 LiteLLM 可以連到代理」，帳號密碼要不要保留另外評估。</li>
+<li class="">這是 <a title="建立與執行 container 的程式。" class="" href="/banyandocs/GLOSSARY#podman">Podman</a> 驗證架  構的做法；轉到 <a title="在多台機器上部署與管理 container 的開源平台。" class="" href="/banyandocs/GLOSSARY#kubernetes">Kubernetes</a> 時，同樣的需求要用網路政策寫成「只有 LiteLLM 可以連到代理」，帳號密碼要不要保留另外評估。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="入口-nginx-只轉給-open-webui-與-langfuse-網頁">入口 nginx 只轉給 Open WebUI 與 Langfuse 網頁<a href="#入口-nginx-只轉給-open-webui-與-langfuse-網頁" class="hash-link" aria-label="入口 nginx 只轉給 Open WebUI 與 Langfuse 網頁的直接連結" title="入口 nginx 只轉給 Open WebUI 與 Langfuse 網頁的直接連結" translate="no">​</a></h3>
 <p>使用者從外面只能連到主機的 443 埠，由入口 nginx 依網址的名稱轉給後面的服務：</p>
 <table><thead><tr><th>網址</th><th>轉給</th></tr></thead><tbody><tr><td><code>ai.&lt;網域&gt;</code></td><td>Open WebUI</td></tr><tr><td><code>obs.&lt;網域&gt;</code></td><td>查詢紀錄的網頁 Langfuse（做完 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 之後）</td></tr><tr><td>其他名稱（例如 <code>llm.&lt;網域&gt;</code>、直接用 IP 連）</td><td>不轉給任何服務，直接斷線</td></tr></tbody></table>
 <ul>
 <li class=""><strong>模型閘道 LiteLLM 不對外開放</strong>（2026-12-02 起，測試機）。原本 <code>llm.&lt;網域&gt;</code> 會把所有請求原樣轉給 LiteLLM，不只是 LiteLLM Admin UI，連對話用的 API 也開放。拿到任何一把 LiteLLM 金鑰的人，可以不經 Open WebUI 直接呼叫模型，還可以在請求裡自己填別人的 email，冒充別人。</li>
-<li class=""><strong>管理員怎麼開 LiteLLM Admin UI</strong>：先用 SSH 登入主機時開一條通道（<code>ssh -L</code>），再從自己的電腦連。只有能 SSH 登入主機的人連得到。步驟見 <a class="" href="/banyandocs/TASK-maintenance">維運</a> 第 4 節。主機防火牆擋的是「container 連到主機」，不影響「主機連到 container」，所以通道不受它影響。</li>
+<li class=""><strong>管理員怎麼開 LiteLLM Admin UI</strong>：先用 SSH 登入主機時開一條通道（<code>ssh -L</code>），再從自己的電腦連。只有能 SSH 登入主機的人連得到。步驟見 <a class="" href="/banyandocs/TASK-maintenance">維運</a> 第 4 節。主機防火牆擋的是「container 連到主 機」，不影響「主機連到 container」，所以通道不受它影響。</li>
 <li class=""><strong>為什麼要「其他名稱直接斷線」</strong>：nginx 收到名稱對不上任何網站的請求時，預設交給設定檔裡的第一個網站。測試機實測，只拿掉 <code>llm.</code> 而不另外處理的話，<code>llm.&lt;網域&gt;</code>、不存在的名稱、直接用 IP 連，都會落到 Open WebUI。所以另外加了一個「預設網站」，名稱對不上就直接關掉連線（nginx 的 <code>444</code>）。</li>
 <li class=""><strong>實測</strong>（測試機 2026-12-02）：
 <ul>
@@ -97,7 +97,7 @@
 <li class=""><strong>還沒改的</strong>：憑證裡的 <code>llm.</code> 名稱還在。沒有網站在用，留著沒有安全上的差別。2026-12-04 照建議（等平台擁有者確認）：手冊簽憑證的指令拿掉 <code>llm.</code>，並在下一個測試機時段照新指令重簽一次；都還沒做。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="例外主機本身">例外：主機本身<a href="#例外主機本身" class="hash-link" aria-label="例外：主機本身的直接連結" title="例外：主機本身的直接連結" translate="no">​</a></h3>
-<p>網路區隔管的是 container 之間、container 對外的連線，不管 container 連到主機本身。這一段另外由主機的防火牆規則擋住（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6）。</p>
+<p>網路區隔管的是 container 之間、container 對外的連線，不管 container 連到主機本身。這一段另外由主機的防火牆規則擋  住（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6）。</p>
 <p>沒有做 2-6 時（測試機 2026-11-30 套用規則之前的實測）：</p>
 <ul>
 <li class="">四個網路的 container 都連得到主機的 SSH：<code>ai-net</code>、<code>front-net</code>、<code>egress-net</code>，以及 registry 所在的 podman 預設網路。</li>

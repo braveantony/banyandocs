@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">維運：憑證更新、備份、磁碟 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-maintenance"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="維運：憑證更新、備份、磁碟 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-maintenance"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-maintenance" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-maintenance" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"維運：憑證更新、備份、磁碟","item":"https://braveantony.github.io/banyandocs/TASK-maintenance"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.c49a21f4.css">
-<script src="/banyandocs/assets/js/runtime~main.38c8b0b8.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.0e27dcfb.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.220d6a11.js" defer="defer"></script>
 </head>
 <body>
@@ -15,15 +15,16 @@
 <p><a class="" href="/banyandocs/OPERATIONS">← 操作任務</a></p>
 <p>平台建好之後，定期要做的三件事：憑證到期前重簽、備份資料庫與設定檔、看磁碟還剩多少。另外第 4 節寫管理員怎麼開 <a title="模型閘道：所有模型請求的統一入口與分派者。" class="" href="/banyandocs/GLOSSARY#litellm">LiteLLM Admin UI</a>。</p>
 <ul>
-<li class="">這一頁只寫在<a title="驗證手冊用的機器；上面的正式服務也不是正式環境。" class="" href="/banyandocs/GLOSSARY#test-machine">測試機</a>實際做過的步驟（第 1–3 節 2026-11-30，第 4 節 2026-12-02）。還沒有實測的維運工作列在頁尾「還沒有涵蓋」。</li>
-<li class="">這一頁有四節：<a title="自己簽發的憑證，能加密但瀏覽器會先警告。" class="" href="/banyandocs/GLOSSARY#self-signed-cert">自簽憑證</a>（看到期日、重簽）、備份（<a title="開源資料庫，存放帳號、對話、金鑰與用量。" class="" href="/banyandocs/GLOSSARY#postgresql">PostgreSQL</a>、設定檔）、磁碟用量、開 LiteLLM Admin UI。</li>
+<li class="">這一頁有四節：<a title="自己簽發的憑證，能加密但瀏覽器會先警告。" class="" href="/banyandocs/GLOSSARY#self-signed-cert">自簽憑證</a>、備份、磁碟用量、開 LiteLLM Admin UI。</li>
+<li class="">第 1–3 節 2026-11-30、第 4 節 2026-12-02 在<a title="驗證手冊用的機器；上面的正式服務也不是正式環境。" class="" href="/banyandocs/GLOSSARY#test-machine">測試機</a>做過。</li>
+<li class="">2026-12-05 改成 <a class="" href="/banyandocs/GLOSSARY#pod">pod</a> 之後改過的格子，沒有實測的在格後註明；還沒有實測的維運工作列在頁尾「還沒有涵蓋」。</li>
 <li class="">每一格都可以直接貼。新的終端機連線登入時會自動載入 <a title="載入平台變數與共用指令的檔案，登入時自動載入。" class="" href="/banyandocs/GLOSSARY#load-sh"><code>load.sh</code></a> 的共用指令（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-5）。</li>
 </ul>
 <blockquote>
 <p><strong>這一頁的備份沒有做過真正的還原。</strong> 實測的只有「把備份還原到一個暫時的資料庫，比對筆數後刪掉」。把備份蓋回正在使用的資料庫、整台機器重建後還原，都還沒有實測。</p>
 </blockquote>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-自簽憑證">1. 自簽憑證<a href="#1-自簽憑證" class="hash-link" aria-label="1. 自簽憑證的直接連結" title="1. 自簽憑證的直接連結" translate="no">​</a></h2>
-<p>入口 <a title="平台唯一對外入口，處理 HTTPS 後轉給內部服務。" class="" href="/banyandocs/GLOSSARY#nginx">nginx</a> 用的憑證是這台機器自己簽發的（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-2），有效期 365 天，要在到期前重簽。到期日過了之後使用者會看到什麼，沒有實測。</p>
+<p>入口 <a title="平台唯一對外入口，處  理 HTTPS 後轉給內部服務。" class="" href="/banyandocs/GLOSSARY#nginx">nginx</a> 用的憑證是這台機器自己簽發的（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-2），有效期 365 天，要在到期前重簽。到期日過了之後使用者會看到什麼，沒有實測。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-1-看到期日">1-1 看到期日<a href="#1-1-看到期日" class="hash-link" aria-label="1-1 看到期日的直接連結" title="1-1 看到期日的直接連結" translate="no">​</a></h3>
 <p>分三格，在同一個終端機連線裡依序貼。</p>
 <p>第一格載入共用指令，並指定憑證檔：</p>
@@ -43,14 +44,14 @@
 <li class="">「距到期還有幾天」是由第一行換算的。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-2-重簽">1-2 重簽<a href="#1-2-重簽" class="hash-link" aria-label="1-2 重簽的直接連結" title="1-2 重簽的直接連結" translate="no">​</a></h3>
-<p>到期前（或已經過期）依序貼下面三格，要在同一個終端機連線裡貼。這三格合起來和 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-6 重簽的三格是同樣的指令，只是兩邊分格的位置不同。</p>
+<p>到期前（或已經過期）依序貼下面四格，要在同一個終端機連線裡貼。</p>
 <blockquote>
-<p><strong>第三格會換掉 nginx 的憑證與私鑰。</strong></p>
+<p><strong>第三、四格會換掉 nginx 的憑證與私鑰。</strong></p>
 <ul>
 <li class="">舊的憑證與私鑰會先備份在同一個目錄，檔名結尾是 <code>.bak-&lt;日期&gt;-&lt;時分秒&gt;</code>，依這台機器的時區（測試機的時區是 UTC，所以台灣時間 20:56:01 重簽，檔名是 <code>tls.crt.bak-20261130-125601</code>）。</li>
 <li class="">同一天重簽幾次，每次各留一份備份，不會互相蓋掉（測試機實測：相隔約一分鐘連貼兩次，留下兩組檔名不同的備份，各是當時被換掉的那一張憑證與它的私鑰）。備份不會自動清除。</li>
-<li class="">換掉之後，每一位使用者的瀏覽器都會再出現一次憑證警告，之前按過「繼續前往」的人要再按一次（見 <a class="" href="/banyandocs/USER-GUIDE">使用說明</a>）。重簽前先通知使用者。這一點沒有在使用者的電腦上逐一實測。</li>
-<li class="">nginx 只重新載入設定，不會重建；重新載入的那一刻，進行中的連線有沒有受影響沒有測。</li>
+<li class="">換掉之後，每一位使用者的瀏覽器都會再出現一次憑證警 告，之前按過「繼續前往」的人要再按一次（見 <a class="" href="/banyandocs/USER-GUIDE">使用說明</a>）。重簽前先通知使用者。這一點沒有在使用者的電腦上逐一實測。</li>
+<li class="">nginx 的 pod 會整個重建：憑證放在 <a title="Podman 存密碼與金鑰的地方，不寫在設定檔裡。" class="" href="/banyandocs/GLOSSARY#podman-secret">podman secret</a> <code>nginx-tls</code> 裡，只在 pod 建立時讀入，<code>nginx -s reload</code> 讀不到新的。重建的幾秒內使用者連不上網頁，進行中的對話會中斷；重簽前先通知使用者。</li>
 </ul>
 </blockquote>
 <p>不要用重貼 BUILD-2 7-2 的方式重簽：那一格在憑證已經存在時不會重簽，而且重貼會把 <code>platform.conf</code> 整個重寫（<code>obs.</code> 網站的設定會不見，見 7-2 的說明）。</p>
@@ -58,34 +59,35 @@
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">CERTS=$HOME/srv/nginx/certs</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">TS=$(date +%Y%m%d-%H%M%S)</span><br></div></code></pre></div></div>
 <table><thead><tr><th>變數</th><th>意思</th><th>值從哪裡來</th></tr></thead><tbody><tr><td><code>CERTS</code></td><td>憑證與私鑰所在的目錄</td><td>固定值（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-2 建立）</td></tr><tr><td><code>TS</code></td><td>備份檔名結尾的日期與時分秒，同一天重簽幾次都各留一份</td><td>這一格自動產生</td></tr></tbody></table>
 <p>執行結果：沒有輸出。</p>
-<p>第二格先備份舊的憑證與私鑰：</p>
+<p>第二格 先備份舊的憑證與私鑰：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">cp -a $CERTS/tls.crt $CERTS/tls.crt.bak-$TS</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">cp -a $CERTS/tls.key $CERTS/tls.key.bak-$TS</span><br></div></code></pre></div></div>
 <p>執行結果：沒有輸出。</p>
-<p>第三格重簽，再讓 nginx 重新載入：</p>
-<ul>
-<li class="">名稱清單包含 <code>ai.</code>、<code>llm.</code>、<code>obs.</code>；有效期重新計算 365 天。</li>
-<li class="">設定與憑證檢查通過，才讓 nginx 重新載入。</li>
-<li class="">最後印出新憑證的名稱清單與到期日。</li>
-</ul>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">openssl req -x509 -newkey rsa:4096 -nodes -days 365 \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  -keyout $CERTS/tls.key -out $CERTS/tls.crt \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  -subj &quot;/CN=ai.$DOMAIN&quot; -addext &quot;subjectAltName=DNS:ai.$DOMAIN,DNS:llm.$DOMAIN,DNS:obs.$DOMAIN&quot; 2&gt;/dev/null</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman exec nginx nginx -t &amp;&amp; sudo podman exec nginx nginx -s reload</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">openssl x509 -in $CERTS/tls.crt -noout -ext subjectAltName -enddate</span><br></div></code></pre></div></div>
-<p>執行結果（2026-11-30 在測試機執行的輸出；時間是 UTC，台灣時間是 11 月 30 日 20:56）：</p>
-<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">nginx: the configuration file /etc/nginx/nginx.conf syntax is ok</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">nginx: configuration file /etc/nginx/nginx.conf test is successful</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">2026/11/30 12:56:02 [notice] 60#60: signal process started</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">X509v3 Subject Alternative Name: </span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    DNS:ai.example.local, DNS:llm.example.local, DNS:obs.example.local</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">notAfter=Nov 30 12:56:02 2027 GMT</span><br></div></code></pre></div></div>
+<p>第三格重簽，再印出新憑證的名稱清單與到期日。名稱清單包含 <code>ai.</code>、<code>llm.</code>、<code>obs.</code>；有效期重新計算 365 天：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">openssl req -x509 -newkey rsa:4096 -nodes -days 365 \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  -keyout $CERTS/tls.key -out $CERTS/tls.crt \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  -subj &quot;/CN=ai.$DOMAIN&quot; -addext &quot;subjectAltName=DNS:ai.$DOMAIN,DNS:llm.$DOMAIN,DNS:obs.$DOMAIN&quot; 2&gt;/dev/null</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">openssl x509 -in $CERTS/tls.crt -noout -ext subjectAltName -enddate</span><br></div></code></pre></div></div>
+<p>執行結果（2026-11-30 在測試機執行的輸出，當時和 nginx 重新載入寫在同一格；時間是 UTC，台灣時間是 11 月 30 日 20:56 ）：</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">X509v3 Subject Alternative Name: </span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    DNS:ai.example.local, DNS:llm.example.local, DNS:obs.example.local</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">notAfter=Nov 30 12:56:02 2027 GMT</span><br></div></code></pre></div></div>
+<p>怎樣算成功：名稱清單有 <code>ai.</code>、<code>llm.</code>、<code>obs.</code> 三個；最後一行是新的到期日：簽發後 365 天。</p>
+<p>第四格把新的憑證與私鑰放進 podman secret <code>nginx-tls</code>，再重建 nginx 的 pod。<code>systemctl restart</code> 會先檢查設定（<code>nginx -t</code>），等 nginx <a title="服務已能接請求，wait-ready 檢查通過。" class="" href="/banyandocs/GLOSSARY#ready">就緒</a>才回來，最多 1 分鐘；畫面沒動是正常的，不要按 Ctrl+C：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">python3 $HOME/srv/temp/pods/bin/make-secrets.py --apply nginx-tls</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo systemctl restart banyan-nginx</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">systemctl is-active banyan-nginx</span><br></div></code></pre></div></div>
 <p>怎樣算成功：</p>
 <ul>
-<li class="">前三行是 nginx 檢查設定並重新載入（時間與編號每次不同）。</li>
-<li class="">名稱清單有 <code>ai.</code>、<code>llm.</code>、<code>obs.</code> 三個。</li>
-<li class="">最後一行是新的到期日：簽發後 365 天。</li>
+<li class=""><code>make-secrets.py</code> 印出 <code>nginx-tls: tls.crt tls.key</code> 與 <code>OK   nginx-tls</code>（這兩行的格式取自測試機 2026-12-04 一次建立全部 secret 時的輸出）。</li>
+<li class="">最後一行是 <code>active</code>。</li>
 <li class=""><strong>再貼一次 1-1</strong>：到期日是新的，而且最後兩行指紋相同。</li>
+<li class=""><code>systemctl restart</code> 失敗時：在同一個連線把 <code>$CERTS/tls.crt.bak-$TS</code>、<code>$CERTS/tls.key.bak-$TS</code> 用 <code>cp -a</code> 蓋回 <code>tls.crt</code>、<code>tls.key</code>，再貼第四格（這個還原沒有實測）。</li>
 </ul>
-<p>測試機實測的三件事：</p>
+<blockquote>
+<p>第三、四格這樣分格之後沒有在測試機實測。2026-12-05 改成 pod 之後，測試機沒有重簽過憑證；<code>make-secrets.py --apply nginx-tls</code> 單獨執行、<code>systemctl restart banyan-nginx</code> 都沒有實測。</p>
+</blockquote>
+<p>改成 pod 之前，測試機實測的三件事（當時用 <code>nginx -s reload</code> 讓新憑證生效，改成 pod 之後是<a title="本專案的叫法：刪掉 pod、照新設定再建一次。" class="" href="/banyandocs/GLOSSARY#recreate-pod">重建 pod</a>，會不會一樣沒有實測）：</p>
 <ul>
-<li class=""><strong>重簽後立刻貼 1-1，兩行指紋可能不同。</strong> 實測緊接著檢查時，第二行（nginx   送出的）還是舊憑證的指紋；隨後再連，<code>ai.</code>、<code>llm.</code>、<code>obs.</code> 三個名稱拿到的都已經是新憑證，約一分鐘後再貼 1-1 兩行相同。2026-11-30 晚上連貼兩次再量：緊接著連線時，三個名稱裡有一到兩個拿到的還是舊憑證；5 秒後三個名稱都是新憑證。看到兩行不同時，等幾秒再貼一次 1-1。</li>
-<li class=""><strong><code>platform.conf</code> 沒有被動到。</strong> 重簽前後都是 30 行、三個網站（<code>ai.</code>、<code>llm.</code>、<code>obs.</code>）都在，不需要再貼 BUILD-4 10-6 的前兩格。（這是 2026-11-30 的實測；2026-12-02 起 <code>llm.</code> 網站已經拿掉，見第 4 節。）</li>
+<li class=""><strong>重簽後立刻貼 1-1，兩行指紋可能不同。</strong> 實測緊接著檢查時，第二行（nginx 送出的）還是舊憑證的指紋；隨後再連，<code>ai.</code>、<code>llm.</code>、<code>obs.</code> 三個名稱拿到的都已經是新憑證，約一分鐘後再貼 1-1 兩行相同。2026-11-30 晚上連貼兩次再量：緊接著連線時，三個名稱裡有一到兩個拿到的還是舊憑證；5 秒後三個名稱都是新憑證。看到兩行不同時，等幾秒再貼一次 1-1。</li>
+<li class=""><strong><code>platform.conf</code> 沒有被動到。</strong> 重簽前後都是 30 行、三個網站（<code>ai.</code>、<code>llm.</code>、<code>obs.</code> ）都在，不需要再貼 BUILD-4 10-6 的前兩格。（這是 2026-11-30 的實測；2026-12-02 起 <code>llm.</code> 網站已經拿掉，見第 4 節。）</li>
 <li class="">重簽後經 nginx 連 <code>ai.</code> 的健康檢查是 200，<code>obs.</code> 的登入頁是 <a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a> 的頁面。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-備份">2. 備份<a href="#2-備份" class="hash-link" aria-label="2. 備份的直接連結" title="2. 備份的直接連結" translate="no">​</a></h2>
-<p>資料都在 <code>$HOME/srv/</code> 底下（完整的表見 <a class="" href="/banyandocs/ARCHITECTURE">架構</a> 的「資料存放」）。這一頁涵蓋到哪裡：</p>
-<table><thead><tr><th>目錄</th><th>內容</th><th>這一頁怎麼處理</th></tr></thead><tbody><tr><td><code>postgres/</code></td><td>PostgreSQL 的三個資料庫：<code>litellm</code>（花費紀錄等）、<a title="使用者用瀏覽器和模型對話的網頁介面。" class="" href="/banyandocs/GLOSSARY#open-webui"><code>openwebui</code></a>（帳號與對話）、<code>langfuse</code>（Langfuse 的帳號）</td><td>2-1 匯出、2-2 驗證</td></tr><tr><td><code>env/</code></td><td>網域、密碼、金鑰、模型設定</td><td>2-3 打包</td></tr><tr><td><code>policy/</code></td><td><a title="存放敏感關鍵字、敏感名  稱清單與上雲白名單的設定檔。" class="" href="/banyandocs/GLOSSARY#policy-yaml"><code>policy.yaml</code></a> 與它的備份檔</td><td>2-3 打包</td></tr><tr><td><code>litellm/</code></td><td>LiteLLM 設定與 <a title="LiteLLM 在提問送給模型前執行的程式，負責五關。" class="" href="/banyandocs/GLOSSARY#sensitivity-hook"><code>tw_sensitivity.py</code></a></td><td>2-3 打包</td></tr><tr><td><code>nginx/</code></td><td>設定檔、憑證與私鑰</td><td>2-3 打包</td></tr><tr><td><code>proxy/</code></td><td><a title="平台唯一對外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy">正向代理</a> egress-proxy 的設定檔</td><td>2-3 打包</td></tr><tr><td><code>obs/</code></td><td>Langfuse 的紀錄：<a title="Langfuse 用來存放請求紀錄的資料庫。" class="" href="/banyandocs/GLOSSARY#clickhouse">ClickHouse</a>、<a title="放在記憶體的資料庫，Langfuse 拿來當工作佇列。" class="" href="/banyandocs/GLOSSARY#redis">Redis</a>、<a title="相容 S3 的檔案儲存，放原始事件檔與附帶檔案。" class="" href="/banyandocs/GLOSSARY#seaweedfs">SeaweedFS</a></td><td><strong>還沒有涵蓋</strong></td></tr><tr><td><code>openwebui/</code></td><td>Open WebUI 的資料（上傳的檔案）</td><td><strong>還沒有涵蓋</strong></td></tr><tr><td><code>models/</code>、<code>registry/</code></td><td>模型檔案、<a title="建立 container 用的檔案，內含程式與相依套件。" class="" href="/banyandocs/GLOSSARY#image">映像檔</a></td><td>這一頁不備份；是建置時照 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 下載的</td></tr></tbody></table>
+<p>改成 pod 之後，服務的資料放在 <a class="" href="/banyandocs/GLOSSARY#named-volume">named volume</a>（例如 <code>postgres-data</code>），實際位置在 <code>/var/lib/containers/storage/volumes/</code> 底下，不在 <code>$HOME/srv/</code>。設定與機密仍在 <code>$HOME/srv/</code> 底下，它們是 podman secret 與 <a title="寫在 YAML 裡的一般設定（非機密）。" class="" href="/banyandocs/GLOSSARY#configmap">ConfigMap</a> 的來源（完整的表見 <a class="" href="/banyandocs/ARCHITECTURE">架構</a> 的「資料存放」）。這一頁涵蓋到哪裡：</p>
+<table><thead><tr><th>資料</th><th>在哪裡</th><th>這一頁怎麼處理</th></tr></thead><tbody><tr><td><a title="開源資料庫，存放帳號、對話、金鑰與用量。" class="" href="/banyandocs/GLOSSARY#postgresql">PostgreSQL</a> 的三個資料庫：<code>litellm</code>（花費紀錄等）、<a title="使用者用瀏覽器和模型對話的網頁介面。" class="" href="/banyandocs/GLOSSARY#open-webui"><code>openwebui</code></a>（帳號與對話）、<code>langfuse</code>（Langfuse 的帳號）</td><td>volume <code>postgres-data</code></td><td>2-1 匯出、2-2 驗證</td></tr><tr><td>網域、密碼、金鑰、模型設定</td><td><code>$HOME/srv/env/</code></td><td>2-3 打包</td></tr><tr><td><a title="存放敏感關鍵字、敏感名稱清單與上雲白名單的設定檔。" class="" href="/banyandocs/GLOSSARY#policy-yaml"><code>policy.yaml</code></a> 與它的備份檔</td><td><code>$HOME/srv/policy/</code></td><td>2-3 打包</td></tr><tr><td>LiteLLM 設定，以及建置我們自己的 LiteLLM <a title="建立 container 用的檔案，內含程式與相依套件。" class="" href="/banyandocs/GLOSSARY#image">映像檔</a>用的 <a title="LiteLLM 在提問送給模型前執行的程式，負責五關。" class="" href="/banyandocs/GLOSSARY#sensitivity-hook"><code>tw_sensitivity.py</code></a>、<code>model_guard.py</code>、<a title="用 Rust 寫成、負責第 1–3 關比對的模組。" class="" href="/banyandocs/GLOSSARY#twscan">twscan</a></td><td><code>$HOME/srv/litellm/</code></td><td>2-3 打包</td></tr><tr><td>憑證與私鑰</td><td><code>$HOME/srv/nginx/</code></td><td>2-3 打包</td></tr><tr><td><a title="平台唯一對外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy">正向代理</a> egress-proxy 的密碼檔</td><td><code>$HOME/srv/proxy/</code></td><td>2-3 打包</td></tr><tr><td>我們自己的 LiteLLM 映像檔的版本紀錄 <code>litellm-image.tsv</code></td><td><code>$HOME/srv/pods/</code></td><td>2-3 打包</td></tr><tr><td>Open WebUI 的上傳檔</td><td>volume <code>openwebui-data</code></td><td>2-4 匯出（要停 Open WebUI）</td></tr><tr><td>Langfuse 的紀錄：<a title="Langfuse 用來存放請求紀錄的資料庫。" class="" href="/banyandocs/GLOSSARY#clickhouse">ClickHouse</a>、<a title="放在記憶體的資料庫，Langfuse 拿來當工作佇列。" class="" href="/banyandocs/GLOSSARY#redis">Redis</a>、<a title="相容 S3 的檔案儲存，放原始事件檔與附帶檔案。" class="" href="/banyandocs/GLOSSARY#seaweedfs">SeaweedFS</a></td><td>volume <code>lf-clickhouse-data</code>、<code>lf-clickhouse-logs</code>、<code>lf-redis-data</code>、<code>lf-s3-data</code></td><td>2-4 匯出（要停 Langfuse）</td></tr><tr><td>模型、<a title="微調時另外訓練的一小組權重， 可單獨載入或卸下。" class="" href="/banyandocs/GLOSSARY#adapter">LoRA</a>、映像檔</td><td>volume <code>vllm-models</code>、<code>vllm-adapters</code>、<code>registry-data</code></td><td>這一頁不備份；是建置時照 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 下載的</td></tr></tbody></table>
 <blockquote>
 <p><strong>備份檔裡有密碼、金鑰與憑證的私鑰。</strong></p>
 <ul>
@@ -102,7 +104,7 @@
 </ul>
 <p>第一格設定權限，並建立這次備份的目錄：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">umask 077</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">B=$HOME/srv/temp/backup-$(date +%Y%m%d-%H%M%S)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">mkdir -p $B</span><br></div></code></pre></div></div>
-<p><code>B</code> 是這次備份的目錄，名稱帶  日期與時間，由這一格自動產生。</p>
+<p><code>B</code> 是這次備份的目錄，名稱帶日期與時間，由這一格自動產生。</p>
 <p>執行結果：沒有輸出。</p>
 <p>第二格列出 PostgreSQL 裡平台用的資料庫，每個匯出成一個檔。<code>-Fc</code> 是給 <code>pg_restore</code> 用的壓縮格式：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">for db in $(sudo podman exec postgres psql -U postgres -tAc &quot;select datname from pg_database where not datistemplate and datname &lt;&gt; &#x27;postgres&#x27; order by 1&quot;); do</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  sudo podman exec postgres pg_dump -U postgres -Fc -d $db &gt; $B/$db.dump &amp;&amp; echo &quot;$db 匯出完成&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">done</span><br></div></code></pre></div></div>
@@ -113,7 +115,7 @@
 <p>怎樣算成功：每個資料庫各有一行「匯出完成」，再加一行「角色匯出完成」；檔案權限都是 <code>-rw-------</code>。</p>
 <ul>
 <li class="">只做到 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 的平台沒有 <code>langfuse</code> 這個資料庫，會少一行。</li>
-<li class="">檔案清單  的三欄是：權限、大小（位元組）、檔名。</li>
+<li class="">檔案清單的三欄是：權限、大小（位元組）、檔名。</li>
 <li class="">測試機的三個資料庫合計約 56 MB（見第 3 節），這三格跑了約 1.5 秒。資料量大的機器會比較久，沒有測過。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-2-驗證備份可以用">2-2 驗證備份可以用<a href="#2-2-驗證備份可以用" class="hash-link" aria-label="2-2 驗證備份可以用的直接連結" title="2-2 驗證備份可以用的直接連結" translate="no">​</a></h3>
@@ -140,7 +142,7 @@
 <li class="">這兩格只證明備份檔讀得出來、表與筆數齊全。<strong>把備份蓋回正在使用的資料庫，沒有實測。</strong></li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-3-打包設定檔清單與憑證">2-3 打包設定檔、清單與憑證<a href="#2-3-打包設定檔清單與憑證" class="hash-link" aria-label="2-3 打包設定檔、清單與憑證的直接連結" title="2-3 打包設定檔、清單與憑證的直接連結" translate="no">​</a></h3>
-<p>把 <code>env/</code>、<code>policy/</code>、<code>litellm/</code>、<code>nginx/</code>、<code>proxy/</code> 打包成一個壓縮檔，放進 2-1 建立的備份目錄，再和現在的檔案逐一比對。</p>
+<p>把 <code>env/</code>、<code>policy/</code>、<code>litellm/</code>、<code>nginx/</code>、<code>proxy/</code>、<code>pods/</code> 打包成一個壓縮檔，放進 2-1 建立的備份目錄，再和現在的檔案逐一比對。</p>
 <p>分三格，在同一個終端機連線裡依序貼。</p>
 <p>第一格讓備份檔只有自己讀得到（裡面有密碼、金鑰與憑證的私鑰），找出最新的一份備份目錄，再進到 <code>$HOME/srv</code>：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">umask 077</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">B=$(ls -d $HOME/srv/temp/backup-* | tail -n 1)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">cd $HOME/srv</span><br></div></code></pre></div></div>
@@ -150,48 +152,117 @@
 <ul>
 <li class=""><code>env</code>：密碼、金鑰</li>
 <li class=""><code>policy</code>：<code>policy.yaml</code></li>
-<li class=""><code>litellm</code>：設定與 <code>tw_sensitivity.py</code></li>
+<li class=""><code>litellm</code>：設定，以及建置 LiteLLM 映像檔用的 <code>tw_sensitivity.py</code>、<code>model_guard.py</code>、twscan</li>
 <li class=""><code>nginx</code>：設定檔與憑證</li>
 <li class=""><code>proxy</code>：有才包</li>
+<li class=""><code>pods</code>：<code>render.py</code> 產生的部署檔與 <code>litellm-image.tsv</code>（每建一次 LiteLLM 映像檔加一列；要回到上一版映像檔時看它）</li>
 </ul>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">tar -czpf $B/config.tar.gz $(ls -d env policy litellm nginx proxy 2&gt;/dev/null)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">echo &quot;打包了 $(tar -tzf $B/config.tar.gz | wc -l) 個項目&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">tar -dzf $B/config.tar.gz &amp;&amp; echo &quot;壓縮檔的內容和現在的檔案相同&quot;</span><br></div></code></pre></div></div>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">tar -czpf $B/config.tar.gz $(ls -d env policy litellm nginx proxy pods 2&gt;/dev/null)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">echo &quot;打包了 $(tar -tzf $B/config.tar.gz | wc -l) 個項目&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">tar -dzf $B/config.tar.gz &amp;&amp; echo &quot;壓縮檔的內容和現在的檔案相同&quot;</span><br></div></code></pre></div></div>
 <p>第三格回到原本的目錄，列出備份目錄裡的檔案與整個目錄的大小：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">cd - &gt; /dev/null</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">ls -l $B | awk &#x27;NR&gt;1 {print $1, $5, $9}&#x27;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">du -sh $B | cut -f1</span><br></div></code></pre></div></div>
-<p>第二、三格的執行結果（測試機；項目數與大小每台機器不同）：</p>
+<p>第二、三格的執行結果（測試機 2026-11-30，當時還沒有 <code>pods</code> 這個目錄；項目數與大小每台機器不同。加上 <code>pods</code> 之後照這兩格重跑沒有實測）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">打包了 105 個項目</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">壓縮檔的內容和現在的檔案相同</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">-rw------- 4406483 config.tar.gz</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">-rw------- 395106 langfuse.dump</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">-rw------- 1157911 litellm.dump</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">-rw------- 202447 openwebui.dump</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">-rw------- 1476 roles.sql</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">5.9M</span><br></div></code></pre></div></div>
 <p>怎樣算成功：有「壓縮檔的內容和現在的檔案相同」這一行，而且 <code>config.tar.gz</code> 的權限是 <code>-rw-------</code>。</p>
 <ul>
 <li class="">最後一行是整個備份目錄的大小（測試機 5.9 MB）。</li>
 <li class="">測試機的 105 個項目包含 <code>policy.yaml</code>、<code>platform.env</code>、憑證的私鑰 <code>tls.key</code>，也包含這些目錄裡歷次留下的 <code>.bak-…</code> 備份檔。</li>
-<li class="">這三格不用 <code>sudo</code>：測試機上這五個目錄的檔案，建置時的帳號都讀得到（實測沒有任何「讀不到」的警告）。</li>
+<li class="">這三格不用 <code>sudo</code>：測試機上這五個目錄的檔案，建置時的帳號都讀得到（實測沒有任何「讀不到」的警告）。<code>pods</code> 是 <code>render.py</code> 用同一個帳號寫的，應該也讀得到，沒有實  測。</li>
 <li class=""><strong>怎麼從這個壓縮檔還原，沒有實測。</strong></li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-4-匯出-open-webui-與-langfuse-的資料">2-4 匯出 Open WebUI 與 Langfuse 的資料<a href="#2-4-匯出-open-webui-與-langfuse-的資料" class="hash-link" aria-label="2-4 匯出 Open WebUI 與 Langfuse 的資料的直接連結" title="2-4 匯出 Open WebUI 與 Langfuse 的資料的直接連結" translate="no">​</a></h3>
+<p>用 <code>podman volume export</code> 把一個 volume 的全部內容匯出成一個 tar 檔，放進 2-1 建立的備份目錄。</p>
+<ul>
+<li class=""><strong>要先停服務</strong>：服務還在寫的時候匯出，拿到的可能是寫到一半的檔。PostgreSQL 不用這個方法，它用 2-1 的 <code>pg_dump</code>，不用停。</li>
+<li class="">停 Open WebUI 的期間，使用者連不上網頁。</li>
+<li class="">停 Langfuse 的期間，網頁 <code>obs.&lt;網域&gt;</code> 連不上；LiteLLM 照常回答，但這段時間的紀錄送不進 Langfuse，會少掉。</li>
+<li class="">選沒有人在用的時間做。停多久沒有量過。</li>
+</ul>
+<p>分五格，在 2-1 的同一個終端機連線裡依序貼。新開的連線先貼第一格，確認 <code>echo $B</code> 印出路徑再往下（<code>$B</code> 沒有值時，匯出檔會寫到根目錄）。</p>
+<p>第一格找出最新的一份備份目錄：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">B=$(ls -d $HOME/srv/temp/backup-* | tail -n 1)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">echo $B</span><br></div></code></pre></div></div>
+<table><thead><tr><th>變數</th><th>意思</th><th>值從哪裡來</th></tr></thead><tbody><tr><td><code>B</code></td><td>最新的一份備份目錄</td><td>2-1 建立的，權限 <code>700</code>，只有自己進得去</td></tr></tbody></table>
+<p>執行結果：印出備份目錄的路徑，例如 <code>/home/&lt;使用者&gt;/srv/temp/backup-20261205-010203</code>。</p>
+<p>第二格停 Open WebUI、匯出、再啟動。<code>systemctl start</code> 會等 Open WebUI 就緒才回來，最多 10 分鐘；畫面沒動是正常的，不要按 Ctrl+C：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo systemctl stop banyan-openwebui</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman volume export openwebui-data -o $B/openwebui-data.tar</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo systemctl start banyan-openwebui</span><br></div></code></pre></div></div>
+<p>執行結果：沒有輸出。</p>
+<blockquote>
+<p>第三格會停掉 Langfuse。中途中斷時，貼第四格最後一行（<code>sudo systemctl start</code> 五個單元）恢復。</p>
+</blockquote>
+<p>第三格停 Langfuse 的五個單元，匯出 ClickHouse 的兩個 volume：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo systemctl stop banyan-langfuse-worker banyan-langfuse-web banyan-lf-clickhouse banyan-lf-redis banyan-lf-s3</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman volume export lf-clickhouse-data -o $B/lf-clickhouse-data.tar</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman volume export lf-clickhouse-logs -o $B/lf-clickhouse-logs.tar</span><br></div></code></pre></div></div>
+<ul>
+<li class="">一次停五個單元時，systemd 照啟動順序的反方向停：先停 Langfuse 的兩個程式，再停三個資料庫。</li>
+<li class="">執行結果：沒有輸出。</li>
+</ul>
+<p>第四格匯出另外兩個 volume，再啟動五個單元。Langfuse 網頁最多等 15 分鐘；畫面沒動是正常的，不要按 Ctrl+C：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman volume export lf-redis-data -o $B/lf-redis-data.tar</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman volume export lf-s3-data -o $B/lf-s3-data.tar</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo systemctl start banyan-lf-clickhouse banyan-lf-redis banyan-lf-s3 banyan-langfuse-web banyan-langfuse-worker</span><br></div></code></pre></div></div>
+<ul>
+<li class="">五個都要寫：單元之間只設定了啟動的先後，沒有設定「啟動 A 時順便啟動 B」，只啟動 Langfuse 的程式不會把三個資料庫帶起來。寫在同一行，systemd 會照先後排好。</li>
+<li class="">執行結果：沒有輸出。</li>
+</ul>
+<p>第五格列出每個匯出檔的大小與裡面有幾個項目，再確認三個服務都起來了  。匯出檔是 root 建的，所以讀它要 <code>sudo</code>：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">for f in $B/*.tar; do echo &quot;$(basename $f)：$(sudo stat -c %s $f) bytes，$(sudo tar -tf $f | wc -l) 個項目&quot;; done</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">systemctl is-active banyan-openwebui banyan-langfuse-web banyan-langfuse-worker</span><br></div></code></pre></div></div>
+<p>怎樣算成功：五個 tar 檔都在，大小與項目數都不是 0；最後三行都是 <code>active</code>。</p>
+<p>測試機 2026-12-05 匯出過 Langfuse 的四個 volume，指令和上面相同，數字只供參考（大小依資料量而不同）：</p>
+<ul>
+<li class="">那一次是重建 pod 時處理多出來的 volume，不是照這五格做的備份。</li>
+<li class="">原始紀錄每行有匯出檔的完整路徑，這裡省略。</li>
+</ul>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">lf-redis-data：18514944 bytes，5 個項目</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">lf-s3-data：89031168 bytes，159 個項目</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">lf-clickhouse-data：628111872 bytes，58214 個項目</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">lf-clickhouse-logs：380999168 bytes，3 個項目</span><br></div></code></pre></div></div>
+<blockquote>
+<p>第二到第四格的停止與啟動沒有照這個順序在測試機實測；<code>openwebui-data</code> 的匯出也沒有實測。匯出檔要不要只讓 root 讀，看備份目錄的權限：2-1 建的目錄是 <code>700</code>，其他帳號進不去。</p>
+</blockquote>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="還原一個-volume只有資料損壞時才做">還原一個 volume（只有資料損壞時才做）<a href="#還原一個-volume只有資料損壞時才做" class="hash-link" aria-label="還原一個 volume（只有資料損壞時才做）的直接連結" title="還原一個 volume（只有資料損壞時才做）的直接連結" translate="no">​</a></h4>
+<blockquote>
+<p><strong>這一段沒有在測試機實測。</strong> <code>podman volume rm</code> 會永久刪掉 volume 裡的資料，執行前確認 <code>$B/openwebui-data.tar</code> 是要還原的那一份（<code>sudo ls -l $B/openwebui-data.tar</code>）。</p>
+</blockquote>
+<p>以 Open WebUI 為例。<code>podman volume import</code> 是<strong>合併</strong>，不會刪掉 volume 裡原有的檔，所以先刪掉、重建一個空的 volume，再匯入。</p>
+<p>第一格停服務、刪掉並重建空的 volume：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo systemctl stop banyan-openwebui</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman volume rm openwebui-data</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman volume create openwebui-data</span><br></div></code></pre></div></div>
+<p>第二格匯入、啟動：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman volume import openwebui-data $B/openwebui-data.tar</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo systemctl start banyan-openwebui</span><br></div></code></pre></div></div>
+<ul>
+<li class="">Langfuse 的四個 volume 一樣做：先停五個單元，四個都還原之後再一起啟動。</li>
+<li class=""><code>lf-clickhouse-data</code> 重建時建議寫成 <code>sudo podman volume create --label banyan.expect=metadata lf-clickhouse-data</code>：啟動前的檢查（<code>volume-guard</code>）會多確認 volume 裡有 <code>metadata</code> 目錄；不加也能啟動。</li>
+<li class="">Open WebUI 的對話記錄在 PostgreSQL，不在這個 volume。只還原 volume、不還原 2-1 的資料庫，上傳檔和對話會對不上。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-磁碟用量">3. 磁碟用量<a href="#3-磁碟用量" class="hash-link" aria-label="3. 磁碟用量的直接連結" title="3. 磁碟用量的直接連結" translate="no">​</a></h2>
 <p>分兩格。第一格依序印出：</p>
 <ul>
 <li class="">根分割區的總容量、已用、可用、使用率</li>
 <li class=""><code>$HOME/srv</code> 底下各目錄的大小，由大到小</li>
-<li class=""><a title="建立與執行 container 的程式。" class="" href="/banyandocs/GLOSSARY#podman">Podman</a> 的映像檔與 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 的可寫層佔多少</li>
+<li class=""><a title="建立與執行 container 的程式。" class="" href="/banyandocs/GLOSSARY#podman">Podman</a> 的映像檔、<a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 的可寫層與 named volume 合計佔多少</li>
 </ul>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">df -h / | tail -n 1</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo du -sh $HOME/srv/* 2&gt;/dev/null | sort -rh</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo du -sh /var/lib/containers</span><br></div></code></pre></div></div>
-<p>第二格依序印出 container 的 log（存在 journald）佔多少，與 PostgreSQL 各資料庫的大小：</p>
+<p>第二格依序印出 container 的 log（存在 <a title="systemd 存的單元輸出，用 journalctl 看。" class="" href="/banyandocs/GLOSSARY#journal">systemd 日誌</a>，也就是 journal，用 <code>journalctl -u banyan-&lt;服務&gt;</code> 看）佔多少，與 PostgreSQL 各資料庫的大小：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">journalctl --disk-usage</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman exec postgres psql -U postgres -tAc &quot;select datname || &#x27; &#x27; || pg_size_pretty(pg_database_size(datname)) from pg_database where not datistemplate order by pg_database_size(datname) desc&quot;</span><br></div></code></pre></div></div>
-<p>第一、二格的執行結果（<strong>測試機 2026-11-30 的數字</strong>，不是<a title="實際給員工使用的那一套平台。" class="" href="/banyandocs/GLOSSARY#production">正式環境</a>的估計；家目錄路徑以 <code>&lt;使用者&gt;</code> 代替）：</p>
+<p>第一、二格的執行結果（<strong>測試機 2026-11-30、改成 pod 之前的數字</strong>，不是<a title="實際給員工使用的那一套平台。" class="" href="/banyandocs/GLOSSARY#production">正式環境</a>的估計；家目錄路徑以 <code>&lt;使用者&gt;</code> 代替）。</p>
+<blockquote>
+<p>改成 pod 之後，讀法不同：</p>
+<ul>
+<li class="">PostgreSQL、Open WebUI、Langfuse、<a title="存放映像檔的倉庫；本平台在本機架一個。" class="" href="/banyandocs/GLOSSARY#registry">registry</a> 的資料與模型都在 named volume（<code>/var/lib/containers/storage/volumes/</code>），算在第一格最後一行 <code>/var/lib/containers</code>，不在 <code>$HOME/srv</code> 的清單裡。</li>
+<li class="">從改成 pod 之前<a title="用 cutover.sh 把服務換成 pod。" class="" href="/banyandocs/GLOSSARY#cutover">切換</a>過來的機器，<code>$HOME/srv</code> 底下的 <code>postgres19</code>、<code>openwebui</code>、<code>obs</code> 裡的 <code>clickhouse</code>、<code>redis</code>、<code>seaweedfs</code>（<code>s3.json</code>、<code>clickhouse.env</code> 仍在用）、<code>registry</code> 是切換前的目錄，沒有服務在用，不會再變大；什麼時候可以刪由平台擁有者決定（<a class="" href="/banyandocs/STATUS">目前狀態</a>的「待決定」）。</li>
+<li class="">改成 pod 之後照這兩格重跑的輸出還沒有實測。</li>
+</ul>
+</blockquote>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">/dev/sda2       492G  214G  253G  46% /</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">152G	/home/&lt;使用者&gt;/srv/models</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">12G	/home/&lt;使用者&gt;/srv/registry</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">1.8G	/home/&lt;使用者&gt;/srv/temp</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">1.1G	/home/&lt;使用者&gt;/srv/obs</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">128M	/home/&lt;使用者&gt;/srv/postgres</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">22M	/home/&lt;使用者&gt;/srv/openwebui</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">12M	/home/&lt;使用者&gt;/srv/litellm</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">160K	/home/&lt;使用者&gt;/srv/env</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">116K	/home/&lt;使用者&gt;/srv/policy</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">56K	/home/&lt;使用者&gt;/srv/nginx</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">12K	/home/&lt;使用者&gt;/srv/proxy</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">4.0K	/home/&lt;使用者&gt;/srv/adapters</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">114G	/var/lib/containers</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">Archived and active journals take up 450.4M in the file system.</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">litellm 30 MB</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">langfuse 15 MB</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">openwebui 11 MB</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">postgres 7550 kB</span><br></div></code></pre></div></div>
 <p>怎麼讀：</p>
 <ul>
-<li class="">第一行：根分割區總共 492 GB，已用 214 GB，還有 253 GB，使用率 46%。這兩格只是把數字印出來，沒有「成功或失敗」；要看的是第一行的可用空間與使用率。</li>
-<li class="">會隨使用成長的是 <code>obs</code>（Langfuse 的紀錄）、<code>postgres</code>（對話與花費紀錄）、<code>openwebui</code>（上傳的檔案）、<code>temp</code>（這一頁的備份也放在這裡）與 journald 的 log。成長多快沒有量過：測試機只有測試流量。</li>
-<li class=""><code>models</code> 的 152 GB 裡有 36 GB 是測試機做實驗留下的模型，<code>temp</code> 的 1.8 GB 也是測試留下的；照手冊建的新機器不會有。</li>
-<li class=""><code>/var/lib/containers</code> 是 Podman 存映像檔與 container 可寫層的地方。</li>
-<li class="">最後四行是 PostgreSQL 各資料庫的大小；<code>postgres</code> 是它內建的資料庫，平台沒有用。</li>
+<li class="">第一行：根分割區總共 492 GB，已用 214 GB，還有 253 GB  ，使用率 46%。這兩格只印數字，沒有成功或失敗；要看的是可用空間與使用率。</li>
+<li class="">會隨使用成長的：<code>/var/lib/containers</code>（PostgreSQL、Open WebUI、Langfuse 的 volume）、<code>$HOME/srv/temp</code>（這一頁的備份也放這裡）、systemd 日誌。成長多快沒有量過，測試機只有測試流量。</li>
+<li class=""><code>/var/lib/containers</code> 是 Podman 存映像檔、container 可寫層與 named volume 的地方。</li>
+<li class="">用 <code>link</code> 建立時（BUILD-2 6-1 的預設，測試機是），模型的 volume <code>vllm-models</code> 和 <code>$HOME/srv/models</code> 是 hard link（同一份檔案的兩個名字，測試機 2026-12-05 核對過 inode 相同），兩邊加起來只佔一份空間；<code>du</code> 分開量會各算一次，看起來像兩份。用 <code>copy</code> 建立時是兩份獨立的檔。</li>
+<li class=""><code>models</code> 的 152 GB 裡有 36 GB 是測試機做實驗留下的模型，<code>temp</code> 的 1.8 GB 也是；照手冊建的新機器不會有。</li>
+<li class="">最後四行是 PostgreSQL 各資料庫的大小；<code>postgres</code> 是內建的資料庫，平台沒有用。</li>
 <li class="">磁碟快滿時要清什麼、怎麼清，這一頁還沒有涵蓋。</li>
 </ul>
+<p>清磁碟前先看這張表，下面四個地方不能刪：</p>
+<table><thead><tr><th>位置</th><th>放什麼</th><th>能不能刪</th></tr></thead><tbody><tr><td><code>$HOME/srv/temp/pods/</code></td><td><a class="" href="/banyandocs/GLOSSARY#deploy-files">部署檔</a>（repo 的 <code>deploy/pods/</code> 複本），<code>make-secrets.py</code>、<code>render.py</code> 在這裡</td><td>不能：重簽憑證、換密碼都要用</td></tr><tr><td><code>$HOME/srv/pods/</code></td><td><code>render.py</code> 產生的 <a title="單一服務 pod 的 Kubernetes 格式 YAML。" class="" href="/banyandocs/GLOSSARY#kubernetes-yaml">Kubernetes YAML</a>、<code>.kube</code>、ConfigMap 檔</td><td>不能：「讓 LiteLLM 讀到新設定」、Langfuse 關回註冊都要用</td></tr><tr><td><code>/etc/containers/systemd/</code>、<code>/usr/local/libexec/banyan/</code></td><td>已安裝的部署檔與輔助程式（<code>wait-ready</code>、<code>volume-guard</code>、<code>litellm_files.py</code>）</td><td>不能：服務靠它們啟動</td></tr><tr><td><code>$HOME/srv/models</code></td><td>模型；用 <code>link</code> 建立時和 volume <code>vllm-models</code> 是 hard link（測試機是），不是切換前的舊目錄</td><td>不能：用 <code>link</code> 時刪掉不會省空間，也會少一個名字；用 <code>copy</code> 時要不要刪，由平台擁有者決定（刪了之後 BUILD-2 6-1 不能再重做）</td></tr></tbody></table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-開-litellm-admin-ui">4. 開 LiteLLM Admin UI<a href="#4-開-litellm-admin-ui" class="hash-link" aria-label="4. 開 LiteLLM Admin UI的直接連結" title="4. 開 LiteLLM Admin UI的直接連結" translate="no">​</a></h2>
 <p>模型閘道 LiteLLM 有網頁介面 LiteLLM Admin UI，可以看金鑰、模型、用量。2026-12-02 起，入口 nginx 不再提供這個網頁（原本的網址是 <code>https://llm.&lt;網域&gt;</code>）。管理員要看的時候，先用 SSH 登入主機時開一條通道，再從自己的電腦開。</p>
 <p>為什麼不再經過 nginx：</p>
 <ul>
-<li class=""><code>llm.&lt;網域&gt;</code> 原本把所有請求原樣轉給 LiteLLM。開放的不只是 LiteLLM Admin UI，  連對話用的 API 也開放。</li>
+<li class=""><code>llm.&lt;網域&gt;</code> 原本把所有請求原樣轉給 LiteLLM。開放的不只是 LiteLLM Admin UI，連對話用的 API 也開放。</li>
 <li class="">拿到任何一把 LiteLLM 金鑰的人，可以不經 Open WebUI 直接呼叫模型，還可以在請求裡自己填別人的 email，冒充別人。</li>
 <li class="">改成通道之後，只有能 SSH 登入主機的人連得到。員工用的 Open WebUI <code>ai.&lt;網域&gt;</code> 不受影響。</li>
 </ul>
@@ -226,25 +297,24 @@
 <p>要留意：</p>
 <ul>
 <li class="">網址是 <code>http://</code>，沒有加密，但這段連線只在你自己的電腦裡（<code>localhost</code>），出了電腦就走加密的 SSH 通道。</li>
-<li class="">登入後頁面最上方有一段紅色警告「Environment-credential login is enabled」。意思是：任何知道 master key 的人都能用 <code>admin</code> 登入。LiteLLM 建議另建一個有自己密碼的管理員帳號，再關掉這種登入 方式。這一項目前沒有處理，見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。</li>
+<li class="">登入後頁面最上方有一段紅色警告「Environment-credential login is enabled」。意思是：任何知道 master key 的人都能用 <code>admin</code> 登入。LiteLLM 建議另建一個有自己密碼的管理員帳號，再關掉這種登入方式。這一項目前沒有處理，見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。</li>
 <li class="">主機防火牆 host_guard（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6）擋的是「container 連到主機」，不影響「主機連到 container」，所以通道不受它影響。</li>
 <li class=""><code>https://llm.&lt;網域&gt;</code> 現在會直接斷線（瀏覽器顯示「沒有回應」），這是預期的。</li>
-<li class="">用完記得關掉 4-1 的視窗（Ctrl+C）。關掉之後再貼 4-2，什麼都不會印。</li>
+<li class="">用完記得關掉 4-1 的視  窗（Ctrl+C）。關掉之後再貼 4-2，什麼都不會印。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="還沒有涵蓋">還沒有涵蓋<a href="#還沒有涵蓋" class="hash-link" aria-label="還沒有涵蓋的直接連結" title="還沒有涵蓋的直接連結" translate="no">​</a></h2>
 <p>下面這些維運工作都還沒有實測，所以沒有步驟：</p>
 <ul>
 <li class=""><strong>真正的還原</strong>：把 2-1 的備份蓋回正在使用的資料庫、用 2-3 的壓縮檔還原設定、整台機器重建後還原。</li>
-<li class=""><strong>ClickHouse 的備份</strong>（Langfuse 的每一筆紀錄）、<strong>SeaweedFS（S3）的備份</strong>、Redis。</li>
-<li class=""><strong>Open WebUI 上傳的檔案</strong>（<code>$HOME/srv/openwebui/</code>）的備份。</li>
+<li class=""><strong>從 2-4 的匯出檔還原 volume</strong>（步驟寫在 2-4 最後，沒有實測）。2-4 的停止、匯出、啟動也只有 <code>podman volume export</code> 本身實測過。</li>
 <li class=""><strong>把備份複製到別台機器</strong>、定期自動備份、舊備份保留多久與怎麼刪。</li>
 <li class=""><strong>雲端金鑰更換</strong>（Groq、<a title="備援用的雲端模型服務商，模型 gpt-oss-120b。" class="" href="/banyandocs/GLOSSARY#cloudflare">Cloudflare</a> 的 API 金鑰）、平台<a title="知識庫搜尋與圖像生成用的 LiteLLM 金鑰。" class="" href="/banyandocs/GLOSSARY#internal-key">內部金鑰</a>與密碼的更換。</li>
 <li class=""><strong>映像檔與模型升級</strong>。</li>
-<li class=""><strong>計畫性關機</strong>（關機前要不要先停 container、順序）。重開機之後的檢查見 <a class="" href="/banyandocs/TASK-reboot-check">重開機後檢查</a>。</li>
+<li class=""><strong>計畫性關機的順序</strong>：關機時各服務沒有依序停止，要不要另外處理由平台擁有者決定（見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「關機時各服務沒有依序停止」）。重開機之後的檢查見 <a class="" href="/banyandocs/TASK-reboot-check">重開機後檢查</a>。</li>
 <li class=""><strong>磁碟快滿時的清理</strong>、journald log 的上限設定。</li>
 <li class=""><strong>把憑證換成公司內部憑證中心簽發的憑證</strong>，或把自簽憑證派送到使用者的電腦，讓瀏覽器不再警告。</li>
 </ul>
 <hr>
-<p><a class="" href="/banyandocs/OPERATIONS">← 操作任務</a>｜相關：<a class="" href="/banyandocs/TASK-reboot-check">重開機後檢查</a>、<a class="" href="/banyandocs/TASK-troubleshooting">排錯與常見問題</a>、<a class="" href="/banyandocs/STATUS">目前狀態</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/TASK-chat-account"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">管理 Open WebUI 帳號</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/TASK-cloud-accounts"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">申請雲端帳號（Groq 與 Cloudflare Workers AI）</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#1-自簽憑證" class="table-of-contents__link toc-highlight">1. 自簽憑證</a><ul><li><a href="#1-1-看到期日" class="table-of-contents__link toc-highlight">1-1 看到期日</a></li><li><a href="#1-2-重簽" class="table-of-contents__link toc-highlight">1-2 重簽</a></li></ul></li><li><a href="#2-備份" class="table-of-contents__link toc-highlight">2. 備份</a><ul><li><a href="#2-1-匯出-postgresql" class="table-of-contents__link toc-highlight">2-1 匯出 PostgreSQL</a></li><li><a href="#2-2-驗證備份可以用" class="table-of-contents__link toc-highlight">2-2 驗證備份可以用</a></li><li><a href="#2-3-打包設定檔清單與憑證" class="table-of-contents__link toc-highlight">2-3 打包設定檔、清單與憑證</a></li></ul></li><li><a href="#3-磁碟用量" class="table-of-contents__link toc-highlight">3. 磁碟用量</a></li><li><a href="#4-開-litellm-admin-ui" class="table-of-contents__link toc-highlight">4. 開 LiteLLM Admin UI</a><ul><li><a href="#4-1-開通道" class="table-of-contents__link toc-highlight">4-1 開通道</a></li><li><a href="#4-2-確認通道" class="table-of-contents__link toc-highlight">4-2 確認通道</a></li><li><a href="#4-3-登入-litellm-admin-ui" class="table-of-contents__link toc-highlight">4-3 登入 LiteLLM Admin UI</a></li></ul></li><li><a href="#還沒有涵蓋" class="table-of-contents__link toc-highlight">還沒有涵蓋</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
+<p><a class="" href="/banyandocs/OPERATIONS">← 操作任務</a>｜相  關：<a class="" href="/banyandocs/TASK-reboot-check">重開機後檢查</a>、<a class="" href="/banyandocs/TASK-troubleshooting">排錯與常見問題</a>、<a class="" href="/banyandocs/STATUS">目前狀態</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/TASK-chat-account"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">管理 Open WebUI 帳號</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/TASK-cloud-accounts"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">申請雲端帳號（Groq 與 Cloudflare Workers AI）</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#1-自簽憑證" class="table-of-contents__link toc-highlight">1. 自簽憑證</a><ul><li><a href="#1-1-看到期日" class="table-of-contents__link toc-highlight">1-1 看到期日</a></li><li><a href="#1-2-重簽" class="table-of-contents__link toc-highlight">1-2 重簽</a></li></ul></li><li><a href="#2-備份" class="table-of-contents__link toc-highlight">2. 備份</a><ul><li><a href="#2-1-匯出-postgresql" class="table-of-contents__link toc-highlight">2-1 匯出 PostgreSQL</a></li><li><a href="#2-2-驗證備份可以用" class="table-of-contents__link toc-highlight">2-2 驗證備份可以用</a></li><li><a href="#2-3-打包設定檔清單與憑證" class="table-of-contents__link toc-highlight">2-3 打包設定檔、清單與憑證</a></li><li><a href="#2-4-匯出-open-webui-與-langfuse-的資料" class="table-of-contents__link toc-highlight">2-4 匯出 Open WebUI 與 Langfuse 的資料</a></li></ul></li><li><a href="#3-磁碟用量" class="table-of-contents__link toc-highlight">3. 磁碟用量</a></li><li><a href="#4-開-litellm-admin-ui" class="table-of-contents__link toc-highlight">4. 開 LiteLLM Admin UI</a><ul><li><a href="#4-1-開通道" class="table-of-contents__link toc-highlight">4-1 開通道</a></li><li><a href="#4-2-確認通道" class="table-of-contents__link toc-highlight">4-2 確認通道</a></li><li><a href="#4-3-登入-litellm-admin-ui" class="table-of-contents__link toc-highlight">4-3 登入 LiteLLM Admin UI</a></li></ul></li><li><a href="#還沒有涵蓋" class="table-of-contents__link toc-highlight">還沒有涵蓋</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自己的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>
