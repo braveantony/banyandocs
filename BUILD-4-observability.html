@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">可觀測性 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/BUILD-4-observability"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="可觀測性 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁｜上一份：串接雲端模型"><meta data-rh="true" property="og:description" content="← 手冊首頁｜上一份：串接雲端模型"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/BUILD-4-observability"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/BUILD-4-observability" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/BUILD-4-observability" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"可觀測性","item":"https://braveantony.github.io/banyandocs/BUILD-4-observability"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.c49a21f4.css">
-<script src="/banyandocs/assets/js/runtime~main.b4e2b434.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.b2c783ef.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.7a0edf74.js" defer="defer"></script>
 </head>
 <body>
@@ -58,12 +58,12 @@
 </ul>
 <p>最後重新載入環境變數，讓剛寫進 <code>images.env</code> 的五個變數生效。</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/load.sh</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">while read name src tag; do</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  repo=${src#*/}; repo=${repo%@*}; dig=${src#*@}</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  grep -q &quot;^$name &quot; $HOME/srv/env/images.txt || echo &quot;$name $src $tag&quot; &gt;&gt; $HOME/srv/env/images.txt</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  if skopeo copy --dest-tls-verify=false docker://$src docker://$REG/$repo:$tag &gt;/dev/null &amp;&amp; [ &quot;$(skopeo inspect --tls-verify=false --format &#x27;{{.Digest}}&#x27; docker://$REG/$repo:$tag)&quot; = &quot;$dig&quot; ]; then</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    sed -i &quot;/^$name=/d&quot; $HOME/srv/env/images.env; echo &quot;$name=$REG/$repo@$dig&quot; &gt;&gt; $HOME/srv/env/images.env; echo &quot;OK   $name&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  else</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    echo &quot;FAIL $name&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  fi</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">done &lt;&lt;&#x27;EOF&#x27;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LANGFUSE_IMG docker.io/langfuse/langfuse@sha256:fba89fe849d40e5625f571e6e94f7569a2e6ae775bfa8a6ec6ce9b27c8fa1a97 4.92.0</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LANGFUSE_WORKER_IMG docker.io/langfuse/langfuse-worker@sha256:2f47640698af78d7fffa48bb7416eaafbee281d9dee5d9e0550033f670d66c25 4.92.0</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">CLICKHOUSE_IMG docker.io/clickhouse/clickhouse-server@sha256:f97883167ec5c7f79675d0993778a1f7aa9a16975593c488fe888ee15d24f18c 26.8.53.10</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">REDIS_IMG docker.io/library/redis@sha256:29f0fcb48d8fe958e80767ca3f92d30aae798f940f257764620be3eec1b2fce5 8.12.0</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">SEAWEEDFS_IMG docker.io/chrislusf/seaweedfs@sha256:0d48da8af95e2ce80422102a17c7dada7b4b8afdec7458ed0a792846c3bb460d 4.56</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">EOF</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/load.sh</span><br></div></code></pre></div></div>
-<table><thead><tr><th>變數</th><th>意思</th><th>值從哪裡來</th></tr></thead><tbody><tr><td><code>name</code></td><td>映像檔的變數名稱，例如 <code>LANGFUSE_IMG</code></td><td>格子最後清單的第一欄</td></tr><tr><td><code>src</code></td><td>映像檔的來源（<code>名稱@sha256:…</code>）</td><td>格子最後清單的第二欄</td></tr><tr><td><code>tag</code></td><td>本機 registry 裡用的標籤</td><td>格子最後清單的第三欄</td></tr><tr><td><code>repo</code></td><td>來源去掉最前面的網站名稱（<code>docker.io/</code>）與 <code>@sha256:…</code> 之後，留下的路徑</td><td>由 <code>src</code> 算出</td></tr><tr><td><code>dig</code></td><td>digest，<code>sha256:</code> 開頭的那一段</td><td>由 <code>src</code> 算出</td></tr></tbody></table>
+<table><thead><tr><th>變數</th><th>意思</th><th>值從哪裡來</th></tr></thead><tbody><tr><td><code>name</code></td><td>映像檔的變數名稱，例如 <code>LANGFUSE_IMG</code></td><td>格子最後清單的第一欄</td></tr><tr><td><code>src</code></td><td>映像檔的來源（<code>名稱@sha256:…</code>）</td><td>格子最後清單的第二欄</td></tr><tr><td><a title="映像檔名稱冒號後面的版本名，可以被重新指到別的映像檔。" class="" href="/banyandocs/GLOSSARY#image-tag"><code>tag</code></a></td><td>本機 registry 裡用的標籤</td><td>格子最後清單的第三欄</td></tr><tr><td><code>repo</code></td><td>來源去掉最前面的網站名稱（<code>docker.io/</code>）與 <code>@sha256:…</code> 之後，留下的路徑</td><td>由 <code>src</code> 算出</td></tr><tr><td><code>dig</code></td><td>digest，<code>sha256:</code> 開頭的那一段</td><td>由 <code>src</code> 算出</td></tr></tbody></table>
 <p>這五個 digest 是測試機 2026-12-03 實際在跑的版本（Langfuse 4.92.0、ClickHouse 26.8.53.10、Redis 8.12.0、SeaweedFS 4.56）。</p>
 <p>執行結果：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">OK   LANGFUSE_IMG</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">OK   LANGFUSE_WORKER_IMG</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">OK   CLICKHOUSE_IMG</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">OK   REDIS_IMG</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">OK   SEAWEEDFS_IMG</span><br></div></code></pre></div></div>
 <ul>
-<li class="">這是改成 digest 寫法之前的實測，  印出的格式相同；改了之後沒有照這一格重跑。</li>
+<li class="">這是改成 digest 寫法之前的實測，印出的格式相同；改了之後沒有照這一格重跑。</li>
 </ul>
 <p>怎樣算成功：五行都是 <code>OK</code>。出現 <code>FAIL</code> 時先確認網路，再重貼這一格。下載進度的訊息（Copying blob…）沒有列出。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="10-2-產生金鑰與密碼">10-2 產生金鑰與密碼<a href="#10-2-產生金鑰與密碼" class="hash-link" aria-label="10-2 產生金鑰與密碼的直接連結" title="10-2 產生金鑰與密碼的直接連結" translate="no">​</a></h3>
@@ -81,7 +81,7 @@
 <li class="">執行後仍然是空的，代表這台機器的 <code>load.sh</code> 是照舊版手冊建立的，沒有那一行。這時依序重貼這一節的三格（第一格不會重新產生密碼），第二格會直接載入 <code>langfuse.env</code>。</li>
 </ul>
 </blockquote>
-<p>第一格在 <code>langfuse.env</code> 還不存在時產生它。整格照貼，<code>EOF</code> 那一行前面不能有空 白：</p>
+<p>第一格在 <code>langfuse.env</code> 還不存在時產生它。整格照貼，<code>EOF</code> 那一行前面不能有空白：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">if [ ! -f $HOME/srv/env/langfuse.env ]; then</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  (umask 077; cat &gt; $HOME/srv/env/langfuse.env &lt;&lt;EOF</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LF_PG_PASSWORD=$(openssl rand -hex 16)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LF_SALT=$(openssl rand -base64 32)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LF_ENCRYPTION_KEY=$(openssl rand -hex 32)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LF_NEXTAUTH_SECRET=$(openssl rand -hex 32)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LF_CLICKHOUSE_PASSWORD=$(openssl rand -hex 16)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LF_REDIS_AUTH=$(openssl rand -hex 16)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LF_S3_ACCESS_KEY=$(openssl rand -hex 10)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LF_S3_SECRET_KEY=$(openssl rand -hex 20)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LF_PUBLIC_KEY=pk-lf-$(openssl rand -hex 16)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LF_SECRET_KEY=sk-lf-$(openssl rand -hex 16)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LF_ADMIN_EMAIL=obs-admin@$DOMAIN</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LF_ADMIN_PASSWORD=$(openssl rand -hex 12)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">EOF</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  )</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">fi</span><br></div></code></pre></div></div>
 <ul>
 <li class=""><code>umask 077</code> 讓新檔案的權限是 <code>600</code>，只有自己讀寫得到。</li>
@@ -144,16 +144,16 @@
 <li class="">怎樣算成功：三行 <code>OK</code>。出現「找不到值」時，照它列的名稱回 10-2 檢查 <code>langfuse.env</code>，或確認第一格寫出了 <code>s3.json</code>，再重貼這一格。</li>
 <li class="">沒有實測（全新安裝才貼）。</li>
 </ul>
-<p>第三格啟動三個服務，再列出三個單元的狀態。<code>systemctl start</code> 會等三個服務都能回應（ClickHouse 回 <code>ping</code>、Redis 回 <code>PONG</code>、SeaweedFS 回叢集狀態）才回來，每個服務最多等 120 秒；畫面沒動是正常的，不要按 Ctrl+C：</p>
+<p>第三格啟動三個服務，再列出三個單元的狀態。<code>systemctl start</code> 會等三個服務都能回應（ClickHouse 回 <code>ping</code>、Redis 回 <code>PONG</code>、SeaweedFS 回叢集狀態）才回來，每個服務最多等 120 秒；畫面沒動是正常的，不要 按 Ctrl+C：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo systemctl start banyan-lf-clickhouse banyan-lf-redis banyan-lf-s3</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">systemctl is-active banyan-lf-clickhouse banyan-lf-redis banyan-lf-s3</span><br></div></code></pre></div></div>
 <p>執行結果：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">active</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">active</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">active</span><br></div></code></pre></div></div>
 <ul>
 <li class="">怎樣算成功：三行都是 <code>active</code>。有一行是 <code>failed</code> 時，看那個單元 <a title="systemd 存的單元輸出，用 journalctl 看。" class="" href="/banyandocs/GLOSSARY#journal">systemd 日誌</a>（journal）的最後 30 行，例如 <code>sudo journalctl -u banyan-lf-clickhouse -n 30 --no-pager</code>。</li>
 <li class="">沒有實測（全新安裝才貼）。</li>
-<li class="">啟動參數寫在各服務的 Kubernetes YAML 裡：ClickHouse 的 <code>TZ=UTC</code> 與可同時開啟的檔案數上限（nofile）262144、Redis 的 <code>--maxmemory-policy noeviction --appendonly yes</code>、SeaweedFS 讀 <code>s3.json</code>。</li>
+<li class="">啟動參數寫在各服務的 Kubernetes YAML 裡：ClickHouse 的 <code>TZ=UTC</code> 與可同時開啟的檔案數上限（nofile）262144、Redis 的 <code>--maxmemory-policy noeviction --appendonly yes</code>、SeaweedFS 讀 <code>s3.json</code>  。</li>
 </ul>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="等待就緒建立-bucket設定保存期限第四到六格">等待就緒、 建立 bucket、設定保存期限（第四到六格）<a href="#等待就緒建立-bucket設定保存期限第四到六格" class="hash-link" aria-label="等待就緒、建立 bucket、設定保存期限（第四到六格）的直接連結" title="等待就緒、建立 bucket、設定保存期限（第四到六格）的直接連結" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="等待就緒建立-bucket設定保存期限第四到六格">等待就緒、建立 bucket、設定保存期限（第四到六格）<a href="#等待就緒建立-bucket設定保存期限第四到六格" class="hash-link" aria-label="等待就緒、建立 bucket、設定保存期限（第四到六格）的直接連結" title="等待就緒、建立 bucket、設定保存期限（第四到六格）的直接連結" translate="no">​</a></h4>
 <p>這三格不會重建 container，可以單獨重貼。</p>
 <p>第四格定義三個簡寫，第五格到第八格都會用到；新開的連線要先重貼這一格：</p>
 <ul>
@@ -197,7 +197,7 @@
 <li class=""><code>S3 保存期限</code> 那一行有 <code>events/</code> 的 <code>ttl:7d</code> 與 <code>media/</code> 的 <code>ttl:90d</code>。</li>
 <li class="">最後一行的張數不是 <code>0</code>。</li>
 </ul>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="重跑這一節時">重跑這一節時<a href="#重跑這一節時" class="hash-link" aria-label="重跑這一節時的直接連結" title="重跑這一節時的直接連結" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="重跑這一節時">重跑這一節時<a href="#重跑這一節時" class="hash-link" aria-label="重跑這一節時的直接連結" title="重跑這一節時的直  接連結" translate="no">​</a></h4>
 <ul>
 <li class="">第一到三格重跑時不會重建服務：volume 已經存在時 <code>podman volume create</code> 會印 <code>Error: … already exists</code>，不影響裡面的資料；服務已經在跑時 <code>systemctl start</code> 不做任何事。第四到八格可以單獨重貼。</li>
 <li class="">改了 <code>langfuse.env</code> 的密碼或 <code>s3.json</code>、要讓服務讀到新的值時，重貼第二格的 <code>make-secrets.py</code> 那一行，再 <code>sudo systemctl restart banyan-lf-clickhouse banyan-lf-redis banyan-lf-s3</code>（secret 只在 pod 建立時讀入）。這會重建這三個 pod，約 30 秒。</li>
@@ -217,7 +217,7 @@
 <p>這裡只是重啟同一個 container 清掉錯誤，不讀新設定，所以可以用 <code>podman restart</code>；改了設定或 secret 一律用 <code>sudo systemctl restart banyan-&lt;服務&gt;</code>。</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="兩項-langfuse-要求的設定">兩項 Langfuse 要求的設定<a href="#兩項-langfuse-要求的設定" class="hash-link" aria-label="兩項 Langfuse 要求的設定的直接連結" title="兩項 Langfuse 要求的設定的直接連結" translate="no">​</a></h4>
 <ul>
-<li class="">ClickHouse 要用 UTC 時區（<code>TZ=UTC</code> ）。所以直接查 ClickHouse 時看到的時間是 UTC，換算成台灣時間要加 8 小時（台灣時間＝UTC＋8）。</li>
+<li class="">ClickHouse 要用 UTC 時區（<code>TZ=UTC</code>）。所以直接查 ClickHouse 時看到的時間是 UTC，換算成台灣時間要加 8 小時（台灣時間＝UTC＋8）。</li>
 <li class="">Redis 要設成 <code>noeviction</code>：記憶體到上限時不刪除既有的資料，改成拒絕新的寫入。</li>
 </ul>
 <p><strong><code>system-log-ttl.xml</code> 的說明</strong>（第一次建置照貼即可，不用另外處理）</p>
@@ -237,7 +237,7 @@
 </ol>
 </li>
 <li class="">
-<p><strong>從開著改成關閉時</strong>：關閉後 ClickHouse 不再寫入 <code>trace_log</code>，但不會刪除已經存在的舊表，要另外執行下面這一行。它會刪除整張 <code>system.trace_log</code>，刪除後無法復原。</p>
+<p><strong>從開著改成關閉時</strong>：關閉後 ClickHouse 不再寫入 <code>trace_log</code>，但不會刪除已經存在 的舊表，要另外執行下面這一行。它會刪除整張 <code>system.trace_log</code>，刪除後無法復原。</p>
 <p><code>sudo podman exec lf-clickhouse clickhouse-client --user clickhouse --password &quot;$LF_CLICKHOUSE_PASSWORD&quot; -q &#x27;DROP TABLE IF EXISTS system.trace_log SYNC&#x27;</code></p>
 </li>
 <li class="">
@@ -249,7 +249,7 @@
 <p>期限只對設定之後寫入的檔案有效。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="10-5-langfuse">10-5 Langfuse<a href="#10-5-langfuse" class="hash-link" aria-label="10-5 Langfuse的直接連結" title="10-5 Langfuse的直接連結" translate="no">​</a></h3>
 <p><strong>啟動順序</strong>：先啟動網頁，等它建立好資料庫的資料表，再啟動背景處理（<code>langfuse-worker</code>）。反過來啟動時，背景處理會在資料表建立前報錯幾秒。</p>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="設定檔裡要知道的幾項">設定檔裡要知道的幾項<a href="#設定檔裡要知道的幾項" class="hash-link" aria-label="設定檔裡要知道的幾項的直接連結" title="設定檔裡要知道的幾項的直接連結" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="設定檔裡要知道的幾項">設定檔裡要知道的幾項<a href="#設定檔裡要知道的幾項" class="hash-link" aria-label="設定檔裡要知道的幾項的直接  連結" title="設定檔裡要知道的幾項的直接連結" translate="no">​</a></h4>
 <ul>
 <li class=""><code>TELEMETRY_ENABLED=false</code>：關閉 Langfuse 回傳使用統計。</li>
 <li class=""><code>AUTH_DISABLE_SIGNUP=true</code>：關閉自行註冊，只有下面建立的管理員能登入。</li>
@@ -296,7 +296,7 @@
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="10-6-langfuse-網頁">10-6 Langfuse 網頁<a href="#10-6-langfuse-網頁" class="hash-link" aria-label="10-6 Langfuse 網頁的直接連結" title="10-6 Langfuse 網頁的直接連結" translate="no">​</a></h3>
 <p>入口 <a title="平台唯一對外入口，處理 HTTPS 後轉給內部服務。" class="" href="/banyandocs/GLOSSARY#nginx">nginx</a>（反向代理）的 <code>obs.</code> 網站把請求轉送到 Langfuse 的網頁。</p>
-<p>改成 pod 之後，nginx 讀的站台設定是 Kubernetes YAML（<code>nginx.yaml</code>）裡的 ConfigMap，從 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-2 啟動 nginx 起就已經有 <code>obs.</code> 網站，這一節不用重新載入 nginx。這一節做兩件事：</p>
+<p>改成 pod 之後，nginx 讀的站台設定是 Kubernetes YAML（<code>nginx.yaml</code>）裡的 ConfigMap，從 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-2 啟動 nginx 起就已經有 <code>obs.</code> 網站，這一節不用重新載入 nginx。這一節 做兩件事：</p>
 <ol>
 <li class="">把 <code>obs.</code> 網站也加進 7-2 寫的對照版 <code>$HOME/srv/nginx/conf/platform.conf</code>。</li>
 <li class="">比對 pod 裡的設定和對照版逐字相同，確認 nginx 用的就是手冊寫的設定。</li>
@@ -320,7 +320,7 @@
 <p>執行結果（<code>diff</code> 相同時沒有輸出，畫面只有最後一行）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">200</span><br></div></code></pre></div></div>
 <ul>
-<li class=""><code>diff</code> 那一道：測試機 2026-12-04 安裝<a title="本專案的叫法：deploy/pods/ 整包部署檔案。" class="" href="/banyandocs/GLOSSARY#deploy-files">部署檔</a>時實測（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-7），沒有輸出、結束碼 0。</li>
+<li class=""><code>diff</code> 那一道：測試機 2026-12-04 安裝<a title="本專案的叫法：deploy/pods/ 與它產生的檔。" class="" href="/banyandocs/GLOSSARY#deploy-files">部署檔</a>時實測（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-7），沒有輸出、結束碼 0。</li>
 <li class=""><code>curl</code> 那一道：這個 <code>-H &quot;Host: …&quot;</code> 寫法是改成 pod 之前（2026-11-29）實測的，印 <code>200</code>。</li>
 <li class="">改成 pod 之後（2026-12-05）用另一種寫法（<code>--resolve</code>）連 <code>obs.&lt;網域&gt;</code>，也是 <code>200</code>（<code>verify/rec/20261205-022615-pods-s7-a</code>）。</li>
 <li class="">印出 <code>ModuleNotFoundError: No module named &#x27;yaml&#x27;</code> 時，是主機缺 python3-yaml，不是設定不同。</li>
@@ -333,7 +333,7 @@
 </ul>
 <p>日後要改站台設定（例如上傳上限），改的是 Kubernetes YAML（<code>nginx.yaml</code>）的 ConfigMap，再照 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-7 的「重新產生、安裝」兩格與 <code>sudo systemctl restart banyan-nginx</code> 讓它生效。<code>nginx -s reload</code> 讀不到新的設定：ConfigMap 只在建立 pod 時寫進 container。</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="檢查憑證有沒有-obs-這個名稱">檢查憑證有沒有 <code>obs.</code> 這個名稱<a href="#檢查憑證有沒有-obs-這個名稱" class="hash-link" aria-label="檢查憑證有沒有-obs-這個名稱的直接連結" title="檢查憑證有沒有-obs-這個名稱的直接連結" translate="no">​</a></h4>
-<p>瀏覽器會比對網址和憑證裡的名稱。<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-2 簽的憑證要包含 <code>ai.</code>、<code>llm.</code>、<code>obs.</code> 三個名稱；照舊版手冊建好的機器，憑證只有 <code>ai.</code> 與 <code>llm.</code>。（<code>llm.</code> 這個名稱 2026-12-02 起已經沒有網站在用，憑證裡還留著；下次重簽要不要 拿掉，由平台擁有者決定。）先用下面這一格檢查，它讀出憑證裡的名稱清單，看有沒有 <code>obs.</code>：</p>
+<p>瀏覽器會比對網址和憑證裡的名稱。<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-2 簽的憑證要包含 <code>ai.</code>、<code>llm.</code>、<code>obs.</code> 三個名稱；照舊版手冊建好的機器，憑證只有 <code>ai.</code> 與 <code>llm.</code>。（<code>llm.</code> 這個名稱 2026-12-02 起已經沒有網站在用，憑證裡還留著；下次重簽要不要拿掉，由平台擁有者決定。）先用下面這一格檢查，它讀出憑證裡的名稱清單，看有沒有 <code>obs.</code>：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">CRT=$HOME/srv/nginx/certs/tls.crt</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">if openssl x509 -in $CRT -noout -ext subjectAltName | grep -q &quot;DNS:obs.$DOMAIN&quot;; then</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  echo &quot;憑證已包含 obs.$DOMAIN，不用重簽&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">else</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  echo &quot;憑證沒有 obs.$DOMAIN。請貼下一格重簽憑證&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">fi</span><br></div></code></pre></div></div>
 <p>執行結果是下面兩種之一（<code>&lt;網域&gt;</code> 是你的網域）：</p>
 <ul>
@@ -342,7 +342,7 @@
 </ul>
 <p>只有上一格說要重簽時，才貼下面三格。三格要在同一個終端機連線依序貼；斷線時從重簽的第一格重來（備份檔名會換成新的時間，不影響）。</p>
 <blockquote>
-<p>注意：這三格會換掉 nginx 的憑證與私鑰（舊的先備份在同一個目錄，檔名結尾是 <code>.bak-&lt;日期&gt;-&lt;時分秒&gt;</code>，依這台機器的  時區；同一天重簽幾次，每次各留一份）。換掉之後，用戶端瀏覽器之前按過「繼續前往」的，要再按一次。</p>
+<p>注意：這三格會換掉 nginx 的憑證與私鑰（舊的先備份在同一個目錄，檔名結尾是 <code>.bak-&lt;日期&gt;-&lt;時分秒&gt;</code>，依這台機器的時區；同一天重簽幾次，每次各留一份）。換掉之後，用戶端瀏覽器之前按過「繼續前往」的，要再按一次。</p>
 </blockquote>
 <p>重簽的第一格設定憑證目錄與備份檔名用的時間：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">CERTS=$HOME/srv/nginx/certs</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">TS=$(date +%Y%m%d-%H%M%S)</span><br></div></code></pre></div></div>
@@ -369,9 +369,9 @@
 <li class="">再貼一次上面的檢查格，印出的是「憑證已包含 obs.&lt;網域&gt;，不用重簽」。</li>
 </ul>
 <p><code>systemctl restart</code> 失敗時（新憑證有問題，nginx 起不來，入口會斷線）：在同一個連線把 <code>$CERTS/tls.crt.bak-$TS</code>、<code>$CERTS/tls.key.bak-$TS</code> 用 <code>cp -a</code> 蓋回 <code>tls.crt</code>、<code>tls.key</code>，再貼一次重簽的第三格（這個還原沒有實測）。</p>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="用瀏覽器登入">用瀏覽器登入<a href="#用瀏覽器登入" class="hash-link" aria-label="用瀏覽器登入的直接連結" title="用瀏覽器登入的直接連結" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="用瀏覽器登入">用瀏覽器登入<a href="#用瀏覽器登入" class="hash-link" aria-label="用瀏覽  器登入的直接連結" title="用瀏覽器登入的直接連結" translate="no">​</a></h4>
 <ol>
-<li class="">用戶端電腦的 <a title="電 腦上手動指定「網域對應哪個 IP」的檔案。" class="" href="/banyandocs/GLOSSARY#hosts-file">hosts 檔</a>要有 <code>obs.&lt;網域&gt;</code>（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-5 那一行）。</li>
+<li class="">用戶端電腦的 <a title="電腦上手動指定「網域對應哪個 IP」的檔案。" class="" href="/banyandocs/GLOSSARY#hosts-file">hosts 檔</a>要有 <code>obs.&lt;網域&gt;</code>（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-5 那一行）。</li>
 <li class="">用瀏覽器開 <code>https://obs.&lt;網域&gt;</code>，以 <code>obs-admin@&lt;網域&gt;</code> 和 <code>langfuse.env</code> 裡的 <code>LF_ADMIN_PASSWORD</code> 登入。</li>
 </ol>
 <p>這張憑證是自己簽的，所以瀏覽器仍會顯示「簽發者不受信任」的警告，和第一次開 <code>ai.&lt;網域&gt;</code> 時相同，按「繼續前往」即可。重簽憑證不會讓這個警告消失；有沒有包含 <code>obs.</code>，以上面檢查格的結果為準。</p>
@@ -398,7 +398,7 @@
 </ul>
 <p>第二格把 Langfuse 的金鑰與位址寫進 <code>litellm.env</code>：先刪掉舊的三行，再寫入新的。整格照貼，<code>EOF</code> 那一行前面不能有空白：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">L=$HOME/srv/env/litellm.env</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sed -i -E &#x27;/^(LANGFUSE_PUBLIC_KEY|LANGFUSE_SECRET_KEY|LANGFUSE_OTEL_HOST)=/d&#x27; $L</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">cat &gt;&gt; $L &lt;&lt;EOF</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LANGFUSE_PUBLIC_KEY=$LF_PUBLIC_KEY</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LANGFUSE_SECRET_KEY=$LF_SECRET_KEY</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LANGFUSE_OTEL_HOST=http://langfuse-web:3000</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">EOF</span><br></div></code></pre></div></div>
-<p><code>L</code> 是 LiteLLM 的環境設定檔， 也就是 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 建立的 <code>litellm.env</code>。<code>LANGFUSE_OTEL_HOST</code> 這一行 pod 用不到（位址在 ConfigMap <code>litellm-config</code> 裡），留著是讓這個檔仍是完整的設定紀錄。</p>
+<p><code>L</code> 是 LiteLLM 的環境設定檔，也就是 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 建立的 <code>litellm.env</code>。<code>LANGFUSE_OTEL_HOST</code> 這一行 pod 用不到（位址在 ConfigMap <code>litellm-config</code> 裡），留著是讓這個檔仍是完整的設定紀錄。</p>
 <p>執行結果：沒有輸出。</p>
 <p>第三格把兩把金鑰放進 <code>litellm-secret</code>，再把改過的 <code>config.yaml</code> 重新包成 ConfigMap 檔、安裝：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">python3 $HOME/srv/temp/pods/bin/make-secrets.py --apply litellm-secret</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">python3 /usr/local/libexec/banyan/litellm_files.py --out $HOME/srv/pods/systemd/litellm-files.yaml</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo install -m 600 $HOME/srv/pods/systemd/litellm-files.yaml /etc/containers/systemd/litellm-files.yaml</span><br></div></code></pre></div></div>
@@ -424,7 +424,7 @@
 <li class="">比對的指令測試機 2026-12-05 實測過（步驟 4，結果相同）；後面 <code>echo</code> 的文字是這一頁加的。</li>
 </ul>
 <p>怎樣算成功：印出「已生效」那一行。沒有印、反而印出 <code>differ: byte …</code> 時，代表 container 裡還是舊的設定，重貼第三、四格。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="10-8-驗證">10-8 驗證<a href="#10-8-驗證" class="hash-link" aria-label="10-8 驗證的直接連結" title="10-8 驗證的直接 連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="10-8-驗證">10-8 驗證<a href="#10-8-驗證" class="hash-link" aria-label="10-8 驗證的直接連結" title="10-8 驗證的直接連結" translate="no">​</a></h3>
 <p>送一則請求給<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a> Inkling-2-Mini（container <code>vllm-main</code>，<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a> <a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main"><code>local-main</code></a>），再到 Langfuse 查它有沒有被記下來。</p>
 <ul>
 <li class="">指令指定 <code>type=GENERATION</code>（一次模型呼叫）。每則請求另有一筆時間相同的 <code>SPAN</code>（一段處理過程），不指定類型時可能查到它。</li>
@@ -444,7 +444,7 @@
 <li class="">日後查詢的方式見 <a class="" href="/banyandocs/TASK-trace-request">查某個提問去了哪裡</a>。</li>
 <li class="">送給 <code>auto</code>、<code>ask-cloud</code> 的提問，紀錄裡還有 <code>tw_sensitivity.py</code> 寫的 <code>route</code> 標籤與 <code>reason</code> 標籤，例如 <code>route:local</code>、<code>reason:kb-context</code>，在 Langfuse 網頁上可以依標籤篩選。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="10-9-建立資安主管與維運的帳號">10-9 建立資安主管與維運的帳 號<a href="#10-9-建立資安主管與維運的帳號" class="hash-link" aria-label="10-9 建立資安主管與維運的帳號的直接連結" title="10-9 建立資安主管與維運的帳號的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="10-9-建立資安主管與維運的帳號">10-9 建立資安主管與維運的帳號<a href="#10-9-建立資安主管與維運的帳號" class="hash-link" aria-label="10-9 建立資安主管與維運的帳號的直接連結" title="10-9 建立資安主管與維運的帳號的直接連結" translate="no">​</a></h3>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼要暫時打開註冊">為什麼要暫時打開註冊<a href="#為什麼要暫時打開註冊" class="hash-link" aria-label="為什麼要暫時打開註冊的直接連結" title="為什麼要暫時打開註冊的直接連結" translate="no">​</a></h4>
 <ul>
 <li class="">10-5 關閉了自行註冊，關閉後連被邀請的人也無法建立帳號。</li>
@@ -456,7 +456,7 @@
 <li class="">密碼隨機產生，存在 <code>langfuse.env</code>。Langfuse 要求密碼含有特殊符號，所以後面加上 <code>-Lf9</code>。</li>
 <li class="">日後要再新增其他人，見 <a class="" href="/banyandocs/TASK-langfuse-account">新增 Langfuse 查詢帳號</a>。</li>
 </ul>
-<p>這一節分成七格、兩個部分：第一到四格把兩個帳號的 email 與密碼寫進 <code>langfuse.env</code>，第五到七格暫時打開註冊、建立帳號、再關回。</p>
+<p>這一節分成七格、兩個部分：第一到四格把兩個帳號的 email 與  密碼寫進 <code>langfuse.env</code>，第五到七格暫時打開註冊、建立帳號、再關回。</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="寫入帳號與密碼第一到四格">寫入帳號與密碼（第一到四格）<a href="#寫入帳號與密碼第一到四格" class="hash-link" aria-label="寫入帳號與密碼（第一到四格）的直接連結" title="寫入帳號與密碼（第一到四格）的直接連結" translate="no">​</a></h4>
 <p>第一到四格要在同一個終端機連線依序貼；斷線時從第一格重來，第二格不會換掉已產生的密碼。</p>
 <p>第一格設定兩個帳號的 email 與設定檔所在的目錄。先把前兩行的 email 改成實際的帳號，再貼上：</p>
@@ -510,13 +510,13 @@
 <li class="">重跑時帳號已經存在，兩行會是 <code>{&quot;message&quot;:&quot;Signup: Error creating user: User with email already exists. Please sign in.&quot;} 422</code>，不影響。</li>
 <li class=""><code>web</code> 失敗（<code>systemctl restart</code> 印出錯誤）時不會建立帳號，最後一行照樣把設定蓋回去。接著貼第七格，再看 systemd 日誌：<code>sudo journalctl -u banyan-langfuse-web -n 30 --no-pager</code>。</li>
 </ul>
-<p>第七格用關回  後的設定重建 <code>langfuse-web</code>，再檢查：安裝的 ConfigMap 檔和原檔相同（印「設定已關回註冊」），而且再註冊會被拒絕（印 <code>Sign up is disabled.</code> 與 <code>422</code>）：</p>
+<p>第七格用關回後的設定重建 <code>langfuse-web</code>，再檢查：安裝的 ConfigMap 檔和原檔相同（印「設定已關回註冊」），而且再註冊會被拒絕（印 <code>Sign up is disabled.</code> 與 <code>422</code>）：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">web</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo cmp $HOME/srv/pods/systemd/langfuse-config.yaml $CM &amp;&amp; echo &quot;設定已關回註冊&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">signup x signup-test@example.local Test-12345678</span><br></div></code></pre></div></div>
 <p>執行結果（最後一行是改成 pod 之前測試機的實測）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">設定已關回註冊</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">{&quot;message&quot;:&quot;Sign up is disabled.&quot;} 422</span><br></div></code></pre></div></div>
 <ul>
 <li class="">「設定已關回註冊」：安裝的那一份和 <code>render.py</code> 產生的原檔逐字相同，註冊開關是 <code>&quot;true&quot;</code>。</li>
-<li class="">最後一行 <code>Sign up is disabled.</code>：關回後再註冊被拒絕。</li>
+<li class="">最後 一行 <code>Sign up is disabled.</code>：關回後再註冊被拒絕。</li>
 </ul>
 <p><strong>中斷時的還原</strong>（正常跑完第七格就不用貼）</p>
 <p>第五到七格中途中斷時，重新連線後依序貼下面兩格。新的連線登入時會自動載入 <code>load.sh</code> 的共用指令，所以可以直接貼。</p>
