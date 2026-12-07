@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">術語表 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/GLOSSARY"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="術語表 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁"><meta data-rh="true" property="og:description" content="← 手冊首頁"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/GLOSSARY"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/GLOSSARY" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/GLOSSARY" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"術語表","item":"https://braveantony.github.io/banyandocs/GLOSSARY"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.c49a21f4.css">
-<script src="/banyandocs/assets/js/runtime~main.e0409847.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.587e6adc.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.7a0edf74.js" defer="defer"></script>
 </head>
 <body>
@@ -69,7 +69,7 @@
 <p><strong>在本平台</strong>：使用者在 <a href="#open-webui" class="">Open WebUI</a> 輸入提問，由 <a href="#litellm" class="">LiteLLM</a> 決定交給哪個模型回答。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="routing">路由<a href="#routing" class="hash-link" aria-label="路由的直接連結" title="路由的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：依規則決定一則提問交給哪個模型回答。</p>
-<p><strong>別稱</strong>：模型路由</p>
+<p><strong>別稱</strong>：模型路由、自動分派模型</p>
 <p><strong>詳見</strong>：<a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a></p>
 <p><strong>是什麼</strong>：依照設定的規則，決定一則提問交給哪個模型處理。這裡指的是模型的路由，與網路設備的路由無關。</p>
 <p><strong>解決的問題</strong>：若由使用者自己判斷每則提問該交給哪個模型、能不能上雲，容易判斷錯誤；沒有統一的規則與紀錄，事後也無從查核。</p>
@@ -87,7 +87,7 @@
 <p><strong>解決的問題</strong>：程式若直接寫死實際的模型名稱或版本，日後升級或更換模型時，所有用到的地方都要跟著修改。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
-<li class="">由 <a href="#litellm" class="">LiteLLM</a> 提供，就是 LiteLLM 設定檔裡的 <code>model_name</code>。</li>
+<li class="">由 <a href="#litellm" class="">LiteLLM</a> 提供，就是 LiteLLM 設定檔裡  的 <code>model_name</code>。</li>
 <li class="">例如 <a href="#alias-auto" class=""><code>auto</code></a>、<a href="#alias-ask-cloud" class=""><code>ask-cloud</code></a>、<a href="#alias-local-main" class=""><code>local-main</code></a>，完整對照表見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>。</li>
 <li class="">vLLM 的 <code>--served-model-name</code> 也叫 <code>local-main</code>。那是 vLLM 自己的模型名稱，剛好和 LiteLLM 的別名同名；LiteLLM 用 <code>hosted_vllm/local-main</code> 連到它。</li>
 </ul>
@@ -139,7 +139,7 @@
 <p><strong>別稱</strong>：fallback、備援順序</p>
 <p><strong>詳見</strong>：<a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a></p>
 <p><strong>是什麼</strong>：第一順位的服務失敗或沒回應時，自動改由下一個服務處理（英文 fallback）。</p>
-<p><strong>在本平台</strong>：上雲的提問優先交給 <a href="#groq" class="">Groq</a>，失敗時改用 <a href="#cloudflare" class="">Cloudflare</a>，兩者都失敗就由地端的 <code>vllm-main</code> 回答。每家逾時 10 秒，不重試。</p>
+<p><strong>在本 平台</strong>：上雲的提問優先交給 <a href="#groq" class="">Groq</a>，失敗時改用 <a href="#cloudflare" class="">Cloudflare</a>，兩者都失敗就由地端的 <code>vllm-main</code> 回答。每家逾時 10 秒，不重試。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="backend">後端<a href="#backend" class="hash-link" aria-label="後端的直接連結" title="後端的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：實際處理請求的服務；本手冊指回答提問的模型。</p>
 <p><strong>別稱</strong>：無</p>
@@ -216,7 +216,7 @@
 <p><strong>在本平台</strong>：裡面有三份清單。</p>
 <table><thead><tr><th>清單</th><th>內容</th></tr></thead><tbody><tr><td><code>sensitive_keywords</code></td><td><a href="#sensitive-keywords" class="">敏感關鍵字</a></td></tr><tr><td><code>sensitive_names</code></td><td><a href="#sensitive-names" class="">敏感名稱清單</a></td></tr><tr><td><code>cloud_allowed_emails</code></td><td><a href="#cloud-allowlist" class="">上雲白名單</a></td></tr></tbody></table>
 <p>修改方式見操作任務的 <a class="" href="/banyandocs/TASK-policy-lists">調整清單</a> 與 <a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a>。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sensitive-keywords">敏感關鍵字<a href="#sensitive-keywords" class="hash-link" aria-label="敏感關鍵字的直接連結" title="敏感關鍵字的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sensitive-keywords">敏感關鍵字<a href="#sensitive-keywords" class="hash-link" aria-label="敏感關鍵  字的直接連結" title="敏感關鍵字的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：提問含有就一律留在地端的關鍵字清單。</p>
 <p><strong>別稱</strong>：<code>sensitive_keywords</code></p>
 <p><strong>是什麼</strong>：<a href="#policy-yaml" class="">policy.yaml</a> 裡的清單 <code>sensitive_keywords</code>，例如「薪資」「合約」。</p>
@@ -233,7 +233,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="cloud-allowlist">上雲白名單<a href="#cloud-allowlist" class="hash-link" aria-label="上雲白名單的直接連結" title="上雲白名單的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：列出哪些使用者的提問有機會上雲的清單。</p>
 <p><strong>別稱</strong>：白名單、<code>cloud_allowed_emails</code></p>
-<p><strong>是什麼</strong>：白名單 是明確列出哪些對象可以做某件事的清單；沒有列在清單上的，一律不允許。上雲白名單列的是可以上雲的使用者。</p>
+<p><strong>是  什麼</strong>：白名單是明確列出哪些對象可以做某件事的清單；沒有列在清單上的，一律不允許。上雲白名單列的是可以上雲的使用者。</p>
 <p><strong>解決的問題</strong>：若所有使用者都能上雲，任何人的提問都可能被送到外部服務。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
@@ -248,7 +248,7 @@
 <p><strong>叫法</strong>：本專案的叫法。最接近的業界說法是 LiteLLM 的 Model Access Group（<a href="https://docs.litellm.ai/docs/proxy/model_access_groups" target="_blank" rel="noopener noreferrer" class="">官方說明</a>，本手冊寫<a href="#access-group" class="">模型存取群組</a>），但它只管金鑰能用哪些模型；「這個人能不能上雲」這個合稱，業界沒有對應的說法。</p>
 <p><strong>是什麼</strong>：<a href="#five-gates" class="">五關</a>第 4 關放行的條件。下面三項同時成立，才算有上雲權限：</p>
 <ol>
-<li class="">這次請求用的 LiteLLM 金鑰，<code>models</code> 清單裡有<a href="#access-group" class="">模型存取群組</a> <code>cloud-allowed</code>（金鑰所屬 團隊的清單裡有也算）。</li>
+<li class="">這次請求用的 LiteLLM 金鑰，<code>models</code> 清單裡有<a href="#access-group" class="">模型存取群組</a> <code>cloud-allowed</code>（金鑰所屬團隊的清單裡有也算）。</li>
 <li class="">請求帶有使用者的 email。Open WebUI 會自動帶上登入者的 email。</li>
 <li class="">這個 email 在<a href="#cloud-allowlist" class="">上雲白名單</a>裡。</li>
 </ol>
@@ -262,7 +262,7 @@
 <p><strong>提示</strong>：知識庫段落前的固定文字，帶著它的提問第 1 關留在地端。</p>
 <p><strong>別稱</strong>：<code>&lt;&lt;KB-CONTEXT:v1&gt;&gt;</code></p>
 <p><strong>是什麼</strong>：固定文字 <code>&lt;&lt;KB-CONTEXT:v1&gt;&gt;</code>。<a href="#open-webui" class="">Open WebUI</a> 把<a href="#knowledge-base" class="">知識庫</a>找到的段落交給模型時，會在最前面加上它。</p>
-<p><strong>在本平台</strong>：<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-4 設定。<a href="#five-gates" class="">五關</a>的第 1 關看到它，就把這一則提問留在地端。它只保護帶著段落的那一則：換模型追問、不經 Open WebUI 自己組的請求，都沒有這個標記，第 1 關擋不到，只能靠第 5 關（見<a class="" href="/banyandocs/STATUS#%E7%9F%A5%E8%AD%98%E5%BA%AB%E5%95%8F%E7%AD%94%E7%9A%84%E8%BF%BD%E5%95%8F%E4%B8%8D%E7%B6%93%E7%B6%B2%E9%A0%81%E6%99%82%E7%AC%AC-1-%E9%97%9C%E6%93%8B%E4%B8%8D%E5%88%B0">目前狀態</a>）。</p>
+<p><strong>在本平台</strong>：<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-4 設定。<a href="#five-gates" class="">五關</a>的第 1 關看到它，就把這一則提問留在地端。它只保護帶著段落的那一則：換模型追問、不經 Open WebUI 自己組的請求，都沒有這個標記，第 1 關擋不到， 只能靠第 5 關（見<a class="" href="/banyandocs/STATUS#%E7%9F%A5%E8%AD%98%E5%BA%AB%E5%95%8F%E7%AD%94%E7%9A%84%E8%BF%BD%E5%95%8F%E4%B8%8D%E7%B6%93%E7%B6%B2%E9%A0%81%E6%99%82%E7%AC%AC-1-%E9%97%9C%E6%93%8B%E4%B8%8D%E5%88%B0">目前狀態</a>）。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="setting-fields">設定類欄位<a href="#setting-fields" class="hash-link" aria-label="設定類欄位的直接連結" title="設定類欄位的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：請求裡只放設定值、不放內容的欄位，例如 seed。</p>
 <p><strong>別稱</strong>：無</p>
@@ -272,7 +272,7 @@
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class=""><a href="#sensitivity-hook" class=""><code>tw_sensitivity.py</code></a> 對設定類欄位只做第 1～3 關的規則比對，不送第 5 關判斷。</li>
-<li class="">前提是值要<strong>符合規格的樣子</strong>：數字參數要真的是數字，<code>reasoning_effort</code> 只能是 <code>none</code>、<code>low</code>、<code>high</code> 這類固定的字，代號不能有空白或中文。不符合的值，照一般內容送第 5 關。例如把「王小美月薪六萬五」放進 <code>safety_identifier</code>，會被送第 5 關判斷，結果留在地端。</li>
+<li class="">前提是值要<strong>符合規格的樣子</strong>：數字參數要真的是數字，<code>reasoning_effort</code> 只能是 <code>none</code>、<code>low</code>、<code>high</code> 這類固定的字，代號不能有空白或中文。不符合的值，照一般內容送第 5 關。例如把「王小美月薪六  萬五」放進 <code>safety_identifier</code>，會被送第 5 關判斷，結果留在地端。</li>
 <li class="">寫成代號樣子的句子（例如 <code>customer:WangXiaomei</code>）從字面分不出來，所以 <code>safety_identifier</code>、<code>prompt_cache_key</code> 兩個欄位在送往雲端前由 <a href="#litellm" class="">LiteLLM</a> 拿掉（2026-12-03 決定，測試機驗證中）。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="full-text">全文<a href="#full-text" class="hash-link" aria-label="全文的直接連結" title="全文的直接連結" translate="no">​</a></h3>
@@ -285,7 +285,7 @@
 <li class="">第 5 關不看全文，只把對話與其他欄位的文字切段交給<a href="#main-model" class="">主力模型</a>判斷；設定類欄位只做第 1–3 關的比對。</li>
 <li class="">程式裡沒有叫 full_text 的變數，對應的是 <code>tw_sensitivity.py</code> 的 <code>text_of</code> 合併出來的文字。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="other-fields">其他欄位<a href="#other-fields" class="hash-link" aria-label="其他欄位的直接連結" title="其他欄位的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="other-fields">其他欄位<a href="#other-fields" class="hash-link" aria-label="其他欄位的直接連結" title="其他欄 位的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：本專案的叫法：對話與設定類以外、會帶文字的請求欄位。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>叫法</strong>：本專案的叫法，是本專案自己的分類，API 規格沒有。程式裡對應 <code>text_of</code> 回傳的 <code>rest_text</code>。</p>
@@ -309,7 +309,7 @@
 <p><strong>業界說法</strong>：OpenAI Chat Completions 稱 tool call：assistant 訊息帶 <code>tool_calls</code>，工具的回傳是 <code>role: &quot;tool&quot;</code> 的訊息（<a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noopener noreferrer" class="">function calling 說明</a>）。</p>
 <p><strong>是什麼</strong>：對話歷史裡，模型呼叫某個工具、以及工具傳回結果的訊息。</p>
 <p><strong>在本平台</strong>：第 1 關看「讀資料的工具呼叫紀錄」：歷史裡呼叫過 <code>KB_TOOLS</code> 名單上讀知識庫、記憶、檔案的工具，就留在地端，因為工具傳回的內容可能是內部資料。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="gate1-marks">第 1 關標記<a href="#gate1-marks" class="hash-link" aria-label="第 1 關標記的直接連結" title="第 1  關標記的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="gate1-marks">第 1 關標記<a href="#gate1-marks" class="hash-link" aria-label="第 1 關標記 的直接連結" title="第 1 關標記的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：本專案的叫法：第 1 關認得的四個固定字串。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>叫法</strong>：本專案的叫法，指程式裡 <code>LOCAL_MARKS</code> 的四個字串，業界沒有對應的說法。</p>
@@ -333,7 +333,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="owasp-llm-top-10">OWASP LLM Top 10<a href="#owasp-llm-top-10" class="hash-link" aria-label="OWASP LLM Top 10的直接連結" title="OWASP LLM Top 10的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：OWASP 整理的大語言模型應用十大資安風險。</p>
 <p><strong>別稱</strong>：OWASP Top 10 for LLM Applications、OWASP Top 10 for LLM</p>
-<p><strong>是什麼</strong>：資安社群 OWASP 整理的清單，列出大語言模型應用最常見的十種資安風險，每一項有編號，例如 LLM01 是<a href="#prompt-injection" class="">提示注入</a>。本平台對照的是 2025 年版（<a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer" class="">OWASP 官方頁</a>）；OWASP 已列出 2026 年版，LLM01 仍是提示注入。</p>
+<p><strong>是什麼</strong>：資安社群 OWASP 整理的清單，列出大語言模型應用最常見的十種資安風險，每一項有編號，例如 LLM01 是<a href="#prompt-injection" class="">提示注入</a>。本平台對照的是 2025 年版（<a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer" class="">OWASP 官方 頁</a>）；OWASP 已列出 2026 年版，LLM01 仍是提示注入。</p>
 <p><strong>在本平台</strong>：文件用它來對照五關能防到哪裡，見 <a class="" href="/banyandocs/VERIFY-llm01">驗證結果：OWASP LLM01 提示注入</a> 與 <a class="" href="/banyandocs/CONCEPT-routing-options">上雲判斷的做法選擇</a>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="personal-data">個資<a href="#personal-data" class="hash-link" aria-label="個資的直接連結" title="個資的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：能識別特定個人的資料，例如身分證字號、手機號碼。</p>
@@ -358,7 +358,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="regression-test">回歸測試<a href="#regression-test" class="hash-link" aria-label="回歸測試的直接連結" title="回歸測試的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：每次改動後重跑同一組題目，確認原本的結果沒變。</p>
 <p><strong>別稱</strong>：regression testing、例行實測</p>
-<p><strong>業界說法</strong>：regression testing，台灣也寫「迴歸測試」（<a href="https://ithelp.ithome.com.tw/articles/10343887" target="_blank" rel="noopener noreferrer" class="">iThome 鐵人賽</a>）。手冊以  前稱「例行實測」。</p>
+<p><strong>業界說法</strong>：regression testing，台灣也寫「迴歸測試」（<a href="https://ithelp.ithome.com.tw/articles/10343887" target="_blank" rel="noopener noreferrer" class="">iThome 鐵人賽</a>）。手冊以前稱「例行實測」。</p>
 <p><strong>是什麼</strong>：程式或設定改了之後，重跑一組固定的題目，確認原本會通過的仍然通過。</p>
 <p><strong>在本平台</strong>：<a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 的那組 61 題：每次重建、重開機或改動五關之後跑一次，看每題的去處與原因碼是否和預期相同。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="router-model">判斷用的模型<a href="#router-model" class="hash-link" aria-label="判斷用的模型的直接連結" title="判斷用的模型的直接連結" translate="no">​</a></h3>
@@ -388,7 +388,7 @@
 <li class="">停止後不會消失，之後可以再啟動同一個 container（本平台<a href="#recreate-pod" class="">重建 pod</a> 時 container 會刪掉重建，資料在 <a href="#named-volume" class="">named volume</a>）。</li>
 <li class="">所有 container 共用主機的作業系統核心，所以隔離程度不如虛擬機器。</li>
 </ul>
-<p><strong>解決的問題</strong>：多個程式裝在同一台機器上，常因相依套件的版本不同而互相衝突；一個程式出問題，也可能影響其他程式。</p>
+<p><strong>解決的問題</strong>：多個程式裝在同一台機器上，常因相依套件的版本不同而互相衝突；一個程 式出問題，也可能影響其他程式。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">每個元件各自以一個 container 執行，由 <a href="#podman" class="">Podman</a> 管理。</li>
@@ -410,7 +410,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="digest">digest<a href="#digest" class="hash-link" aria-label="digest的直接連結" title="digest的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：依映像檔內容算出的雜湊值，用來確認是同一份。</p>
 <p><strong>別稱</strong>：映像檔 digest、<code>sha256:</code></p>
-<p><strong>是什麼</strong>：依<a href="#image" class=""> 映像檔</a>內容算出來的雜湊值，寫成 <code>sha256:</code> 開頭的一長串字元。內容有一個位元不同，digest 就不同。映像檔的 tag（例如 <code>v1.112.1</code>）可以被重新指到另一份映像檔，digest 不會。</p>
+<p><strong>是什麼</strong>：依<a href="#image" class="">映像檔</a>內容算出來的雜湊值，寫成 <code>sha256:</code> 開頭的一長串字元。內容有一個位元不同，digest 就不同。映像檔的 tag（例如 <code>v1.112.1</code>）可以被重新指到另一份映像檔，digest 不會。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">手冊指定映像檔時寫 digest（<code>名稱@sha256:…</code>），重建時取回的一定是同一份。</li>
@@ -423,7 +423,7 @@
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：開源的 container 管理平台，把多台機器當成一個整體，自動排程、重啟、擴充 container。<a href="#pod" class="">pod</a>、<a href="#configmap" class="">ConfigMap</a>、<a href="#kubernetes-yaml" class="">Kubernetes YAML</a> 都是它定義的格式。官方說明：<a href="https://kubernetes.io/docs/concepts/overview/" target="_blank" rel="noopener noreferrer" class="">https://kubernetes.io/docs/concepts/overview/</a></p>
 <p><strong>在本平台</strong>：目前是單機，用 <a href="#podman" class="">Podman</a> 讀 Kubernetes YAML 建 pod；之後轉 Kubernetes 時，這些 YAML 可以沿用。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="podman">Podman<a href="#podman" class="hash-link" aria-label="Podman的直接連結" title="Podman 的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="podman">Podman<a href="#podman" class="hash-link" aria-label="Podman  的直接連結" title="Podman的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：建立與執行 container 的程式。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：建立與執行 <a href="#container" class="">container</a> 的程式。</p>
@@ -436,7 +436,7 @@
 <ul>
 <li class="">每個服務一個 pod，共 15 個。pod 名稱是 <code>&lt;服務&gt;-pod</code>，container 名稱和服務相同（例如 <code>postgres</code>），所以 <code>sudo podman exec postgres …</code>、<code>sudo podman logs litellm</code> 的寫法不變。</li>
 <li class="">每個 pod 另有一個 Podman 自動建立的 infra container（名稱 <code>&lt;服務&gt;-infra</code>，例如 <code>litellm-infra</code>），用來維持 pod 共用的網路。<code>sudo podman ps</code> 會看到 15 個服務的 container 加 15 個 <code>-infra</code>，共 30 個，這是正常的。</li>
-<li class="">pod 的內容寫在 repo 的 <code>deploy/pods/kube/&lt;服 務&gt;.yaml</code>，安裝方式見 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-7。</li>
+<li class="">pod 的內容寫在 repo 的 <code>deploy/pods/kube/&lt;服務&gt;.yaml</code>，安裝方式見 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-7。</li>
 <li class="">改成 pod 之後，任何主機目錄或檔案都不直接掛進 container，只用 <a href="#named-volume" class="">named volume</a>、<a href="#podman-secret" class="">podman secret</a>、<a href="#configmap" class="">ConfigMap</a>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="systemd-unit">systemd 單元<a href="#systemd-unit" class="hash-link" aria-label="systemd 單元的直接連結" title="systemd 單元的直接連結" translate="no">​</a></h3>
@@ -468,7 +468,7 @@
 <li class=""><code>banyan-&lt;服務&gt;.kube.d/20-order.conf</code>：這個服務啟動前檢查哪些 volume、要等多久才算<a href="#ready" class="">就緒</a>，例如 <code>banyan-vllm-main.kube.d/20-order.conf</code> 最多等 1800 秒。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="kubernetes-yaml">Kubernetes YAML<a href="#kubernetes-yaml" class="hash-link" aria-label="Kubernetes YAML的直接連結" title="Kubernetes YAML的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：單 一服務 pod 的 Kubernetes 格式 YAML。</p>
+<p><strong>提示</strong>：單一服務 pod 的 Kubernetes 格式 YAML。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>業界說法</strong>：Kubernetes 稱這種檔案為 manifest（<a href="https://kubernetes.io/docs/reference/glossary/?all=true#term-manifest" target="_blank" rel="noopener noreferrer" class="">官方術語表</a>）。手冊寫 Kubernetes YAML，避免和映像檔的 manifest（多平台清單，見 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 第 3 章）混淆。</p>
 <p><strong>是什麼</strong>：用 Kubernetes 的格式寫成的 YAML 檔，描述要建立的 <a href="#pod" class="">pod</a>：用哪個映像檔、帶哪些參數、掛哪些 <a href="#named-volume" class="">named volume</a>、讀哪些 <a href="#configmap" class="">ConfigMap</a> 與 <a href="#podman-secret" class="">podman secret</a>。<code>podman kube play</code> 讀這種檔案建出 pod。官方說明：<a href="https://docs.podman.io/en/latest/markdown/podman-kube-play.1.html" target="_blank" rel="noopener noreferrer" class="">https://docs.podman.io/en/latest/markdown/podman-kube-play.1.html</a></p>
@@ -548,7 +548,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="cutover">切換<a href="#cutover" class="hash-link" aria-label="切換的直接連結" title="切換的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：用 cutover.sh 把服務換成 pod。</p>
 <p><strong>別稱</strong>：cutover、<code>cutover.sh</code></p>
-<p><strong>業界說法</strong>：系統遷移最後換到新環境的那一步，業界稱 cutover。</p>
+<p><strong>業界說法</strong>：系統遷移最後換到新環境的那一步，業界 稱 cutover。</p>
 <p><strong>是什麼</strong>：<code>sudo bash deploy/pods/bin/cutover.sh &lt;服務&gt;</code>，一次處理一個服務：</p>
 <ul>
 <li class="">停掉改成 pod 之前的 container，改名成 <code>&lt;服務&gt;-legacy</code> 留著。</li>
@@ -597,8 +597,8 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="nvidia-container-toolkit">NVIDIA Container Toolkit<a href="#nvidia-container-toolkit" class="hash-link" aria-label="NVIDIA Container Toolkit的直接連結" title="NVIDIA Container Toolkit的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：讓 container 能用 NVIDIA GPU 的工具。</p>
 <p><strong>別稱</strong>：無</p>
-<p><strong>是什麼</strong>：讓 <a href="#container" class="">container</a> 使用 NVIDIA GPU 的工具組。</p>
-<p><strong>解決  的問題</strong>：container 預設看不到主機的 GPU。</p>
+<p><strong>是什麼</strong>：讓 <a href="#container" class="">container</a> 使用 NVIDIA GPU 的工具 組。</p>
+<p><strong>解決的問題</strong>：container 預設看不到主機的 GPU。</p>
 <p><strong>在本平台</strong>：第 1 章安裝，並用它產生 <a href="#cdi" class="">CDI</a> spec 檔 <code>/etc/cdi/nvidia.yaml</code>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="cdi">CDI<a href="#cdi" class="hash-link" aria-label="CDI的直接連結" title="CDI的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：描述如何把 GPU 等裝置交給 container 的規格。</p>
@@ -613,7 +613,7 @@
 <p><strong>提示</strong>：把模型載入 GPU 並提供 API 的開源軟體。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：專門用來執行大語言模型的開源軟體：把模型載入後，接收提問，讓模型算出回答，再把回答傳回去。它提供與 OpenAI 相容的 API，其他程式可以用連 OpenAI 的方式連它。</p>
-<p><strong>解決的問題</strong>：模型檔案本身只是一大堆數字，無法自己回答問題；需要一個軟體把它載入、執行，並能同時應付很多人的提問。</p>
+<p><strong>解決的問題</strong>：模型檔案本身只是一大堆數字，無法自己回答問題；需要一個軟體把它載入、執行，並能同時應付  很多人的提問。</p>
 <p><strong>在本平台</strong>：四個 vLLM 的 <a href="#pod" class="">pod</a>。</p>
 <ul>
 <li class="">GPU 0 執行三個模型：<a href="#main-model" class="">主力模型</a>、<a href="#embedding" class="">embedding</a>、<a href="#rerank" class="">rerank</a>。</li>
@@ -643,7 +643,7 @@
 <p><strong>別稱</strong>：無</p>
 <p><strong>叫法</strong>：本專案的叫法。它是 LiteLLM 的 <a href="https://docs.litellm.ai/docs/proxy/virtual_keys" target="_blank" rel="noopener noreferrer" class="">virtual key</a>；官方只有 virtual key 這個類別名稱，沒有替個別金鑰取名，所以用「對話」區分這一把。</p>
 <p><strong>是什麼</strong>：<a href="#open-webui" class="">Open WebUI</a> 送出對話請求時用的 <a href="#litellm" class="">LiteLLM</a> 金鑰。</p>
-<p><strong>在本  平台</strong>：只能使用 <code>auto</code>、<code>ask-cloud</code>、<code>local-main</code>、<code>local-task</code> 四個別名，不能直接指定雲端別名。</p>
+<p><strong>在本平台</strong>：只能使用 <code>auto</code>、<code>ask-cloud</code>、<code>local-main</code>、<code>local-task</code> 四個別名，不能直接指定雲端別名。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="internal-key">內部金鑰<a href="#internal-key" class="hash-link" aria-label="內部金鑰的直接連結" title="內部金鑰的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：知識庫搜尋與圖像生成用的 LiteLLM 金鑰。</p>
 <p><strong>別稱</strong>：無</p>
@@ -674,7 +674,7 @@
 <p><strong>提示</strong>：平台唯一對外入口，處理 HTTPS 後轉給內部服務。</p>
 <p><strong>別稱</strong>：入口、反向代理</p>
 <p><strong>是什麼</strong>：開源的網頁伺服器，也常用來當反向代理：接收外部的連線，處理加密之後，再依網址轉給後面的內部服務。</p>
-<p><strong>解決的問  題</strong>：若每個服務各自對外開放，入口分散，難以統一加密與控管。</p>
+<p><strong>解決的問題</strong>：若每個服務各自對外開放，入口分散，難以統一加密與控管。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">平台唯一對外的入口，以主機 443 埠接收連線，使用<a href="#self-signed-cert" class="">自簽憑證</a>。</li>
@@ -744,7 +744,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sso">SSO<a href="#sso" class="hash-link" aria-label="SSO的直接連結" title="SSO的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：用公司既有帳號登入多個系統，不必各設密碼。</p>
 <p><strong>別稱</strong>：單一登入</p>
-<p><strong>是什麼</strong>：單一登入（Single Sign-On）：使用者用公司既有的帳號登入多個系統，不必在每個系統各設一組帳號密碼。</p>
+<p><strong>是什麼</strong>：單一登入（Single Sign-On）：使用者用公司既有的帳 號登入多個系統，不必在每個系統各設一組帳號密碼。</p>
 <p><strong>在本平台</strong>：<a href="#open-webui" class="">Open WebUI</a> 支援 OAuth／OIDC 與 LDAP，但目前沒有設定，帳號由管理員建立，見 <a class="" href="/banyandocs/STATUS">STATUS.md</a>。</p>
 <p><a href="#index" class="">↑ 回到索引</a></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="模型與知識庫">模型與知識庫<a href="#模型與知識庫" class="hash-link" aria-label="模型與知識庫的直接連結" title="模型與知識庫的直接連結" translate="no">​</a></h2>
@@ -774,7 +774,7 @@
 <p><strong>提示</strong>：登入後伺服器發的一串文字，之後的請求都附上它。</p>
 <p><strong>別稱</strong>：<code>owui_token</code></p>
 <p><strong>是什麼</strong>：登入成功後，伺服器發給使用者的一串文字。之後每次送出請求都附上它，伺服器就能認出是誰，不必每次重新輸入帳號密碼。它和模型處理文字的 <a href="#token" class="">token</a> 無關。</p>
-<p><strong>在本平台</strong>：指令裡的 <code>owui_token</code> 用管理員帳號密碼登入 <a href="#open-webui" class="">Open WebUI</a>，取回登入 token，供後  續指令以管理員身分修改設定。</p>
+<p><strong>在本平台</strong>：指令裡的 <code>owui_token</code> 用管理員帳號密碼登入 <a href="#open-webui" class="">Open WebUI</a>，  取回登入 token，供後續指令以管理員身分修改設定。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="context-length">context 長度<a href="#context-length" class="hash-link" aria-label="context 長度的直接連結" title="context 長度的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：單一請求的輸入加輸出 token 上限。</p>
 <p><strong>別稱</strong>：context 長度上限、<code>MAIN_CTX</code></p>
@@ -793,7 +793,7 @@
 </ul>
 <p><strong>在本平台</strong>：</p>
 <ul>
-<li class="">改成 pod 之前（主力模型是 Qwen3.8-27B），單獨重新啟動<a href="#main-model" class="">主力模型</a>時，KV cache 約 24 萬個 token。以 15 人同時  使用計算，每人約 1.6 萬個 token，約 2.2 萬～2.6 萬個中文字（以 1 個 token 約 1.4～1.6 個字換算）。</li>
+<li class="">改成 pod 之前（主力模型是 Qwen3.8-27B），單獨重新啟動<a href="#main-model" class="">主力模型</a>時，KV cache 約 24 萬個 token。以 15 人同時使用計算，每人約 1.6 萬個 token，約 2.2 萬～2.6 萬個中文字（以 1 個 token 約 1.4～1.6 個字換算）。</li>
 <li class="">改成 pod 之後（主力模型是 Inkling-2-Mini），重開機後是 102,240 個 token；以它計算的人數沒有重新估（見 <a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a>）。</li>
 <li class="">改成 pod 之前，重開機後會略少，約 22.7 萬個 token；原因與恢復方式見 <a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a>。</li>
 <li class="">測試機另外看過一次約 22.3 萬個 token（其他模型都在執行時重建主力模型，2026-11-30），原因沒有查。</li>
@@ -822,7 +822,7 @@
 <p><strong>提示</strong>：先從文件找出相關段落，再連同提問交給模型。</p>
 <p><strong>別稱</strong>：檢索增強生成、Retrieval-Augmented Generation</p>
 <p><strong>是什麼</strong>：RAG（Retrieval-Augmented Generation，檢索增強生成）是在模型回答之前，先從外部資料來源找出與提問相關的內容，連同提問一起交給模型。回答因此能依據訓練資料以外的資訊。</p>
-<p><strong>解決的問題</strong>：把整批文件  直接放進提問，會超過模型的 <a href="#context-length" class="">context 長度</a>。</p>
+<p><strong>解決的問題</strong>：把整批文件直接放進提問，會超過模型的 <a href="#context-length" class="">context 長度</a>。</p>
 <p><strong>在本平台</strong>：</p>
 <ol>
 <li class=""><a href="#open-webui" class="">Open WebUI</a> 透過 <a href="#litellm" class="">LiteLLM</a> 呼叫 <a href="#embedding" class="">embedding</a> 模型，找出候選段落。</li>
@@ -842,7 +842,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="rerank">rerank<a href="#rerank" class="hash-link" aria-label="rerank的直接連結" title="rerank的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：把找到的候選段落依相關程度重新排序。</p>
 <p><strong>別稱</strong>：bge-reranker-v2-m3、<code>vllm-rerank</code></p>
-<p><strong>是什麼</strong>：把初步找到的候選段落，依與提問的相關 程度重新排序。負責排序的模型稱為 rerank 模型。</p>
+<p><strong>是什麼</strong>：把初步找到的候選段落  ，依與提問的相關程度重新排序。負責排序的模型稱為 rerank 模型。</p>
 <p><strong>解決的問題</strong>：用向量比對雖然快，排在前面的段落卻不一定最切題，需要再重新排序。</p>
 <p><strong>在本平台</strong>：container <code>vllm-rerank</code>（模型 bge-reranker-v2-m3）負責，在 GPU 0。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fine-tuning">Fine-tuning<a href="#fine-tuning" class="hash-link" aria-label="Fine-tuning的直接連結" title="Fine-tuning的直接連結" translate="no">​</a></h3>
@@ -885,7 +885,7 @@
 <p><strong>提示</strong>：只有 egress-proxy 接的網路，用來連雲端。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：用來連到雲端模型服務的網路。它本身是一般能連外的網路。</p>
-<p><strong>在本平台</strong>：完成 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 第 9 章後，只有 <a href="#egress-proxy" class="">egress-proxy</a> 接在上 面。第 5–8 章建置期間，<a href="#litellm" class="">LiteLLM</a> 暫時直接接在這裡（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 5-3），第 9 章改成經過 egress-proxy。能連到哪些目的地，由 egress-proxy 決定，不是這個網路本身的功能。</p>
+<p><strong>在本平台</strong>：完成 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 第 9 章後，只有 <a href="#egress-proxy" class="">egress-proxy</a> 接在上面。第 5–8 章建置期間，<a href="#litellm" class="">LiteLLM</a> 暫時直接接在這裡（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 5-3），第 9 章改成經過 egress-proxy。能連到哪些目的地，由 egress-proxy 決定，不是這個網路本身的功能。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="internal-network">internal 網路<a href="#internal-network" class="hash-link" aria-label="internal 網路的直接連結" title="internal 網路的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：只能在內部互連、無法經由它連到外部的網路。</p>
 <p><strong>別稱</strong>：內部網路</p>
@@ -902,7 +902,7 @@
 <li class="">第 8 章從 <code>ai-net</code> 連外部網站，連網域名稱都查不到（<code>exit=6</code>）。這只證明查不到外部網域，沒有測試直接用 IP 連線。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="self-signed-cert">自簽憑證<a href="#self-signed-cert" class="hash-link" aria-label="自簽憑證的直接連結" title="自簽憑證的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：自己簽發的憑證，能加密但瀏覽器會先警告。</p>
+<p><strong>提示</strong>：自己簽發的憑證， 能加密但瀏覽器會先警告。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：由自己簽署，而不是由瀏覽器預設信任的憑證機構（CA）簽發的憑證。它可以加密連線，但瀏覽器預設不信任它，無法確認伺服器的身分，所以在手動加入信任之前會顯示警告。</p>
 <p><strong>解決的問題</strong>：內部網路沒有公開網域、無法向外部憑證機構申請憑證時，仍能啟用 HTTPS，避免帳號密碼與對話內容以明文傳送。</p>
@@ -914,7 +914,7 @@
 <li class="">瀏覽器第一次連線時，選「進階」再選「繼續前往」。<code>obs.&lt;網域&gt;</code> 的警告和 <code>ai.&lt;網域&gt;</code> 相同；重簽之後警告仍在，之前按過「繼續前往」的要再按一次。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="hosts-file">hosts 檔<a href="#hosts-file" class="hash-link" aria-label="hosts 檔的直接連結" title="hosts 檔的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：電腦上手動指定 「網域對應哪個 IP」的檔案。</p>
+<p><strong>提示</strong> ：電腦上手動指定「網域對應哪個 IP」的檔案。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：電腦上一個手動填寫的文字檔，記錄「網域名稱對應哪個 IP」。電腦查詢網址時，通常會先看這個檔案，查不到才問 DNS；裡面的設定只對這台電腦有效。</p>
 <p><strong>在本平台</strong>：<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-5 在用戶端電腦加一行，讓平台的兩個網域名稱（<code>ai.&lt;網域&gt;</code>、<code>obs.&lt;網域&gt;</code>）指向這台機器。每一台要連平台的電腦都要各自加上這一行。舊版手冊的這一行還有 <code>llm.&lt;網域&gt;</code>，已經加了的不用改。</p>
@@ -963,7 +963,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="langfuse-tag">Langfuse 標籤<a href="#langfuse-tag" class="hash-link" aria-label="Langfuse 標籤的直接連結" title="Langfuse 標籤的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：貼在 trace 上、用來篩選紀錄的短字串。</p>
 <p><strong>別稱</strong>：無</p>
-<p><strong>是什麼</strong>：<a href="#langfuse" class="">Langfuse</a> 可以在每一筆 <a href="#trace" class="">trace</a> 上貼幾個 短字串，Langfuse 網頁能用它們篩選。文件裡單獨寫「標籤」時，在不同的頁可能指別的東西，所以只有寫成「Langfuse 標籤」才是這一條。</p>
+<p><strong>是什麼</strong>：<a href="#langfuse" class="">Langfuse</a> 可以在每一筆 <a href="#trace" class="">trace</a> 上貼幾個短字串，Langfuse 網頁能用它們篩選。文件裡單獨寫「標籤」時，在不同的頁可能指別的東西，所以只有寫成「Langfuse 標籤」才是這一條。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class=""><a href="#sensitivity-hook" class=""><code>tw_sensitivity.py</code></a> 判斷完一則請求，會貼 <code>route:local</code> 或 <code>route:cloud</code>（去了哪裡）與 <code>reason:&lt;原因碼&gt;</code>（為什麼），原因碼見<a href="#reason-code" class="">原因碼</a>。</li>
@@ -975,7 +975,7 @@
 <p><strong>提示</strong>：誰、何時、去處、原因、花多久等不含原文的欄位。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>叫法</strong>：本專案的叫法，用來說保存期限。Langfuse 的資料模型沒有這個分類（<a href="https://langfuse.com/docs/observability/data-model" target="_blank" rel="noopener noreferrer" class="">資料模型</a>），這些欄位分散在 trace 的屬性與 metadata 裡。</p>
-<p><strong>是什麼</strong>：一筆請求紀錄裡，除了提問與回答的原文之外的欄位：誰問的、什麼時候、去處、原因、花了多久。</p>
+<p><strong>是什麼</strong>：一筆請求紀錄裡，除了提問與回答的原文之外的 欄位：誰問的、什麼時候、去處、原因、花了多久。</p>
 <p><strong>在本平台</strong>：原文保存 90 天後清空，這些欄位保存 1 年，之後整筆刪除。它不是彙總後的統計數字，每一筆請求的這些欄位都還在。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="clickhouse">ClickHouse<a href="#clickhouse" class="hash-link" aria-label="ClickHouse的直接連結" title="ClickHouse的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：Langfuse 用來存放請求紀錄的資料庫。</p>
@@ -992,7 +992,7 @@
 <p><strong>是什麼</strong>：把資料放在記憶體裡的資料庫，常用來當佇列或快取。</p>
 <p><strong>在本平台</strong>：container <code>lf-redis</code>，是 <a href="#langfuse" class="">Langfuse</a> 背景處理的佇列。依 Langfuse 的要求設成記憶體滿了也不丟資料（<code>noeviction</code>）。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="seaweedfs">SeaweedFS<a href="#seaweedfs" class="hash-link" aria-label="SeaweedFS的直接連結" title="SeaweedFS的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：相容 S3 的檔案儲存，放原始事件檔與附帶檔案。</p>
+<p><strong>提示</strong>：相容 S3 的檔案儲存，放原始事  件檔與附帶檔案。</p>
 <p><strong>別稱</strong>：<code>lf-s3</code></p>
 <p><strong>是什麼</strong>：開源的檔案儲存軟體，提供與 S3 相容的介面。</p>
 <p><strong>在本平台</strong>：container <code>lf-s3</code>，存放 <a href="#langfuse" class="">Langfuse</a> 的兩種檔案。</p>
@@ -1007,7 +1007,7 @@
 <p><strong>別稱</strong>：保存期限</p>
 <p><strong>詳見</strong>：<a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a></p>
 <p><strong>是什麼</strong>：TTL（time to live）是資料保存的期限。到期後，資料庫自動把資料清空或刪除。</p>
-<p><strong>在本平台</strong>：Langfuse 免費版沒有保存期限功能，所以直接設定在 <a href="#clickhouse" class="">ClickHouse</a> 的資料表上：原文欄位 90 天後清空，整筆紀錄 365 天後刪除。升級 Langfuse 後要重跑設定並檢查 。</p>
+<p><strong>在本平台</strong>：Langfuse 免費版沒有保存期限功能，所以直接設定在 <a href="#clickhouse" class="">ClickHouse</a> 的資料表上：原文欄位 90 天後清空，整筆紀錄 365 天後刪除。升級 Langfuse   後要重跑設定並檢查。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="langfuse-organization">Langfuse 組織<a href="#langfuse-organization" class="hash-link" aria-label="Langfuse 組織的直接連結" title="Langfuse 組織的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：Langfuse 的成員單位，加入後才看得到紀錄。</p>
 <p><strong>別稱</strong>：組織、organization</p>
@@ -1021,7 +1021,7 @@
 <p><a href="#index" class="">↑ 回到索引</a></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="環境">環境<a href="#環境" class="hash-link" aria-label="環境的直接連結" title="環境的直接連結" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="test-machine">測試機<a href="#test-machine" class="hash-link" aria-label="測試機的直接連結" title="測試機的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：驗證手冊用的機器；上面的正式服務也不是正式環境。</p>
+<p><strong>提示</strong>：驗證手冊用的機器；上面的正式服務  也不是正式環境。</p>
 <p><strong>別稱</strong>：測試機上的正式服務</p>
 <p><strong>叫法</strong>：業界最接近的是 staging（<a href="https://en.wikipedia.org/wiki/Deployment_environment" target="_blank" rel="noopener noreferrer" class="">Deployment environment</a>），但 staging 是上線前的最後一站，範圍不同。</p>
 <p><strong>是什麼</strong>：用來照著手冊實際執行、驗證指令與結果的機器。</p>
@@ -1052,7 +1052,7 @@
 <p><strong>提示</strong>：實際給員工使用的那一套平台。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：實際給員工使用的那一套平台，相對於<a href="#test-machine" class="">測試機</a>。</p>
-<p><strong>在本平台</strong>：這套平台目前在驗證架構的階段，只建在測試機上，還沒有在正式環境建置；正式上線時會轉到 Kubernetes  。驗證報告說的「測試機上的正式服務」是測試機上那套平台，不是正式環境。哪些功能已在測試機完成，見 <a class="" href="/banyandocs/STATUS">STATUS.md</a>。</p>
+<p><strong>在本平台</strong>：這套平台目前在驗證架構的階段，只建在測試機上，還沒有在正式環境建置；正式  上線時會轉到 Kubernetes。驗證報告說的「測試機上的正式服務」是測試機上那套平台，不是正式環境。哪些功能已在測試機完成，見 <a class="" href="/banyandocs/STATUS">STATUS.md</a>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="original-build">原始建置<a href="#original-build" class="hash-link" aria-label="原始建置的直接連結" title="原始建置的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：這份手冊整理之前，實際建起來的那一套平台。</p>
 <p><strong>別稱</strong>：無</p>
@@ -1064,7 +1064,7 @@
 <p><strong>別稱</strong>：假雲端</p>
 <p><strong>業界說法</strong>：測試時代替外部服務、記下收到什麼的程式，業界稱 mock server，Martin Fowler 歸在 <a href="https://martinfowler.com/bliki/TestDouble.html" target="_blank" rel="noopener noreferrer" class="">test double</a>。台灣的文件多半直接寫英文。手冊以前稱它「假雲端」。</p>
 <p><strong>是什麼</strong>：在<a href="#test-machine" class="">測試機</a>上臨時起的一個小程式，網址和回應格式都假裝成 <a href="#groq" class="">Groq</a> 這類雲端服務，但不連外網，只把收到的每一則請求原樣存成檔案。</p>
-<p><strong>解決的問題</strong>：要驗證「什麼內容會上雲」，又不能把測試用的敏感資料真的送到外部。看 mock server 收到的檔案，就知道真的雲端會收到什麼。</p>
+<p><strong>解決的問題</strong>：要驗證「什麼內容會上雲」，又不能把測試用的敏感 資料真的送到外部。看 mock server 收到的檔案，就知道真的雲端會收到什麼。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">和它搭配的 LiteLLM、Open WebUI 也是臨時的另一套（container 名稱以 <code>-gatetest</code> 結尾），測完就刪，正式服務不受影響。</li>
@@ -1106,8 +1106,8 @@
 <p><strong>別稱</strong>：R1、R2、R3、F1、e06、e14、P 輪、G-u1</p>
 <p><strong>叫法</strong>：本專案的叫法。這些是內部文件編號，不是術語，業界沒有對應的說法；網站上查不到原檔，所以集中在這裡說明。</p>
 <p><strong>是什麼</strong>：</p>
-<table><thead><tr><th>代號</th><th>指的是</th></tr></thead><tbody><tr><td>R1</td><td>主力模型換成 Inkling-2-Mini 後，第 5 關為什麼回答是空的（調查報告）</td></tr><tr><td>R2</td><td>知識庫的追問為什麼被送到雲端（調查報告）</td></tr><tr><td>R3</td><td>正常請求為什麼被誤判而留在地端（調查報告）</td></tr><tr><td>F1</td><td>2026-12-03 <a href="#property-based-testing" class="">性質測試</a>找到的問題：印 log 失敗會讓整則請求失敗（已修，<code>aae2a4a</code>）</td></tr><tr><td>e06、e14、P 輪</td><td>測試機實測紀錄的代號，R2、R3 引用它們</td></tr><tr><td>G-u1 這類</td><td>那些實測裡的題目編號</td></tr></tbody></table>
+<table><thead><tr><th>代號</th><th>指的是</th></tr></thead><tbody><tr><td>R1</td><td>主力模型換成 Inkling-2-Mini 後，第 5 關為什麼回答是空的（調查報告）</td></tr><tr><td>R2</td><td>知識庫的追問為什麼被送到  雲端（調查報告）</td></tr><tr><td>R3</td><td>正常請求為什麼被誤判而留在地端（調查報告）</td></tr><tr><td>F1</td><td>2026-12-03 <a href="#property-based-testing" class="">性質測試</a>找到的問題：印 log 失敗會讓整則請求失敗（已修，<code>aae2a4a</code>）</td></tr><tr><td>e06、e14、P 輪</td><td>測試機實測紀錄的代號，R2、R3 引用它們</td></tr><tr><td>G-u1 這類</td><td>那些實測裡的題目編號</td></tr></tbody></table>
 <p><strong>詳見</strong>：<a class="" href="/banyandocs/SOURCE-routing-17">原始碼分析 17</a> 的 D-2。</p>
-<p><a href="#index" class="">↑ 回到索引</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/SOURCE-routing-17"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">原始碼分析 17：附錄 D 版本與引用規則</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/VERIFY-llm01"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">驗證結果：OWASP LLM01 提示注入</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#index" class="table-of-contents__link toc-highlight">索引</a></li><li><a href="#平台概念" class="table-of-contents__link toc-highlight">平台概念</a><ul><li><a href="#on-prem" class="table-of-contents__link toc-highlight">地端</a></li><li><a href="#to-cloud" class="table-of-contents__link toc-highlight">上雲</a></li><li><a href="#llm" class="table-of-contents__link toc-highlight">大語言模型</a></li><li><a href="#prompt" class="table-of-contents__link toc-highlight">提問</a></li><li><a href="#routing" class="table-of-contents__link toc-highlight">路由</a></li><li><a href="#alias" class="table-of-contents__link toc-highlight">別名</a></li><li><a href="#access-group" class="table-of-contents__link toc-highlight">模型存取群組</a></li><li><a href="#alias-auto" class="table-of-contents__link toc-highlight">auto</a></li><li><a href="#alias-ask-cloud" class="table-of-contents__link toc-highlight">ask-cloud</a></li><li><a href="#alias-local-main" class="table-of-contents__link toc-highlight">local-main</a></li><li><a href="#alias-local-task" class="table-of-contents__link toc-highlight">local-task</a></li><li><a href="#fallback" class="table-of-contents__link toc-highlight">備援</a></li><li><a href="#backend" class="table-of-contents__link toc-highlight">後端</a></li><li><a href="#streaming" class="table-of-contents__link toc-highlight">串流</a></li></ul></li><li><a href="#上雲前的五關" class="table-of-contents__link toc-highlight">上雲前的五關</a><ul><li><a href="#five-gates" class="table-of-contents__link toc-highlight">五關</a></li><li><a href="#sensitivity-hook" class="table-of-contents__link toc-highlight"><code>tw_sensitivity.py</code></a></li><li><a href="#hook" class="table-of-contents__link toc-highlight">hook</a></li><li><a href="#twscan" class="table-of-contents__link toc-highlight">twscan</a></li><li><a href="#reason-code" class="table-of-contents__link toc-highlight">原因碼</a></li><li><a href="#policy-yaml" class="table-of-contents__link toc-highlight">policy.yaml</a></li><li><a href="#sensitive-keywords" class="table-of-contents__link toc-highlight">敏感關鍵字</a></li><li><a href="#sensitive-names" class="table-of-contents__link toc-highlight">敏感名稱清單</a></li><li><a href="#cloud-allowlist" class="table-of-contents__link toc-highlight">上雲白名單</a></li><li><a href="#cloud-permission" class="table-of-contents__link toc-highlight">上雲權限</a></li><li><a href="#kb-marker" class="table-of-contents__link toc-highlight">知識庫標記</a></li><li><a href="#setting-fields" class="table-of-contents__link toc-highlight">設定類欄位</a></li><li><a href="#full-text" class="table-of-contents__link toc-highlight">全文</a></li><li><a href="#other-fields" class="table-of-contents__link toc-highlight">其他欄位</a></li><li><a href="#custom-fields" class="table-of-contents__link toc-highlight">自己取名的欄位</a></li><li><a href="#route" class="table-of-contents__link toc-highlight">去處</a></li><li><a href="#tool-call-record" class="table-of-contents__link toc-highlight">工具呼叫紀錄</a></li><li><a href="#gate1-marks" class="table-of-contents__link toc-highlight">第 1 關標記</a></li><li><a href="#false-positive" class="table-of-contents__link toc-highlight">誤判</a></li><li><a href="#prompt-injection" class="table-of-contents__link toc-highlight">提示注入</a></li><li><a href="#owasp-llm-top-10" class="table-of-contents__link toc-highlight">OWASP LLM Top 10</a></li><li><a href="#personal-data" class="table-of-contents__link toc-highlight">個資</a></li><li><a href="#labeled-test-set" class="table-of-contents__link toc-highlight">標註測試集</a></li><li><a href="#property-based-testing" class="table-of-contents__link toc-highlight">性質測試</a></li><li><a href="#regression-test" class="table-of-contents__link toc-highlight">回歸測試</a></li><li><a href="#router-model" class="table-of-contents__link toc-highlight">判斷用的模型</a></li><li><a href="#router-model-2b" class="table-of-contents__link toc-highlight">路由小模型</a></li></ul></li><li><a href="#軟體元件" class="table-of-contents__link toc-highlight">軟體元件</a><ul><li><a href="#container" class="table-of-contents__link toc-highlight">container</a></li><li><a href="#image" class="table-of-contents__link toc-highlight">映像檔</a></li><li><a href="#digest" class="table-of-contents__link toc-highlight">digest</a></li><li><a href="#kubernetes" class="table-of-contents__link toc-highlight">Kubernetes</a></li><li><a href="#podman" class="table-of-contents__link toc-highlight">Podman</a></li><li><a href="#pod" class="table-of-contents__link toc-highlight">pod</a></li><li><a href="#systemd-unit" class="table-of-contents__link toc-highlight">systemd 單元</a></li><li><a href="#quadlet" class="table-of-contents__link toc-highlight">Quadlet</a></li><li><a href="#drop-in" class="table-of-contents__link toc-highlight">drop-in</a></li><li><a href="#kubernetes-yaml" class="table-of-contents__link toc-highlight">Kubernetes YAML</a></li><li><a href="#named-volume" class="table-of-contents__link toc-highlight">named volume</a></li><li><a href="#podman-secret" class="table-of-contents__link toc-highlight">podman secret</a></li><li><a href="#configmap" class="table-of-contents__link toc-highlight">ConfigMap</a></li><li><a href="#deploy-files" class="table-of-contents__link toc-highlight">部署檔</a></li><li><a href="#recreate-pod" class="table-of-contents__link toc-highlight">重建 pod</a></li><li><a href="#ready" class="table-of-contents__link toc-highlight">就緒</a></li><li><a href="#cutover" class="table-of-contents__link toc-highlight">切換</a></li><li><a href="#rollback" class="table-of-contents__link toc-highlight">回復</a></li><li><a href="#journal" class="table-of-contents__link toc-highlight">systemd 日誌</a></li><li><a href="#podman-restart" class="table-of-contents__link toc-highlight">podman-restart.service</a></li><li><a href="#registry" class="table-of-contents__link toc-highlight">registry</a></li><li><a href="#nvidia-container-toolkit" class="table-of-contents__link toc-highlight">NVIDIA Container Toolkit</a></li><li><a href="#cdi" class="table-of-contents__link toc-highlight">CDI</a></li><li><a href="#vllm" class="table-of-contents__link toc-highlight">vLLM</a></li><li><a href="#litellm" class="table-of-contents__link toc-highlight">LiteLLM</a></li><li><a href="#master-key" class="table-of-contents__link toc-highlight">管理金鑰</a></li><li><a href="#chat-key" class="table-of-contents__link toc-highlight">對話金鑰</a></li><li><a href="#internal-key" class="table-of-contents__link toc-highlight">內部金鑰</a></li><li><a href="#open-webui" class="table-of-contents__link toc-highlight">Open WebUI</a></li><li><a href="#nginx" class="table-of-contents__link toc-highlight">nginx</a></li><li><a href="#egress-proxy" class="table-of-contents__link toc-highlight">egress-proxy</a></li><li><a href="#postgresql" class="table-of-contents__link toc-highlight">PostgreSQL</a></li><li><a href="#pgvector" class="table-of-contents__link toc-highlight">pgvector</a></li><li><a href="#hugging-face" class="table-of-contents__link toc-highlight">Hugging Face</a></li><li><a href="#groq" class="table-of-contents__link toc-highlight">Groq</a></li><li><a href="#cloudflare" class="table-of-contents__link toc-highlight">Cloudflare</a></li><li><a href="#sso" class="table-of-contents__link toc-highlight">SSO</a></li></ul></li><li><a href="#模型與知識庫" class="table-of-contents__link toc-highlight">模型與知識庫</a><ul><li><a href="#main-model" class="table-of-contents__link toc-highlight">主力模型</a></li><li><a href="#token" class="table-of-contents__link toc-highlight">token</a></li><li><a href="#login-token" class="table-of-contents__link toc-highlight">登入 token</a></li><li><a href="#context-length" class="table-of-contents__link toc-highlight">context 長度</a></li><li><a href="#kv-cache" class="table-of-contents__link toc-highlight">KV cache</a></li><li><a href="#knowledge-base" class="table-of-contents__link toc-highlight">知識庫</a></li><li><a href="#builtin-tools" class="table-of-contents__link toc-highlight">內建工具</a></li><li><a href="#rag" class="table-of-contents__link toc-highlight">RAG</a></li><li><a href="#embedding" class="table-of-contents__link toc-highlight">embedding</a></li><li><a href="#rerank" class="table-of-contents__link toc-highlight">rerank</a></li><li><a href="#fine-tuning" class="table-of-contents__link toc-highlight">Fine-tuning</a></li><li><a href="#adapter" class="table-of-contents__link toc-highlight">adapter</a></li></ul></li><li><a href="#網路與憑證" class="table-of-contents__link toc-highlight">網路與憑證</a><ul><li><a href="#network-segmentation" class="table-of-contents__link toc-highlight">網路區隔</a></li><li><a href="#ai-net" class="table-of-contents__link toc-highlight">ai-net</a></li><li><a href="#front-net" class="table-of-contents__link toc-highlight">front-net</a></li><li><a href="#egress-net" class="table-of-contents__link toc-highlight">egress-net</a></li><li><a href="#internal-network" class="table-of-contents__link toc-highlight">internal 網路</a></li><li><a href="#self-signed-cert" class="table-of-contents__link toc-highlight">自簽憑證</a></li><li><a href="#hosts-file" class="table-of-contents__link toc-highlight">hosts 檔</a></li><li><a href="#csp" class="table-of-contents__link toc-highlight">CSP</a></li></ul></li><li><a href="#紀錄與保存" class="table-of-contents__link toc-highlight">紀錄與保存</a><ul><li><a href="#observability" class="table-of-contents__link toc-highlight">可觀測性</a></li><li><a href="#langfuse" class="table-of-contents__link toc-highlight">Langfuse</a></li><li><a href="#trace" class="table-of-contents__link toc-highlight">trace</a></li><li><a href="#langfuse-tag" class="table-of-contents__link toc-highlight">Langfuse 標籤</a></li><li><a href="#non-content-records" class="table-of-contents__link toc-highlight">原文以外的紀錄</a></li><li><a href="#clickhouse" class="table-of-contents__link toc-highlight">ClickHouse</a></li><li><a href="#redis" class="table-of-contents__link toc-highlight">Redis</a></li><li><a href="#seaweedfs" class="table-of-contents__link toc-highlight">SeaweedFS</a></li><li><a href="#opentelemetry" class="table-of-contents__link toc-highlight">OpenTelemetry</a></li><li><a href="#ttl" class="table-of-contents__link toc-highlight">TTL</a></li><li><a href="#langfuse-organization" class="table-of-contents__link toc-highlight">Langfuse 組織</a></li><li><a href="#scim" class="table-of-contents__link toc-highlight">SCIM</a></li></ul></li><li><a href="#環境" class="table-of-contents__link toc-highlight">環境</a><ul><li><a href="#test-machine" class="table-of-contents__link toc-highlight">測試機</a></li><li><a href="#control-host" class="table-of-contents__link toc-highlight">主控機</a></li><li><a href="#load-sh" class="table-of-contents__link toc-highlight">load.sh</a></li><li><a href="#production" class="table-of-contents__link toc-highlight">正式環境</a></li><li><a href="#original-build" class="table-of-contents__link toc-highlight">原始建置</a></li><li><a href="#fake-cloud" class="table-of-contents__link toc-highlight">mock server</a></li><li><a href="#ephemeral-env" class="table-of-contents__link toc-highlight">臨時環境</a></li><li><a href="#request-file" class="table-of-contents__link toc-highlight">請求檔</a></li><li><a href="#local-experiment" class="table-of-contents__link toc-highlight">本機實驗</a></li><li><a href="#trial-version" class="table-of-contents__link toc-highlight">試驗版</a></li><li><a href="#report-codes" class="table-of-contents__link toc-highlight">報告代號</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
+<p><a href="#index" class="">↑ 回到索引</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/SOURCE-routing-17"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">原始碼分析 17：附錄 D 版本與引用規則</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/VERIFY-llm01"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">驗證結果：OWASP LLM01 提示注入</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#index" class="table-of-contents__link toc-highlight">索引</a></li><li><a href="#平台概念" class="table-of-contents__link toc-highlight">平台概念</a><ul><li><a href="#on-prem" class="table-of-contents__link toc-highlight">地端</a></li><li><a href="#to-cloud" class="table-of-contents__link toc-highlight">上雲</a></li><li><a href="#llm" class="table-of-contents__link toc-highlight">大語言模型</a></li><li><a href="#prompt" class="table-of-contents__link toc-highlight">提問</a></li><li><a href="#routing" class="table-of-contents__link toc-highlight">路由</a></li><li><a href="#alias" class="table-of-contents__link toc-highlight">別名</a></li><li><a href="#access-group" class="table-of-contents__link toc-highlight">模型存取群組</a></li><li><a href="#alias-auto" class="table-of-contents__link toc-highlight">auto</a></li><li><a href="#alias-ask-cloud" class="table-of-contents__link toc-highlight">ask-cloud</a></li><li><a href="#alias-local-main" class="table-of-contents__link toc-highlight">local-main</a></li><li><a href="#alias-local-task" class="table-of-contents__link toc-highlight">local-task</a></li><li><a href="#fallback" class="table-of-contents__link toc-highlight">備援</a></li><li><a href="#backend" class="table-of-contents__link toc-highlight">後端</a></li><li><a href="#streaming" class="table-of-contents__link toc-highlight">串流</a></li></ul></li><li><a href="#上雲前的五關" class="table-of-contents__link toc-highlight">上雲前的五關</a><ul><li><a href="#five-gates" class="table-of-contents__link toc-highlight">五關</a></li><li><a href="#sensitivity-hook" class="table-of-contents__link toc-highlight"><code>tw_sensitivity.py</code></a></li><li><a href="#hook" class="table-of-contents__link toc-highlight">hook</a></li><li><a href="#twscan" class="table-of-contents__link toc-highlight">twscan</a></li><li><a href="#reason-code" class="table-of-contents__link toc-highlight">原因碼</a></li><li><a href="#policy-yaml" class="table-of-contents__link toc-highlight">policy.yaml</a></li><li><a href="#sensitive-keywords" class="table-of-contents__link toc-highlight">敏感關鍵字</a></li><li><a href="#sensitive-names" class="table-of-contents__link toc-highlight">敏感名稱清單</a></li><li><a href="#cloud-allowlist" class="table-of-contents__link toc-highlight">上雲白名單</a></li><li><a href="#cloud-permission" class="table-of-contents__link toc-highlight">上雲權限</a></li><li><a href="#kb-marker" class="table-of-contents__link toc-highlight">知識庫標記</a></li><li><a href="#setting-fields" class="table-of-contents__link toc-highlight">設定類欄位</a></li><li><a href="#full-text" class="table-of-contents__link toc-highlight">全文</a></li><li><a href="#other-fields" class="table-of-contents__link toc-highlight">其他欄位</a></li><li><a href="#custom-fields" class="table-of-contents__link toc-highlight">自己取名的欄位</a></li><li><a href="#route" class="table-of-contents__link toc-highlight">去處</a></li><li><a href="#tool-call-record" class="table-of-contents__link toc-highlight">工具呼叫紀錄</a></li><li><a href="#gate1-marks" class="table-of-contents__link toc-highlight">第 1 關標記</a></li><li><a href="#false-positive" class="table-of-contents__link toc-highlight">誤判</a></li><li><a href="#prompt-injection" class="table-of-contents__link toc-highlight">提示注入</a></li><li><a href="#owasp-llm-top-10" class="table-of-contents__link toc-highlight">OWASP LLM Top 10</a></li><li><a href="#personal-data" class="table-of-contents__link toc-highlight">個資</a></li><li><a href="#labeled-test-set" class="table-of-contents__link toc-highlight">標註測試集</a></li><li><a href="#property-based-testing" class="table-of-contents__link toc-highlight">性質測試</a></li><li><a href="#regression-test" class="table-of-contents__link toc-highlight">回歸測試</a></li><li><a href="#router-model" class="table-of-contents__link toc-highlight">判斷用的模型</a></li><li><a href="#router-model-2b" class="table-of-contents__link toc-highlight">路由小模型</a></li></ul></li><li><a href="#軟體元件" class="table-of-contents__link toc-highlight">軟體元件</a><ul><li><a href="#container" class="table-of-contents__link toc-highlight">container</a></li><li><a href="#image" class="table-of-contents__link toc-highlight">映像檔</a></li><li><a href="#digest" class="table-of-contents__link toc-highlight">digest</a></li><li><a href="#kubernetes" class="table-of-contents__link toc-highlight">Kubernetes</a></li><li><a href="#podman" class="table-of-contents__link toc-highlight">Podman</a></li><li><a href="#pod" class="table-of-contents__link toc-highlight">pod</a></li><li><a href="#systemd-unit" class="table-of-contents__link toc-highlight">systemd 單元</a></li><li><a href="#quadlet" class="table-of-contents__link toc-highlight">Quadlet</a></li><li><a href="#drop-in" class="table-of-contents__link toc-highlight">drop-in</a></li><li><a href="#kubernetes-yaml" class="table-of-contents__link toc-highlight">Kubernetes YAML</a></li><li><a href="#named-volume" class="table-of-contents__link toc-highlight">named volume</a></li><li><a href="#podman-secret" class="table-of-contents__link toc-highlight">podman secret</a></li><li><a href="#configmap" class="table-of-contents__link toc-highlight">ConfigMap</a></li><li><a href="#deploy-files" class="table-of-contents__link toc-highlight">部署檔</a></li><li><a href="#recreate-pod" class="table-of-contents__link toc-highlight">重建 pod</a></li><li><a href="#ready" class="table-of-contents__link toc-highlight">就緒</a></li><li><a href="#cutover" class="table-of-contents__link toc-highlight">切換</a></li><li><a href="#rollback" class="table-of-contents__link toc-highlight">回復</a></li><li><a href="#journal" class="table-of-contents__link toc-highlight">systemd 日誌</a></li><li><a href="#podman-restart" class="table-of-contents__link toc-highlight">podman-restart.service</a></li><li><a href="#registry" class="table-of-contents__link toc-highlight">registry</a></li><li><a href="#nvidia-container-toolkit" class="table-of-contents__link toc-highlight">NVIDIA Container Toolkit</a></li><li><a href="#cdi" class="table-of-contents__link toc-highlight">CDI</a></li><li><a href="#vllm" class="table-of-contents__link toc-highlight">vLLM</a></li><li><a href="#litellm" class="table-of-contents__link toc-highlight">LiteLLM</a></li><li><a href="#master-key" class="table-of-contents__link toc-highlight">管理金鑰</a></li><li><a href="#chat-key" class="table-of-contents__link toc-highlight">對話金鑰</a></li><li><a href="#internal-key" class="table-of-contents__link toc-highlight">內部金鑰</a></li><li><a href="#open-webui" class="table-of-contents__link toc-highlight">Open WebUI</a></li><li><a href="#nginx" class="table-of-contents__link toc-highlight">nginx</a></li><li><a href="#egress-proxy" class="table-of-contents__link toc-highlight">egress-proxy</a></li><li><a href="#postgresql" class="table-of-contents__link toc-highlight">PostgreSQL</a></li><li><a href="#pgvector" class="table-of-contents__link toc-highlight">pgvector</a></li><li><a href="#hugging-face" class="table-of-contents__link toc-highlight">Hugging Face</a></li><li><a href="#groq" class="table-of-contents__link toc-highlight">Groq</a></li><li><a href="#cloudflare" class="table-of-contents__link toc-highlight">Cloudflare</a></li><li><a href="#sso" class="table-of-contents__link toc-highlight">SSO</a></li></ul></li><li><a href="#模型與知識庫" class="table-of-contents__link toc-highlight">模型與知識庫</a><ul><li><a href="#main-model" class="table-of-contents__link toc-highlight">主力模型</a></li><li><a href="#token" class="table-of-contents__link toc-highlight">token</a></li><li><a href="#login-token" class="table-of-contents__link toc-highlight">登入 token</a></li><li><a href="#context-length" class="table-of-contents__link toc-highlight">context 長度</a></li><li><a href="#kv-cache" class="table-of-contents__link toc-highlight">KV cache</a></li><li><a href="#knowledge-base" class="table-of-contents__link toc-highlight">知識庫</a></li><li><a href="#builtin-tools" class="table-of-contents__link toc-highlight">內建工具</a></li><li><a href="#rag" class="table-of-contents__link toc-highlight">RAG</a></li><li><a href="#embedding" class="table-of-contents__link toc-highlight">embedding</a></li><li><a href="#rerank" class="table-of-contents__link toc-highlight">rerank</a></li><li><a href="#fine-tuning" class="table-of-contents__link toc-highlight">Fine-tuning</a></li><li><a href="#adapter" class="table-of-contents__link toc-highlight">adapter</a></li></ul></li><li><a href="#網路與憑證" class="table-of-contents__link toc-highlight">網路與  憑證</a><ul><li><a href="#network-segmentation" class="table-of-contents__link toc-highlight">網路區隔</a></li><li><a href="#ai-net" class="table-of-contents__link toc-highlight">ai-net</a></li><li><a href="#front-net" class="table-of-contents__link toc-highlight">front-net</a></li><li><a href="#egress-net" class="table-of-contents__link toc-highlight">egress-net</a></li><li><a href="#internal-network" class="table-of-contents__link toc-highlight">internal 網路</a></li><li><a href="#self-signed-cert" class="table-of-contents__link toc-highlight">自簽憑證</a></li><li><a href="#hosts-file" class="table-of-contents__link toc-highlight">hosts 檔</a></li><li><a href="#csp" class="table-of-contents__link toc-highlight">CSP</a></li></ul></li><li><a href="#紀錄與保存" class="table-of-contents__link toc-highlight">紀錄與保存</a><ul><li><a href="#observability" class="table-of-contents__link toc-highlight">可觀測性</a></li><li><a href="#langfuse" class="table-of-contents__link toc-highlight">Langfuse</a></li><li><a href="#trace" class="table-of-contents__link toc-highlight">trace</a></li><li><a href="#langfuse-tag" class="table-of-contents__link toc-highlight">Langfuse 標籤</a></li><li><a href="#non-content-records" class="table-of-contents__link toc-highlight">原文以外的紀錄</a></li><li><a href="#clickhouse" class="table-of-contents__link toc-highlight">ClickHouse</a></li><li><a href="#redis" class="table-of-contents__link toc-highlight">Redis</a></li><li><a href="#seaweedfs" class="table-of-contents__link toc-highlight">SeaweedFS</a></li><li><a href="#opentelemetry" class="table-of-contents__link toc-highlight">OpenTelemetry</a></li><li><a href="#ttl" class="table-of-contents__link toc-highlight">TTL</a></li><li><a href="#langfuse-organization" class="table-of-contents__link toc-highlight">Langfuse 組織</a></li><li><a href="#scim" class="table-of-contents__link toc-highlight">SCIM</a></li></ul></li><li><a href="#環境" class="table-of-contents__link toc-highlight">環境</a><ul><li><a href="#test-machine" class="table-of-contents__link toc-highlight">測試機</a></li><li><a href="#control-host" class="table-of-contents__link toc-highlight">主控機</a></li><li><a href="#load-sh" class="table-of-contents__link toc-highlight">load.sh</a></li><li><a href="#production" class="table-of-contents__link toc-highlight">正式環境</a></li><li><a href="#original-build" class="table-of-contents__link toc-highlight">原始建置</a></li><li><a href="#fake-cloud" class="table-of-contents__link toc-highlight">mock server</a></li><li><a href="#ephemeral-env" class="table-of-contents__link toc-highlight">臨時環境</a></li><li><a href="#request-file" class="table-of-contents__link toc-highlight">請求檔</a></li><li><a href="#local-experiment" class="table-of-contents__link toc-highlight">本機實驗</a></li><li><a href="#trial-version" class="table-of-contents__link toc-highlight">試驗版</a></li><li><a href="#report-codes" class="table-of-contents__link toc-highlight">報告代號</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>

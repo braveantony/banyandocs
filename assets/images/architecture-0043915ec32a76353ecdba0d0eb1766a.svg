@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="656" viewBox="0 0 1200 656" font-family="Inter, 'Noto Sans TC', Arial, sans-serif">
+  <defs>
+    <marker id="a-main" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/>
+    </marker>
+    <marker id="a-egress" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="a-aux" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- 實色背景：深色、淺色網頁都看得清楚 -->
+  <rect x="0" y="0" width="1200" height="656" fill="#FFFFFF"/>
+
+  <!-- 主機 -->
+  <rect x="140" y="20" width="896" height="580" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="158" y="51" font-size="16" font-weight="700" fill="#0F172A">主機</text>
+  <text x="200" y="51" font-size="13" fill="#334155">Podman · 15 pods · systemd</text>
+  <text x="1018" y="51" font-size="13" font-weight="600" fill="#334155" text-anchor="end">NVIDIA H100 NVL ×2</text>
+
+  <!-- front-net -->
+  <rect x="152" y="72" width="94" height="178" rx="8" fill="#FFF1DB" stroke="#C2410C" stroke-width="1.5"/>
+  <text x="162" y="95" font-size="13.5" font-weight="700" fill="#9A3412">front-net</text>
+  <text x="162" y="112" font-size="11.5" fill="#9A3412">對外入口</text>
+
+  <!-- ai-net -->
+  <rect x="260" y="72" width="642" height="512" rx="8" fill="#EAF2FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="274" y="95" font-size="13.5" font-weight="700" fill="#1E3A8A">ai-net</text>
+  <rect x="324" y="81" width="66" height="20" rx="10" fill="#1D4ED8"/>
+  <text x="357" y="95" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">內部網路</text>
+
+  <!-- egress-net -->
+  <rect x="916" y="72" width="110" height="240" rx="8" fill="#F1EAFF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="1016" y="95" font-size="13.5" font-weight="700" fill="#5B21B6" text-anchor="end">egress-net</text>
+  <text x="1016" y="112" font-size="11.5" fill="#5B21B6" text-anchor="end">對外出口</text>
+
+  <!-- GPU 0 -->
+  <rect x="596" y="290" width="142" height="218" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+  <text x="606" y="311" font-size="13" font-weight="700" fill="#14532D">GPU 0</text>
+
+  <!-- GPU 1 -->
+  <rect x="750" y="290" width="142" height="94" rx="8" fill="#FCE7F3" stroke="#BE185D" stroke-width="1.5"/>
+  <text x="760" y="311" font-size="13" font-weight="700" fill="#831843">GPU 1</text>
+
+  <!-- Langfuse -->
+  <rect x="270" y="378" width="314" height="192" rx="8" fill="#E0F2F1" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="302" y="399" font-size="13" font-weight="700" fill="#134E4A">Langfuse</text>
+  <text x="366" y="399" font-size="11.5" fill="#134E4A">5 個 container</text>
+
+  <!-- 連線：資料與紀錄 -->
+  <g fill="none" stroke="#64748B" stroke-width="1.5">
+    <line x1="429" y1="210" x2="429" y2="275" marker-end="url(#a-aux)"/>
+    <polyline points="548,220 548,304 491,304" marker-end="url(#a-aux)"/>
+    <line x1="562" y1="220" x2="562" y2="407" marker-end="url(#a-aux)"/>
+    <line x1="290" y1="210" x2="290" y2="407" marker-end="url(#a-aux)"/>
+    <line x1="470" y1="408" x2="470" y2="333" marker-end="url(#a-aux)"/>
+  </g>
+
+  <!-- 連線：提問路徑 -->
+  <g fill="none" stroke="#0F172A" stroke-width="2.2">
+    <line x1="90" y1="180" x2="199" y2="180" marker-end="url(#a-main)"/>
+    <line x1="304" y1="180" x2="367" y2="180" marker-end="url(#a-main)"/>
+    <line x1="490" y1="180" x2="539" y2="180" marker-end="url(#a-main)"/>
+    <line x1="667" y1="220" x2="667" y2="289" marker-end="url(#a-main)"/>
+    <line x1="772" y1="220" x2="772" y2="289" marker-end="url(#a-main)"/>
+  </g>
+
+  <!-- 連線：對外出口 -->
+  <g fill="none" stroke="#7C3AED" stroke-width="2.2">
+    <line x1="794" y1="180" x2="851" y2="180" marker-end="url(#a-egress)"/>
+    <line x1="970" y1="180" x2="1053" y2="180" marker-end="url(#a-egress)"/>
+    <polyline points="940,210 940,272 1053,272" stroke-dasharray="7 5" marker-end="url(#a-egress)"/>
+  </g>
+
+  <!-- 連線上的名詞 -->
+  <text x="115" y="171" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">HTTPS</text>
+  <text x="115" y="198" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">443</text>
+  <text x="335" y="171" font-size="11" fill="#334155" text-anchor="middle">ai.&lt;網域&gt;</text>
+  <text x="297" y="250" font-size="11" fill="#334155">obs.&lt;網域&gt;</text>
+
+  <!-- 使用者 -->
+  <rect x="12" y="152" width="78" height="56" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+  <text x="51" y="185" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">使用者</text>
+
+  <!-- nginx：front-net 與 ai-net -->
+  <rect x="200" y="150" width="104" height="60" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+  <text x="252" y="185" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">nginx</text>
+
+  <!-- Open WebUI -->
+  <rect x="368" y="150" width="122" height="60" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+  <text x="429" y="185" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Open WebUI</text>
+
+  <!-- LiteLLM -->
+  <rect x="540" y="140" width="254" height="80" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+  <text x="667" y="166" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">LiteLLM</text>
+  <rect x="551" y="180" width="108" height="26" rx="6" fill="#FEF9C3" stroke="#A16207" stroke-width="1.2"/>
+  <text x="605" y="197" font-size="11" fill="#422006" text-anchor="middle">model_guard.py</text>
+  <rect x="665" y="180" width="118" height="26" rx="6" fill="#FEF9C3" stroke="#A16207" stroke-width="1.2"/>
+  <text x="724" y="197" font-size="11" fill="#422006" text-anchor="middle">tw_sensitivity.py</text>
+
+  <!-- egress-proxy：ai-net 與 egress-net -->
+  <rect x="852" y="150" width="118" height="60" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+  <text x="911" y="177" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">egress-proxy</text>
+  <text x="911" y="196" font-size="11.5" fill="#5B21B6" text-anchor="middle">Squid</text>
+
+  <!-- PostgreSQL -->
+  <rect x="368" y="276" width="122" height="56" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+  <text x="429" y="300" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">PostgreSQL</text>
+  <text x="429" y="319" font-size="11.5" fill="#334155" text-anchor="middle">pgvector</text>
+
+  <!-- GPU 0 上的三個模型 -->
+  <g text-anchor="middle">
+    <rect x="604" y="320" width="126" height="54" rx="7" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+    <text x="667" y="343" font-size="13.5" font-weight="700" fill="#0F172A">vllm-main</text>
+    <text x="667" y="361" font-size="11" fill="#334155">Inkling-2-Mini</text>
+
+    <rect x="604" y="382" width="126" height="54" rx="7" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+    <text x="667" y="405" font-size="13.5" font-weight="700" fill="#0F172A">vllm-embed</text>
+    <text x="667" y="423" font-size="11" fill="#334155">bge-m3</text>
+
+    <rect x="604" y="444" width="126" height="54" rx="7" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+    <text x="667" y="467" font-size="13.5" font-weight="700" fill="#0F172A">vllm-rerank</text>
+    <text x="667" y="485" font-size="11" fill="#334155">bge-reranker-v2-m3</text>
+  </g>
+
+  <!-- GPU 1 上的圖像模型 -->
+  <g text-anchor="middle">
+    <rect x="758" y="320" width="126" height="54" rx="7" fill="#FFFFFF" stroke="#BE185D" stroke-width="1.5"/>
+    <text x="821" y="343" font-size="13.5" font-weight="700" fill="#0F172A">vllm-image</text>
+    <text x="821" y="361" font-size="11" fill="#334155">Qwen-Image-2512</text>
+  </g>
+
+  <!-- Langfuse 的五個 container -->
+  <g text-anchor="middle">
+    <rect x="280" y="408" width="294" height="40" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="427" y="433" font-size="13.5" font-weight="700" fill="#0F172A">langfuse-web</text>
+
+    <rect x="280" y="456" width="143" height="48" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="351.5" y="485" font-size="13" font-weight="700" fill="#0F172A">langfuse-worker</text>
+
+    <rect x="431" y="456" width="143" height="48" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="502.5" y="476" font-size="13" font-weight="700" fill="#0F172A">lf-redis</text>
+    <text x="502.5" y="494" font-size="11" fill="#334155">Redis</text>
+
+    <rect x="280" y="512" width="143" height="48" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="351.5" y="532" font-size="13" font-weight="700" fill="#0F172A">lf-clickhouse</text>
+    <text x="351.5" y="550" font-size="11" fill="#334155">ClickHouse</text>
+
+    <rect x="431" y="512" width="143" height="48" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="502.5" y="532" font-size="13" font-weight="700" fill="#0F172A">lf-s3</text>
+    <text x="502.5" y="550" font-size="11" fill="#334155">SeaweedFS</text>
+  </g>
+
+  <!-- registry：不在三個網路裡 -->
+  <rect x="152" y="500" width="94" height="60" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="199" y="526" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">registry</text>
+  <text x="199" y="545" font-size="10.5" fill="#334155" text-anchor="middle">127.0.0.1:5000</text>
+
+  <!-- 雲端模型 -->
+  <text x="1122" y="130" font-size="13" font-weight="700" fill="#5B21B6" text-anchor="middle">雲端模型</text>
+
+  <rect x="1054" y="144" width="136" height="72" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+  <text x="1066" y="169" font-size="15" font-weight="700" fill="#0F172A">Groq</text>
+  <rect x="1150" y="155" width="32" height="18" rx="9" fill="#7C3AED"/>
+  <text x="1166" y="168" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">主要</text>
+  <text x="1066" y="189" font-size="11.5" fill="#5B21B6">api.groq.com</text>
+  <text x="1066" y="206" font-size="11.5" fill="#334155">gpt-oss-120b</text>
+
+  <rect x="1054" y="236" width="136" height="72" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="7 5"/>
+  <text x="1066" y="261" font-size="15" font-weight="700" fill="#0F172A">Cloudflare</text>
+  <rect x="1150" y="247" width="32" height="18" rx="9" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="1166" y="260" font-size="10.5" font-weight="700" fill="#5B21B6" text-anchor="middle">備援</text>
+  <text x="1066" y="281" font-size="11.5" fill="#5B21B6">api.cloudflare.com</text>
+  <text x="1066" y="298" font-size="11.5" fill="#334155">gpt-oss-120b</text>
+
+  <!-- 圖例 -->
+  <g font-size="12" fill="#334155">
+    <line x1="140" y1="630" x2="176" y2="630" stroke="#0F172A" stroke-width="2.2" marker-end="url(#a-main)"/>
+    <text x="184" y="634">提問路徑</text>
+    <line x1="270" y1="630" x2="306" y2="630" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#a-egress)"/>
+    <text x="314" y="634">對外出口</text>
+    <line x1="400" y1="630" x2="436" y2="630" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#a-egress)"/>
+    <text x="444" y="634">備援</text>
+    <line x1="506" y1="630" x2="542" y2="630" stroke="#64748B" stroke-width="1.5" marker-end="url(#a-aux)"/>
+    <text x="550" y="634">資料與紀錄</text>
+  </g>
+</svg>
