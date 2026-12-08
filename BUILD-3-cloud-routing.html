@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">串接雲端模型 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/BUILD-3-cloud-routing"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="串接雲端模型 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁｜上一份：部署地端服務｜下一份：可觀測性"><meta data-rh="true" property="og:description" content="← 手冊首頁｜上一份：部署地端服務｜下一份：可觀測性"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/BUILD-3-cloud-routing"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/BUILD-3-cloud-routing" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/BUILD-3-cloud-routing" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"串接雲端模型","item":"https://braveantony.github.io/banyandocs/BUILD-3-cloud-routing"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.206e01eb.css">
-<script src="/banyandocs/assets/js/runtime~main.81be0a9d.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.4619e1a1.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.ff835c61.js" defer="defer"></script>
 </head>
 <body>
@@ -257,7 +257,7 @@
 <p>LiteLLM 從第 5 章起就只接 <a title="container 互連用的內部網路，連不到外部。" class="" href="/banyandocs/GLOSSARY#ai-net"><code>ai-net</code></a>，連不到外面。這一節先架設正向代理 <code>egress-proxy</code>（Squid），再重建 LiteLLM，讓它經代理上雲：</p>
 <ul>
 <li class="">它是唯一同時接在 <code>ai-net</code> 與 <a title="只有 egress-proxy 接的網路，用來連雲端。" class="" href="/banyandocs/GLOSSARY#egress-net"><code>egress-net</code></a> 的 container。</li>
-<li class="">只放行連到 <code>api.groq.com</code>、<code>api.cloudflare.com</code> 的 HTTPS，其他目的地一律拒絕。</li>
+<li class="">只放行連到 <code>api.groq.com</code>、<code>api.cloudflare.com</code> 的 <a title="加密的網頁連線，網址開頭是 `https://`。" class="" href="/banyandocs/GLOSSARY#https">HTTPS</a>，其他目的地一律拒絕。</li>
 <li class="">只接受 LiteLLM 的連線，而且要帶對的帳號密碼。<code>ai-net</code> 上其他的 container 連得到代理，但請求一律被拒絕。</li>
 <li class="">LiteLLM 的對外連線都設定成經過它。</li>
 </ul>
@@ -271,7 +271,7 @@
 <p>密碼放在哪裡：</p>
 <ul>
 <li class=""><code>platform.env</code> 的 <code>PROXY_PASS</code>：「架設正向代理」的第一格產生後存在這裡。檔案權限是 600，只有擁有者讀得到。</li>
-<li class=""><code>litellm.env</code> 的 <code>HTTPS_PROXY</code>：網址寫成 <code>http://litellm:&lt;密碼&gt;@egress-proxy:3128</code>。LiteLLM 連代理時會自動帶上這組帳號密碼。檔案權限也是 600。</li>
+<li class=""><code>litellm.env</code> 的 <code>HTTPS_PROXY</code>：網址寫成 <code>http://litellm:&lt;密碼&gt;@egress-proxy:3128</code>。LiteLLM 連代理 時會自動帶上這組帳號密碼。檔案權限也是 600。</li>
 <li class=""><code>~/srv/proxy/passwd</code>：給 Squid 核對用的密碼檔，只有一行「帳號:密碼的雜湊」。雜湊是把密碼算過之後的結果，沒辦法反推回密碼，所以檔案裡沒有密碼本身。Squid 在 container 裡用另一個身分（<code>proxy</code>）讀它，所以權限是 644。</li>
 </ul>
 <p>要留意：</p>
@@ -285,7 +285,7 @@
 <p>LiteLLM 在 <code>ai-net</code> 要有固定的位址：</p>
 <ul>
 <li class="">位址是 <code>ai-net</code> 閘道位址的最後一段換成 250，預設是 <code>10.90.0.250</code>。下面第一格把它存進 <code>platform.env</code> 的 <code>LITELLM_IP</code>。</li>
-<li class="">這個位址寫在 <code>banyan-litellm.kube</code>（<code>Network=ai-net:ip=10.90.0.250,alias=litellm</code>），由 <code>render.py</code> 從 <code>LITELLM_IP</code> 填入。<a title="共用網路的一組 container。" class="" href="/banyandocs/GLOSSARY#pod">pod</a> 每次重建都用同一個位址，不用另外帶參數。測試機 2026-12-05 改成 pod 之後，<code>systemctl restart banyan-litellm</code> 之後位址仍是 <code>10.90.0.250</code>（紀錄 <code>verify/rec/20261205-011026-pods-s4-c</code>）。</li>
+<li class="">這個位址 寫在 <code>banyan-litellm.kube</code>（<code>Network=ai-net:ip=10.90.0.250,alias=litellm</code>），由 <code>render.py</code> 從 <code>LITELLM_IP</code> 填入。<a title="共用網路的一組 container。" class="" href="/banyandocs/GLOSSARY#pod">pod</a> 每次重建都用同一個位址，不用另外帶參數。測試機 2026-12-05 改成 pod 之後，<code>systemctl restart banyan-litellm</code> 之後位址仍是 <code>10.90.0.250</code>（紀錄 <code>verify/rec/20261205-011026-pods-s4-c</code>）。</li>
 <li class="">podman 自動配發位址時由小到大，會跳過使用中的位址；重開機後從 <code>.2</code> 重新開始。測試機重開機後，<code>ai-net</code> 上其他 13 個 container 拿到 <code>.2</code> 到 <code>.14</code>，LiteLLM 仍是 <code>.250</code>。</li>
 <li class="">限制：LiteLLM 停止或被刪除的期間，<code>.250</code> 是空的。自動配發剛好輪到它時，會被別的 container 拿走，LiteLLM 就起不來，錯誤訊息是 <code>IPAM error: requested ip address … is already allocated</code>。拿走位址的 container 沒有密碼，一樣上不了雲。這項限制也列在 <a class="" href="/banyandocs/STATUS">目前狀態</a>。</li>
 </ul>
@@ -363,7 +363,7 @@
 <p>第三格把 <code>litellm.env</code> 的新值放進 secret，再重建 LiteLLM 的 pod。<code>systemctl restart</code> 會刪掉舊的 pod、照新的 YAML 與 secret 建一個新的，等 LiteLLM <a title="服務已能接請求，wait-ready 檢查通過。" class="" href="/banyandocs/GLOSSARY#ready">就緒</a>才回來，最多 5 分鐘；畫面沒動是正常的，不要按 Ctrl+C：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">python3 $HOME/srv/temp/pods/bin/make-secrets.py --apply litellm-secret</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo systemctl restart banyan-litellm</span><br></div></code></pre></div></div>
 <ul>
-<li class="">執行結果：這時只剩 Langfuse 的兩個值還沒有（第 10 章才填），印出的「還沒有值，先不放進 secret」那一行只列 <code>litellm-secret/LANGFUSE_PUBLIC_KEY litellm-secret/LANGFUSE_SECRET_KEY</code>。</li>
+<li class="">執行結果：這時只剩 Langfuse 的兩個值還沒有（第 10 章才填），印出的  「還沒有值，先不放進 secret」那一行只列 <code>litellm-secret/LANGFUSE_PUBLIC_KEY litellm-secret/LANGFUSE_SECRET_KEY</code>。</li>
 <li class="">怎樣算成功：最後一行是 <code>OK   litellm-secret</code>，<code>systemctl restart</code> 沒有印錯誤。</li>
 <li class=""><code>litellm.env</code> 的值只在 pod 建立時讀入，所以一定要 <code>systemctl restart</code>。只 <code>sudo podman restart litellm</code> 不會讀到新值。</li>
 </ul>
@@ -398,9 +398,9 @@
 <li class="">最後一行是 <code>router_params (40, {&#x27;chat_template_kwargs&#x27;: {&#x27;enable_thinking&#x27;: False}})</code> 時，是 <code>policy.yaml</code> 沒有 <code>router_</code> 兩行，<code>auto</code> 與 <code>ask-cloud</code> 會全部留在地端；處理方式同上。</li>
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="確認-litellm-只連得到兩家雲端">確認 LiteLLM 只連得到兩家雲端<a href="#確認-litellm-只連得到兩家雲端" class="hash-link" aria-label="確認 LiteLLM 只連得到兩家雲端的直接連結" title="確認 LiteLLM 只連得到兩家雲端的直接連結" translate="no">​</a></h4>
-<p>下面這一格經過代理與不經過代理，各連兩家雲端與 example.com：</p>
+<p>下面這一格經過代理與不經過代理，各連 兩家雲端與 example.com：</p>
 <ul>
-<li class="">經過代理時，兩家雲端都有回應 HTTP 狀態碼，代 表代理放行，也代表 LiteLLM 這個 container 有把 <code>HTTPS_PROXY</code> 裡的帳號密碼帶給代理。這裡沒有帶雲端的金鑰，所以 Groq 回 401；Cloudflare 的這個網址回 404。</li>
+<li class="">經過代理時，兩家雲端都有回應 HTTP 狀態碼，代表代理放行，也代表 LiteLLM 這個 container 有把 <code>HTTPS_PROXY</code> 裡的帳號密碼帶給代理。這裡沒有帶雲端的金鑰，所以 Groq 回 401；Cloudflare 的這個網址回 404。</li>
 <li class="">經過代理時，其他網站被代理拒絕。</li>
 <li class="">不經過代理時，一律連不到。</li>
 </ul>
@@ -483,7 +483,7 @@
 <table><thead><tr><th>指令</th><th>做什麼</th></tr></thead><tbody><tr><td><code>python3 /usr/local/libexec/banyan/litellm_files.py --out $HOME/srv/pods/systemd/litellm-files.yaml</code></td><td><code>litellm_files.py</code> 是產生 <code>litellm-files.yaml</code> 的程式。它把主機上的 <code>config.yaml</code>、<code>policy.yaml</code> 包成 ConfigMap 檔（ConfigMap <code>litellm-files</code>）。印出兩個檔的大小與 sha256 開頭，最後一行 <code>已輸出 /home/&lt;使用者&gt;/srv/pods/systemd/litellm-files.yaml</code>。印出「機密欄位寫了實際值」時，照它列的欄位改成 <code>os.environ/&lt;變數&gt;</code> 再重跑</td></tr><tr><td><code>sudo install -m 600 $HOME/srv/pods/systemd/litellm-files.yaml /etc/containers/systemd/litellm-files.yaml</code></td><td>安裝到 <a title="Podman 內建，讀 .kube 檔產生單元。" class="" href="/banyandocs/GLOSSARY#quadlet">Quadlet</a> 的資料夾 <code>/etc/containers/systemd/</code>，權限 600。沒有輸出</td></tr><tr><td><code>sudo systemctl restart banyan-litellm</code></td><td>刪掉舊的 pod、照新的 ConfigMap 建一個新的，等 LiteLLM 就緒才回來。約 30 秒，這段時間 LiteLLM 不能用。沒有輸出</td></tr></tbody></table>
 <p>三道指令用 <code>&amp;&amp;</code> 串成一格：前一道失敗時，後面不會執行，LiteLLM 不會被重建；照錯誤訊息修好再貼一次。貼完之後一定要用 <code>cmp</code> 確認 container 裡的檔和主機相同，印出「已生效」才算完成。</p>
 <ul>
-<li class="">這三道指令與 <code>cmp</code> 是測試機 2026-12-05 實測（T19）的做法；實測時第一道指令的輸出沒有留下紀錄，結束碼 0。用 <code>&amp;&amp;</code> 串接的寫法依據 <code>verify/rec/20261205-011026-pods-s4-c/s04_c.sh</code> 的 <code>apply_new</code>（同  樣三道用 <code>&amp;&amp;</code> 串接，T19 與還原各跑一次，結束碼 0）。</li>
+<li class="">這三道指令與 <code>cmp</code> 是測試機 2026-12-05 實測（T19）的做法；實測時第一道指令的輸出沒有留下紀錄，結束碼 0。用 <code>&amp;&amp;</code> 串接的寫法依據 <code>verify/rec/20261205-011026-pods-s4-c/s04_c.sh</code> 的 <code>apply_new</code>（同樣三道用 <code>&amp;&amp;</code> 串接，T19 與還原各跑一次，結束碼 0）。</li>
 <li class=""><code>.kube</code> 沒有改，不用 <code>daemon-reload</code>。</li>
 <li class="">同樣的做法也寫在 <a class="" href="/banyandocs/TASK-policy-lists">調整敏感關鍵字與敏感名稱清單</a> 的「讓 LiteLLM 讀到新設定」。</li>
 </ul>
@@ -499,7 +499,7 @@
 <blockquote>
 <p>注意：下面第一格只適用第一次建置、白名單還是空的時候。</p>
 <ul>
-<li class="">它把 <code>policy.yaml</code> 裡整行 <code>cloud_allowed_emails</code> 換成只有管理員一人。白名單上如果已經有人，會全部被蓋掉，而且不會備份。</li>
+<li class="">它把 <code>policy.yaml</code> 裡整行 <code>cloud_allowed_emails</code> 換成只有管理員一人。白名單上如 果已經有人，會全部被蓋掉，而且不會備份。</li>
 <li class="">日後要開放或收回某人的上雲權限，改用 <a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a>：那一頁的指令會保留白名單上原有的人，並先備份 <code>policy.yaml</code>。</li>
 <li class="">這一格、下面清空白名單的第四格與 9-7 第四格的 <code>sed</code>，都假設 <code>cloud_allowed_emails</code>（9-7 還有 <code>sensitive_names</code>）在 <code>policy.yaml</code> 裡只佔一行。清單被寫成多行時不要貼：<code>sed</code> 只換掉第一行，<code>policy.yaml</code> 會解析失敗，LiteLLM 起不來（2026-11-30 在副本上實測）。任務頁的指令會把清單維持在一行；2026-11-30 在測試機實測白名單 5 個 email、敏感名稱 12 個時，這三格都正常。</li>
 </ul>
@@ -530,7 +530,7 @@
 <table><thead><tr><th>題</th><th>情況</th><th>由誰回答</th><th>log 的判斷</th></tr></thead><tbody><tr><td>1</td><td>管理員（在白名單）問不敏感又複雜的問題</td><td><code>https://api.groq.com/openai/v1</code>（雲端）</td><td><code>route=cloud reason=non-sensitive-complex</code></td></tr><tr><td>2</td><td>測試使用者（不在白名單）問同一題</td><td><code>http://vllm-main:8000/v1</code>（地端）</td><td><code>route=local reason=no-cloud-permission</code></td></tr><tr><td>3</td><td>管理員送含身分證字號的內容</td><td><code>http://vllm-main:8000/v1</code>（地端）</td><td><code>route=local reason=tw-pii</code></td></tr></tbody></table>
 <p>測完請貼下面兩格把白名單清空並確認，除非你已經看過 <a class="" href="/banyandocs/STATUS">STATUS.md</a> 並決定正式開放。</p>
 <blockquote>
-<p>注意：下面的第四格同樣是整行覆寫，會清空整份上雲白名單， 不只移除管理員，也不會備份。白名單上已經有其他人時不要貼，改用 <a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a> 的「收回」。</p>
+<p>注意：下面的第四格同樣是整行覆寫，會清空整份上雲白名單，不只移除管理員，也不會備份。白名單上已經有其他人時不要貼，改用 <a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a> 的「收回」。</p>
 </blockquote>
 <p>第四格把整行白名單換成空的：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sed -i &quot;s|^cloud_allowed_emails:.*|cloud_allowed_emails: []|&quot; $HOME/srv/policy/policy.yaml</span><br></div></code></pre></div></div>
@@ -553,9 +553,9 @@
 <li class=""><code>policy.yaml</code> 的 <code>sensitive_names</code> 放客戶名稱、專案代號、內部系統名稱。</li>
 <li class="">提問裡出現清單上的名稱就留在地端（第 3 關，原因碼 <code>name-list</code>），比對方式與敏感關鍵字相同。</li>
 <li class="">清單預設空白，由公司依實際情況填入。改完要照 9-6 開頭的三道指令讓 LiteLLM 讀到，再用 <code>cmp</code> 確認；只 <code>sudo podman restart litellm</code> 不會生效。</li>
-<li class="">日後調整的步驟見 <a class="" href="/banyandocs/TASK-policy-lists">調整敏感關鍵字與敏感名稱清單</a>。</li>
+<li class="">日後調整的步驟見 <a class="" href="/banyandocs/TASK-policy-lists"> 調整敏感關鍵字與敏感名稱清單</a>。</li>
 </ul>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=" 使用者主動要求上雲">使用者主動要求上雲<a href="#使用者主動要求上雲" class="hash-link" aria-label="使用者主動要求上雲的直接連結" title="使用者主動要求上雲的直接連結" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="使用者主動要求上雲">使用者主動要求上雲<a href="#使用者主動要求上雲" class="hash-link" aria-label="使用者主動要求上雲的直接連結" title="使用者主動要求上雲的直接連結" translate="no">​</a></h4>
 <ul>
 <li class="">9-2 加了一個別名 <code>ask-cloud</code>，Open WebUI 上顯示為「雲端（經敏感檢查）」。它和 <code>auto</code> 一樣預設由地端回答。</li>
 <li class="">使用者覺得地端答得不好時，可以改選它重問。</li>
@@ -631,7 +631,7 @@
 <li class="">第八格的兩行確認上雲白名單與敏感名稱清單已還原。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="9-8-換新版的-tw_sensitivitypy-與-twscan已經在用的機器">9-8 換新版的 <code>tw_sensitivity.py</code> 與 twscan（已經在用的機器）<a href="#9-8-換新版的-tw_sensitivitypy-與-twscan已經在用的機器" class="hash-link" aria-label="9-8-換新版的-tw_sensitivitypy-與-twscan已經在用的機器的直接連結" title="9-8-換新版的-tw_sensitivitypy-與-twscan已經在用的機器的直接連結" translate="no">​</a></h3>
-<p>這一節給已經做完第 9 章、正在使用的機器，換新版的 <code>tw_sensitivity.py</code>、<code>model_guard.py</code> 或 twscan，含回到上一版。第一次建置不用這一節。</p>
+<p>這一節  給已經做完第 9 章、正在使用的機器，換新版的 <code>tw_sensitivity.py</code>、<code>model_guard.py</code> 或 twscan，含回到上一版。第一次建置不用這一節。</p>
 <ul>
 <li class="">步驟另成一頁：<a class="" href="/banyandocs/BUILD-3-cloud-routing-01">9-8 換新版的 <code>tw_sensitivity.py</code> 與 twscan</a>。</li>
 <li class="">同一頁也有 Open WebUI 或 opencode 升級之後的<a class="" href="/banyandocs/BUILD-3-cloud-routing-01#%E9%87%8D%E6%96%B0%E7%94%A2%E7%94%9F%E6%8C%87%E7%B4%8B%E8%88%87%E7%AF%84%E6%9C%AC">重新產生指紋與範本</a>，含已經登記過的機器怎麼換掉舊的。</li>
