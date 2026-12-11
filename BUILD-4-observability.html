@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">可觀測性 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/BUILD-4-observability"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="可觀測性 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁｜上一份：串接雲端模型"><meta data-rh="true" property="og:description" content="← 手冊首頁｜上一份：串接雲端模型"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/BUILD-4-observability"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/BUILD-4-observability" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/BUILD-4-observability" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"可觀測性","item":"https://braveantony.github.io/banyandocs/BUILD-4-observability"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.206e01eb.css">
-<script src="/banyandocs/assets/js/runtime~main.91992095.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.9cd86282.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.1bda8fad.js" defer="defer"></script>
 </head>
 <body>
@@ -419,11 +419,12 @@
 <ul>
 <li class="">日後查詢的方式見 <a class="" href="/banyandocs/TASK-trace-request">查某個提問去了哪裡</a>。</li>
 <li class="">送給 <code>auto</code>、<code>ask-cloud</code> 的提問，紀錄裡還有 <code>tw_sensitivity.py</code> 寫的 <code>route</code> 標籤與 <code>reason</code> 標籤，例如 <code>route:local</code>、<code>reason:kb-context</code>，在 Langfuse 網頁上可以依標籤篩選。</li>
+<li class="">用 GitHub 登入的使用者，紀錄的 <strong>User ID</strong> 是他 GitHub 帳號的 email。照 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 8-6 的第 5 項確認一次。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="10-9-建立資安主管與維運的帳號">10-9 建立資安主管與維運的帳號<a href="#10-9-建立資安主管與維運的帳號" class="hash-link" aria-label="10-9 建立資安主管與維運的帳號的直接連結" title="10-9 建立資安主管與維運的帳號的直接連結" translate="no">​</a></h3>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼要暫時打開註冊">為什麼要暫時打開註冊<a href="#為什麼要暫時打開註冊" class="hash-link" aria-label="為什麼要暫時打開註冊的直接連結" title="為什麼要暫時打開註冊的直接連結" translate="no">​</a></h4>
 <ul>
-<li class="">10-5 關閉了自行註冊，關閉 後連被邀請的人也無法建立帳號。</li>
+<li class="">10-5 關閉了自行註冊，關閉後連被邀請的人也無法建立帳號。</li>
 <li class="">免費版也沒有能建立帳號的組織 API 金鑰（<a title="在系統之間自動建立與同步使用者帳號的標準。" class="" href="/banyandocs/GLOSSARY#scim">SCIM</a> 需要）。</li>
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="做法">做法<a href="#做法" class="hash-link" aria-label="做法的直接連結" title="做法的直接連結" translate="no">​</a></h4>
@@ -464,7 +465,7 @@
 <blockquote>
 <p>注意：第五到七格會暫時打開註冊，並重建 <code>langfuse-web</code> 兩次，期間 Langfuse 網頁會暫時打不開。</p>
 <ul>
-<li class="">第六格與第七格要接著貼，中間不能停：第  六格把設定檔蓋回關閉註冊，但要等第七格重建 <code>langfuse-web</code> 之後，註冊才真正關回。</li>
+<li class="">第六格與第七格要接著貼，中間不能停：第六格把設定檔蓋回關閉註冊，但要等第七格重建 <code>langfuse-web</code> 之後，註冊才真正關回。</li>
 <li class="">中途中斷（例如斷線）時，註冊可能還開著。重新連線後，貼後面「中斷時的還原」那兩格，把註冊關回。</li>
 <li class="">不論第幾次執行，第七格的最後兩行都要是「設定已關回註冊」與 <code>Sign up is disabled.</code>，才代表註冊已經關回。</li>
 <li class="">這三格與「中斷時的還原」<strong>沒有在測試機實測</strong>：測試機的帳號是改成 pod 之前建的（2026-11-30），換成 pod 之後沒有再打開過註冊。改已安裝的 ConfigMap 檔、<code>systemctl restart</code> 之後生效，是 LiteLLM 的 ConfigMap 實測過的行為（T19）。</li>
@@ -517,7 +518,7 @@
 <li class="">Langfuse 4 版把紀錄存在 ClickHouse 的 <code>events_full</code> 與 <code>events_core</code> 兩張表。</li>
 <li class="">原文在 <code>input</code>、<code>output</code> 兩個欄位：90 天後清空。</li>
 <li class="">整筆紀錄：365 天後刪除。</li>
-<li class="">到期的資料由 ClickHouse 在背景整理資料時清除，不是到期的那一刻立刻清掉。</li>
+<li class="">到期的資料由 ClickHouse 在背景整理資料時清  除，不是到期的那一刻立刻清掉。</li>
 </ul>
 <p>Langfuse 免費版沒有保存期限功能，所以直接在 ClickHouse 設定，並保留欄位原本的壓縮方式。這兩張表在 10-5 啟動 Langfuse 時才建立，所以這一格要在 10-5 之後執行。</p>
 <blockquote>
@@ -542,7 +543,7 @@
 <p>到這裡 15 個服務都已經用 <code>systemctl start</code> 啟動，但還不會開機自動啟動。這一節打開開機自動啟動，並停用 Podman 自己的開機服務 <a title="開機時統一啟動 container 的系統服務。" class="" href="/banyandocs/GLOSSARY#podman-restart"><code>podman-restart.service</code></a>。等 10-8 驗證通過再做。</p>
 <p>為什麼要在最後才做：</p>
 <ul>
-<li class="">前面各章逐一啟動、逐一驗證。中途就打開的話，做到一半重開機，還沒建  好的服務會一直啟動失敗。</li>
+<li class="">前面各章逐一啟動、逐一驗證。中途就打開的話，做到一半重開機，還沒建好的服務會一直啟動失敗。</li>
 <li class="">開機時 15 個單元由 systemd 照各單元寫好的先後順序啟動，例如同一張 GPU 上的三個模型依序載入、LiteLLM 等 PostgreSQL 與 Langfuse 就緒才啟動。</li>
 </ul>
 <p>第一格放上開機啟動的設定，讓 systemd 重新讀設定：</p>
@@ -569,7 +570,7 @@
 <ul>
 <li class="">為什麼要停用：15 個服務改由 systemd 啟動，它已經沒有要啟動的 container。</li>
 <li class="">留著會怎樣：之後有人又用 <code>podman run --restart=always</code> 建了 container，開機時它會被這個服務啟動，和 pod 搶資源。</li>
-<li class="">GPU 的準備（建立裝置檔、產生 <a title="描述如何把 GPU 等裝置交給 container 的規格。" class="" href="/banyandocs/GLOSSARY#cdi">CDI spec 檔</a>）原本掛在它上面（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 1-4 改成 pod 之前的做法），現在由 <code>banyan-gpu-init.service</code> 負責，四個 <a title="把模型載入 GPU 並提  供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 單元啟動前都會先跑它，停用 <code>podman-restart.service</code> 不影響 GPU。</li>
+<li class="">GPU 的準備（建立裝置檔、產生 <a title="描述如何把 GPU 等裝置交給 container 的規格。" class="" href="/banyandocs/GLOSSARY#cdi">CDI spec 檔</a>）原本掛在它上面（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 1-4 改成 pod 之前的做法），現在由 <code>banyan-gpu-init.service</code> 負責，四個 <a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 單元啟動前都會先跑它，停用 <code>podman-restart.service</code> 不影響 GPU。</li>
 </ul>
 <p>執行結果（測試機 2026-12-05 實測）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">Removed &#x27;/etc/systemd/system/default.target.wants/podman-restart.service&#x27;.</span><br></div></code></pre></div></div>
