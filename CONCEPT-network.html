@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">網路與對外連線 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-network"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="網路與對外連線 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-network"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-network" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-network" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"網路與對外連線","item":"https://braveantony.github.io/banyandocs/CONCEPT-network"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.206e01eb.css">
-<script src="/banyandocs/assets/js/runtime~main.d7714bae.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.f63d741e.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.1bda8fad.js" defer="defer"></script>
 </head>
 <body>
@@ -94,13 +94,13 @@
 <li class="">經 SSH 通道開 LiteLLM Admin UI，登入後看得到金鑰與模型清單。</li>
 </ul>
 </li>
-<li class=""><strong>還沒改的</strong>：憑證裡的 <code>llm.</code> 名稱還在。沒有網站在用，留著沒有安全上的差別。2026-12-04 照建議（等平台擁有者確認）：手冊簽憑證的指令拿掉 <code>llm.</code>，並在下一個測試機時段照新指令重簽一次；都還沒做。</li>
+<li class=""><strong>憑證的名稱</strong>：憑證只有 <code>ai.</code>、<code>obs.</code> 兩個名稱，不含 <code>llm.</code>（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-2）。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="例外主機本身">例外：主機本身<a href="#例外主機本身" class="hash-link" aria-label="例外：主機本身的直接連結" title="例外：主機本身的直接連結" translate="no">​</a></h3>
 <p>網路區隔管的是 container 之間、container 對外的連線，不管 container 連到主機本身。這一段另外由主機的防火牆規則擋住（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6）。</p>
 <p>沒有做 2-6 時（測試機 2026-11-30 套用規則之前的實測）：</p>
 <ul>
-<li class="">四個網路的 container 都連得到主機的 SSH：<code>ai-net</code>、<code>front-net</code>、<code>egress-net</code>，以及 registry 所在的 podman 預設網路。</li>
+<li class="">四個網路的 container 都連得到主機的 SSH：<code>ai-net</code>、<code>front-net</code>、<code>egress-net</code>，以及 registry  所在的 podman 預設網路。</li>
 <li class=""><code>ai-net</code> 的 container 除了閘道位址，還能用 IPv6 連到主機的 SSH。</li>
 <li class=""><code>front-net</code>、<code>egress-net</code> 與 podman 預設網路的 container，還連得到主機在區域網路上的位址。</li>
 <li class="">主機沒有啟用防火牆。</li>

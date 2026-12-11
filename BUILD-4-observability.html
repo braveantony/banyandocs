@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">可觀測性 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/BUILD-4-observability"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="可觀測性 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁｜上一份：串接雲端模型"><meta data-rh="true" property="og:description" content="← 手冊首頁｜上一份：串接雲端模型"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/BUILD-4-observability"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/BUILD-4-observability" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/BUILD-4-observability" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"可觀測性","item":"https://braveantony.github.io/banyandocs/BUILD-4-observability"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.206e01eb.css">
-<script src="/banyandocs/assets/js/runtime~main.d7714bae.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.f63d741e.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.1bda8fad.js" defer="defer"></script>
 </head>
 <body>
@@ -332,55 +332,31 @@
 <li class=""><code>diff</code> 印出幾行 <code>&lt;</code> 開頭的 <code>obs.</code> 設定時：對照 版還沒有 <code>obs.</code> 網站，先貼第一格。印出其他差異時：Kubernetes YAML 或對照版有一邊被改過，先不要往下做，查清楚是哪一邊改的。</li>
 </ul>
 <p>日後要改站台設定（例如上傳上限），改的是 Kubernetes YAML（<code>nginx.yaml</code>）的 ConfigMap，再照 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-7 的「重新產生、安裝」兩格與 <code>sudo systemctl restart banyan-nginx</code> 讓它生效。<code>nginx -s reload</code> 讀不到新的設定：ConfigMap 只在建立 pod 時寫進 container。</p>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="檢查憑證有沒有-obs-這個名稱">檢查憑證有沒有 <code>obs.</code> 這個名稱<a href="#檢查憑證有沒有-obs-這個名稱" class="hash-link" aria-label="檢查憑證有沒有-obs-這個名稱的直接連結" title="檢查憑證有沒有-obs-這個名稱的直接連結" translate="no">​</a></h4>
-<p>瀏覽器會比對網址和憑證裡的名稱。<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-2 簽的憑證要包含 <code>ai.</code>、<code>llm.</code>、<code>obs.</code> 三個名稱；照舊版手冊建好的機器，憑證只有 <code>ai.</code> 與 <code>llm.</code>。（<code>llm.</code> 這個名稱 2026-12-02 起已經沒有網站在用，憑證裡還留著；下次重簽要不要拿掉，由平台擁有者決定。）先用下面這一格檢查，它讀出憑證裡的名稱清單，看有沒有 <code>obs.</code>：</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">CRT=$HOME/srv/nginx/certs/tls.crt</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">if openssl x509 -in $CRT -noout -ext subjectAltName | grep -q &quot;DNS:obs.$DOMAIN&quot;; then</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  echo &quot;憑證已包含 obs.$DOMAIN，不用重簽&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">else</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  echo &quot;憑證沒有 obs.$DOMAIN。請貼下一格重簽憑證&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">fi</span><br></div></code></pre></div></div>
-<p>執行結果是下面兩種之一（<code>&lt;網域&gt;</code> 是你的網域）：</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="確認-obs-的憑證有效">確認 <code>obs.</code> 的憑證有效<a href="#確認-obs-的憑證有效" class="hash-link" aria-label="確認-obs-的憑證有效的直接連結" title="確認-obs-的憑證有效的直接連結" translate="no">​</a></h4>
+<p>瀏覽器會比對網址和憑證裡的名稱。<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-2 向 Let&#x27;s Encrypt 申請的憑證已經包含 <code>ai.</code> 與 <code>obs.</code> 兩個名稱，這裡不用重簽，只確認 nginx 對 <code>obs.</code> 送出的憑證瀏覽器會接受。</p>
+<p>這一格從本機以 <code>obs.&lt;網域&gt;</code> 這個名稱連 nginx，並且照瀏覽器的方式驗證憑證（沒有加 <code>-k</code>），印出登入頁的 HTTP 狀態碼：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">curl -s -o /dev/null -w &#x27;%{http_code}\n&#x27; --resolve obs.$DOMAIN:443:127.0.0.1 https://obs.$DOMAIN/auth/sign-in</span><br></div></code></pre></div></div>
+<table><thead><tr><th>參數</th><th>意思</th></tr></thead><tbody><tr><td><code>--resolve obs.$DOMAIN:443:127.0.0.1</code></td><td>這一次把 <code>obs.&lt;網域&gt;</code> 當成本機，不查 DNS；連線時仍用 <code>obs.&lt;網域&gt;</code> 這個名稱比對憑證</td></tr><tr><td>沒有 <code>-k</code></td><td>憑證不被信任、或名稱對不上時，<code>curl</code> 直接失敗，不會連下去</td></tr></tbody></table>
+<p>執行結果：</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">200</span><br></div></code></pre></div></div>
+<p>怎樣算成功：印出 <code>200</code>。</p>
+<p>印出 <code>000</code> 時，憑證沒有通過驗證：</p>
 <ul>
-<li class=""><code>憑證已包含 obs.&lt;網域&gt;，不用重簽</code>：跳過下面重簽的三格。</li>
-<li class=""><code>憑證沒有 obs.&lt;網域&gt;。請貼下一格重簽憑證</code>：依序貼下面重簽的三格。</li>
+<li class="">照 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-2 第六格查看憑證的名稱清單，要有 <code>obs.&lt;網域&gt;</code>。</li>
+<li class="">名稱清單寫在 <code>deploy/pods/kube/acme.yaml</code> 的 <code>--domains</code>。</li>
 </ul>
-<p>只有上一格說要重簽時，才貼下面三格。三格要在同一個終端機連線依序貼；斷線時從重簽的第一格重來（備份檔名會換成新的時間，不影響）。</p>
-<blockquote>
-<p>注意：這三格會換掉 nginx 的憑證與私鑰（舊的先備份在同一個目錄，檔名結尾是 <code>.bak-&lt;日期&gt;-&lt;時分秒&gt;</code>，依這台機器的時區；同一天重簽幾次，每次各留一份）。換掉之後，用戶端瀏覽器之前按過「繼續前往」的，要再按一次。</p>
-</blockquote>
-<p>重簽的第一格設定憑證目錄與備份檔名用的時間：</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">CERTS=$HOME/srv/nginx/certs</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">TS=$(date +%Y%m%d-%H%M%S)</span><br></div></code></pre></div></div>
-<table><thead><tr><th>變數</th><th>意思</th><th>值從哪裡來</th></tr></thead><tbody><tr><td><code>CERTS</code></td><td>nginx 的憑證與私鑰所在的目錄</td><td>固定值</td></tr><tr><td><code>TS</code></td><td>備份檔名結尾的日期與時分秒，同一天重簽幾次都各留一份</td><td>執行當下的時間</td></tr></tbody></table>
-<p>執行結果：沒有輸出。</p>
-<p>重簽的第二格先備份舊的憑證與私鑰，再重簽。新憑證的名稱清單包含 <code>ai.</code>、<code>llm.</code>、<code>obs.</code>，有效期重新計算 365 天：</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">cp -a $CERTS/tls.crt $CERTS/tls.crt.bak-$TS</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">cp -a $CERTS/tls.key $CERTS/tls.key.bak-$TS</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">openssl req -x509 -newkey rsa:4096 -nodes -days 365 \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  -keyout $CERTS/tls.key -out $CERTS/tls.crt \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  -subj &quot;/CN=ai.$DOMAIN&quot; -addext &quot;subjectAltName=DNS:ai.$DOMAIN,DNS:llm.$DOMAIN,DNS:obs.$DOMAIN&quot; 2&gt;/dev/null</span><br></div></code></pre></div></div>
-<p>執行結果：沒有輸出。</p>
-<p>重簽的第三格把新的憑證與私鑰放進 podman secret <code>nginx-tls</code>，重建 nginx 的 pod，最後印出新憑證的名稱清單與到期日：</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">python3 $HOME/srv/temp/pods/bin/make-secrets.py --apply nginx-tls</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo systemctl restart banyan-nginx</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">openssl x509 -in $CERTS/tls.crt -noout -ext subjectAltName -enddate</span><br></div></code></pre></div></div>
-<ul>
-<li class="">nginx 讀的憑證在 secret 裡，不是主機上的檔案；secret 只在建立 pod 時讀入，所以要 <code>systemctl restart</code>。重建的幾秒內網頁連不上。</li>
-</ul>
-<p>執行結果（後三行是改成 pod 之前在測試機重簽的輸出，網域是 <code>example.local</code>）：</p>
-<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">nginx-tls: tls.crt tls.key</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">OK   nginx-tls</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">X509v3 Subject Alternative Name: </span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    DNS:ai.example.local, DNS:llm.example.local, DNS:obs.example.local</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">notAfter=Nov 30 12:56:02 2027 GMT</span><br></div></code></pre></div></div>
-<ul>
-<li class="">這一格沒有在測試機實測：<code>make-secrets.py --apply nginx-tls</code> 只在 2026-12-04 一次建立十個 secret 時跑過，pod 之後沒有重簽過憑證。</li>
-</ul>
-<p>怎樣算成功：</p>
-<ul>
-<li class="">有一行 <code>OK   nginx-tls</code>，<code>systemctl restart</code> 沒有印錯誤。</li>
-<li class="">名稱清單有 <code>ai.</code>、<code>llm.</code>、<code>obs.</code> 三個。</li>
-<li class="">最後一行是新的到期日（簽發後 365 天）。</li>
-<li class="">再貼一次上面的檢查格，印出的是「憑證已包含 obs.&lt;網域&gt;，不用重簽」。</li>
-</ul>
-<p><code>systemctl restart</code> 失敗時（新憑證有問題，nginx 起不來，入口會斷線）：在同一個連線把 <code>$CERTS/tls.crt.bak-$TS</code>、<code>$CERTS/tls.key.bak-$TS</code> 用 <code>cp -a</code> 蓋回 <code>tls.crt</code>、<code>tls.key</code>，再貼一次重簽的第三格（這個還原沒有實測）。</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="用瀏覽器登入">用瀏覽器登入<a href="#用瀏覽器登入" class="hash-link" aria-label="用瀏覽器登入的直接連結" title="用瀏覽器登入的直接連結" translate="no">​</a></h4>
 <ol>
 <li class="">用戶端電腦的 <a title="電腦上手動指定「網域對應哪個 IP」的檔案。" class="" href="/banyandocs/GLOSSARY#hosts-file">hosts 檔</a>要有 <code>obs.&lt;網域&gt;</code>（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-5 那一行）。</li>
 <li class="">用瀏覽器開 <code>https://obs.&lt;網域&gt;</code>，以 <code>obs-admin@&lt;網域&gt;</code> 和 <code>langfuse.env</code> 裡的 <code>LF_ADMIN_PASSWORD</code> 登入。</li>
 </ol>
-<p>這張憑證是自己簽的，所以瀏覽器仍會顯示「簽發者不受信任」的警告，和第一次開 <code>ai.&lt;網域&gt;</code> 時相同，按「繼續前往」即可。重簽憑證不會讓 這個警告消失；有沒有包含 <code>obs.</code>，以上面檢查格的結果為準。</p>
+<p>憑證由 Let&#x27;s Encrypt 簽發，瀏覽器不會顯示憑證警告。出現警告時，先確認 hosts 檔那一行指到這台機器，再照上一格檢查。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="10-7-讓-litellm-送出紀錄">10-7 讓 LiteLLM 送出紀錄<a href="#10-7-讓-litellm-送出紀錄" class="hash-link" aria-label="10-7 讓 LiteLLM 送出紀錄的直接連結" title="10-7 讓 LiteLLM 送出紀錄的直接連結" translate="no">​</a></h3>
 <p>LiteLLM 透過 <a title="傳送紀錄與追蹤資料的開放標準。" class="" href="/banyandocs/GLOSSARY#opentelemetry">OpenTelemetry</a>（傳送紀錄的一種標準格式，設定裡的名稱是 <code>langfuse_otel</code>）把每一則請求送給 Langfuse。</p>
 <p>要改兩個地方，生效的方法不同：</p>
 <table><thead><tr><th>改什麼</th><th>放在哪裡</th><th>怎麼讓 LiteLLM 讀到</th></tr></thead><tbody><tr><td><code>config.yaml</code> 的 <code>callbacks</code> 加上 <code>langfuse_otel</code></td><td>ConfigMap <code>litellm-files</code></td><td>重新產生 ConfigMap 檔、安裝，再 <code>systemctl restart</code>，最後用 <code>cmp</code> 確認（和改 <a title="存放敏感關鍵字、敏感名稱清單與上雲白名單的設定檔。" class="" href="/banyandocs/GLOSSARY#policy-yaml"><code>policy.yaml</code></a> 相同，見 <a class="" href="/banyandocs/TASK-policy-lists">調整敏感關鍵字與敏感名稱清單</a> 的「讓 LiteLLM 讀到新設定」）</td></tr><tr><td>Langfuse 的兩把金鑰 <code>LANGFUSE_PUBLIC_KEY</code>、<code>LANGFUSE_SECRET_KEY</code></td><td>podman secret <code>litellm-secret</code>（來源是 <code>litellm.env</code>）</td><td><code>make-secrets.py --apply litellm-secret</code>，再 <code>systemctl restart</code></td></tr></tbody></table>
 <ul>
-<li class="">Langfuse 的位址 <code>LANGFUSE_OTEL_HOST=http://langfuse-web:3000</code>，以及讓 LiteLLM 直接連 Langfuse、不走代理的 <code>NO_PROXY</code>（含 <code>langfuse-web</code>），已經寫在 ConfigMap <code>litellm-config</code>（在 <code>litellm.yaml</code> 裡， 放 <code>NO_PROXY</code> 等環境變數）裡，這一節不用改。</li>
+<li class="">Langfuse 的位址 <code>LANGFUSE_OTEL_HOST=http://langfuse-web:3000</code>，以及讓 LiteLLM 直接連 Langfuse、不走代理的 <code>NO_PROXY</code>（含 <code>langfuse-web</code>），已經寫在 ConfigMap <code>litellm-config</code>（在 <code>litellm.yaml</code> 裡，放 <code>NO_PROXY</code> 等環境變數）裡，這一節不用改。</li>
 <li class="">這一節不動代理的帳號密碼（<code>HTTPS_PROXY</code>），<a title="本專案的叫法：刪掉 pod、照新設定再建一次。" class="" href="/banyandocs/GLOSSARY#recreate-pod">重建 pod</a> 之後 LiteLLM 照樣帶著密碼連代理。</li>
 <li class="">第四格會重建 LiteLLM 的 pod，這段時間 LiteLLM 不能用（測試機 2026-12-05 實測 <code>systemctl restart banyan-litellm</code> 約 32 秒）。固定位址 <code>10.90.0.250</code> 寫在 <code>banyan-litellm.kube</code> 的 <code>Network=</code> 裡，重建後不變。</li>
 </ul>
@@ -396,7 +372,7 @@
 <li class="">這是 2026-11-30 加 <code>model_guard</code> 之前的輸出；照現在的 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 9-2 做，會印 <code>[&#x27;model_guard.handler&#x27;, &#x27;tw_sensitivity.handler&#x27;, &#x27;langfuse_otel&#x27;]</code>（沒有重跑）。</li>
 <li class="">怎樣算成功：清單裡有 <code>model_guard.handler</code>、<code>tw_sensitivity.handler</code> 與 <code>langfuse_otel</code>。</li>
 </ul>
-<p>第二格把 Langfuse 的金鑰與位址寫進 <code>litellm.env</code>：先刪掉舊  的三行，再寫入新的。整格照貼，<code>EOF</code> 那一行前面不能有空白：</p>
+<p>第二格把 Langfuse 的金鑰與位  址寫進 <code>litellm.env</code>：先刪掉舊的三行，再寫入新的。整格照貼，<code>EOF</code> 那一行前面不能有空白：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">L=$HOME/srv/env/litellm.env</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sed -i -E &#x27;/^(LANGFUSE_PUBLIC_KEY|LANGFUSE_SECRET_KEY|LANGFUSE_OTEL_HOST)=/d&#x27; $L</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">cat &gt;&gt; $L &lt;&lt;EOF</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LANGFUSE_PUBLIC_KEY=$LF_PUBLIC_KEY</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LANGFUSE_SECRET_KEY=$LF_SECRET_KEY</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">LANGFUSE_OTEL_HOST=http://langfuse-web:3000</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">EOF</span><br></div></code></pre></div></div>
 <p><code>L</code> 是 LiteLLM 的環境設定檔，也就是 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 建立的 <code>litellm.env</code>。<code>LANGFUSE_OTEL_HOST</code> 這一行 pod 用不到（位址在 ConfigMap <code>litellm-config</code> 裡），留著是讓這個檔仍是完整的設定紀錄。</p>
 <p>執行結果：沒有輸出。</p>
@@ -405,7 +381,7 @@
 <p>執行結果（第一、二行取自測試機 2026-12-04 一次建立十個 secret 時的輸出，這裡只留 <code>litellm-secret</code>）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">litellm-secret: DATABASE_URL LITELLM_MASTER_KEY LITELLM_SALT_KEY VLLM_API_KEY CLOUD_API_KEY CLOUD2_API_BASE CLOUD2_API_KEY HTTPS_PROXY LANGFUSE_PUBLIC_KEY LANGFUSE_SECRET_KEY</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">OK   litellm-secret</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">……</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">已輸出 /home/&lt;使用者&gt;/srv/pods/systemd/litellm-files.yaml</span><br></div></code></pre></div></div>
 <ul>
-<li class="">中間省略的是 <code>litellm_files.py</code> 印的兩行：<code>config.yaml</code>、<code>policy.yaml</code> 的大小與 sha256 開頭。測試機實測時這兩行沒有留下紀錄 （T19 把輸出丟掉，只看結束碼 0）。</li>
+<li class="">中間省略的是 <code>litellm_files.py</code> 印的兩行：<code>config.yaml</code>、<code>policy.yaml</code> 的大小與 sha256 開頭。測試機實測時這兩行沒有留下紀錄（T19 把輸出丟掉，只看結束碼 0）。</li>
 <li class="">這一格沒有照這個順序在測試機實測：三道指令各自在 2026-12-04、12-05 實測過（<code>make-secrets.py</code> 一次建十個、後兩道是 T19 的新流程），這一節的組合沒有。</li>
 </ul>
 <p>怎樣算成功：有一行 <code>OK   litellm-secret</code>，<code>make-secrets.py</code> 那幾行裡沒有「還沒有值」。<code>litellm-secret</code> 那一行還有「還沒有值，先不放進 secret」並列出 <code>LANGFUSE_</code> 開頭的鍵時，代表第二格沒有寫進去，回第二格檢查。</p>
@@ -447,7 +423,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="10-9-建立資安主管與維運的帳號">10-9 建立資安主管與維運的帳號<a href="#10-9-建立資安主管與維運的帳號" class="hash-link" aria-label="10-9 建立資安主管與維運的帳號的直接連結" title="10-9 建立資安主管與維運的帳號的直接連結" translate="no">​</a></h3>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼要暫時打開註冊">為什麼要暫時打開註冊<a href="#為什麼要暫時打開註冊" class="hash-link" aria-label="為什麼要暫時打開註冊的直接連結" title="為什麼要暫時打開註冊的直接連結" translate="no">​</a></h4>
 <ul>
-<li class="">10-5 關閉了自行註冊，關閉後連被邀請的人也無法建立帳號。</li>
+<li class="">10-5 關閉了自行註冊，關  閉後連被邀請的人也無法建立帳號。</li>
 <li class="">免費版也沒有能建立帳號的組織 API 金鑰（<a title="在系統之間自動建立與同步使用者帳號的標準。" class="" href="/banyandocs/GLOSSARY#scim">SCIM</a> 需要）。</li>
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="做法">做法<a href="#做法" class="hash-link" aria-label="做法的直接連結" title="做法的直接連結" translate="no">​</a></h4>
@@ -488,7 +464,7 @@
 <blockquote>
 <p>注意：第五到七格會暫時打開註冊，並重建 <code>langfuse-web</code> 兩次，期間 Langfuse 網頁會暫時打不開。</p>
 <ul>
-<li class="">第六格與第七格要接著貼，中間不能停：第六格把設定檔蓋回關閉註冊，但要等 第七格重建 <code>langfuse-web</code> 之後，註冊才真正關回。</li>
+<li class="">第六格與第七格要接著貼，中間不能停：  第六格把設定檔蓋回關閉註冊，但要等第七格重建 <code>langfuse-web</code> 之後，註冊才真正關回。</li>
 <li class="">中途中斷（例如斷線）時，註冊可能還開著。重新連線後，貼後面「中斷時的還原」那兩格，把註冊關回。</li>
 <li class="">不論第幾次執行，第七格的最後兩行都要是「設定已關回註冊」與 <code>Sign up is disabled.</code>，才代表註冊已經關回。</li>
 <li class="">這三格與「中斷時的還原」<strong>沒有在測試機實測</strong>：測試機的帳號是改成 pod 之前建的（2026-11-30），換成 pod 之後沒有再打開過註冊。改已安裝的 ConfigMap 檔、<code>systemctl restart</code> 之後生效，是 LiteLLM 的 ConfigMap 實測過的行為（T19）。</li>
@@ -543,7 +519,7 @@
 <li class="">整筆紀錄：365 天後刪除。</li>
 <li class="">到期的資料由 ClickHouse 在背景整理資料時清除，不是到期的那一刻立刻清掉。</li>
 </ul>
-<p>Langfuse 免費版沒有保存期限功能，所以直接在 ClickHouse 設定，並保留欄位原本的壓縮方式。這兩張表在 10-5 啟動 Langfuse 時才建立，所以這一格要在 10-5  之後執行。</p>
+<p>Langfuse 免費版沒有保存期限功能，所以直接在 ClickHouse 設定，並保留欄位原本的壓縮方式。這兩張表在 10-5 啟動 Langfuse 時才建立，所以這一格要在 10-5 之後執行。</p>
 <blockquote>
 <p>注意：這一格設定的是「到期就刪除」。日後如果把 90 或 365 改成比較小的天數再執行，已經超過新期限的既有紀錄也會被清除，無法復原。改之前先確認公司規定的保存天數。</p>
 </blockquote>
@@ -566,34 +542,34 @@
 <p>到這裡 15 個服務都已經用 <code>systemctl start</code> 啟動，但還不會開機自動啟動。這一節打開開機自動啟動，並停用 Podman 自己的開機服務 <a title="開機時統一啟動 container 的系統服務。" class="" href="/banyandocs/GLOSSARY#podman-restart"><code>podman-restart.service</code></a>。等 10-8 驗證通過再做。</p>
 <p>為什麼要在最後才做：</p>
 <ul>
-<li class="">前面各章逐一啟動、逐一驗證。中途就打開的話，做到一半重開機，還沒建好的服務會一直啟動失敗。</li>
+<li class="">前面各章逐一啟動、逐一驗證。中途就打開的話，做到一半重開機，還沒  建好的服務會一直啟動失敗。</li>
 <li class="">開機時 15 個單元由 systemd 照各單元寫好的先後順序啟動，例如同一張 GPU 上的三個模型依序載入、LiteLLM 等 PostgreSQL 與 Langfuse 就緒才啟動。</li>
 </ul>
 <p>第一格放上開機啟動的設定，讓 systemd 重新讀設定：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo install -D -m 644 $HOME/srv/pods/install/90-install.conf /etc/containers/systemd/banyan-.kube.d/90-install.conf</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo systemctl daemon-reload</span><br></div></code></pre></div></div>
 <ul>
 <li class=""><code>90-install.conf</code> 只有兩行：<code>[Install]</code> 與 <code>WantedBy=multi-user.target</code>，意思是「開機進入多使用者模式時啟動」。</li>
-<li class=""><code>90-install.conf</code> 是一個 <a class="" href="/banyandocs/GLOSSARY#drop-in">drop-in</a>。放在 <code>banyan-.kube.d/</code> 這個資料夾，會套用到所有名稱以 <code>banyan-</code> 開頭的 <code>.kube</code>，所以 15 個單元一起變成開機啟動。這是 Quadlet 與 systemd 的官方規則，不是本專案自訂的。</li>
-<li class="">不用 <code>systemctl enable</code>：這 15 個單元是 <a class="" href="/banyandocs/GLOSSARY#quadlet">Quadlet</a> 產生的，<code>enable</code> 對它們不起作用，開機啟動要寫在 <code>[Install]</code> 裡。</li>
+<li class=""><code>90-install.conf</code> 是一個 <a class="" href="/banyandocs/GLOSSARY#drop-in">drop-in</a>。放在 <code>banyan-.kube.d/</code> 這個資料夾，會套用到所有名稱以 <code>banyan-</code> 開頭的 <code>.kube</code>，所以 15 個服務的單元，加上簽憑證的 <code>banyan-acme</code>、<code>banyan-acme-staging</code>，共 17 個單元一起變成開機啟動。這是 Quadlet 與 systemd 的官方規則，不是本專案自訂的。</li>
+<li class="">簽憑證的兩個單元例外：<code>restartPolicy</code> 是 <code>Never</code>、單元是 <code>Restart=no</code>，失敗也不重試（避免用掉驗證失敗的額度）。開機時各跑一次就結束：憑證還不用續簽時，lego 只檢查不申請。<code>banyan-acme</code> 這一次也補上關機期間錯過的續簽檢查。</li>
+<li class="">不用 <code>systemctl enable</code>：這 17 個單元是 <a class="" href="/banyandocs/GLOSSARY#quadlet">Quadlet</a> 產生的，<code>enable</code> 對它們不起作用，開機啟動要寫在 <code>[Install]</code> 裡。</li>
 </ul>
 <p>執行結果：沒有輸出。</p>
-<p>第二格檢查 15 個單元都會開機啟動，並列出還會被 <code>podman-restart.service</code> 啟動的 container：</p>
+<p>第二格檢查 17 個單元都會開機啟動，並列出還會被 <code>podman-restart.service</code> 啟動的 container：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">systemctl show -p Wants multi-user.target | tr &#x27; &#x27; &#x27;\n&#x27; | grep -c &#x27;^banyan-\|Wants=banyan-&#x27;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman ps -a --filter restart-policy=always --format &#x27;{{.Names}}&#x27;</span><br></div></code></pre></div></div>
 <p>執行結果：</p>
-<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">15</span><br></div></code></pre></div></div>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">17</span><br></div></code></pre></div></div>
 <ul>
-<li class="">第一行 <code>15</code>：<code>multi-user.target</code>（開機時要啟動的那一組單元）裡有 15 個 <code>banyan-</code> 單元。</li>
+<li class="">第一行 <code>17</code>：<code>multi-user.target</code>（開機時要啟動的那一組單元）裡有 17 個 <code>banyan-</code> 單元：15 個服務，加上 <code>banyan-acme</code>、<code>banyan-acme-staging</code>。</li>
 <li class="">第二道指令沒有輸出：沒有任何 container 設了 <code>--restart=always</code>。pod 裡 container 的重啟原則（restart policy）是 <code>OnFailure</code>（Kubernetes YAML 的 <code>restartPolicy</code>），不在清單裡；單元另外設定 <code>Restart=on-failure</code>、隔 30 秒再試（<code>banyan-.kube.d/10-restart.conf</code>）。</li>
-<li class="">測試機 2026-12-05 實測：<code>multi-user.target</code> 的 Wants 裡 <code>banyan-</code> 是 15 個；<code>restart-policy=always</code> 的 container 沒有輸出。兩道指令和測試機檢查腳本裡的相同。</li>
 </ul>
-<p>怎樣算成功：第一行是 <code>15</code>，第二道指令沒有印出任何名稱，接著做第三格。</p>
-<p>第二道指令印出  名稱時：不要做第三格。這些是改成 pod 之前用 <code>podman run --restart=always</code> 建立的 container，開機時 <code>podman-restart.service</code> 會把它們和 pod 一起啟動，兩邊搶同一個名稱或同一張 GPU。這種情況測試機沒有遇過（切換時舊 container 都改名成 <code>&lt;服務&gt;-legacy</code>、取消自動重啟），先停下來查清楚是哪一個。</p>
+<p>怎樣算成功：第一行是 <code>17</code>，第二道指令沒有印出任何名稱，接著做第三格。</p>
+<p>第二道指令印出名稱時：不要做第三格。這些是改成 pod 之前用 <code>podman run --restart=always</code> 建立的 container，開機時 <code>podman-restart.service</code> 會把它們和 pod 一起啟動，兩邊搶同一個名稱或同一張 GPU。這種情況測試機沒有遇過（切換時舊 container 都改名成 <code>&lt;服務&gt;-legacy</code>、取消自動重啟），先停下來查清楚是哪一個。</p>
 <p>第三格停用 <code>podman-restart.service</code>：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo systemctl disable podman-restart.service</span><br></div></code></pre></div></div>
 <ul>
 <li class="">為什麼要停用：15 個服務改由 systemd 啟動，它已經沒有要啟動的 container。</li>
 <li class="">留著會怎樣：之後有人又用 <code>podman run --restart=always</code> 建了 container，開機時它會被這個服務啟動，和 pod 搶資源。</li>
-<li class="">GPU 的準備（建立裝置檔、產生 <a title="描述如何把 GPU 等裝置交給 container 的規格。" class="" href="/banyandocs/GLOSSARY#cdi">CDI spec 檔</a>）原本掛在它上面（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 1-4 改成 pod 之前的做法），現在由 <code>banyan-gpu-init.service</code> 負責，四個 <a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 單元啟動前都會先跑它，停用 <code>podman-restart.service</code> 不影響 GPU。</li>
+<li class="">GPU 的準備（建立裝置檔、產生 <a title="描述如何把 GPU 等裝置交給 container 的規格。" class="" href="/banyandocs/GLOSSARY#cdi">CDI spec 檔</a>）原本掛在它上面（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 1-4 改成 pod 之前的做法），現在由 <code>banyan-gpu-init.service</code> 負責，四個 <a title="把模型載入 GPU 並  提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 單元啟動前都會先跑它，停用 <code>podman-restart.service</code> 不影響 GPU。</li>
 </ul>
 <p>執行結果（測試機 2026-12-05 實測）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">Removed &#x27;/etc/systemd/system/default.target.wants/podman-restart.service&#x27;.</span><br></div></code></pre></div></div>
@@ -610,6 +586,6 @@
 <li class="">建議重開機一次，照 <a class="" href="/banyandocs/TASK-reboot-check">重開機後檢查</a> 確認 15 個服務都自動起來。</li>
 <li class="">日後查紀錄：<a class="" href="/banyandocs/TASK-trace-request">查某個提問去了哪裡</a>；其他日常操作見 <a class="" href="/banyandocs/OPERATIONS">日常操作</a>。</li>
 <li class="">已知缺口：<a class="" href="/banyandocs/STATUS">STATUS.md</a>。</li>
-</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/BUILD-3-cloud-routing-01"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">9-8 換新版的 `tw_sensitivity.py` 與 twscan（已經在用的機器）</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/ARCHITECTURE"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">平台總覽</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#10-記錄每一則請求" class="table-of-contents__link toc-highlight">10. 記錄每一則請求</a><ul><li><a href="#10-1-複製映像檔" class="table-of-contents__link toc-highlight">10-1 複製映像檔</a></li><li><a href="#10-2-產生金鑰與密碼" class="table-of-contents__link toc-highlight">10-2 產生金鑰與密碼</a></li><li><a href="#10-3-建立資料庫" class="table-of-contents__link toc-highlight">10-3 建立資料庫</a></li><li><a href="#10-4-clickhouseredisseaweedfs" class="table-of-contents__link toc-highlight">10-4 ClickHouse、Redis、SeaweedFS</a></li><li><a href="#10-5-langfuse" class="table-of-contents__link toc-highlight">10-5 Langfuse</a></li><li><a href="#10-6-langfuse-網頁" class="table-of-contents__link toc-highlight">10-6 Langfuse 網頁</a></li><li><a href="#10-7-讓-litellm-送出紀錄" class="table-of-contents__link toc-highlight">10-7 讓 LiteLLM 送出紀錄</a></li><li><a href="#10-8-驗證" class="table-of-contents__link toc-highlight">10-8 驗證</a></li><li><a href="#10-9-建立資安主管與維運的帳號" class="table-of-contents__link toc-highlight">10-9 建立資安主管與維運的帳號</a></li><li><a href="#10-10-設定保存期限" class="table-of-contents__link toc-highlight">10-10 設 定保存期限</a></li><li><a href="#10-11-開機自動啟動" class="table-of-contents__link toc-highlight">10-11 開機自動啟動</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/BUILD-3-cloud-routing-01"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">9-8 換新版的 `tw_sensitivity.py` 與 twscan（已經在用的機器）</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/ARCHITECTURE"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">平台總覽</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#10-記錄每一則請求" class="table-of-contents__link toc-highlight">10. 記錄每一則請求</a><ul><li><a href="#10-1-複製映像檔" class="table-of-contents__link toc-highlight">10-1 複製映像檔</a></li><li><a href="#10-2-產生金鑰與密碼" class="table-of-contents__link toc-highlight">10-2 產生金鑰與密碼</a></li><li><a href="#10-3-建立資料庫" class="table-of-contents__link toc-highlight">10-3 建立資料庫</a></li><li><a href="#10-4-clickhouseredisseaweedfs" class="table-of-contents__link toc-highlight">10-4 ClickHouse、Redis、SeaweedFS</a></li><li><a href="#10-5-langfuse" class="table-of-contents__link toc-highlight">10-5 Langfuse</a></li><li><a href="#10-6-langfuse-網頁" class="table-of-contents__link toc-highlight">10-6 Langfuse 網頁</a></li><li><a href="#10-7-讓-litellm-送出紀錄" class="table-of-contents__link toc-highlight">10-7 讓 LiteLLM 送出紀錄</a></li><li><a href="#10-8-驗證" class="table-of-contents__link toc-highlight">10-8 驗證</a></li><li><a href="#10-9-建立資安主管與維運的帳號" class="table-of-contents__link toc-highlight">10-9 建立資安主管與維運的帳號</a></li><li><a href="#10-10-設定保存期限" class="table-of-contents__link toc-highlight">10-10 設定保存期限</a></li><li><a href="#10-11-開機自動啟動" class="table-of-contents__link toc-highlight">10-11 開機自動啟動</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>
