@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">硬體建議 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/PREPARE"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="硬體建議 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁｜下一份：網路需求"><meta data-rh="true" property="og:description" content="← 手冊首頁｜下一份：網路需求"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/PREPARE"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/PREPARE" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/PREPARE" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"硬體建議","item":"https://braveantony.github.io/banyandocs/PREPARE"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.206e01eb.css">
-<script src="/banyandocs/assets/js/runtime~main.f63d741e.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.91992095.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.1bda8fad.js" defer="defer"></script>
 </head>
 <body>
@@ -42,7 +42,7 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="檔案系統與磁碟類型">檔案系統與磁碟類型<a href="#檔案系統與磁碟類型" class="hash-link" aria-label="檔案系統與磁碟類型的直接連結" title="檔案系統與磁碟類型的直接連結" translate="no">​</a></h2>
 <ul>
-<li class="">兩顆虛擬硬碟都放在 SSD 或 NVMe 上；使用傳統硬碟時，每次啟動讀取約 118 GB 的模型檔會明顯變慢。</li>
+<li class="">兩顆虛擬硬碟都放在 SSD 或 NVMe 上；使用傳統硬碟時，每次啟動讀取約 80 GB 的模型檔會明顯變慢。</li>
 <li class=""><code>banyan-vg</code> 的五個 LV 格式化為 XFS，<code>mkfs.xfs</code> 用預設值即可；Podman 存放<a title="建立 container 用的檔案，內含程式與相依套件。" class="" href="/banyandocs/GLOSSARY#image">映像檔</a>的方式（overlay）需要 XFS 的 <code>ftype=1</code>，這是預設值。</li>
 <li class="">XFS 只能放大、不能縮小。LV 容量不足時，在 PVE 放大第二顆虛擬硬碟，再依序執行 <code>pvresize</code>、<code>lvextend</code>、<code>xfs_growfs</code>。</li>
 <li class="">第二顆虛擬硬碟不可放在 NFS 等網路磁碟，否則 PostgreSQL、<a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a> 與 Open WebUI 的資料可能損毀。</li>

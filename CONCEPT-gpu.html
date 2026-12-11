@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">GPU 與模型配置 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-gpu"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="GPU 與模型配置 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GPU 與模型配置","item":"https://braveantony.github.io/banyandocs/CONCEPT-gpu"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.206e01eb.css">
-<script src="/banyandocs/assets/js/runtime~main.f63d741e.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.91992095.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.1bda8fad.js" defer="defer"></script>
 </head>
 <body>
@@ -16,9 +16,9 @@
 <p>四個模型放在哪張 GPU、各分多少記憶體，以及重開機後<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>的 <a title="主力模型在 GPU 記  憶體暫存的中間計算結果。" class="" href="/banyandocs/GLOSSARY#kv-cache">KV cache</a> 為什麼曾經會略少、改成 <a title="共用網路的一組 container。" class="" href="/banyandocs/GLOSSARY#pod">pod</a> 之後為什麼不會。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="先看結論">先看結論<a href="#先看結論" class="hash-link" aria-label="先看結論的直接連結" title="先看結論的直接連結" translate="no">​</a></h2>
 <ul>
-<li class="">GPU 0 跑三個模型：主力模型 Qwen4-35B-A3B-FP8（<a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> <code>vllm-main</code>，<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a> <a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main"><code>local-main</code></a>），以及<a title="上傳到 Open WebUI、供模型查找的企業文件。" class="" href="/banyandocs/GLOSSARY#knowledge-base">知識庫</a>搜尋用的 <a title="把文字轉成向量，意思相近的文字向量也相近。" class="" href="/banyandocs/GLOSSARY#embedding">embedding</a>、<a title="把找到的候選段落依相關程度重新排序。" class="" href="/banyandocs/GLOSSARY#rerank">rerank</a> 兩個模型。GPU 1 只跑圖像生成模型。</li>
-<li class="">主力模型的權重在 GPU 上約 40 GB（FP8）；另有約 20 GB 的 N-gram 表放在主機記憶體，不佔 GPU。它最多用 GPU 0 的 78%（約 73 GB），扣掉權重後的空間主要給 KV cache；KV cache 也用 FP8 存放。</li>
-<li class="">每人可用的 KV cache ≈ KV cache 容量 ÷ 同時使用的人數。KV cache 容量在 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-3 查看。用寫程式的工具（例如 opencode）接平台時，每個人佔用的量比聊天大得多，見 <a class="" href="/banyandocs/CONCEPT-coding-tools">用寫  程式的工具接平台</a> 的「很吃容量」。</li>
+<li class="">GPU 0 跑三個模型：主力模型 Inkling-2-Mini（<a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> <code>vllm-main</code>，<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a> <a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main"><code>local-main</code></a>），以及<a title="上傳到 Open WebUI、供模型查找的企業文件。" class="" href="/banyandocs/GLOSSARY#knowledge-base">知識庫</a>搜尋用的 <a title="把文字轉成向量，意思相近的文字向量也相近。" class="" href="/banyandocs/GLOSSARY#embedding">embedding</a>、<a title="把找到的候選段落依相關程度重新排序。" class="" href="/banyandocs/GLOSSARY#rerank">rerank</a> 兩個模型。GPU 1 只跑圖像生成模型。</li>
+<li class="">主力模型的權重在 GPU 上約 19 GB。它最多用 GPU 0 的 78%（約 73 GB），扣掉權重後的空間主要給 KV cache。</li>
+<li class="">每人可用的 KV cache ≈ KV cache 容量 ÷ 同時使用的人數。KV cache 容量在 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-3 查看。用寫程式的工具（例如 opencode）接平台時，每個人佔用的量比聊天大得多，見 <a class="" href="/banyandocs/CONCEPT-coding-tools">用寫程式的工具接平台</a> 的「很吃容量」。</li>
 <li class="">同一張 GPU 上的三個模型依序載入，重開機後 KV cache 的容量和單獨重新啟動主力模型時相同（見下方「重開機後的 KV cache」）。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="兩個名詞">兩個名詞<a href="#兩個名詞" class="hash-link" aria-label="兩個名詞的直接連結" title="兩個名詞的直接連結" translate="no">​</a></h2>
@@ -26,19 +26,19 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-個-token-大約是幾個中文字">1 個 token 大約是幾個中文字<a href="#1-個-token-大約是幾個中文字" class="hash-link" aria-label="1 個 token 大約是幾個中文字的直接連結" title="1 個 token 大約是幾個中文字的直接連結" translate="no">​</a></h3>
 <table><thead><tr><th>文字的種類</th><th>1 個 token 約幾個字（含標點）</th></tr></thead><tbody><tr><td>純中文（書信、口語、會議紀錄、新聞式敘述）</td><td>1.4～1.6 個字，平均約 1.5</td></tr><tr><td>夾雜英文名詞的技術文件</td><td>1.8～2.0 個字</td></tr></tbody></table>
 <ul>
-<li class="">這是粗估，所以都寫「約 」。不同模型切 token 的方式不同，比例會略有差異。</li>
-<li class="">上面的字數換算用的是純中文的比例：token 數 × 1.4～1.6。例如 1.6 萬個 token × 1.4～1.6 ≈ 2.2 萬～2.6 萬個字。</li>
+<li class="">這是粗估，所以都寫「約」。不同模型切 token 的方式不同，比例會略有差異。</li>
+<li class="">上面的字數換算 用的是純中文的比例：token 數 × 1.4～1.6。例如 1.6 萬個 token × 1.4～1.6 ≈ 2.2 萬～2.6 萬個字。</li>
 <li class="">反過來算：1,000 個中文字約 650～750 個 token。</li>
 <li class="">沒有換算成頁數，因為每頁幾個字沒有固定的定義。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="gpu-分配">GPU 分配<a href="#gpu-分配" class="hash-link" aria-label="GPU 分配的直接連結" title="GPU 分配的直接連結" translate="no">​</a></h2>
 <p>GPU 0 同時跑三個模型，所以要先規定每個模型最多能用多少記憶體：</p>
-<table><thead><tr><th>模型</th><th>container</th><th>GPU</th><th>最多可用該張 GPU 記憶體的</th></tr></thead><tbody><tr><td>主力模型 Qwen4-35B-A3B-FP8</td><td><code>vllm-main</code></td><td>0</td><td>78%</td></tr><tr><td>知識庫搜尋（embedding）bge-m3</td><td><code>vllm-embed</code></td><td>0</td><td>3%</td></tr><tr><td>知識庫排序（rerank）bge-reranker-v2-m3</td><td><code>vllm-rerank</code></td><td>0</td><td>3%</td></tr><tr><td>圖像生成 Qwen-Image-2512</td><td><code>vllm-image</code></td><td>1</td><td>獨佔整張</td></tr></tbody></table>
+<table><thead><tr><th>模型</th><th>container</th><th>GPU</th><th>最多可用該張 GPU 記憶體的</th></tr></thead><tbody><tr><td>主力模型 Inkling-2-Mini</td><td><code>vllm-main</code></td><td>0</td><td>78%</td></tr><tr><td>知識庫搜尋（embedding）bge-m3</td><td><code>vllm-embed</code></td><td>0</td><td>3%</td></tr><tr><td>知識庫排序（rerank）bge-reranker-v2-m3</td><td><code>vllm-rerank</code></td><td>0</td><td>3%</td></tr><tr><td>圖像生成 Qwen-Image-2512</td><td><code>vllm-image</code></td><td>1</td><td>獨佔整張</td></tr></tbody></table>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼這樣分">為什麼這樣分<a href="#為什麼這樣分" class="hash-link" aria-label="為什麼這樣分的直接連結" title="為什麼這樣分的直接連結" translate="no">​</a></h3>
 <ul>
-<li class=""><strong>主力模型分最多</strong>：它最大，也最常用。剩下的空間給 KV cache，用來同時處理多人的請求（主力模型的權重約 40 GB，佔這張卡四成多的記憶體）。</li>
+<li class=""><strong>主力模型分最多</strong>：它最大，也最常用。剩下的空間給 KV cache，用來同時處理多人的請求（主力模型的權重約 19 GB，佔這張卡約兩成的記憶體）。</li>
 <li class=""><strong>embedding、rerank 兩個模型只給剛好夠的量</strong>：比例只要比模型本身大一些，能放得下就好。</li>
-<li class=""><strong><a title="決定能否上雲的五項檢查，任一關沒過就留在地端。" class="" href="/banyandocs/GLOSSARY#five-gates">五關</a>的第 5 關也由主力模型判斷</strong>：GPU 0 上沒有另外的<a title="第 5 關判斷敏不敏感、夠不夠複雜的模型。" class="" href="/banyandocs/GLOSSARY#router-model">判斷用模型</a>。五關見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>。</li>
+<li class=""><strong><a title="決定能否上雲的五項檢查，任一關沒過就留在地端。" class="" href="/banyandocs/GLOSSARY#five-gates">五關</a>的第 5 關也由主力模型判斷</strong>：GPU 0 上沒  有另外的<a title="第 5 關判斷敏不敏感、夠不夠複雜的模型。" class="" href="/banyandocs/GLOSSARY#router-model">判斷用模型</a>。五關見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>。</li>
 <li class=""><strong>圖像生成模型自己用一張卡</strong>：它和主力模型都很大，放在同一張卡上會放不下；分開之後，圖像生成也不會拖慢對話。依原始規劃，GPU 1 之後也要給 <a title="用自己的資料繼續訓練模型，調整它的表現。" class="" href="/banyandocs/GLOSSARY#fine-tuning">Fine-tuning</a> 使用。</li>
 <li class=""><strong>三個加起來是 84%</strong>：剩下的 16% 留作緩衝，暫不分配給其他模型。</li>
 </ul>

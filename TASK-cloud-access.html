@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">開放或收回上雲權限 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-cloud-access"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="開放或收回上雲權限 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-cloud-access"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-cloud-access" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-cloud-access" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"開放或收回上雲權限","item":"https://braveantony.github.io/banyandocs/TASK-cloud-access"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.206e01eb.css">
-<script src="/banyandocs/assets/js/runtime~main.f63d741e.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.91992095.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.1bda8fad.js" defer="defer"></script>
 </head>
 <body>
@@ -20,7 +20,7 @@
 <li class="">判斷方式見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>。</li>
 </ul>
 <blockquote>
-<p>開放前要知道：第 5 關由<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a> Qwen4-35B-A3B-FP8（<a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> <code>vllm-main</code>，<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a> <a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main"><code>local-main</code></a>）判斷，可能被<a title="在內容裡夾帶文字，誘使模型違反原本的指示。" class="" href="/banyandocs/GLOSSARY#prompt-injection">提示注入</a>誤導，已知風險見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。開放 前請先確認 <a class="" href="/banyandocs/TASK-cloud-checklist">開放上雲前的決策清單</a>。</p>
+<p>開放前要知道：第 5 關由<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a> Inkling-2-Mini（<a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> <code>vllm-main</code>，<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a> <a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main"><code>local-main</code></a>）判斷，可能被<a title="在內容裡夾帶文字，誘使模型違反原本的指示。" class="" href="/banyandocs/GLOSSARY#prompt-injection">提示注入</a>誤導，已知風險見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。開放前 請先確認 <a class="" href="/banyandocs/TASK-cloud-checklist">開放上雲前的決策清單</a>。</p>
 </blockquote>
 <p>第一次建置時，在 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 9-6 測試過開放上雲；這一頁是日後單獨開放或收回時用。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="先看目前的白名單">先看目前的白名單<a href="#先看目前的白名單" class="hash-link" aria-label="先看目前的白名單的直接連結" title="先看目前的白名單的直接連結" translate="no">​</a></h2>
@@ -78,7 +78,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-確認">2. 確認<a href="#2-確認" class="hash-link" aria-label="2. 確認的直接連結" title="2. 確認的直接連結" translate="no">​</a></h2>
 <p>用這個人的 email 送一題不敏感又複雜的範例題，看它被送到哪裡。</p>
 <ul>
-<li class=""><code>$Q</code> 是 <a title="載入平台變數與共用指令的檔案，登入時自動載入。" class="" href="/banyandocs/GLOSSARY#load-sh"><code>load.sh</code></a> 裡定義好的範例題：  「請比較 Raft 與 Paxos 的設計取捨，並分析在跨資料中心部署時各自的失敗模式」。</li>
+<li class=""><code>$Q</code> 是 <a title="載入平台變數與共用指令的檔案，登入時自動載入。" class="" href="/banyandocs/GLOSSARY#load-sh"><code>load.sh</code></a> 裡定義好的範例題：「  請比較 Raft 與 Paxos 的設計取捨，並分析在跨資料中心部署時各自的失敗模式」。</li>
 <li class=""><code>route</code> 也是 <code>load.sh</code> 定義的指令：送出一則提問，印出實際回答的模型位址。</li>
 </ul>
 <p>第一格指定要確認的人，把 <code>E</code> 換成第 1 步開放的那個 email：</p>
