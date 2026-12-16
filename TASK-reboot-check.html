@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">重開機後檢查 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-reboot-check"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="重開機後檢查 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-reboot-check"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-reboot-check" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-reboot-check" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"重開機後檢查","item":"https://braveantony.github.io/banyandocs/TASK-reboot-check"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.9a323c92.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.0c5a06f4.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.da0756f9.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.5c023960.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -81,7 +81,7 @@
 <ul>
 <li class="">第五格會實際各問兩家雲端模型一句「hi」（用 <a title="能指定任何模型的 LiteLLM 金鑰，不交給使用者。" class="" href="/banyandocs/GLOSSARY#master-key">LiteLLM 管理金鑰</a>直接指定雲端別名，和 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 9-5 第一格相同），不經過<a title="決定能否上雲的五項檢查，任一關沒過就留在地端。" class="" href="/banyandocs/GLOSSARY#five-gates">五關</a>，也不需要<a title="列出哪些使用者的提問有機會上雲的清單。" class="" href="/banyandocs/GLOSSARY#cloud-allowlist">上雲白名單</a>。</li>
 <li class="">只做到 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 的平台沒有 <code>egress-proxy</code>，第五格會自動跳過。</li>
-<li class="">其餘指令取自<a class="" href="/banyandocs/manual/platform/01-postgres">啟動 PostgreSQL</a>，BUILD-2 的 7-2（nginx）、8-1（embedding、rerank）與 BUILD-3 的 9-3（Squid）。</li>
+<li class="">其餘指令取自<a class="" href="/banyandocs/manual/platform/01-postgres">啟動 PostgreSQL</a>，<a class="" href="/banyandocs/manual/platform/13-nginx">啟動入口 nginx</a>、BUILD-2 的 8-1（embedding、rerank）與 BUILD-3 的 9-3（Squid）。</li>
 </ul>
 <p>第三格檢查入口 nginx（從主機的 443 連進來，經 nginx 轉到 Open WebUI），再看 PostgreSQL 能不能接受連線：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/load.sh</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">&quot;${C[@]}&quot; -o /dev/null -w &#x27;nginx→聊天網頁 %{http_code}\n&#x27; -m 10 $U/health</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman exec postgres pg_isready -h 127.0.0.1 -U postgres</span><br></div></code></pre></div></div>
@@ -120,8 +120,8 @@
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo systemctl start banyan-vllm-embed</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">systemctl is-active banyan-vllm-embed</span><br></div></code></pre></div></div>
 <p>怎樣算成功：最後一行是 <code>active</code>。</p>
 <ul>
-<li class="">四個模型服務（<code>vllm-main</code>、<code>vllm-embed</code>、<code>vllm-rerank</code>、<code>vllm-image</code>）全部 <code>failed</code> 時，先做第 1 步第二格確認 GPU；<code>banyan-gpu-init</code> 不是 <code>active</code> 時，先 <code>sudo systemctl restart banyan-gpu-init</code>，再啟動四個模型服務。</li>
-<li class="">好幾個單元  沒起來時，從上游開始寫在同一行 <code>sudo systemctl start …</code>，systemd 會照先後排：postgres → litellm → openwebui → nginx；gpu-init → vllm-main → vllm-embed → vllm-rerank。例如 <code>sudo systemctl start banyan-postgres banyan-litellm banyan-openwebui banyan-nginx</code>。</li>
+<li class="">四個模型服務（<code>vllm-main</code>、<code>vllm-embed</code>、<code>vllm-rerank</code>、<code>vllm-image</code>）全部 <code>failed</code> 時，先做第 1 步第二格確認 GPU；<code>banyan-gpu-init</code> 不是 <code>active</code> 時，先 <code>sudo systemctl restart banyan-gpu-init</code>，  再啟動四個模型服務。</li>
+<li class="">好幾個單元沒起來時，從上游開始寫在同一行 <code>sudo systemctl start …</code>，systemd 會照先後排：postgres → litellm → openwebui → nginx；gpu-init → vllm-main → vllm-embed → vllm-rerank。例如 <code>sudo systemctl start banyan-postgres banyan-litellm banyan-openwebui banyan-nginx</code>。</li>
 <li class="">每個單元最多等多久（等待上限），寫在它的 <a title="放在 .kube.d/ 裡補充設定的 .conf 檔。" class="" href="/banyandocs/GLOSSARY#drop-in">drop-in</a> <code>banyan-&lt;服務&gt;.kube.d/20-order.conf</code>：主力模型與圖像生成模型 30 分鐘，embedding、rerank、Open WebUI 10 分鐘，LiteLLM 5 分鐘，其他 1～2 分鐘。</li>
 </ul>
 <hr>

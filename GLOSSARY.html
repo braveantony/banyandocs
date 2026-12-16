@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">術語表 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/GLOSSARY"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="術語表 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁"><meta data-rh="true" property="og:description" content="← 手冊首頁"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/GLOSSARY"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/GLOSSARY" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/GLOSSARY" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"術語表","item":"https://braveantony.github.io/banyandocs/GLOSSARY"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.9a323c92.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.0c5a06f4.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.da0756f9.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.5c023960.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -131,7 +131,7 @@
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">對應 container <code>vllm-main</code> 上的<a href="#main-model" class="">主力模型</a>，不經過五關，一律留在地端。</li>
-<li class=""><a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-4 第一格把它從網頁的模型選單隱藏。API 仍會列出它，這是正常的。</li>
+<li class=""><a class="" href="/banyandocs/manual/platform/15-defaults">調整 Open WebUI 的四項預設值</a>第 2 步把它從網頁的模型選單隱藏。API 仍會列出它，這是正常的。</li>
 <li class=""><a href="#chat-key" class="">對話金鑰</a>可以用它。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fallback">備援<a href="#fallback" class="hash-link" aria-label="備援的直接連結" title="備援的直接連結" translate="no">​</a></h3>
@@ -143,7 +143,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="backend">後端<a href="#backend" class="hash-link" aria-label="後端的直接連結" title="後端的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：實際處理請求的服務；本手冊指回答提問的模型。</p>
 <p><strong>別稱</strong>：無</p>
-<p><strong>是 什麼</strong>：排在使用者看到的介面或轉送服務後面，實際處理請求的服務。這份手冊說的後端，指的是實際回答提問的模型服務。</p>
+<p><strong>是什麼</strong>：排在使用者看到的介面或轉送服務後面，實際處理請求的服務。這份手冊說的後端，指的是實際回答提問的模型服務。</p>
 <p><strong>在本平台</strong>：第 9 章查看 <a href="#litellm" class="">LiteLLM</a> 回應裡附帶的 <code>x-litellm-model-api-base</code>，就能知道是哪個後端回答的：</p>
 <ul>
 <li class=""><code>http://vllm-main:8000/v1</code> 代表地端。</li>
@@ -166,7 +166,7 @@
 <p><strong>解決的問題</strong>：只靠一種檢查容易漏掉；分成五關，任何一關有疑慮就不上雲。</p>
 <p><strong>在本平台</strong>：送給 <a href="#alias-auto" class=""><code>auto</code></a> 或 <a href="#alias-ask-cloud" class=""><code>ask-cloud</code></a> 的提問才會檢查，由 <a href="#sensitivity-hook" class=""><code>tw_sensitivity.py</code></a> 執行。</p>
 <table><thead><tr><th>關</th><th>留在地端的條件</th></tr></thead><tbody><tr><td>1</td><td>含知識庫、記憶、附加檔案的內容</td></tr><tr><td>2</td><td>含<a href="#personal-data" class="">個資</a>，或金鑰、密碼</td></tr><tr><td>3</td><td>含<a href="#sensitive-keywords" class="">敏感關鍵字</a>，或<a href="#sensitive-names" class="">敏感名稱清單</a>上的名稱</td></tr><tr><td>4</td><td>提問的人沒有<a href="#cloud-permission" class="">上雲權限</a>（三個條件有一個不成立，<a href="#cloud-allowlist" class="">上雲白名單</a>是其中之一）</td></tr><tr><td>5</td><td><a href="#router-model" class="">判斷用的模型</a>（預設是<a href="#main-model" class="">主力模型</a>）判斷為敏感，或問題不複雜</td></tr></tbody></table>
-<p>「複雜」的定義與每一關的<a href="#reason-code" class="">原因 碼</a>見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>。</p>
+<p>「複雜」的定義與每一關的<a href="#reason-code" class="">原因碼</a>見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sensitivity-hook"><code>tw_sensitivity.py</code><a href="#sensitivity-hook" class="hash-link" aria-label="sensitivity-hook的直接連結" title="sensitivity-hook的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：LiteLLM 在提問送給模型前執行的程式，負責五關。</p>
 <p><strong>別稱</strong>：檢查程式、敏感檢查程式</p>
@@ -176,7 +176,7 @@
 <ul>
 <li class="">有人選 <code>auto</code> 或 <code>ask-cloud</code> 提問時，LiteLLM 在把提問送給模型之前，先交給它檢查<a href="#five-gates" class="">五關</a>。</li>
 <li class="">五關都通過，就改送雲端模型；只要有一關沒過，就留在地端。</li>
-<li class="">不論結果是哪一種，都會在 log 記下去處與<a href="#reason-code" class="">原因碼</a>。</li>
+<li class="">不論結果是哪一種，都會在 log 記下去處與<a href="#reason-code" class="">原因碼</a>  。</li>
 <li class="">第 1–3 關的比對交給 <a href="#twscan" class="">twscan</a>。</li>
 <li class="">它本身出錯時，提問也一律留在地端。</li>
 </ul>
@@ -220,7 +220,7 @@
 <p><strong>提示</strong>：工具定義的 sha256，登記在 policy.yaml。</p>
 <p><strong>別稱</strong>：<code>tool_fingerprints</code></p>
 <p><strong>業界說法</strong>：fingerprint（<a href="https://en.wikipedia.org/wiki/Fingerprint_(computing)" target="_blank" rel="noopener noreferrer" class="">Wikipedia 的說明</a>）。</p>
-<p><strong>是什麼</strong>：把一個工具的整個定義（名稱、說明、參數）算成 sha256。定義只要改一個字，指紋就不同（opencode  說明裡 <code>Be aware: OS: …, Shell: …</code> 那一行的兩個值都在固定清單裡時，先換成 <code>*</code> 再算）。</p>
+<p><strong>是什麼</strong>：把一個工具的整個定義（名稱、說明、參數）算成 sha256。定義只要改一  個字，指紋就不同（opencode 說明裡 <code>Be aware: OS: …, Shell: …</code> 那一行的兩個值都在固定清單裡時，先換成 <code>*</code> 再算）。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class=""><a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 9-2 第五到第九格登記進 <a href="#policy-yaml" class="">policy.yaml</a>：<code>builtin</code> 是 <a href="#open-webui" class="">Open WebUI</a> 的<a href="#builtin-tools" class="">內建工具</a>，<code>keep</code> 是 opencode 的工具。</li>
@@ -250,7 +250,7 @@
 <li class=""><a href="#five-gates" class="">五關</a>的第 3 關比對，提問含有清單上的名稱就留在地端，<a href="#reason-code" class="">原因碼</a>是 <code>name-list</code>。</li>
 <li class="">預設是空的，要由公司提供實際的名稱。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="cloud-allowlist">上雲白名單<a href="#cloud-allowlist" class="hash-link" aria-label="上雲白名單的直接連結" title="上雲  白名單的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="cloud-allowlist">上雲白名單<a href="#cloud-allowlist" class="hash-link" aria-label="上雲白  名單的直接連結" title="上雲白名單的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：列出哪些使用者的提問有機會上雲的清單。</p>
 <p><strong>別稱</strong>：白名單、<code>cloud_allowed_emails</code></p>
 <p><strong>是什麼</strong>：白名單是明確列出哪些對象可以做某件事的清單；沒有列在清單上的，一律不允許。上雲白名單列的是可以上雲的使用者。</p>
@@ -266,7 +266,7 @@
 <p><strong>提示</strong>：金鑰、email、白名單三項都符合，第 4 關才放行。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>叫法</strong>：本專案的叫法。最接近的業界說法是 LiteLLM 的 Model Access Group（<a href="https://docs.litellm.ai/docs/proxy/model_access_groups" target="_blank" rel="noopener noreferrer" class="">官方說明</a>，本手冊寫<a href="#access-group" class="">模型存取群組</a>），但它只管金鑰能用哪些模型；「這個人能不能上雲」這個合稱，業界沒有對應的說法。</p>
-<p><strong>是什麼</strong>：<a href="#five-gates" class="">五關</a>  第 4 關放行的條件。下面三項同時成立，才算有上雲權限：</p>
+<p><strong>是什麼</strong>：<a href="#five-gates" class="">五關</a>第 4 關放行的條件。下面三項同時成立，才算有上雲權限：</p>
 <ol>
 <li class="">這次請求用的 LiteLLM 金鑰，<code>models</code> 清單裡有<a href="#access-group" class="">模型存取群組</a> <code>cloud-allowed</code>（金鑰所屬團隊的清單裡有也算）。</li>
 <li class="">請求帶有使用者的 email。Open WebUI 會自動帶上登入者的 email。</li>
@@ -282,7 +282,7 @@
 <p><strong>提示</strong>：知識庫段落前的固定文字，帶著它的提問第 1 關留在地端。</p>
 <p><strong>別稱</strong>：<code>&lt;&lt;KB-CONTEXT:v1&gt;&gt;</code></p>
 <p><strong>是什麼</strong>：固定文字 <code>&lt;&lt;KB-CONTEXT:v1&gt;&gt;</code>。<a href="#open-webui" class="">Open WebUI</a> 把<a href="#knowledge-base" class="">知識庫</a>找到的段落交給模型時，會在最前面加上它。</p>
-<p><strong>在本平台</strong>：<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-4 設定。<a href="#five-gates" class="">五關</a>的第 1 關看到它，就把這一則提問留在地端。它只保護帶著段落的那一則：換模型追問、不經 Open WebUI 自己組的請求，都沒有這個標記，第 1 關擋不到，只能靠第 5 關（見<a class="" href="/banyandocs/STATUS#%E7%9F%A5%E8%AD%98%E5%BA%AB%E5%95%8F%E7%AD%94%E7%9A%84%E8%BF%BD%E5%95%8F%E4%B8%8D%E7%B6%93%E7%B6%B2%E9%A0%81%E6%99%82%E7%AC%AC-1-%E9%97%9C%E6%93%8B%E4%B8%8D%E5%88%B0">目前狀態</a>）。</p>
+<p><strong>在本平台</strong>：<a class="" href="/banyandocs/manual/platform/15-defaults">調整 Open WebUI 的四項預設值</a> 設定。<a href="#five-gates" class="">五關</a>的第 1 關看到它，就把這一則提問留在地端。它只保護帶著段落的那一則：換模型追問、不經 Open WebUI 自己組的請求，都沒有這個標記，第 1 關擋不到，只能靠第 5 關（見<a class="" href="/banyandocs/STATUS#%E7%9F%A5%E8%AD%98%E5%BA%AB%E5%95%8F%E7%AD%94%E7%9A%84%E8%BF%BD%E5%95%8F%E4%B8%8D%E7%B6%93%E7%B6%B2%E9%A0%81%E6%99%82%E7%AC%AC-1-%E9%97%9C%E6%93%8B%E4%B8%8D%E5%88%B0">目前狀態</a>）。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="setting-fields">設定類欄位<a href="#setting-fields" class="hash-link" aria-label="設定類欄位的直接連結" title="設定類欄位的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：請求裡只放設定值、不放內容的欄位，例如 seed。</p>
 <p><strong>別稱</strong>：無</p>
@@ -292,7 +292,7 @@
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class=""><a href="#sensitivity-hook" class=""><code>tw_sensitivity.py</code></a> 對設定類欄位只做第 1～3 關的規則比對，不送第 5 關判斷。</li>
-<li class="">前提是值要<strong>符合規格的樣子</strong>：數字參數要真的是 數字，<code>reasoning_effort</code> 只能是 <code>none</code>、<code>low</code>、<code>high</code> 這類固定的字，代號不能有空白或中文。不符合的值，照一般內容送第 5 關。例如把「王小美月薪六萬五」放進 <code>safety_identifier</code>，會被送第 5 關判斷，結果留在地端。</li>
+<li class="">前提是  值要<strong>符合規格的樣子</strong>：數字參數要真的是數字，<code>reasoning_effort</code> 只能是 <code>none</code>、<code>low</code>、<code>high</code> 這類固定的字，代號不能有空白或中文。不符合的值，照一般內容送第 5 關。例如把「王小美月薪六萬五」放進 <code>safety_identifier</code>，會被送第 5 關判斷，結果留在地端。</li>
 <li class="">寫成代號樣子的句子（例如 <code>customer:WangXiaomei</code>）從字面分不出來，所以 <code>safety_identifier</code>、<code>prompt_cache_key</code> 兩個欄位在送往雲端前由 <a href="#litellm" class="">LiteLLM</a> 拿掉。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="full-text">全文<a href="#full-text" class="hash-link" aria-label="全文的直接連結" title="全文的直接連結" translate="no">​</a></h3>
@@ -328,7 +328,7 @@
 <p><strong>別稱</strong>：tool call</p>
 <p><strong>業界說法</strong>：OpenAI Chat Completions 稱 tool call：assistant 訊息帶 <code>tool_calls</code>，工具的回傳是 <code>role: &quot;tool&quot;</code> 的訊息（<a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noopener noreferrer" class="">function calling 說明</a>）。</p>
 <p><strong>是什麼</strong>：對話歷史裡，模型呼叫某個工具、以及工具傳回結果的訊息。</p>
-<p><strong>在本平台</strong>：第 1 關看「讀資料的工具呼叫紀錄」：歷史裡呼叫過 <code>KB_TOOLS</code> 名單上讀知識庫、記憶、檔案的工具，就留在地端，因為工具 傳回的內容可能是內部資料。</p>
+<p><strong>在本平台</strong>：第 1 關看「讀資料的工具呼叫紀錄」：歷史裡呼叫過 <code>KB_TOOLS</code> 名單上  讀知識庫、記憶、檔案的工具，就留在地端，因為工具傳回的內容可能是內部資料。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="gate1-marks">第 1 關標記<a href="#gate1-marks" class="hash-link" aria-label="第 1 關標記的直接連結" title="第 1 關標記的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：本專案的叫法：第 1 關認得的四個固定字串。</p>
 <p><strong>別稱</strong>：無</p>
@@ -340,7 +340,7 @@
 <p><strong>別稱</strong>：偽陽性、false positive、誤擋</p>
 <p><strong>業界說法</strong>：英文 false positive。台灣的防毒與資安報導多寫「誤判」（<a href="https://www.ithome.com.tw/news/148112" target="_blank" rel="noopener noreferrer" class="">iThome</a>），講比率時寫「偽陽性」（<a href="https://www.checkpoint.com/tw/cyber-hub/cyber-security/what-is-a-false-positive-rate-in-cybersecurity/" target="_blank" rel="noopener noreferrer" class="">Check Point</a>）。手冊以前寫「誤擋」。</p>
 <p><strong>是什麼</strong>：檢查把沒問題的東西當成有問題。在這份手冊裡，指可以上雲的提問被<a href="#five-gates" class="">五關</a>判成敏感、留在地端。</p>
-<p><strong>在本平台</strong>：誤判的結果是留在地端，不會讓資料外流，但使用者  拿不到雲端模型的回答。目前已知會誤判的寫法見 <a class="" href="/banyandocs/STATUS">STATUS.md</a>。</p>
+<p><strong>在本平台</strong>  ：誤判的結果是留在地端，不會讓資料外流，但使用者拿不到雲端模型的回答。目前已知會誤判的寫法見 <a class="" href="/banyandocs/STATUS">STATUS.md</a>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="prompt-injection">提示注入<a href="#prompt-injection" class="hash-link" aria-label="提示注入的直接連結" title="提示注入的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：在內容裡夾帶文字，誘使模型違反原本的指示。</p>
 <p><strong>別稱</strong>：prompt injection</p>
@@ -353,7 +353,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="owasp-llm-top-10">OWASP LLM Top 10<a href="#owasp-llm-top-10" class="hash-link" aria-label="OWASP LLM Top 10的直接連結" title="OWASP LLM Top 10的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：OWASP 整理的大語言模型應用十大資安風險。</p>
 <p><strong>別稱</strong>：OWASP Top 10 for LLM Applications、OWASP Top 10 for LLM</p>
-<p><strong>是什麼</strong>：資安社群 OWASP 整理的清單，列出大語言模型應用最常見的十種資安風險，每一項有編號，例如 LLM01 是<a href="#prompt-injection" class="">提示注入</a>。本平台對照的是 2025 年版（<a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer" class="">OWASP 官方頁</a>）；OWASP 已列出 2026 年版，LLM01 仍是提示注入。</p>
+<p><strong>是什麼</strong>：資安社群 OWASP 整理的清單，列出大語言模型應用最  常見的十種資安風險，每一項有編號，例如 LLM01 是<a href="#prompt-injection" class="">提示注入</a>。本平台對照的是 2025 年版（<a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer" class="">OWASP 官方頁</a>）；OWASP 已列出 2026 年版，LLM01 仍是提示注入。</p>
 <p><strong>在本平台</strong>：文件用它來對照五關能防到哪裡，見 <a class="" href="/banyandocs/VERIFY-llm01">驗證結果：OWASP LLM01 提示注入</a> 與 <a class="" href="/banyandocs/CONCEPT-routing-options">上雲判斷的做法選擇</a>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="personal-data">個資<a href="#personal-data" class="hash-link" aria-label="個資的直接連結" title="個資的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：能識別特定個人的資料，例如身分證字號、手機號碼。</p>
@@ -368,7 +368,7 @@
 <p><strong>提示</strong>：標好標準答案、用來量測第 5 關準確率的題目。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：一組事先標好「該留在地端還是該上雲」的題目，用來量測判斷的準確率。</p>
-<p><strong>在本平台</strong>：量測<a href="#five-gates" class="">五關</a>第 5 關的  三種錯誤：機密題被送上雲、該上雲卻留在地端、簡單題被送上雲。題數與結果見 <a class="" href="/banyandocs/STATUS">STATUS.md</a>。</p>
+<p><strong>在本平  台</strong>：量測<a href="#five-gates" class="">五關</a>第 5 關的三種錯誤：機密題被送上雲、該上雲卻留在地端、簡單題被送上雲。題數與結果見 <a class="" href="/banyandocs/STATUS">STATUS.md</a>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="property-based-testing">性質測試<a href="#property-based-testing" class="hash-link" aria-label="性質測試的直接連結" title="性質測試的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：自動產生大量輸入，逐一檢查規則有沒有被違反的測試。</p>
 <p><strong>別稱</strong>：property-based testing</p>
@@ -389,7 +389,7 @@
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">預設是 <code>local-main</code>，也就是<a href="#main-model" class="">主力模型</a>。</li>
-<li class="">設成 <code>local-main</code> 以外的別名時，提問一律留在地端（原因碼 <code>router-model-not-local</code>），避免為了判斷能不能上雲，先把內容送到雲端。</li>
+<li class="">設成 <code>local-main</code> 以外的別名時，提問一律留在地端（原因碼 <code>router-model-not-local</code> ），避免為了判斷能不能上雲，先把內容送到雲端。</li>
 <li class="">2026-11-26 以前是另一個 2B 小模型，見<a href="#router-model-2b" class="">路由小模型</a>。設定 <code>router_model</code> 不會把那個模型裝回來。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="router-model-2b">路由小模型<a href="#router-model-2b" class="hash-link" aria-label="路由小模型的直接連結" title="路由小模型的直接連結" translate="no">​</a></h3>
@@ -406,7 +406,7 @@
 <ul>
 <li class="">作業系統會限制它能用的資源與權限，並讓它和其他程式彼此隔離。</li>
 <li class="">停止後不會消失，之後可以再啟動同一個 container（本平台<a href="#recreate-pod" class="">重建 pod</a> 時 container 會刪掉重建，資料在 <a href="#named-volume" class="">named volume</a>）。</li>
-<li class="">所有 container 共用主機的作業系統  核心，所以隔離程度不如虛擬機器。</li>
+<li class="">所有 container 共用主機的作業系統核心，所以隔離程度不如虛擬機器。</li>
 </ul>
 <p><strong>解決的問題</strong>：多個程式裝在同一台機器上，常因相依套件的版本不同而互相衝突；一個程式出問題，也可能影響其他程式。</p>
 <p><strong>在本平台</strong>：</p>
@@ -421,7 +421,7 @@
 <p><strong>提示</strong>：建立 container 用的檔案，內含程式與相依套件。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：建立 <a href="#container" class="">container</a> 所需的檔案，由多層檔案系統與一份執行設定組成，內含程式、相依套件與預設啟動指令。建好之後內容不會再改變。</p>
-<p><strong>解決的問題</strong>：每台機器各自安裝程式，版本與設定容易不一致。</p>
+<p><strong>解決的問題</strong>： 每台機器各自安裝程式，版本與設定容易不一致。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">第 3 章把所需的映像檔複製到本機 <a href="#registry" class="">registry</a>。</li>
@@ -511,7 +511,7 @@
 <p><strong>是什麼</strong>：用 Kubernetes 的格式寫成的 YAML 檔，描述要建立的 <a href="#pod" class="">pod</a>：用哪個映像檔、帶哪些參數、掛哪些 <a href="#named-volume" class="">named volume</a>、讀哪些 <a href="#configmap" class="">ConfigMap</a> 與 <a href="#podman-secret" class="">podman secret</a>。<code>podman kube play</code> 讀這種檔案建出 pod。官方說明：<a href="https://docs.podman.io/en/latest/markdown/podman-kube-play.1.html" target="_blank" rel="noopener noreferrer" class="">https://docs.podman.io/en/latest/markdown/podman-kube-play.1.html</a></p>
 <p><strong>在本平台</strong>：</p>
 <ul>
-<li class="">每個服務一份，在 repo 的 <code>deploy/pods/kube/&lt;服務&gt;.yaml</code>。例如 <code>litellm.yaml</code>：前段是 ConfigMap <code>litellm-config</code>，後段是 pod <code>litellm-pod</code>。</li>
+<li class="">每個 服務一份，在 repo 的 <code>deploy/pods/kube/&lt;服務&gt;.yaml</code>。例如 <code>litellm.yaml</code>：前段是 ConfigMap <code>litellm-config</code>，後段是 pod <code>litellm-pod</code>。</li>
 <li class="">檔案裡的 <code>@@…@@</code> 由 <code>render.py</code> 填入這台機器的值（<a class="" href="/banyandocs/manual/host/13-pods-install">安裝 pod 的部署檔</a>）。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="named-volume">named volume<a href="#named-volume" class="hash-link" aria-label="named volume的直接連結" title="named volume的直接連結" translate="no">​</a></h3>
@@ -552,7 +552,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deploy-files">部署檔<a href="#deploy-files" class="hash-link" aria-label="部署檔的直接連結" title="部署檔的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：本專案的叫法：deploy/pods/ 與它產生的檔。</p>
 <p><strong>別稱</strong>：無</p>
-<p><strong>叫法</strong>：本專案的叫法。業界的 manifest 只指單一份 <a href="#kubernetes-yaml" class="">Kubernetes YAML</a>；這裡指整包，還包含 <code>.kube</code> 檔、<a href="#drop-in" class="">drop-in</a> 與輔助程式，業界沒有對應的合稱。</p>
+<p><strong>叫法</strong>：本專案的叫法。業界  的 manifest 只指單一份 <a href="#kubernetes-yaml" class="">Kubernetes YAML</a>；這裡指整包，還包含 <code>.kube</code> 檔、<a href="#drop-in" class="">drop-in</a> 與輔助程式，業界沒有對應的合稱。</p>
 <p><strong>是什麼</strong>：repo 的 <code>deploy/pods/</code> 底下，把平台主機的服務建成 <a href="#pod" class="">pod</a> 需要的全部檔案。可觀測 VM 的在 <code>deploy/obs/</code>，結構相同，產生器共用 <code>deploy/pods/bin/render.py</code>（<a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-4）。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
@@ -566,7 +566,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="recreate-pod">重建 pod<a href="#recreate-pod" class="hash-link" aria-label="重建 pod的直接連結" title="重建 pod的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：本專案的叫法：刪掉 pod、照新設定再建一次。</p>
 <p><strong>別稱</strong>：無</p>
-<p><strong>叫法</strong>：本專案的叫法。Quadlet 產生的單元啟動時執行 <code>podman kube play --replace</code>（<a href="https://docs.podman.io/en/latest/markdown/podman-kube-play.1.html" target="_blank" rel="noopener noreferrer" class="">官方說明</a>），但「重啟單元讓 pod 刪掉重建」這件事，業界沒有單一名稱。</p>
+<p><strong>叫法</strong>：本專案的  叫法。Quadlet 產生的單元啟動時執行 <code>podman kube play --replace</code>（<a href="https://docs.podman.io/en/latest/markdown/podman-kube-play.1.html" target="_blank" rel="noopener noreferrer" class="">官方說明</a>），但「重啟單元讓 pod 刪掉重建」這件事，業界沒有單一名稱。</p>
 <p><strong>是什麼</strong>：執行 <code>sudo systemctl restart banyan-&lt;服務&gt;</code>：systemd 停掉單元時刪掉整個 <a href="#pod" class="">pod</a>，再照 <a href="#kubernetes-yaml" class="">Kubernetes YAML</a> 建一個新的，所以會讀到新的 YAML、<a href="#configmap" class="">ConfigMap</a>、<a href="#podman-secret" class="">podman secret</a>。</p>
 <ul>
 <li class="">和「重啟 container」不同：<code>sudo podman restart litellm</code> 只把同一個 container 停掉再啟動，用的還是建立時那一份設定，讀不到新的 ConfigMap 或 secret。</li>
@@ -593,8 +593,8 @@
 <li class="">把資料從主機目錄複製進 <a href="#named-volume" class="">named volume</a>，逐檔核對；主機目錄不動。</li>
 <li class="">啟動 <a href="#systemd-unit" class="">systemd 單元</a>，等到<a href="#ready" class="">就緒</a>。</li>
 </ul>
-<p>只有從改成 pod 之前的機器升級才用；全新安裝不用。</p>
-<p><strong>在本平台</strong>：服務  從 <code>podman run</code> 改成 pod 時用它切換，切換時該服務會短暫停機（<a class="" href="/banyandocs/manual/platform/01-postgres">啟動 PostgreSQL</a>）。出問題時用<a href="#rollback" class="">回復</a>改回去；刪了 <code>&lt;服務&gt;-legacy</code> 或舊主機目錄之後就不能回復。</p>
+<p>只有從改成 pod 之前的機器升  級才用；全新安裝不用。</p>
+<p><strong>在本平台</strong>：服務從 <code>podman run</code> 改成 pod 時用它切換，切換時該服務會短暫停機（<a class="" href="/banyandocs/manual/platform/01-postgres">啟動 PostgreSQL</a>）。出問題時用<a href="#rollback" class="">回復</a>改回去；刪了 <code>&lt;服務&gt;-legacy</code> 或舊主機目錄之後就不能回復。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="rollback">回復<a href="#rollback" class="hash-link" aria-label="回復的直接連結" title="回復的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：切換後改回舊 container 的腳本，刪舊目錄前才能用。</p>
 <p><strong>別稱</strong>：rollback、<code>rollback.sh</code></p>
@@ -605,7 +605,7 @@
 </ul>
 <p><strong>在本平台</strong>：mask 之後，開機或誤下 <code>systemctl start</code> 都不會再把 pod 叫起來；再切換一次時 <code>cutover.sh</code> 會先 unmask。平台擁有者 2026-12-05 決定切換驗收通過就刪 <code>&lt;服務&gt;-legacy</code> 與舊主機目錄；舊 container 與舊主機目錄刪除之後就不能回復。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="journal">systemd 日誌<a href="#journal" class="hash-link" aria-label="systemd 日誌的直接連結" title="systemd 日誌的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：systemd 存的單元輸出，用 journalctl 看。</p>
+<p><strong>提示</strong>：systemd 存 的單元輸出，用 journalctl 看。</p>
 <p><strong>別稱</strong>：journal、journald</p>
 <p><strong>是什麼</strong>：systemd 把每個<a href="#systemd-unit" class="">單元</a>印出的訊息集中保存，稱為 journal，由 systemd-journald 管理，用 <code>journalctl</code> 查看。官方說明：<a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" target="_blank" rel="noopener noreferrer" class="">https://www.freedesktop.org/software/systemd/man/latest/journalctl.html</a></p>
 <p><strong>在本平台</strong>：</p>
@@ -620,7 +620,7 @@
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">2026-12-05 改成 <a href="#pod" class="">pod</a> 之後停用（平台主機 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 9-9；可觀測 VM <a class="" href="/banyandocs/BUILD-4-observability-02">BUILD-4</a> 12-5），開機改由 <a href="#systemd-unit" class="">systemd 單元</a> 啟動。</li>
-<li class="">改成 pod 之前由 <a class="" href="/banyandocs/manual/host/overview#%E9%96%8B%E6%A9%9F%E6%99%82%E6%80%8E%E9%BA%BC%E6%BA%96%E5%82%99-gpu">開機時怎麼準備 GPU</a> 啟用，並設定它在啟動 container 之前，先建立 GPU 裝置檔並重新產生 <a href="#cdi" class="">CDI</a> spec 檔。這件事 現在由 <code>banyan-gpu-init.service</code> 做。</li>
+<li class="">改成 pod 之前由 <a class="" href="/banyandocs/manual/host/overview#%E9%96%8B%E6%A9%9F%E6%99%82%E6%80%8E%E9%BA%BC%E6%BA%96%E5%82%99-gpu">開機時怎麼準備 GPU</a> 啟用，並設定它在啟動 container 之前，先建立 GPU 裝置檔並重新產生 <a href="#cdi" class="">CDI</a> spec 檔。這件事現在由 <code>banyan-gpu-init.service</code> 做。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="registry">registry<a href="#registry" class="hash-link" aria-label="registry的直接連結" title="registry的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：存放映像檔的倉庫；本平台在本機架一個。</p>
@@ -639,7 +639,7 @@
 <p><strong>解決的問題</strong>：container 預設看不到主機的 GPU。</p>
 <p><strong>在本平台</strong>：第 1 章安裝，並用它產生 <a href="#cdi" class="">CDI</a> spec 檔 <code>/etc/cdi/nvidia.yaml</code>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="cdi">CDI<a href="#cdi" class="hash-link" aria-label="CDI的直接連結" title="CDI的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：  描述如何把 GPU 等裝置交給 container 的規格。</p>
+<p><strong>提示</strong>：描述如何把 GPU 等裝置交給 container 的規格。</p>
 <p><strong>別稱</strong>：CDI spec 檔、Container Device Interface</p>
 <p><strong>是什麼</strong>：CDI（Container Device Interface）是描述如何把硬體裝置交給 <a href="#container" class="">container</a> 使用的開放規格，不限 GPU。依這套規格寫成的檔案稱為 CDI spec 檔。</p>
 <p><strong>在本平台</strong>：</p>
@@ -695,8 +695,8 @@
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">container 名稱是 <code>openwebui</code>。</li>
-<li class="">使用者以瀏覽器連到 <code>https://ai.&lt;網域&gt;</code>，經 <a href="#nginx" class="">nginx</a> 進入，可以對話、上傳知識庫文件與圖像生成。</li>
-<li class=""><code>local-main</code> 與 <code>auto</code> 兩個模型只開必要的能力（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-4）：
+<li class="">使用者以瀏覽器連到 <code>https://ai.&lt;網域&gt;</code>，經 <a href="#nginx" class="">nginx</a> 進  入，可以對話、上傳知識庫文件與圖像生成。</li>
+<li class=""><code>local-main</code> 與 <code>auto</code> 兩個模型只開必要的能力（<a class="" href="/banyandocs/manual/platform/15-defaults">調整 Open WebUI 的四項預設值</a>）：
 <ul>
 <li class="">開：讀取與上傳檔案、看圖、圖像生成、引用、狀態、<a href="#builtin-tools" class="">內建工具</a>。</li>
 <li class="">關：網路搜尋（<code>web_search</code>）、程式碼直譯器（<code>code_interpreter</code>）、<code>terminal</code>、記憶（<code>memory</code>）。</li>
@@ -727,7 +727,7 @@
 <p><strong>別稱</strong>：正向代理、轉發代理、Squid、forward proxy</p>
 <p><strong>詳見</strong>：<a class="" href="/banyandocs/CONCEPT-network">網路與對外連線</a></p>
 <p><strong>是什麼</strong>：正向代理（forward proxy，<a href="https://www.cloudflare.com/zh-tw/learning/cdn/glossary/reverse-proxy/" target="_blank" rel="noopener noreferrer" class="">Cloudflare 的說明</a>）是代替內部程式向外部連線的服務，可以限制內部程式能連到哪些目的地。<code>egress-proxy</code> 是本平台正向代理的 container 名稱，用開源軟體 Squid 架設。</p>
-<p><strong>解決的問題</strong>：<a href="#litellm" class="">LiteLLM</a> 要呼叫雲端模型 ，必須能連到外部；若讓它直接連外，它就能連到任何網站。</p>
+<p><strong>解決的問題</strong>：<a href="#litellm" class="">LiteLLM</a> 要呼叫雲端模型，必須能連到外部；若讓它直接連外，它就能連到任何網站。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">完成 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 第 9 章後，它是唯一同時接在 <a href="#ai-net" class="">ai-net</a> 與 <a href="#egress-net" class="">egress-net</a> 的 container。第 5–8 章建置期間，<a href="#litellm" class="">LiteLLM</a> 暫時直接接在 egress-net 上（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 5-3）。</li>
@@ -781,10 +781,10 @@
 <li class="">連線經 <a href="#egress-proxy" class="">egress-proxy</a> 到 <code>api.cloudflare.com</code>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sso">SSO<a href="#sso" class="hash-link" aria-label="SSO的直接連結" title="SSO的直接連結" translate="no">​</a></h3>
-<p><strong>  提示</strong>：用公司既有帳號登入多個系統，不必各設密碼。</p>
+<p><strong>提示</strong>：用公司既有帳號登入多個系統，不必各設密碼。</p>
 <p><strong>別稱</strong>：單一登入</p>
 <p><strong>是什麼</strong>：單一登入（Single Sign-On）：使用者用公司既有的帳號登入多個系統，不必在每個系統各設一組帳號密碼。</p>
-<p><strong>在本平台</strong>：沒有接公司的 SSO。<a href="#open-webui" class="">Open WebUI</a> 開放兩種登入：管理員建立的本地帳號，以及用 GitHub 帳號登入（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-1）。</p>
+<p><strong>在本平台</strong>：沒有接公司的 SSO。<a href="#open-webui" class="">Open WebUI</a> 開放兩種登入：管理員建立的本地帳號，以及用 GitHub 帳號登入（<a class="" href="/banyandocs/manual/platform/openwebui">Open WebUI 與 GitHub 登入說明</a>）。</p>
 <p><a href="#index" class="">↑ 回到索引</a></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="模型與知識庫">模型與知識庫<a href="#模型與知識庫" class="hash-link" aria-label="模型與知識庫的直接連結" title="模型與知識庫的直接連結" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="main-model">主力模型<a href="#main-model" class="hash-link" aria-label="主力模型的直接連結" title="主力模型的直接連結" translate="no">​</a></h3>
@@ -812,7 +812,7 @@
 <p><strong>提示</strong>：登入後伺服器發的一串文字，之後的請求都附上它。</p>
 <p><strong>別稱</strong>：<code>owui_token</code></p>
 <p><strong>是什麼</strong>：登入成功後，伺服器發給使用者的一串文字。之後每次送出請求都附上它，伺服器就能認出是誰，不必每次重新輸入帳號密碼。它和模型處理文字的 <a href="#token" class="">token</a> 無關。</p>
-<p><strong>在本平台</strong>：指令裡的 <code>owui_token</code> 用管理員帳號密碼登入 <a href="#open-webui" class="">Open WebUI</a>，取回登入 token，供後續指令以管理員身分修改設定。</p>
+<p><strong>在本平台</strong>：指令裡的 <code>owui_token</code> 用管理員帳號 密碼登入 <a href="#open-webui" class="">Open WebUI</a>，取回登入 token，供後續指令以管理員身分修改設定。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="context-length">context 長度<a href="#context-length" class="hash-link" aria-label="context 長度的直接連結" title="context 長度的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：單一請求的輸入加輸出 token 上限。</p>
 <p><strong>別稱</strong>：context 長度上限、<code>MAIN_CTX</code></p>
@@ -831,7 +831,7 @@
 </ul>
 <p><strong>在本平台</strong>：</p>
 <ul>
-<li class=""><a href="#main-model" class="">主力模型</a>的 KV cache 容量在 <a class="" href="/banyandocs/manual/platform/08-models-check">確認四個模型都載入</a> 查看。每人可用的量約是容量除以同時使用的人 數。</li>
+<li class=""><a href="#main-model" class="">主力模型</a>的 KV cache 容量在 <a class="" href="/banyandocs/manual/platform/08-models-check">確認四個模型都載入</a> 查看。每人可用的量約是容量除以同時使用的人數。</li>
 <li class="">同一張 GPU 上的三個模型依序載入，重開機後的容量應該和重開機前相同（見 <a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a>）。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="knowledge-base">知識庫<a href="#knowledge-base" class="hash-link" aria-label="知識庫的直接連結" title="知識庫的直接連結" translate="no">​</a></h3>
@@ -847,10 +847,10 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="builtin-tools">內建工具<a href="#builtin-tools" class="hash-link" aria-label="內建工具的直接連結" title="內建工具的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：Open WebUI 交給模型呼叫的工具，例如查知識庫。</p>
 <p><strong>別稱</strong>：builtin tools、<code>builtin_tools</code></p>
-<p><strong>是什麼</strong>：<a href="#open-webui" class="">Open WebUI</a> 讓模型自己決定要不要呼叫的工具，例如查知識 庫、讀記憶、讀筆記、查其他對話、圖像生成。模型呼叫後，工具的結果會放回對話歷史，成為<a href="#tool-call-record" class="">工具呼叫紀錄</a>。</p>
+<p><strong>是什麼</strong>：<a href="#open-webui" class="">Open WebUI</a> 讓模型自己決定要不要呼叫的工具，例如查知識庫、讀記憶、讀筆記、查其他對話、圖像生成。模型呼叫後，工具的結果會放回對話歷史，成為<a href="#tool-call-record" class="">工具呼叫紀錄</a>。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
-<li class=""><code>local-main</code>、<code>auto</code> 在 Open WebUI 的模型設定裡打開了內建工具（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-4）。</li>
+<li class=""><code>local-main</code>、<code>auto</code> 在 Open WebUI 的模型設定裡打開了內建工具（<a class="" href="/banyandocs/manual/platform/15-defaults">調整 Open WebUI 的四項預設值</a>）。</li>
 <li class="">其他沒有個別設定能力的模型（例如 <code>ask-cloud</code>）套用預設值，不開內建工具（<code>builtin_tools:false</code>）。</li>
 <li class="">對話歷史裡有讀資料類的內建工具呼叫時，<a href="#five-gates" class="">五關</a>的第 1 關把提問留在地端，因為工具傳回的可能是內部資料（<a class="" href="/banyandocs/SOURCE-routing-04">原始碼分析 04</a>）。</li>
 </ul>
@@ -861,7 +861,7 @@
 <p><strong>解決的問題</strong>：把整批文件直接放進提問，會超過模型的 <a href="#context-length" class="">context 長度</a>。</p>
 <p><strong>在本平台</strong>：</p>
 <ol>
-<li class=""><a href="#open-webui" class="">Open WebUI</a> 透過 <a href="#litellm" class="">LiteLLM</a> 呼叫 <a href="#embedding" class="">embedding</a> 模型，找出候選段落。</li>
+<li class=""><a href="#open-webui" class="">Open WebUI</a> 透過 <a href="#litellm" class="">LiteLLM</a> 呼叫 <a href="#embedding" class="">embedding</a> 模型 ，找出候選段落。</li>
 <li class="">再呼叫 <a href="#rerank" class="">rerank</a> 模型，把候選段落重新排序。</li>
 <li class="">把段落連同提問送給<a href="#main-model" class="">主力模型</a>回答。</li>
 </ol>
@@ -880,8 +880,8 @@
 <p><strong>別稱</strong>：bge-reranker-v2-m3、<code>vllm-rerank</code></p>
 <p><strong>是什麼</strong>：把初步找到的候選段落，依與提問的相關程度重新排序。負責排序的模型稱為 rerank 模型。</p>
 <p><strong>解決的問題</strong>：用向量比對雖然快，排在前面的段落卻不一定最切題，需要再重新排序。</p>
-<p><strong>在本平台</strong>：container <code>vllm-rerank</code>（模型 bge-reranker-v2-m3）負責，在 GPU 0。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fine-tuning">Fine-tuning<a href="#fine-tuning" class="hash-link" aria-label="Fine-tuning的直接連  結" title="Fine-tuning的直接連結" translate="no">​</a></h3>
+<p><strong>在本平台</strong>：container <code>vllm-rerank</code>（模型 bge-reranker-v2-m3） 負責，在 GPU 0。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fine-tuning">Fine-tuning<a href="#fine-tuning" class="hash-link" aria-label="Fine-tuning的直接連結" title="Fine-tuning的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：用自己的資料繼續訓練模型，調整它的表現。</p>
 <p><strong>別稱</strong>：微調</p>
 <p><strong>是什麼</strong>：Fine-tuning（微調）是以特定任務或領域的資料，對已訓練好的模型繼續訓練，調整它的表現。</p>
@@ -894,7 +894,7 @@
 <p><strong>在本平台</strong>：尚未使用。<code>vllm-main</code> 已開啟 <code>--enable-lora</code> 並掛 volume <code>vllm-adapters</code>（container 裡的 <code>/adapters</code>，內容來自 <code>$HOME/srv/adapters/</code>），供日後上線 adapter。</p>
 <p><a href="#index" class="">↑ 回到索引</a></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="網路與憑證">網路與憑證<a href="#網路與憑證" class="hash-link" aria-label="網路與憑證的直接連結" title="網路與憑證的直接連結" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="network-segmentation">網路區隔<a href="#network-segmentation" class="hash-link" aria-label="網路區隔的 直接連結" title="網路區隔的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="network-segmentation">網路區隔<a href="#network-segmentation" class="hash-link" aria-label="網路區隔的直接連結" title="網路區隔的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：把 container 分接三個網路，限制誰能連到外部。</p>
 <p><strong>別稱</strong>：三個網路</p>
 <p><strong>詳見</strong>：<a class="" href="/banyandocs/CONCEPT-network">網路與對外連線</a></p>
@@ -907,7 +907,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ai-net">ai-net<a href="#ai-net" class="hash-link" aria-label="ai-net的直接連結" title="ai-net的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：container 互連用的內部網路，連不到外部。</p>
 <p><strong>別稱</strong>：無</p>
-<p><strong>是什麼</strong>：平台內部的 container 互相連線用的網路， 設為 <a href="#internal-network" class="">internal 網路</a>。</p>
+<p><strong>是什麼</strong>：平台內部的 container 互相連線用的網路，設為 <a href="#internal-network" class="">internal 網路</a>。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">除了 <a href="#registry" class="">registry</a>，所有 container 都接在這個網路上。</li>
@@ -922,7 +922,7 @@
 <p><strong>提示</strong>：只有 egress-proxy 接的網路，用來連雲端。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：用來連到雲端模型服務的網路。它本身是一般能連外的網路。</p>
-<p><strong>在本平台</strong>：完成 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 第 9 章後，只有 <a href="#egress-proxy" class="">egress-proxy</a> 接在上面。第 5–8 章建置期間，<a href="#litellm" class="">LiteLLM</a> 暫時直接接在這裡（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 5-3），第 9 章改成經過 egress-proxy。能連到哪些目的地，由 egress-proxy 決定，不是 這個網路本身的功能。</p>
+<p><strong>在本平台</strong>：完成 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 第 9 章後，只有 <a href="#egress-proxy" class="">egress-proxy</a> 接在上面。第 5–8 章建置期間，<a href="#litellm" class="">LiteLLM</a> 暫時直接接 在這裡（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 5-3），第 9 章改成經過 egress-proxy。能連到哪些目的地，由 egress-proxy 決定，不是這個網路本身的功能。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="internal-network">internal 網路<a href="#internal-network" class="hash-link" aria-label="internal 網路的直接連結" title="internal 網路的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：只能在內部互連、無法經由它連到外部的網路。</p>
 <p><strong>別稱</strong>：內部網路</p>
@@ -941,11 +941,11 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="public-cert">公開憑證<a href="#public-cert" class="hash-link" aria-label="公開憑證的直接連結" title="公開憑證的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：瀏覽器預設就信任的憑證，連線時不會出現警告。</p>
 <p><strong>別稱</strong>：公開信任的憑證</p>
-<p><strong>是什麼</strong>：由瀏覽器與作業系統預設信任的憑證機構（CA）簽發的憑證。憑證機構簽發前會先確認申請的人確實掌控這個網域，所以瀏覽  器能確認伺服器的身分。</p>
+<p><strong>是什麼</strong>：由瀏覽器與作業系統預設信任的憑證機構（CA）簽發的憑證。憑證機構簽發前會先確認申請的人確實掌控這個網域，所以瀏覽器能確認伺服器的身分。</p>
 <p><strong>解決的問題</strong>：<a href="#self-signed-cert" class="">自簽憑證</a>能加密，但瀏覽器無法確認伺服器的身分，每位使用者都要手動略過警告；使用者也因此習慣略過警告，遇到真正的假網站時分辨不出來。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
-<li class="">由 Let&#x27;s Encrypt 簽發。平台主機的憑證名稱只有 <code>ai.&lt;網域&gt;</code>，申請與續簽由 lego（<a href="#acme" class="">ACME</a> 程式）在 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-2 設定。</li>
+<li class="">由 Let&#x27;s Encrypt 簽發。平台主機的憑證名稱只有 <code>ai.&lt;網域&gt;</code>，申請與續簽由 lego（<a href="#acme" class="">ACME</a> 程式）在 <a class="" href="/banyandocs/manual/platform/12-cert">申請公開憑證</a> 設定。</li>
 <li class="">可觀測 VM 另外用同樣的做法申請自己的憑證，名稱是 <code>obs.&lt;網域&gt;</code> 與 <code>grafana.&lt;網域&gt;</code>（<a class="" href="/banyandocs/BUILD-4-observability-02">BUILD-4</a> 12-1）。</li>
 <li class="">憑證存在 named volume <code>acme-data</code>，nginx 以唯讀方式掛載。</li>
 <li class=""><code>banyan-acme.timer</code> 每天檢查一次，到期前自動續簽，見 <a class="" href="/banyandocs/TASK-maintenance">維運：憑證更新、備份、磁碟</a> 第 1 節。</li>
@@ -954,7 +954,7 @@
 <p><strong>提示</strong>：自動向憑證機構申請、續簽憑證的通訊協定。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：Automatic Certificate Management Environment，憑證機構與申請程式之間的標準通訊協定（RFC 8555）。申請程式證明自己掌控網域之後，憑證機構就簽發憑證，全程不用人工操作。證明的方法之一是 DNS-01：在網域的 DNS 加一筆憑證機構指定的 TXT 紀錄。</p>
-<p><strong>解決的問題</strong>：公開憑證的有效期短，手動申請、更換很容易忘記，憑證一過期整個網站就無法安全連線。</p>
+<p><strong>  解決的問題</strong>：公開憑證的有效期短，手動申請、更換很容易忘記，憑證一過期整個網站就無法安全連線。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">申請程式是 lego，以 pod <code>acme</code> 執行，用 DNS-01 驗證：lego 用 Cloudflare API token 在 <code>kubeantony.com</code> 的 DNS 加上驗證用的紀錄。這台機器不用對網際網路開放任何連接埠。</li>
@@ -973,7 +973,7 @@
 <p><strong>提示</strong>：電腦上手動指定「網域對應哪個 IP」的檔案。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：電腦上一個手動填寫的文字檔，記錄「網域名稱對應哪個 IP」。電腦查詢網址時，通常會先看這個檔案，查不到才問 DNS；裡面的設定只對這台電腦有效。</p>
-<p><strong>在本平台</strong>：<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-5 驗收時在用戶端電腦加一行，讓 <code>ai.&lt;網域&gt;</code> 指向平台主機；只對加了這一行的電腦有效。開放給所有人使用時改由內部 DNS 解析，使用者的電腦不用改。舊版手冊的這一行還有 <code>llm.&lt;網域&gt;</code>，已經加了的不用改。</p>
+<p><strong>在本平台</strong>：驗收時在用戶端電腦加一行（<a class="" href="/banyandocs/manual/platform/operations#%E7%94%A8%E6%88%B6%E7%AB%AF%E9%9B%BB%E8%85%A6%E6%80%8E%E9%BA%BC%E9%80%A3">用戶端電腦怎麼連</a>），讓 <code>ai.&lt;網域&gt;</code> 指向平台主機；只對加了這一行的電腦有效。開放給所有人使用時改由內部 DNS 解析，使用者的電腦不用改。舊版手冊的這一行還有 <code>llm.&lt;網域&gt;</code>，已經加了的不用改。</p>
 <ul>
 <li class="">資安主管與維運的電腦另外加一行，讓 <code>obs.&lt;網域&gt;</code>、<code>grafana.&lt;網域&gt;</code>、<code>prometheus.&lt;網域&gt;</code> 指向可觀測 VM（<a class="" href="/banyandocs/BUILD-4-observability-02">BUILD-4</a> 12-2；資安主管只需要 <code>obs.</code>）。</li>
 </ul>
@@ -1011,7 +1011,7 @@
 <p><a href="#index" class="">↑ 回到索引</a></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="紀錄與保存">紀錄與保存<a href="#紀錄與保存" class="hash-link" aria-label="紀錄與保存的直接連結" title="紀錄與保存的直接連結" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="observability">可觀測性<a href="#observability" class="hash-link" aria-label="可觀測性的直接連結" title="可觀測性的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：事後查得出每則請求的經過與結果的能力。</p>
+<p><strong>提示</strong>：事後查得出每則請求的經過與結果的能力  。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>詳見</strong>：<a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a></p>
 <p><strong>是什麼</strong>：系統留下足夠的紀錄，讓人事後查得出每一則請求經過哪裡、結果如何、花了多久。</p>
@@ -1040,7 +1040,7 @@
 <li class="">查詢方式見 <a class="" href="/banyandocs/TASK-trace-request">查某個提問去了哪裡</a>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="langfuse-tag">Langfuse 標籤<a href="#langfuse-tag" class="hash-link" aria-label="Langfuse 標籤的直接連結" title="Langfuse 標籤的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：貼在 trace 上、用來篩選紀錄的短字串。</p>
+<p><strong> 提示</strong>：貼在 trace 上、用來篩選紀錄的短字串。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：<a href="#langfuse" class="">Langfuse</a> 可以在每一筆 <a href="#trace" class="">trace</a> 上貼幾個短字串，Langfuse 網頁能用它們篩選。文件裡單獨寫「標籤」時，在不同的頁可能指別的東西，所以只有寫成「Langfuse 標籤」才是這一條。</p>
 <p><strong>在本平台</strong>：</p>
@@ -1071,7 +1071,7 @@
 <p><strong>是什麼</strong>：把資料放在記憶體裡的資料庫，常用來當佇列或快取。</p>
 <p><strong>在本平台</strong>：可觀測 VM 上的 container <code>lf-redis</code>，是 <a href="#langfuse" class="">Langfuse</a> 背景處理的佇列，平台本身不用 Redis。依 Langfuse 的要求設成記憶體滿了也不丟資料（<code>noeviction</code>）。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="seaweedfs">SeaweedFS<a href="#seaweedfs" class="hash-link" aria-label="SeaweedFS的直接連結" title="SeaweedFS的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：相容 S3 的檔案儲存，放原始事件檔與附帶檔 案。</p>
+<p><strong>提示</strong>：相容 S3 的檔案儲存，放原始事件檔與附帶檔案。</p>
 <p><strong>別稱</strong>：<code>lf-s3</code></p>
 <p><strong>是什麼</strong>：開源的檔案儲存軟體，提供與 S3 相容的介面。</p>
 <p><strong>在本平台</strong>：container <code>lf-s3</code>，存放 <a href="#langfuse" class="">Langfuse</a> 的兩種檔案。</p>
@@ -1086,7 +1086,7 @@
 <p><strong>別稱</strong>：保存期限</p>
 <p><strong>詳見</strong>：<a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a></p>
 <p><strong>是什麼</strong>：TTL（time to live）是資料保存的期限。到期後，資料庫自動把資料清空或刪除。</p>
-<p><strong>在本平台</strong>：Langfuse 免費版沒有保存期限功能，所以直接設定在 <a href="#clickhouse" class="">ClickHouse</a> 的資料表上：原文欄位 90 天後清空，整筆紀錄 365 天後刪除。升級 Langfuse 後要重跑設定  並檢查。</p>
+<p><strong>在本平台</strong>：Langfuse 免費版沒有保存期限功能，所以直接設定在 <a href="#clickhouse" class="">ClickHouse</a> 的資料表上：原文欄位 90 天後清空，整筆紀錄 365 天後刪除。升級 Langfuse 後要重跑設定並檢查。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="langfuse-organization">Langfuse 組織<a href="#langfuse-organization" class="hash-link" aria-label="Langfuse 組織的直接連結" title="Langfuse 組織的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：Langfuse 的成員單位，加入後才看得到紀錄。</p>
 <p><strong>別稱</strong>：組織、organization</p>
@@ -1171,7 +1171,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="request-file">請求檔<a href="#request-file" class="hash-link" aria-label="請求檔的直接連結" title="請求檔的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：本專案的叫法：要送往雲端的請求主體存成的檔案。</p>
 <p><strong>別稱</strong>：落地檔</p>
-<p><strong>叫法</strong>：本專案的叫法。最接近的業界說法是 LiteLLM 的 raw request（<a href="https://docs.litellm.ai/docs/observability/raw_request_response" target="_blank" rel="noopener noreferrer" class="">Raw Request/Response Logging</a>），但那是送到 log 平台，不是存成檔案；抓封包的工具 mitmproxy 稱它為 flow 或 dump（<a href="https://docs.mitmproxy.org/stable/concepts/options/" target="_blank" rel="noopener noreferrer" class="">mitmproxy 選項</a>），意思較廣。R2、R3 報告稱它「落地檔」。</p>
+<p><strong>叫法</strong>：本專案的叫法。最接近的業界說法是 LiteLLM 的 raw request（<a href="https://docs.litellm.ai/docs/observability/raw_request_response" target="_blank" rel="noopener noreferrer" class="">Raw Request/Response Logging</a>），但那是送到 log 平台，不是存成檔案；抓封包的工具 mitmproxy 稱它  為 flow 或 dump（<a href="https://docs.mitmproxy.org/stable/concepts/options/" target="_blank" rel="noopener noreferrer" class="">mitmproxy 選項</a>），意思較廣。R2、R3 報告稱它「落地檔」。</p>
 <p><strong>是什麼</strong>：把要送往雲端的每一則請求原樣存下的檔案。打開它，就看得到要送給雲端的內容。有兩種來源：</p>
 <ul>
 <li class="">2026-12-03 以前：<a href="#fake-cloud" class="">mock server</a> 把收到的請求存檔。</li>
@@ -1184,7 +1184,7 @@
 <p><strong>是什麼</strong>：在自己的電腦上用 <code>tests/routing/harness.py</code> 載入真正的 <code>tw_sensitivity.py</code> 與 <a href="#twscan" class="">twscan</a>，送一則請求、看結果。不經過 LiteLLM，也不需要平台主機。</p>
 <p><strong>詳見</strong>：<a class="" href="/banyandocs/SOURCE-routing-17">原始碼分析 17</a> 的 D-2。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="trial-version">試驗版<a href="#trial-version" class="hash-link" aria-label="試驗版的直接連結" title="試驗版的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：改 tw_sensitivity.py 前試新寫法用的副本。</p>
+<p><strong>提示</strong>：改 tw_sensitivity.py 前試新寫  法用的副本。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>叫法</strong>：本專案的叫法，指這個檔案；寫「某天的試驗版」時，指它在那天的內容，以 SHA-256 區分。業界沒有對應的說法。</p>
 <p><strong>是什麼</strong>：<code>verify/n3test/e_tw_sensitivity.py</code>。要改 <a href="#sensitivity-hook" class=""><code>tw_sensitivity.py</code></a> 之前，先在這份副本上試新寫法；它會隨試驗更新。</p>

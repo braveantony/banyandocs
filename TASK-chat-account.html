@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">管理 Open WebUI 帳號 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-chat-account"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="管理 Open WebUI 帳號 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-chat-account"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-chat-account" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-chat-account" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"管理 Open WebUI 帳號","item":"https://braveantony.github.io/banyandocs/TASK-chat-account"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.9a323c92.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.0c5a06f4.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.da0756f9.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.5c023960.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -22,7 +22,7 @@
 <li class="">替使用者重設密碼</li>
 <li class="">忘記管理員密碼時怎麼找回</li>
 </ul>
-<p>第一次建置時的管理員與測試帳號在 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-3 建立。</p>
+<p>第一次建置時的管理員與測試帳號在 <a class="" href="/banyandocs/manual/platform/14-accounts">建立管理員與測試使用者</a> 建立。</p>
 <p>這一頁要用管理員身分的格子，都靠指令裡的 <code>owui_login</code> 登入：</p>
 <ul>
 <li class="">同一個終端機裡只有第一次會真的登入，之後的格子沿用同一個<a title="登入後伺服器發的一串文字，之後的請求都附上它。" class="" href="/banyandocs/GLOSSARY#login-token">登入 token</a>，連續貼很多格也不會撞到登入次數的限制（見這一頁最後的說明）。</li>
@@ -30,7 +30,7 @@
 <li class=""><code>owui_login</code> 定義在 <a title="載入平台變數與共用指令的檔案，登入時自動載入。" class="" href="/banyandocs/GLOSSARY#load-sh"><code>load.sh</code></a>（<a class="" href="/banyandocs/manual/host/11-load">安裝 load.sh</a>）。2026-11-30 以前建好的機器還沒有它，貼這一頁的格子會看到 <code>owui_login: command not found</code>，而且什麼都不會改；先照<a class="" href="/banyandocs/manual/host/operations#%E6%8F%9B%E6%88%90%E6%96%B0%E7%89%88%E7%9A%84-loadsh">換成新版的 load.sh</a>做一次（只會換掉 <code>load.sh</code>，不動其他設定），再回來。</li>
 </ul>
 <blockquote>
-<p>新增的帳號只能用<a title="在企業自己管理的機器上執行，不使用外部雲端服務。" class="" href="/banyandocs/GLOSSARY#on-prem">地端</a>模型。要讓他的<a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>有機會<a title="把單一則提問送給外部雲端模型回答。" class="" href="/banyandocs/GLOSSARY#to-cloud">上雲</a>（送給雲端模型回答），還要把他的 email 加進<a title="列出哪些使用者的提問有 機會上雲的清單。" class="" href="/banyandocs/GLOSSARY#cloud-allowlist">上雲白名單</a>，見 <a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a>。</p>
+<p>新增的帳號只能用<a title="在企業自己管理的機器上執行，不使用外部雲端服務。" class="" href="/banyandocs/GLOSSARY#on-prem">地端</a>模型。要讓他的<a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>有機會<a title="把單一則提問送給外部雲端模型回答。" class="" href="/banyandocs/GLOSSARY#to-cloud">上雲</a>（送給雲端模型回答），還要把他的 email 加進<a title=" 列出哪些使用者的提問有機會上雲的清單。" class="" href="/banyandocs/GLOSSARY#cloud-allowlist">上雲白名單</a>，見 <a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a>。</p>
 </blockquote>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-新增帳號">1. 新增帳號<a href="#1-新增帳號" class="hash-link" aria-label="1. 新增帳號的直接連結" title="1. 新增帳號的直接連結" translate="no">​</a></h2>
 <p>分三格，在同一個終端機連線裡依序貼。先改第一格的兩個值：新帳號的 email 與顯示名稱。</p>
@@ -63,7 +63,7 @@
 <p>把 <code>$HOME/srv/env/owui-users/</code> 底下對應檔案裡的密碼交給本人，請他登入 <code>https://ai.&lt;網域&gt;</code> 後到右上角的設定修改密碼。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-刪除帳號">2. 刪除帳號<a href="#2-刪除帳號" class="hash-link" aria-label="2. 刪除帳號的直接連結" title="2. 刪除帳號的直接連結" translate="no">​</a></h2>
 <blockquote>
-<p><strong>刪除無法復原。</strong> 這一步分成兩格 ：第一格只查詢，第二格才刪除。看過第一格印出的名稱與 email，確認是要刪除的人，再貼第二格。</p>
+<p><strong>刪除無法復原  。</strong> 這一步分成兩格：第一格只查詢，第二格才刪除。看過第一格印出的名稱與 email，確認是要刪除的人，再貼第二格。</p>
 </blockquote>
 <ul>
 <li class="">刪除後，這個人在 Open WebUI 的對話紀錄也一併刪除。</li>
@@ -84,7 +84,7 @@
 </ul>
 <p>第二格刪除帳號。把第一行的 <code>DEL_ID</code> 改成上一格印出的第一欄（帳號 ID），在貼第一格的同一個終端機連線裡貼，會沿用第一格的登入。</p>
 <blockquote>
-<p>注意：這一格會刪除帳號，無法復原。確認上一格印出的是要刪除的人，再貼這一格。</p>
+<p>注意：這一格會刪除帳號，無法復原。確認上一格印出的是要刪除的人 ，再貼這一格。</p>
 </blockquote>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">DEL_ID=1d7e6e78-7aff-49ee-9891-1726d8f36592</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">owui_login &amp;&amp; &quot;${C[@]}&quot; &quot;${A[@]}&quot; -X DELETE &quot;$U/api/v1/users/$DEL_ID&quot; | jq -r .</span><br></div></code></pre></div></div>
 <table><thead><tr><th>變數</th><th>意思</th><th>值從哪裡來</th></tr></thead><tbody><tr><td><code>DEL_ID</code></td><td>要刪除的帳號 ID</td><td>改成上一格印出的第一欄（帳號 ID）</td></tr></tbody></table>
@@ -95,7 +95,7 @@
 <li class=""><strong>只印出 <code>登入太頻繁，請等幾分鐘再試</code></strong>：沒有刪除。平台主機實測：這時指定的帳號還在。</li>
 <li class="">要確認已經刪除，再貼一次第一格：沒有任何輸出就是刪掉了。</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-確認自行註冊是關閉的">3. 確認自行註冊是關閉的<a href="#3-確認自行註冊是關閉的" class="hash-link" aria-label="3. 確認自行註冊是關閉的的直接連結" title="3. 確認自行註冊是關閉的的直接連結" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-確認自行註冊是關閉的">3. 確認自行註冊是關閉的<a href="#3-確認自行註冊是關閉的" class="hash-link" aria-label="3. 確認自行註冊是關閉的的直接連結" title="3. 確認自行註冊是 關閉的的直接連結" translate="no">​</a></h2>
 <p>用一個虛構的 email 試著自行註冊，應該被拒絕（印出 <code>403</code>）。這一格不會建立帳號。</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/load.sh</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">&quot;${C[@]}&quot; -o /dev/null -w &#x27;%{http_code}\n&#x27; $U/api/v1/auths/signup &quot;${J[@]}&quot; \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  -d &quot;$(jq -n &#x27;{name:&quot;signup-test&quot;, email:&quot;signup-test@example.local&quot;, password:&quot;Test-12345678&quot;}&#x27;)&quot;</span><br></div></code></pre></div></div>
 <p>執行結果：</p>
@@ -109,7 +109,7 @@
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/load.sh</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">owui_login &amp;&amp; &quot;${C[@]}&quot; &quot;${A[@]}&quot; &quot;$U/api/v1/users/all&quot; \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  | jq -r &#x27;(.users | sort_by(.email)[] | [.email, .name, .role] | @tsv), &quot;帳號總數：\(.total)&quot;&#x27;</span><br></div></code></pre></div></div>
 <p>執行結果（2026-11-30 在平台主機執行的輸出；管理員與測試使用者的 email 以 <code>&lt;…&gt;</code> 代替）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">&lt;管理員 email&gt;	admin	admin</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">h-acct-01@example.local	h-acct-01	user</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">&lt;測試使用者 email&gt;	user1	user</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">帳號總數：3</span><br></div></code></pre></div></div>
-<p>怎樣算成功：每個帳號一行，三欄依序是 email、顯示  名稱、角色（<code>admin</code> 是管理員，<code>user</code> 是一般使用者）；最後一行的總數等於上面的行數。</p>
+<p>怎樣算成功：每個帳號一  行，三欄依序是 email、顯示名稱、角色（<code>admin</code> 是管理員，<code>user</code> 是一般使用者）；最後一行的總數等於上面的行數。</p>
 <ul>
 <li class="">上例的 <code>h-acct-01@example.local</code> 是測試用的虛構帳號，測完已刪除。</li>
 <li class="">平台主機建到 34 個帳號時再貼一次，最後一行是 <code>帳號總數：34</code>，34 個都列得出來。更多帳號的情況沒有測過。</li>
@@ -137,7 +137,7 @@
 <li class="">以管理員身分只更新密碼，名稱、email、角色不動；成功時印出 email 與角色。</li>
 <li class="">用新密碼實際登入一次，<code>CODE</code> 是登入的 HTTP 狀態碼。</li>
 <li class="">登得進去（<code>200</code>）：把新密碼存進密碼檔，蓋掉舊的。</li>
-<li class="">這個帳號登入太頻繁（<code>429</code>，例如本人剛試了很多次）：密碼已經換了，只是現在無法試登入，所以照樣存檔。</li>
+<li class="">這個帳號登入太頻繁（<code>429</code>，例如本人剛試了很多次）：密碼已經換了，只是現在無法試登入，所以  照樣存檔。</li>
 </ol>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">RESET_ID=&quot;&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">owui_login &amp;&amp; RESET_ID=$(&quot;${C[@]}&quot; &quot;${A[@]}&quot; &quot;$U/api/v1/users/all&quot; | jq -r --arg e &quot;$RESET_EMAIL&quot; &#x27;.users[] | select(.email == $e) | .id&#x27;)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">if [ -z &quot;$OWUI_ADMIN_TOKEN&quot; ]; then</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  echo &quot;管理員沒有登入成功（什麼都沒有改）&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">elif [ -z &quot;$RESET_ID&quot; ]; then</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  echo &quot;沒有這個帳號：$RESET_EMAIL（什麼都沒有改）&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">else</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  NEW_PW=$(openssl rand -hex 12)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  UPDATED=$(&quot;${C[@]}&quot; &quot;${A[@]}&quot; &quot;$U/api/v1/users/$RESET_ID/update&quot; &quot;${J[@]}&quot; -d &quot;$(jq -n --arg p &quot;$NEW_PW&quot; &#x27;{password:$p}&#x27;)&quot; \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    | jq -r &#x27;.email + &quot; &quot; + .role&#x27;)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  echo &quot;$UPDATED&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  CODE=$(&quot;${C[@]}&quot; -o /dev/null -w &#x27;%{http_code}&#x27; $U/api/v1/auths/signin &quot;${J[@]}&quot; -d &quot;$(jq -n --arg e &quot;$RESET_EMAIL&quot; --arg p &quot;$NEW_PW&quot; &#x27;{email:$e, password:$p}&#x27;)&quot;)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  if [ &quot;$CODE&quot; = 200 ]; then</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    (umask 077; echo &quot;$NEW_PW&quot; &gt; $D/$RESET_EMAIL); echo &quot;新密碼可以登入，已存到 $D/$RESET_EMAIL&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  elif [ &quot;$CODE&quot; = 429 ] &amp;&amp; [[ $UPDATED == &quot;$RESET_EMAIL &quot;* ]]; then</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    (umask 077; echo &quot;$NEW_PW&quot; &gt; $D/$RESET_EMAIL); echo &quot;密碼已重設，但這個帳號登入太頻繁，現在無法試登入；新密碼已存到 $D/$RESET_EMAIL，請本人等幾分鐘再登入&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  else</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    echo &quot;新密碼登入失敗（HTTP $CODE）：密碼檔沒有更動&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  fi</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">fi</span><br></div></code></pre></div></div>
 <p>執行結果（2026-11-30 晚上在平台主機用虛構帳號 <code>h-reset-01@example.local</code> 第一次執行的輸出；家目錄路徑以 <code>&lt;使用者&gt;</code> 代替）：</p>
@@ -149,7 +149,7 @@
 <li class=""><strong><code>密碼已重設，但這個帳號登入太頻繁，現在無法試登入；新密碼已存到 …，請本人等幾分鐘再登入</code></strong>：被重設的這個人自己剛試了太多次密碼。密碼已經換成密碼檔裡的那一個；平台主機實測，重設後 240 秒時用它可以登入（147 秒時還不行）。</li>
 <li class=""><strong><code>新密碼登入失敗（HTTP …）：密碼檔沒有更動</code></strong>：其他原因造成試登入失敗，這個情況沒有實測。這時密碼可能已經換掉，再貼一次第三格。</li>
 <li class="">平台主機實測，重設之後：舊密碼不能登入，新密碼可以登入；密碼檔的權限是 <code>600</code>；資料庫裡這個帳號的名稱、email、角色都沒有變。</li>
-<li class="">用這三格也重設過一個舊寫法查不到的帳號（共 34 個帳號時），結果相同。</li>
+<li class="">用這三格也重設過一個舊寫法查不到的帳號（共 34 個帳號時），結果 相同。</li>
 </ul>
 <p>把密碼檔裡的新密碼交給本人，請他登入 <code>https://ai.&lt;網域&gt;</code> 後到右上角的設定修改密碼。</p>
 <blockquote>

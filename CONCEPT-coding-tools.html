@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">用寫程式的工具接平台 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="用寫程式的工具接平台 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"用寫程式的工具接平台","item":"https://braveantony.github.io/banyandocs/CONCEPT-coding-tools"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.9a323c92.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.0c5a06f4.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.da0756f9.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.5c023960.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -31,7 +31,7 @@
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">員工電腦上的 opencode ──HTTPS──▶ 入口 nginx（ai.&lt;網域&gt;）──▶ Open WebUI ──▶ LiteLLM ──▶ 主力模型</span><br></div></code></pre></div></div>
 <ul>
 <li class="">opencode 連的是 Open WebUI 的對話端點 <code>/api/chat/completions</code>（OpenAI 相容的格式）與模型清單端點 <code>/api/models</code>，設定檔的 <code>baseURL</code> 寫 <code>https://ai.&lt;網域&gt;/api</code>。</li>
-<li class="">入口用的是瀏覽器信任的<a title="瀏覽器預設就信任的憑證，連線時不會出現警告。" class="" href="/banyandocs/GLOSSARY#public-cert">公開憑證</a>（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-2）。名稱解析和瀏覽器用同一套（<a class="" href="/banyandocs/BUILD-2-platform#7-5-%E7%94%A8%E6%88%B6%E7%AB%AF%E8%A8%AD%E5%AE%9A">BUILD-2</a> 7-5）。</li>
+<li class="">入口用的是瀏覽器信任的<a title="瀏覽器預設就信任的憑證，連線時不會出現警告。" class="" href="/banyandocs/GLOSSARY#public-cert">公開憑證</a>（<a class="" href="/banyandocs/manual/platform/12-cert">申請公開憑證</a>）。名稱解析和瀏覽器用同一套（<a class="" href="/banyandocs/manual/platform/operations#%E7%94%A8%E6%88%B6%E7%AB%AF%E9%9B%BB%E8%85%A6%E6%80%8E%E9%BA%BC%E9%80%A3">用戶端電腦怎麼連</a>）。</li>
 <li class="">Open WebUI 依個人金鑰認出是哪個帳號，再把這個帳號的 email 交給 LiteLLM。所以：
 <ul>
 <li class=""><a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a> 紀錄的「使用者」就是金鑰所屬的帳號。用戶端自己在請求裡帶 email 標頭或 <code>user</code> 欄位，都改不了它。</li>
@@ -49,7 +49,7 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="個人金鑰維運">個人金鑰（維運）<a href="#個人金鑰維運" class="hash-link" aria-label="個人金鑰（維運）的直接連結" title="個人金鑰（維運）的直接連結" translate="no">​</a></h2>
 <p>Open WebUI 的個人金鑰功能預設是關的。要讓員工用寫程式的工具，建議這樣開：</p>
-<table><thead><tr><th>設定</th><th>建議</th><th>理由</th></tr></thead><tbody><tr><td>開給誰</td><td>預設權限維持關閉，另建一個群組，只對這個群組打開「產生個人金鑰」</td><td>不在群組裡的使用者產生不了金鑰</td></tr><tr><td>金鑰能用哪些端點</td><td>只准對話（<code>/api/chat/completions</code>） 與模型清單（<code>/api/models</code>）</td><td>其他端點（例如讀聊天紀錄、使用者清單）用金鑰連不到</td></tr><tr><td>管理員帳號</td><td>不產生個人金鑰</td><td>管理員的權限比一般使用者大，金鑰外流的後果也大</td></tr><tr><td>盤點</td><td>定期列出有哪些帳號產生了金鑰；不該再用的人，請他在自己的帳號設定裡刪掉金鑰，並移出群組</td><td>個人金鑰沒有到期日，改密碼也不會讓金鑰失效</td></tr></tbody></table>
+<table><thead><tr><th>設定</th><th>建議</th><th>理由</th></tr></thead><tbody><tr><td>開給誰</td><td>預設權限維持關閉，另建一個群組，只對這個群組打開「產生個人金鑰」</td><td>不在群組裡的使用者產生不了金鑰</td></tr><tr><td>金鑰能用哪些端點</td><td>只准對話（<code>/api/chat/completions</code>）與模型清單（<code>/api/models</code>）</td><td>其他端點（例如讀聊天紀錄、使用者清單）用金鑰連不到</td></tr><tr><td>管理員帳號</td><td>不產生個人金鑰</td><td>管理員的權限比一般使用者大，金鑰外流的後果也大</td></tr><tr><td>盤點</td><td>定期列出有哪些帳號產生了金鑰；不該再用的人，請他在自己的帳號設定裡刪掉金鑰，並移出群組</td><td>個人金鑰沒有到期日，改密碼也不會讓金鑰失效</td></tr></tbody></table>
 <p>這個功能的幾個特性（依據是 Open WebUI 的原始碼；開放之前要在<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>實測一次，見 <a class="" href="/banyandocs/STATUS#%E5%AF%AB%E7%A8%8B%E5%BC%8F%E7%9A%84%E5%B7%A5%E5%85%B7%E5%90%84%E9%A0%85%E7%9A%84%E5%81%9A%E6%B3%95%E8%88%87%E9%82%84%E6%B2%92%E5%81%9A%E7%9A%84%E4%BA%8B">目前狀態</a>）：</p>
 <ul>
 <li class="">開關存在 Open WebUI 的資料庫。環境變數只在第一次啟動時當預設值；已經建好的機器要從管理介面改。</li>
@@ -78,7 +78,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="會遇到的情況">會遇到的情況<a href="#會遇到的情況" class="hash-link" aria-label="會遇到的情況的直接連結" title="會遇到的情況的直接連結" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="每一則請求都很長">每一則請求都很長<a href="#每一則請求都很長" class="hash-link" aria-label="每一則請求都很長的直接連結" title="每一則請求都很長的直接連結" translate="no">​</a></h3>
 <ul>
-<li class="">opencode 每一則請求都附上它自己的系統提示，以及全部工具的說明。還沒開始做事，請求就已經有相當的長度；工具說 明佔其中大部分。</li>
+<li class="">opencode 每一則請求都附上它自己的系統提示，以及全部工具的說明。還沒  開始做事，請求就已經有相當的長度；工具說明佔其中大部分。</li>
 <li class="">每讀一個檔，檔案內容就加進對話，之後的每一則請求都帶著它。</li>
 <li class="">一個任務會連續送很多則請求。</li>
 </ul>
@@ -113,7 +113,7 @@
 <p><strong>怎麼查容量夠不夠</strong>（維運）</p>
 <ul>
 <li class="">看 Grafana「Banyan <a title="讀進文字後產生回答的模型，英文縮寫 LLM。" class="" href="/banyandocs/GLOSSARY#llm">LLM</a> 服務」儀表板的「KV cache 使用率」，或在 Prometheus 查 <code>vllm:kv_cache_usage_perc</code>（<a class="" href="/banyandocs/BUILD-4-observability-02#12-3-prometheus-%E8%88%87%E8%AD%A6%E5%A0%B1">BUILD-4</a> 12-3）。</li>
-<li class="">使用率持續超過 90% 時，警報 <code>VllmKvCacheHigh</code> 會發出，代表同時的請求已經快把 KV cache 用完，要減少同時使用的人數。</li>
+<li class="">使用率持續超過 90% 時，警報 <code>VllmKvCacheHigh</code> 會發出，代表同時的請求已經快把 KV cache 用完，要減少同時使用的  人數。</li>
 <li class="">要看哪些請求是 opencode 送的：在 Langfuse 用「使用者」篩選，系統提示開頭是 <code>You are opencode</code> 的就是。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="紀錄比較大">紀錄比較大<a href="#紀錄比較大" class="hash-link" aria-label="紀錄比較大的直接連結" title="紀錄比較大的直接連結" translate="no">​</a></h3>
@@ -142,7 +142,7 @@
 <li class=""><strong>怎麼登記</strong>：
 <ol>
 <li class="">用 opencode 經 Open WebUI 接平台，送一題簡單的問題。</li>
-<li class="">從平台主機取出 LiteLLM 收到的<a title="本專案的叫法：要送往雲端的請求主體存成的檔案。" class="" href="/banyandocs/GLOSSARY#request-file">請求 檔</a>（含 <code>tools</code> 清單）。</li>
+<li class="">從平台主機取出 LiteLLM 收到的<a title="本專案的叫法：要送往雲端的請求主體存成的檔案。" class="" href="/banyandocs/GLOSSARY#request-file">請求檔</a>（含 <code>tools</code> 清單）。</li>
 <li class="">在放手冊的那台電腦執行 <code>python3 verify/tools/tool_fingerprints.py --kind keep &lt;請求檔&gt;</code>，把印出的片段貼進 <code>policy.yaml</code>，重新啟動 LiteLLM。</li>
 </ol>
 </li>
@@ -155,7 +155,7 @@
 </ul>
 </li>
 <li class=""><strong>讀了原始碼之後仍會留在地端</strong>：opencode 讀檔時，檔案內容放在工具結果裡，照常過全部關卡；第 5 關照「原始碼算敏感」的規則判斷。登記只讓「還沒讀檔」或讀的內容不敏感的請求有機會上雲。</li>
-<li class=""><strong>Open WebUI 的<a title="Open WebUI 交給模型呼叫的工具，例如查知識庫。" class="" href="/banyandocs/GLOSSARY#builtin-tools">內建工具</a>也是同一套</strong>：登記成 <code>tool_fingerprints.builtin</code>。差別是內建工具上雲前會被刪掉，opencode 的工具不刪。詳見 <a class="" href="/banyandocs/CONCEPT-routing">上雲  判斷</a> 的「Open WebUI 的內建工具與登記過的工具」。</li>
+<li class=""><strong>Open WebUI 的<a title="Open WebUI 交給模型呼叫的工具，例如查知識庫。" class="" href="/banyandocs/GLOSSARY#builtin-tools">內建工具</a>也是同一套</strong>：登記成 <code>tool_fingerprints.builtin</code>。差別是內建工具上雲前會被刪掉，opencode 的工具不刪。 詳見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a> 的「Open WebUI 的內建工具與登記過的工具」。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="自己寫程式接平台時工具不要取這-28-個名稱">自己寫程式接平台時，工具不要取這 28 個名稱<a href="#自己寫程式接平台時工具不要取這-28-個名稱" class="hash-link" aria-label="自己寫程式接平台時，工具不要取這 28 個名稱的直接連結" title="自己寫程式接平台時，工具不要取這 28 個名稱的直接連結" translate="no">​</a></h2>
 <p>Open WebUI 0.13.5 會把內部資料讀回對話的內建工具有 28 個：<a title="上傳到 Open WebUI、供模型查找的企業文件。" class="" href="/banyandocs/GLOSSARY#knowledge-base">知識庫</a> 10 個、記憶 4 個、筆記 2 個、其他對話 2 個、對話附檔 4 個、頻道訊息 4 個、使用者名單 1 個、行事曆 1 個。上雲判斷的第 1 關把歷史裡這些工具的呼叫紀錄，當成「這段對話讀過內部資料」，整段對話一律留在地端（原因碼 <code>kb-context</code>）。</p>
@@ -171,7 +171,7 @@
 <li class="">摘要與還沒做的事：<a class="" href="/banyandocs/STATUS#%E7%94%A8%E5%AF%AB%E7%A8%8B%E5%BC%8F%E7%9A%84%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%B9%B3%E5%8F%B0%E4%B8%8A%E9%99%90%E5%BE%88%E5%BF%AB%E7%A2%B0%E5%88%B0%E5%BE%88%E5%90%83%E5%AE%B9%E9%87%8F">目前狀態</a>。</li>
 <li class="">opencode 經 Open WebUI 與管理入口的實測紀錄 第一部分：經 Open WebUI 的那一輪，以及個人金鑰功能的原始碼依據。</li>
 <li class="">opencode 接平台實測紀錄：直接連 LiteLLM 的那一輪。</li>
-<li class="">上雲判斷三項修正的驗證紀錄 第 6 節、<a title="沒有敏感內容的提問被判成敏感、留在地端。" class="" href="/banyandocs/GLOSSARY#false-positive">誤判</a>修正的驗證紀錄 第 2 節 (b)：<code>tw_sensitivity.py</code> 改版之後用 opencode 重跑的結果。</li>
+<li class="">上雲判斷三項修正的驗證紀錄 第 6 節、<a title="沒有敏感內容的提問被判成敏感  、留在地端。" class="" href="/banyandocs/GLOSSARY#false-positive">誤判</a>修正的驗證紀錄 第 2 節 (b)：<code>tw_sensitivity.py</code> 改版之後用 opencode 重跑的結果。</li>
 <li class="">以 <code>verify/</code> 開頭的路徑，是手冊所在 repo 裡的實測紀錄；公開網站上沒有這些檔案。</li>
 </ul>
 <hr>
