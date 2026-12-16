@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">升級 GPU 驅動程式 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="升級 GPU 驅動程式 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"升級 GPU 驅動程式","item":"https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.9d76e394.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.4050edb1.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.9a323c92.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.0c5a06f4.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -59,7 +59,7 @@
 <ul>
 <li class="">前兩行列出兩張 H100。出現 <code>Driver/library version mismatch</code> 時，代表核心模組還是  舊版，再重開機一次。</li>
 <li class="">接著一行是 <code>Found … CDI devices</code>，再來兩行是 <code>nvidia.com/gpu=0</code>、<code>nvidia.com/gpu=1</code>。開機時 <code>banyan-gpu-init.service</code> 會重新產生 CDI spec 檔（<a class="" href="/banyandocs/manual/host/overview#%E9%96%8B%E6%A9%9F%E6%99%82%E6%80%8E%E9%BA%BC%E6%BA%96%E5%82%99-gpu">開機時怎麼準備 GPU</a>）。</li>
-<li class="">最後一行的 KV cache 和第 0 步記下的相同（看法見 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-3）。</li>
+<li class="">最後一行的 KV cache 和第 0 步記下的相同（看法見 <a class="" href="/banyandocs/manual/platform/08-models-check">確認四個模型都載入</a>）。</li>
 <li class="">最後一行是空的，代表主力模型還沒就緒，等一兩分鐘再貼一次。</li>
 <li class="">其他服務照<a class="" href="/banyandocs/TASK-reboot-check">重開機後檢查</a>再看一次。</li>
 </ul>

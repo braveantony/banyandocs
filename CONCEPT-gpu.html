@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">GPU 與模型配置 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-gpu"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="GPU 與模型配置 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GPU 與模型配置","item":"https://braveantony.github.io/banyandocs/CONCEPT-gpu"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.9d76e394.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.4050edb1.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.9a323c92.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.0c5a06f4.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -17,9 +17,9 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="先看結論">先看結論<a href="#先看結論" class="hash-link" aria-label="先看結論的直接連結" title="先看結論的直接連結" translate="no">​</a></h2>
 <ul>
 <li class="">GPU 0 跑三個模型：主力模型 Inkling-2-Mini（<a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> <code>vllm-main</code>，<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a> <a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main"><code>local-main</code></a>），以及<a title="上傳到 Open WebUI、供模型查找的企業文件。" class="" href="/banyandocs/GLOSSARY#knowledge-base">知識庫</a>搜尋用的 <a title="把文字轉成向量，意思相近的文字向量也相近。" class="" href="/banyandocs/GLOSSARY#embedding">embedding</a>、<a title="把找到的候選段落依相關程度重新排序。" class="" href="/banyandocs/GLOSSARY#rerank">rerank</a> 兩個模型。GPU 1 只跑圖像生成模型。</li>
-<li class="">主力模型最多用 GPU 0 記憶體的 78%（<code>plan.env</code> 的 <code>MAIN_FRAC</code>）。這個上限扣掉模型權重之後，剩下的空間主要給 KV cache。各模型實際用了多少，用 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-3 的指令查看。</li>
-<li class="">每人可用的 KV cache ≈ KV cache 容量 ÷ 同時使用的人數。KV cache 容量在 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-3 查看。用寫程式的工具（例如 opencode）接平台時，每個人佔用的量比聊天大得多，見 <a class="" href="/banyandocs/CONCEPT-coding-tools">用寫程式的工具接平台</a> 的「很吃主力模型的容量」。</li>
-<li class="">同一張 GPU 上的三個模型依序載入，重開機後 KV cache 的容量應該和重開機前相同；怎麼查看、比較少  時怎麼處理，見下方「重開機後的 KV cache」。</li>
+<li class="">主力模型最多用 GPU 0 記憶體的 78%（<code>plan.env</code> 的 <code>MAIN_FRAC</code>）。這個上限扣掉模型權重之後，剩下的空間主要給 KV cache。各模型實際用了多少，用 <a class="" href="/banyandocs/manual/platform/08-models-check">確認四個模型都載入</a> 的指令查看。</li>
+<li class="">每人可用的 KV cache ≈ KV cache 容量 ÷ 同時使用的人數。KV cache 容量在 <a class="" href="/banyandocs/manual/platform/08-models-check">確認四個模型都載入</a> 查看。用寫程式的工具（例如 opencode）接平台時，每個人佔用的量比聊天大得多，見 <a class="" href="/banyandocs/CONCEPT-coding-tools">用寫程式的工具接平台</a> 的「很吃主力模型的容量」。</li>
+<li class="">同一張 GPU 上的三個模型依序載入，重開機後 KV cache 的容量應該和重開機前相同；怎麼查看、比較少時怎麼處理，見下方「重開機後的 KV cache」。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="兩個名詞">兩個名詞<a href="#兩個名詞" class="hash-link" aria-label="兩個名詞的直接連結" title="兩個名詞的直接連結" translate="no">​</a></h2>
 <table><thead><tr><th>名詞</th><th>意思</th></tr></thead><tbody><tr><td>KV cache</td><td>主力模型處理<a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>時，在 GPU 記憶體暫存的中間計算結果。容量以 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a> 計，決定所有請求加起來同時能處理多少內容。它不是對話紀錄</td></tr><tr><td><a title="單一請求的輸入加輸出 token 上限。" class="" href="/banyandocs/GLOSSARY#context-length">context 長度</a></td><td>單一請求的輸入加輸出 token 上限。主力模型設為 262,144 個 token（<code>plan.env</code> 的 <code>MAIN_CTX</code>），約 37 萬～42 萬個中文字</td></tr></tbody></table>
@@ -27,7 +27,7 @@
 <table><thead><tr><th>文字的種類</th><th>1 個 token 約幾個字（含標點）</th></tr></thead><tbody><tr><td>純中文（書信、口語、會議紀錄、新聞式敘述）</td><td>1.4～1.6 個字，平均約 1.5</td></tr><tr><td>夾雜英文名詞的技術文件</td><td>1.8～2.0 個字</td></tr></tbody></table>
 <ul>
 <li class="">這是粗估，所以都寫「約」。不同模型切 token 的方式不同，比例會略有差異。</li>
-<li class="">上面的字數換算用的是純中文的比例：token 數 × 1.4～1.6。例如 1.6 萬 個 token × 1.4～1.6 ≈ 2.2 萬～2.6 萬個字。</li>
+<li class="">上面的字數換算用的是 純中文的比例：token 數 × 1.4～1.6。例如 1.6 萬個 token × 1.4～1.6 ≈ 2.2 萬～2.6 萬個字。</li>
 <li class="">反過來算：1,000 個中文字約 650～750 個 token。</li>
 <li class="">沒有換算成頁數，因為每頁幾個字沒有固定的定義。</li>
 </ul>
@@ -38,13 +38,13 @@
 <ul>
 <li class=""><strong>主力模型分最多</strong>：它最大，也最常用。扣掉模型權重之後剩下的空間給 KV cache，用來同時處理多人的請求。</li>
 <li class=""><strong>embedding、rerank 兩個模型只給剛好夠的量</strong>：比例只要比模型本身大一些，能放得下就好。</li>
-<li class=""><strong><a title="決定能否上雲的五項檢查，任一關沒過就留在地端。" class="" href="/banyandocs/GLOSSARY#five-gates">五關</a>的第 5 關也由主力模型判斷</strong>：GPU 0 上沒有另外的<a title="第 5 關判斷敏不敏感、夠不夠複雜的模型。" class="" href="/banyandocs/GLOSSARY#router-model">判斷用模型</a>。五關見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>。</li>
+<li class=""><strong><a title="決定能否上雲的五項檢查，任一關沒過就留在地端。" class="" href="/banyandocs/GLOSSARY#five-gates">五關</a>的第 5 關也由主力模型判斷</strong>：GPU 0 上沒有另外的<a title="第 5 關判斷敏不敏感、夠不 夠複雜的模型。" class="" href="/banyandocs/GLOSSARY#router-model">判斷用模型</a>。五關見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>。</li>
 <li class=""><strong>圖像生成模型自己用一張卡</strong>：它和主力模型都很大，放在同一張卡上會放不下；分開之後，圖像生成也不會拖慢對話。依原始規劃，GPU 1 之後也要給 <a title="用自己的資料繼續訓練模型，調整它的表現。" class="" href="/banyandocs/GLOSSARY#fine-tuning">Fine-tuning</a> 使用。</li>
 <li class=""><strong>三個加起來是 84%</strong>：剩下的 16% 留作緩衝，暫不分配給其他模型。</li>
 </ul>
 <p>這些比例設定在 <code>plan.env</code> 的 <code>*_FRAC</code>，<code>GPU_INFER=0</code>、<code>GPU_IMAGE=1</code> 指定模型放在哪張 GPU，見 <a class="" href="/banyandocs/manual/host/10-plan-env">安裝 plan.env</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="重開機後的-kv-cache">重開機後的 KV cache<a href="#重開機後的-kv-cache" class="hash-link" aria-label="重開機後的 KV cache的直接連結" title="重開機後的 KV cache的直接連結" translate="no">​</a></h2>
-<p><strong>建議</strong>：重開機之後，用下面的指令（和 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-3 相同）查看主力模型的 KV cache 容量，和 6-3 當時記下的數字比對。兩者相同就不用處理。</p>
+<p><strong>建議</strong>：重開機之後，用下面的指令（和 <a class="" href="/banyandocs/manual/platform/08-models-check">確認四個模型都載入</a> 相同）查看主力模型的 KV cache 容量，和當時記下的數字比對。兩者相同就不用處理。</p>
 <p>在<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>執行：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman logs vllm-main 2&gt;&amp;1 | grep &quot;GPU KV cache size&quot; | tail -1</span><br></div></code></pre></div></div>
 <p>執行結果的格式（<code>&lt;…&gt;</code> 的值每台機器不同）：</p>
@@ -66,8 +66,8 @@
 <ul>
 <li class=""><strong>重開機後比較少</strong>：先照<a class="" href="/banyandocs/TASK-reboot-check">重開機後檢查</a>第 1 步確認 16 個單元都是 <code>active</code>。都是 <code>active</code> 而數字仍然比較少時，記下兩個數字與重開機的時間，交給平台擁有者決定要不要處理。</li>
 <li class=""><strong>只重新啟動主力模型之後</strong>（<code>sudo systemctl restart banyan-vllm-main</code>）：這時 embedding、rerank 還佔著同一張 GPU。重新啟動後一樣用上面的指令核對；比較少時，記下兩個數字，交給平台擁有者決定要不要把三個模型全部停止、再依序啟動（這段期間使用者不能提問）。</li>
-<li class=""><strong>在 GPU 0 增加其他模型時</strong>：把新模型排進同一個依  序載入的順序裡，並重新記一次 6-3 的數字。</li>
-<li class=""><strong>改了 <code>MAIN_FRAC</code>、<code>MAIN_CTX</code>、換了模型或 vLLM 版本之後</strong>：容量本來就會變，重新記一次 6-3 的數字。</li>
+<li class=""><strong>在 GPU 0 增加其他模型時</strong>：把新模型排進同一個依序載入的順序裡，並重新記一次<a class="" href="/banyandocs/manual/platform/08-models-check">確認四個模型都載入</a>的數字。</li>
+<li class=""><strong>改了 <code>MAIN_FRAC</code>、<code>MAIN_CTX</code>、換了模型或 vLLM 版本之後</strong>：容量本來就會變，重新記一次<a class="" href="/banyandocs/manual/platform/08-models-check">確認四個模型都載入</a>的數字。</li>
 </ul>
 <p>vLLM 也有參數可以固定 KV cache 的大小。建議不採用，因為數值要隨模型、vLLM 版本與 GPU 重新計算。</p>
 <p>各次重開機實際量到的數字，見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 與 <a class="" href="/banyandocs/CHANGELOG">更新日誌</a>。</p>

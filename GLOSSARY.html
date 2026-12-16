@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">術語表 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/GLOSSARY"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="術語表 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁"><meta data-rh="true" property="og:description" content="← 手冊首頁"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/GLOSSARY"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/GLOSSARY" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/GLOSSARY" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"術語表","item":"https://braveantony.github.io/banyandocs/GLOSSARY"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.9d76e394.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.4050edb1.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.9a323c92.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.0c5a06f4.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -831,8 +831,8 @@
 </ul>
 <p><strong>在本平台</strong>：</p>
 <ul>
-<li class=""><a href="#main-model" class="">主力模型</a>的 KV cache 容量在 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-3 查看。每人可用的量約是容量除以同時使用的人數。</li>
-<li class="">同一 張 GPU 上的三個模型依序載入，重開機後的容量應該和重開機前相同（見 <a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a>）。</li>
+<li class=""><a href="#main-model" class="">主力模型</a>的 KV cache 容量在 <a class="" href="/banyandocs/manual/platform/08-models-check">確認四個模型都載入</a> 查看。每人可用的量約是容量除以同時使用的人 數。</li>
+<li class="">同一張 GPU 上的三個模型依序載入，重開機後的容量應該和重開機前相同（見 <a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a>）。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="knowledge-base">知識庫<a href="#knowledge-base" class="hash-link" aria-label="知識庫的直接連結" title="知識庫的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：上傳到 Open WebUI、供模型查找的企業文件。</p>
@@ -847,7 +847,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="builtin-tools">內建工具<a href="#builtin-tools" class="hash-link" aria-label="內建工具的直接連結" title="內建工具的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：Open WebUI 交給模型呼叫的工具，例如查知識庫。</p>
 <p><strong>別稱</strong>：builtin tools、<code>builtin_tools</code></p>
-<p><strong>是什麼</strong>：<a href="#open-webui" class="">Open WebUI</a> 讓模型自己決定要不要呼叫的工具，例如查知識庫、讀記憶、讀筆記、  查其他對話、圖像生成。模型呼叫後，工具的結果會放回對話歷史，成為<a href="#tool-call-record" class="">工具呼叫紀錄</a>。</p>
+<p><strong>是什麼</strong>：<a href="#open-webui" class="">Open WebUI</a> 讓模型自己決定要不要呼叫的工具，例如查知識 庫、讀記憶、讀筆記、查其他對話、圖像生成。模型呼叫後，工具的結果會放回對話歷史，成為<a href="#tool-call-record" class="">工具呼叫紀錄</a>。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class=""><code>local-main</code>、<code>auto</code> 在 Open WebUI 的模型設定裡打開了內建工具（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-4）。</li>
@@ -881,7 +881,7 @@
 <p><strong>是什麼</strong>：把初步找到的候選段落，依與提問的相關程度重新排序。負責排序的模型稱為 rerank 模型。</p>
 <p><strong>解決的問題</strong>：用向量比對雖然快，排在前面的段落卻不一定最切題，需要再重新排序。</p>
 <p><strong>在本平台</strong>：container <code>vllm-rerank</code>（模型 bge-reranker-v2-m3）負責，在 GPU 0。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fine-tuning">Fine-tuning<a href="#fine-tuning" class="hash-link" aria-label="Fine-tuning的直接連結" title="Fine-tuning的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fine-tuning">Fine-tuning<a href="#fine-tuning" class="hash-link" aria-label="Fine-tuning的直接連  結" title="Fine-tuning的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：用自己的資料繼續訓練模型，調整它的表現。</p>
 <p><strong>別稱</strong>：微調</p>
 <p><strong>是什麼</strong>：Fine-tuning（微調）是以特定任務或領域的資料，對已訓練好的模型繼續訓練，調整它的表現。</p>
@@ -894,7 +894,7 @@
 <p><strong>在本平台</strong>：尚未使用。<code>vllm-main</code> 已開啟 <code>--enable-lora</code> 並掛 volume <code>vllm-adapters</code>（container 裡的 <code>/adapters</code>，內容來自 <code>$HOME/srv/adapters/</code>），供日後上線 adapter。</p>
 <p><a href="#index" class="">↑ 回到索引</a></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="網路與憑證">網路與憑證<a href="#網路與憑證" class="hash-link" aria-label="網路與憑證的直接連結" title="網路與憑證的直接連結" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="network-segmentation">網路區隔<a href="#network-segmentation" class="hash-link" aria-label="網路區隔的直接連結" title="網路區隔的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="network-segmentation">網路區隔<a href="#network-segmentation" class="hash-link" aria-label="網路區隔的 直接連結" title="網路區隔的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：把 container 分接三個網路，限制誰能連到外部。</p>
 <p><strong>別稱</strong>：三個網路</p>
 <p><strong>詳見</strong>：<a class="" href="/banyandocs/CONCEPT-network">網路與對外連線</a></p>
@@ -907,7 +907,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ai-net">ai-net<a href="#ai-net" class="hash-link" aria-label="ai-net的直接連結" title="ai-net的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：container 互連用的內部網路，連不到外部。</p>
 <p><strong>別稱</strong>：無</p>
-<p><strong>是什麼</strong>：平台內部的 container 互相連線用的網路，設為 <a href="#internal-network" class="">internal 網路</a>。</p>
+<p><strong>是什麼</strong>：平台內部的 container 互相連線用的網路， 設為 <a href="#internal-network" class="">internal 網路</a>。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">除了 <a href="#registry" class="">registry</a>，所有 container 都接在這個網路上。</li>
@@ -922,7 +922,7 @@
 <p><strong>提示</strong>：只有 egress-proxy 接的網路，用來連雲端。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：用來連到雲端模型服務的網路。它本身是一般能連外的網路。</p>
-<p><strong>在本平台</strong>：完成 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 第 9 章後，只有 <a href="#egress-proxy" class="">egress-proxy</a> 接在上面。第 5–8 章建置期間，<a href="#litellm" class="">LiteLLM</a> 暫時直接接在這裡（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 5-3），第 9 章改成經過 egress-proxy。能連到哪些目的地，由 egress-proxy 決定，不是這個網路本身的功能。</p>
+<p><strong>在本平台</strong>：完成 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 第 9 章後，只有 <a href="#egress-proxy" class="">egress-proxy</a> 接在上面。第 5–8 章建置期間，<a href="#litellm" class="">LiteLLM</a> 暫時直接接在這裡（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 5-3），第 9 章改成經過 egress-proxy。能連到哪些目的地，由 egress-proxy 決定，不是 這個網路本身的功能。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="internal-network">internal 網路<a href="#internal-network" class="hash-link" aria-label="internal 網路的直接連結" title="internal 網路的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：只能在內部互連、無法經由它連到外部的網路。</p>
 <p><strong>別稱</strong>：內部網路</p>
@@ -941,7 +941,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="public-cert">公開憑證<a href="#public-cert" class="hash-link" aria-label="公開憑證的直接連結" title="公開憑證的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：瀏覽器預設就信任的憑證，連線時不會出現警告。</p>
 <p><strong>別稱</strong>：公開信任的憑證</p>
-<p><strong>是什麼</strong>：由瀏覽器與作業系統預設信任的憑證機構（CA）簽發的憑證。憑證機構簽發前會先確認申請的人確實掌控這個網域，所以瀏覽器能確認伺服器的身分。</p>
+<p><strong>是什麼</strong>：由瀏覽器與作業系統預設信任的憑證機構（CA）簽發的憑證。憑證機構簽發前會先確認申請的人確實掌控這個網域，所以瀏覽  器能確認伺服器的身分。</p>
 <p><strong>解決的問題</strong>：<a href="#self-signed-cert" class="">自簽憑證</a>能加密，但瀏覽器無法確認伺服器的身分，每位使用者都要手動略過警告；使用者也因此習慣略過警告，遇到真正的假網站時分辨不出來。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
@@ -1042,7 +1042,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="langfuse-tag">Langfuse 標籤<a href="#langfuse-tag" class="hash-link" aria-label="Langfuse 標籤的直接連結" title="Langfuse 標籤的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：貼在 trace 上、用來篩選紀錄的短字串。</p>
 <p><strong>別稱</strong>：無</p>
-<p><strong>是什麼</strong>：<a href="#langfuse" class="">Langfuse</a> 可以在每一筆 <a href="#trace" class="">trace</a> 上貼幾個短字串，Langfuse 網頁能用它們篩選。文件裡單獨寫「標籤」 時，在不同的頁可能指別的東西，所以只有寫成「Langfuse 標籤」才是這一條。</p>
+<p><strong>是什麼</strong>：<a href="#langfuse" class="">Langfuse</a> 可以在每一筆 <a href="#trace" class="">trace</a> 上貼幾個短字串，Langfuse 網頁能用它們篩選。文件裡單獨寫「標籤」時，在不同的頁可能指別的東西，所以只有寫成「Langfuse 標籤」才是這一條。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class=""><a href="#sensitivity-hook" class=""><code>tw_sensitivity.py</code></a> 判斷完一則請求，會貼 <code>route:local</code> 或 <code>route:cloud</code>（去了哪裡）與 <code>reason:&lt;原因碼&gt;</code>（為什麼），原因碼見<a href="#reason-code" class="">原因碼</a>。</li>
@@ -1071,7 +1071,7 @@
 <p><strong>是什麼</strong>：把資料放在記憶體裡的資料庫，常用來當佇列或快取。</p>
 <p><strong>在本平台</strong>：可觀測 VM 上的 container <code>lf-redis</code>，是 <a href="#langfuse" class="">Langfuse</a> 背景處理的佇列，平台本身不用 Redis。依 Langfuse 的要求設成記憶體滿了也不丟資料（<code>noeviction</code>）。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="seaweedfs">SeaweedFS<a href="#seaweedfs" class="hash-link" aria-label="SeaweedFS的直接連結" title="SeaweedFS的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：相容 S3 的檔案儲存，放原始事件檔與附帶檔案。</p>
+<p><strong>提示</strong>：相容 S3 的檔案儲存，放原始事件檔與附帶檔 案。</p>
 <p><strong>別稱</strong>：<code>lf-s3</code></p>
 <p><strong>是什麼</strong>：開源的檔案儲存軟體，提供與 S3 相容的介面。</p>
 <p><strong>在本平台</strong>：container <code>lf-s3</code>，存放 <a href="#langfuse" class="">Langfuse</a> 的兩種檔案。</p>
@@ -1086,7 +1086,7 @@
 <p><strong>別稱</strong>：保存期限</p>
 <p><strong>詳見</strong>：<a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a></p>
 <p><strong>是什麼</strong>：TTL（time to live）是資料保存的期限。到期後，資料庫自動把資料清空或刪除。</p>
-<p><strong>在本平台</strong>：Langfuse 免費版沒有保存期限功能，所以直接設定在 <a href="#clickhouse" class="">ClickHouse</a> 的資料表上：原文欄位 90 天後清空，整筆紀錄 365 天後刪除。升級 Langfuse 後要重跑設定並檢查。</p>
+<p><strong>在本平台</strong>：Langfuse 免費版沒有保存期限功能，所以直接設定在 <a href="#clickhouse" class="">ClickHouse</a> 的資料表上：原文欄位 90 天後清空，整筆紀錄 365 天後刪除。升級 Langfuse 後要重跑設定  並檢查。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="langfuse-organization">Langfuse 組織<a href="#langfuse-organization" class="hash-link" aria-label="Langfuse 組織的直接連結" title="Langfuse 組織的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：Langfuse 的成員單位，加入後才看得到紀錄。</p>
 <p><strong>別稱</strong>：組織、organization</p>
@@ -1117,7 +1117,7 @@
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class=""><code>obs.&lt;網域&gt;</code>（Langfuse）與 <code>grafana.&lt;網域&gt;</code>（Grafana）指向這台，只開放給資安主管與維運。</li>
-<li class="">紀錄與指標和<a href="#platform-host" class="">  平台主機</a>分開放：不和模型搶 CPU、記憶體與磁碟，平台主機重建時紀錄也不受影響。</li>
+<li class="">紀錄與指標和<a href="#platform-host" class="">平台主機</a>分開放：不和模型搶 CPU、記憶體與磁碟，平台主機重建時紀錄也不受影響。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="control-host">主控機<a href="#control-host" class="hash-link" aria-label="主控機的直接連結" title="主控機的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：放 repo、在那裡打包或把檔案傳到平台主機的那台電腦。</p>
@@ -1132,7 +1132,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="load-sh">load.sh<a href="#load-sh" class="hash-link" aria-label="load.sh的直接連結" title="load.sh的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：載入平台變數與共用指令的檔案，登入時自動載入。</p>
 <p><strong>別稱</strong>：共用指令</p>
-<p><strong>是什麼</strong>：<a class="" href="/banyandocs/manual/host/11-load">安 裝 load.sh</a> 建立的檔案 <code>$HOME/srv/env/load.sh</code>。它讀進平台的設定檔，並定義幾個每章都會用到的指令。</p>
+<p><strong>是什麼</strong>：<a class="" href="/banyandocs/manual/host/11-load">安裝 load.sh</a> 建立的檔案 <code>$HOME/srv/env/load.sh</code>。它讀進平台的設定檔，並定義幾個每章都會用到的指令。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">平台主機的 load.sh 載入 <code>platform.env</code>、<code>plan.env</code>、<code>images.env</code>，並定義 <code>aicurl</code>、<code>owui_login</code>、<code>owui_token</code> 這類指令，手冊稱為「共用指令」。</li>

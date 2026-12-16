@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">硬體建議 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/PREPARE"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="硬體建議 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁｜下一份：網路需求"><meta data-rh="true" property="og:description" content="← 手冊首頁｜下一份：網路需求"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/PREPARE"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/PREPARE" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/PREPARE" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"硬體建議","item":"https://braveantony.github.io/banyandocs/PREPARE"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.9d76e394.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.4050edb1.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.9a323c92.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.0c5a06f4.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -31,7 +31,7 @@
 <li class="">虛擬硬碟的介面選 VirtIO Block 時，裝置名稱是 <code>/dev/vda</code>、<code>/dev/vdb</code>。</li>
 <li class="">Ubuntu 安裝程式預設只把 VG 的一部分分給 <code>ubuntu-lv</code>，安裝時須改成用滿整個 VG。</li>
 <li class=""><a title="開源資料庫，存放帳號、對話、金鑰與用量。" class="" href="/banyandocs/GLOSSARY#postgresql"><code>postgres</code></a>、<a title="使用者用瀏覽器和模型對話的網頁介面。" class="" href="/banyandocs/GLOSSARY#open-webui"><code>openwebui</code></a> 掛在 <a title="建立與執行 container 的程式。" class="" href="/banyandocs/GLOSSARY#podman">Podman</a> 存放 volume 的目錄，目錄名稱就是 volume 的名稱。Podman 照常管理這些 volume，資料則寫在各自的 LV 上。</li>
-<li class="">模型的下載目錄 <code>$HOME/srv/models</code> 須和 <code>/var/lib/containers</code> 在同一個 LV 上，否則 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-1 會停下。</li>
+<li class="">模型的下載目錄 <code>$HOME/srv/models</code> 須和 <code>/var/lib/containers</code> 在同一個 LV 上，否則 <a class="" href="/banyandocs/manual/platform/05-model-volumes">把模型放進 volume</a> 會停下。</li>
 <li class="">建立 LV 與掛載的步驟，見 <a class="" href="/banyandocs/manual/host/overview">準備主機與模型</a>。</li>
 </ul>
 <p>平台的 5 個 volume 與存放的 LV：</p>
@@ -41,7 +41,7 @@
 <li class="">放在 <code>containers</code> 的三個 volume，資料可以重新下載。</li>
 <li class=""><a title="平台唯一對外入口，處理 HTTPS 後轉給內部服務。" class="" href="/banyandocs/GLOSSARY#nginx">nginx</a>、<a title="平台唯一對外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy">egress-proxy</a>、<a title="模型閘道：所有模型請求的統一入口與分派者。" class="" href="/banyandocs/GLOSSARY#litellm">litellm</a> 不存資料，設定來自 <a title="寫在 YAML 裡的一般設定（非機密）。" class="" href="/banyandocs/GLOSSARY#configmap">ConfigMap</a> 與 podman Secret，沒有 volume。</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="檔案系統與磁碟類型">檔案系統與磁碟類型<a href="#檔案系統與磁碟類型" class="hash-link" aria-label="檔案系統與磁碟類型 的直接連結" title="檔案系統與磁碟類型的直接連結" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="檔案系統與磁碟類型">檔案系統與磁碟類型<a href="#檔案系統與磁碟類型" class="hash-link" aria-label=" 檔案系統與磁碟類型的直接連結" title="檔案系統與磁碟類型的直接連結" translate="no">​</a></h2>
 <ul>
 <li class="">兩顆虛擬硬碟都放在 SSD 或 NVMe 上；使用傳統硬碟時，每次啟動讀取約 80 GB 的模型檔會明顯變慢。</li>
 <li class=""><code>banyan-vg</code> 的三個 LV 格式化為 XFS，<code>mkfs.xfs</code> 用預設值即可；Podman 存放<a title="建立 container 用的檔案，內含程式與相依套件。" class="" href="/banyandocs/GLOSSARY#image">映像檔</a>的方式（overlay）需要 XFS 的 <code>ftype=1</code>，這是預設值。</li>
@@ -55,7 +55,7 @@
 <ul>
 <li class="">兩張 GPU 須整張直通給虛擬機。</li>
 <li class="">CPU 類型須選 <code>host</code>，否則虛擬機缺少 AVX 等 CPU 指令集，模型可能無法執行。</li>
-<li class="">記憶體須關閉 ballooning。GPU 直通的虛擬機會鎖住全部記憶  體，無法動態調整。</li>
+<li class="">記憶體須關閉 ballooning。GPU 直通的虛  擬機會鎖住全部記憶體，無法動態調整。</li>
 <li class="">虛擬機的 Secure Boot 須關閉，否則 GPU 驅動程式可能無法載入。</li>
 </ul>
 <p>檢查虛擬機是否符合以上規格，見<a class="" href="/banyandocs/manual/host/00-precheck">確認前置條件</a>。</p>
@@ -68,11 +68,11 @@
 <li class="">第二顆虛擬硬碟放在 HDD 上：這台存的是紀錄與指標，寫入量小，不讀大檔，HDD 的速度夠用。</li>
 </ul>
 <p>第二顆虛擬硬碟的切法和平台主機相同，做成 VG <code>obs-vg</code>，資料無法重建、會持續變大的各用一個 LV：</p>
-<table><thead><tr><th>LV</th><th>大小</th><th>掛載到</th><th>存放</th></tr></thead><tbody><tr><td><code>postgres</code></td><td>10 GB</td><td><code>/var/lib/containers/storage/volumes/lf-postgres-data</code></td><td>Langfuse 的帳 號、專案、設定</td></tr><tr><td><code>s3</code></td><td>30 GB</td><td><code>…/volumes/lf-s3-data</code></td><td>Langfuse 的原始事件與附檔</td></tr><tr><td><code>prometheus</code></td><td>50 GB</td><td><code>…/volumes/prometheus-data</code></td><td>指標，保存 365 天</td></tr><tr><td><code>clickhouse</code></td><td>170 GB</td><td><code>…/volumes/lf-clickhouse-data</code></td><td>Langfuse 的<a title="Langfuse 裡一則請求從進來到回應的紀錄。" class="" href="/banyandocs/GLOSSARY#trace">請求紀錄</a></td></tr><tr><td><code>containers</code></td><td>剩下的空間，約 40 GB</td><td><code>/var/lib/containers</code></td><td>映像檔；<a title="放在記憶體的資料庫，Langfuse 拿來當工作佇列。" class="" href="/banyandocs/GLOSSARY#redis">lf-redis</a> 的資料與 ClickHouse 自己的 log</td></tr></tbody></table>
+<table><thead><tr><th>LV</th><th>大小</th><th>掛載到</th><th>存放</th></tr></thead><tbody><tr><td><code>postgres</code></td><td>10 GB</td><td><code>/var/lib/containers/storage/volumes/lf-postgres-data</code></td><td>Langfuse 的帳號、專案、設定</td></tr><tr><td><code>s3</code></td><td>30 GB</td><td><code>…/volumes/lf-s3-data</code></td><td>Langfuse 的原始事件與附檔</td></tr><tr><td><code>prometheus</code></td><td>50 GB</td><td><code>…/volumes/prometheus-data</code></td><td>指標，保存 365 天</td></tr><tr><td><code>clickhouse</code></td><td>170 GB</td><td><code>…/volumes/lf-clickhouse-data</code></td><td>Langfuse 的<a title="Langfuse 裡一則請求從進來到回應的紀錄。" class="" href="/banyandocs/GLOSSARY#trace">請求紀錄</a></td></tr><tr><td><code>containers</code></td><td>剩下的空間，約 40 GB</td><td><code>/var/lib/containers</code></td><td>映像檔；<a title="放在記憶體的資料庫，Langfuse 拿來當工作佇列。" class="" href="/banyandocs/GLOSSARY#redis">lf-redis</a> 的資料與 ClickHouse 自己的 log</td></tr></tbody></table>
 <ul>
 <li class="">lf-redis 是 Langfuse 的短期工作佇列（平台本身不用 Redis），不會持續變大，放在 <code>containers</code>。Grafana 只存帳號與少量設定，和 Prometheus、Grafana 的映像檔一起放在專用帳號的家目錄（系統碟，留 6 GB 以上）。</li>
 <li class="">ClickHouse 的空間：原文保存 90 天，所需空間約為「每天請求數 × 每則大小 × 90 天」。聊天以每則 25 KB 估（推估範圍 10–25 KB 的上限），每天 1,000 則，90 天約 2.3 GB；寫程式的工具以每則 50 KB 估，而且一個任務會送好幾則（推估值的理由見 <a class="" href="/banyandocs/CONCEPT-observability#%E7%A3%81%E7%A2%9F%E7%94%A8%E9%87%8F">紀錄與保存</a>）。</li>
-<li class="">Prometheus 的空間：約 6,000 個時間序列、每 30 秒抓一次、每筆約 1.5 位元組，一年約 10 GB（<a href="https://prometheus.io/docs/prometheus/latest/storage/#operational-aspects" target="_blank" rel="noopener noreferrer" class="">Prometheus 的估算公式</a>）。另設 39 GB 上限（指 39 GiB，不超過 LV 可用空間的 80%；WAL 也算在內，整理資料時可能短暫  超過），超過時先刪最舊的資料。</li>
+<li class="">Prometheus 的空間：約 6,000 個時間序列、每 30 秒抓一次、每筆約 1.5 位元組，一年約 10 GB（<a href="https://prometheus.io/docs/prometheus/latest/storage/#operational-aspects" target="_blank" rel="noopener noreferrer" class="">Prometheus 的估算公式</a>）。另設 39 GB 上限（指 39 GiB，不超過 LV 可用空間的 80%；WAL 也算在內，整理資料時可能短暫超過），超過時先刪最舊的資料。</li>
 <li class="">建立 LV 與掛載的步驟，見 <a class="" href="/banyandocs/BUILD-4-observability">建置可觀測 VM</a>。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="pve-主機規格">PVE 主機規格<a href="#pve-主機規格" class="hash-link" aria-label="PVE 主機規格的直接連結" title="PVE 主機規格的直接連結" translate="no">​</a></h2>
@@ -80,7 +80,7 @@
 <table><thead><tr><th>硬體</th><th>型號</th><th>規格</th><th>數量</th><th>用途</th></tr></thead><tbody><tr><td>Barebone</td><td>GIGABYTE W291-Z00</td><td>—</td><td>1</td><td>—</td></tr><tr><td>CPU</td><td>AMD EPYC 7742</td><td>64 核 128 執行緒</td><td>1</td><td>—</td></tr><tr><td rowspan="2">記憶體</td><td>Samsung M393AAG40M32-CAE</td><td>DDR4 128 GB</td><td>2</td><td rowspan="2">合計 416 GB</td></tr><tr><td>Samsung M393A4K40BB0-CPB</td><td>DDR4 32 GB</td><td>5</td></tr><tr><td>GPU</td><td>NVIDIA H100 NVL</td><td>94 GB</td><td>2</td><td>整張直通給虛擬機</td></tr><tr><td rowspan="4">硬碟</td><td>Swissbit N-30m2（SFPC3T84M1AR4MT-I-YC-62H-STD）</td><td>NVMe SSD 3.84 TB</td><td>1</td><td>PVE 本身與虛擬機的虛擬硬碟（LVM-thin，<code>local-lvm</code>）</td></tr><tr><td>Seagate Exos ST2000NM000A</td><td>SATA HDD 2 TB</td><td>2</td><td rowspan="2">四顆組成 ZFS RAID-Z2（<code>hddpool</code>）</td></tr><tr><td>Seagate Exos ST2000NM000B</td><td>SATA HDD 2 TB</td><td>2</td></tr><tr><td>Micron 5400 MTFDDAK480TGB</td><td>SATA SSD 480 GB</td><td>1</td><td>—</td></tr><tr><td>網路</td><td>Intel I210</td><td>1 GbE</td><td>2</td><td>—</td></tr><tr><td>Hypervisor</td><td>Proxmox VE</td><td>9.2</td><td>—</td><td>—</td></tr></tbody></table>
 <ul>
 <li class="">BIOS 須開啟 IOMMU，否則 GPU 無法直通給虛擬機。</li>
-<li class="">兩張 GPU 須各自位於獨立的 IOMMU 群組，否則無法分別直通。</li>
+<li class="">兩張 GPU 須各自位於獨立的 IOMMU 群組，否則無法分別直 通。</li>
 <li class="">平台主機的虛擬硬碟須放在 SSD 或 NVMe 上；可觀測 VM 的第二顆見上方〈<a href="#%E5%8F%AF%E8%A7%80%E6%B8%AC-vm" class="">可觀測 VM</a>〉。</li>
 <li class="">備份放在另一台機器上的 NAS 或 Proxmox Backup Server。PVE 以虛擬硬碟為單位備份，第二顆虛擬硬碟同時有可重建與無法重建的資料，須整顆備份。</li>
 </ul>
