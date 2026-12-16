@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">GPU 與模型配置 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-gpu"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="GPU 與模型配置 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GPU 與模型配置","item":"https://braveantony.github.io/banyandocs/CONCEPT-gpu"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.206e01eb.css">
-<script src="/banyandocs/assets/js/runtime~main.b9917139.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.83b38a24.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.e0b5c725.js" defer="defer"></script>
 </head>
 <body>
@@ -22,7 +22,7 @@
 <li class="">同一張 GPU 上的三個模型依序載入，重開機後 KV cache 的容量和單獨重新啟動主力模型時相同（見下方「重開機後的 KV cache」）。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="兩個名詞">兩個名詞<a href="#兩個名詞" class="hash-link" aria-label="兩個名詞的直接連結" title="兩個名詞的直接連結" translate="no">​</a></h2>
-<table><thead><tr><th>名詞</th><th>意思</th></tr></thead><tbody><tr><td>KV cache</td><td>主力模型處理<a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>時，在 GPU 記憶體暫存的中間計算結果。容量以 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a> 計，決定所有請求加起來同時能處理多少內容。它不是對話紀錄</td></tr><tr><td><a title="單一請求的輸入加輸出 token 上限。" class="" href="/banyandocs/GLOSSARY#context-length">context 長度</a></td><td>單一請求的輸入加輸出 token 上限。主力模型設為 32,768 個 token（<code>plan.env</code> 的 <code>MAIN_CTX</code>），約 4.5 萬～5 萬個中文字</td></tr></tbody></table>
+<table><thead><tr><th>名詞</th><th>意思</th></tr></thead><tbody><tr><td>KV cache</td><td>主力模型處理<a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>時，在 GPU 記憶體暫存的中間計算結果。容量以 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a> 計，決定所有請求加起來同時能處理多少內容。它不是對話紀錄</td></tr><tr><td><a title="單一請求的輸入加輸出 token 上限。" class="" href="/banyandocs/GLOSSARY#context-length">context 長度</a></td><td>單一請求的輸入加輸出 token 上限。主力模型設為 262,144 個 token（<code>plan.env</code> 的 <code>MAIN_CTX</code>），約 37 萬～42 萬個中文字</td></tr></tbody></table>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-個-token-大約是幾個中文字">1 個 token 大約是幾個中文字<a href="#1-個-token-大約是幾個中文字" class="hash-link" aria-label="1 個 token 大約是幾個中文字的直接連結" title="1 個 token 大約是幾個中文字的直接連結" translate="no">​</a></h3>
 <table><thead><tr><th>文字的種類</th><th>1 個 token 約幾個字（含標點）</th></tr></thead><tbody><tr><td>純中文（書信、口語、會議紀錄、新聞式敘述）</td><td>1.4～1.6 個字，平均約 1.5</td></tr><tr><td>夾雜英文名詞的技術文件</td><td>1.8～2.0 個字</td></tr></tbody></table>
 <ul>
@@ -33,7 +33,7 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="gpu-分配">GPU 分配<a href="#gpu-分配" class="hash-link" aria-label="GPU 分配的直接連結" title="GPU 分配的直接連結" translate="no">​</a></h2>
 <p>GPU 0 同時跑三個模型，所以要先規定每個模型最多能用多少記憶體：</p>
-<table><thead><tr><th>模型</th><th>container</th><th>GPU</th><th>最多可用該張 GPU 記憶體的</th></tr></thead><tbody><tr><td>主力模  型 Inkling-2-Mini</td><td><code>vllm-main</code></td><td>0</td><td>78%</td></tr><tr><td>知識庫搜尋（embedding）bge-m3</td><td><code>vllm-embed</code></td><td>0</td><td>3%</td></tr><tr><td>知識庫排序（rerank）bge-reranker-v2-m3</td><td><code>vllm-rerank</code></td><td>0</td><td>3%</td></tr><tr><td>圖像生成 Qwen-Image-2512</td><td><code>vllm-image</code></td><td>1</td><td>獨佔整張</td></tr></tbody></table>
+<table><thead><tr><th>模型</th><th>container</th><th>GPU</th><th>最多可用該張 GPU 記憶體的</th></tr></thead><tbody><tr><td>主力模 型 Inkling-2-Mini</td><td><code>vllm-main</code></td><td>0</td><td>78%</td></tr><tr><td>知識庫搜尋（embedding）bge-m3</td><td><code>vllm-embed</code></td><td>0</td><td>3%</td></tr><tr><td>知識庫排序（rerank）bge-reranker-v2-m3</td><td><code>vllm-rerank</code></td><td>0</td><td>3%</td></tr><tr><td>圖像生成 Qwen-Image-2512</td><td><code>vllm-image</code></td><td>1</td><td>獨佔整張</td></tr></tbody></table>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼這樣分">為什麼這樣分<a href="#為什麼這樣分" class="hash-link" aria-label="為什麼這樣分的直接連結" title="為什麼這樣分的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>主力模型分最多</strong>：它最大，也最常用。剩下的空間給 KV cache，用來同時處理多人的請求（主力模型的權重約 19 GB，佔這張卡約兩成的記憶體）。</li>
@@ -47,9 +47,9 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="改成-pod-之後2026-12-05-起">改成 pod 之後（2026-12-05 起）<a href="#改成-pod-之後2026-12-05-起" class="hash-link" aria-label="改成 pod 之後（2026-12-05 起）的直接連結" title="改成 pod 之後（2026-12-05 起）的直接連結" translate="no">​</a></h3>
 <ul>
 <li class="">每個服務由一個 <a title="systemd 管理的一個項目，這裡指 .service。" class="" href="/banyandocs/GLOSSARY#systemd-unit">systemd 單元</a>啟動，同一張 GPU 上的三個模型依序載入：主力模型<a title="服務已能接請求，wait-ready 檢查通過。" class="" href="/banyandocs/GLOSSARY#ready">就緒</a>之後，embedding 才開始載入；embedding 就緒之後，rerank 才開始。</li>
-<li class=""><a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>重開機（<code>sudo shutdown -r +1</code>，沒有斷電）兩次（主力模型 Inkling-2-Mini）：embedding 在主力模型就緒後 0.004 秒開始載入；兩次的 KV cache 都是 102,240 個 token，比改成 pod 之前、2026-12-04 重開機後量的 98,944 多（紀錄 <code>verify/n7test/pods/acceptance.md</code>）。</li>
+<li class=""><a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>重開機（<code>sudo shutdown -r +1</code>，沒有斷電）兩次（主力模型 Inkling-2-Mini）：embedding 在主力模型就緒後 0.004 秒開始載入；兩次的 KV cache 都是 102,240 個 token（當時 <code>MAIN_CTX</code> 是 32768），比改成 pod 之前、2026-12-04 重開機後量的 98,944 多（紀錄 <code>verify/n7test/pods/acceptance.md</code>）。</li>
 <li class="">另有一次 VM 完全停止後再開機（冷開機），KV cache 也是 102,240 個 token（紀錄 <code>verify/n7test/pods/coldboot-power.md</code>）。</li>
-<li class="">下面「略少的原因」說的同時載入已經不會發生，重開機後不用再重新啟動主力模型。代價是開機比較慢：從開機到最後一個服務就緒約 5.5 分鐘（實測 329.9 秒與 330.4 秒）。</li>
+<li class="">下面「略少的原因」說的同 時載入已經不會發生，重開機後不用再重新啟動主力模型。代價是開機比較慢：從開機到最後一個服務就緒約 5.5 分鐘（實測 329.9 秒與 330.4 秒）。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="改成-pod-之前略少的原因">改成 pod 之前：略少的原因<a href="#改成-pod-之前略少的原因" class="hash-link" aria-label="改成 pod 之前：略少的原因的直接連結" title="改成 pod 之前：略少的原因的直接連結" translate="no">​</a></h3>
 <p>下表與下面的說明是主力模型 Qwen3.8-27B、用 <code>podman run</code> 建立 container 時的實測，留著說明為什麼要依序載入。</p>
