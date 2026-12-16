@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">一則提問會經過哪些元件 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-request-path"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="一則提問會經過哪些元件 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-request-path"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-request-path" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-request-path" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"一則提問會經過哪些元件","item":"https://braveantony.github.io/banyandocs/CONCEPT-request-path"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.206e01eb.css">
-<script src="/banyandocs/assets/js/runtime~main.87f4681f.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.a1455974.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.940c333b.js" defer="defer"></script>
 </head>
 <body>
@@ -37,14 +37,14 @@
 <ul>
 <li class=""><strong>做什麼</strong>：
 <ol>
-<li class=""><strong>唯一入口</strong>：使用者只連得到主機的 443 埠，由主機轉給 nginx（<code>deploy/pods/quadlet/banyan-nginx.kube:8</code>）。nginx 另開的 9180 埠只讓可觀測 VM 抓指標，見下方 ⑧（<code>deploy/pods/quadlet/banyan-nginx.kube:9</code>）。</li>
+<li class=""><strong>唯一入口</strong>：使用者只連得到主機的 443 埠，由主機轉給 nginx（<code>deploy/pods/quadlet/banyan-nginx.kube:8</code>）。nginx 另開的 9180 埠只讓<a title="放請求紀錄與監控的另一台機器，不需要 GPU。" class="" href="/banyandocs/GLOSSARY#obs-vm">可觀測 VM</a> 抓指標，見下方 ⑧（<code>deploy/pods/quadlet/banyan-nginx.kube:9</code>）。</li>
 <li class=""><strong>依網址轉送</strong>：只轉一個網址，<code>ai.&lt;網域&gt;</code> 轉給 Open WebUI（<code>openwebui:8080</code>）。沒有轉給 LiteLLM 的網址，所以外部連不到 LiteLLM（<code>deploy/pods/kube/nginx.yaml:26-31</code>）。
 <ul>
 <li class="">轉送時，nginx 照 <code>resolver</code> 設定向 <code>ai-net</code> 的 DNS 伺服器（<a title="建立與執行 container 的程式。" class="" href="/banyandocs/GLOSSARY#podman">Podman</a> 的 aardvark-dns）查後面服務的位址。查到的位址只記 10 秒，之後重新查詢，服務重新啟動換了位址也找得到（<code>deploy/pods/kube/nginx.yaml:7</code>、<code>deploy/pods/kube/nginx.yaml:30</code>）。</li>
 </ul>
 </li>
 <li class=""><strong>其他網址一律斷線</strong>：直接用 IP 連線，或網址不是 <code>ai.</code> 開頭時，nginx 不回任何內容，直接斷線。設定寫成 <code>return 444</code>，瀏覽器收不到任何回應（<code>deploy/pods/kube/nginx.yaml:21-25</code>）。</li>
-<li class=""><strong><a class="" href="/banyandocs/GLOSSARY#https">HTTPS</a> 解密</strong>：憑證放在 nginx，瀏覽器到 nginx 這一段加密。nginx 解密後，經 internal 網路 <code>ai-net</code> 用 HTTP 轉給後面的服務（<code>deploy/pods/kube/nginx.yaml:9-10</code>、<code>deploy/pods/kube/nginx.yaml:30</code>、<code>deploy/pods/quadlet/banyan-nginx.kube:5</code>）。</li>
+<li class=""><strong><a class="" href="/banyandocs/GLOSSARY#https">HTTPS</a> 解密</strong>：憑證放在 nginx，瀏覽器到 nginx 這一段加密。nginx  解密後，經 internal 網路 <code>ai-net</code> 用 HTTP 轉給後面的服務（<code>deploy/pods/kube/nginx.yaml:9-10</code>、<code>deploy/pods/kube/nginx.yaml:30</code>、<code>deploy/pods/quadlet/banyan-nginx.kube:5</code>）。</li>
 <li class=""><strong>加上 <a class="" href="/banyandocs/GLOSSARY#csp">CSP</a> 標頭</strong>：瀏覽器只從本站載入程式與圖片，網頁裡的程式用 fetch、WebSocket 等方式連線時也只能連回本站，回答夾帶的外部網站圖片不會自動載入（<code>deploy/pods/kube/nginx.yaml:29</code>）。擋得住與擋不住什麼，見 <a class="" href="/banyandocs/CONCEPT-csp">CSP 怎麼擋下外洩</a>。</li>
 <li class=""><strong>限制上傳大小</strong>：單一請求（例如上傳一個檔案）超過上限時，nginx 直接拒絕，不轉給後面的服務。上限預設 200 MB，改 <code>pods.env</code> 的 <code>UPLOAD_MAX</code> 調整（<code>deploy/pods/kube/nginx.yaml:11</code>、<code>BUILD-1-host-and-downloads.md:1113</code>）。</li>
 <li class=""><strong>讓回答逐字出現</strong>：轉交 <a class="" href="/banyandocs/GLOSSARY#websocket">WebSocket</a> 連線，一般的回應也收到多少就轉多少，回答因此能邊產生邊顯示。後面的服務連續 600 秒沒有傳回資料才斷線，這是兩次收到資料之間的間隔，不是回答的總時間（<code>deploy/pods/kube/nginx.yaml:8</code>、<code>deploy/pods/kube/nginx.yaml:12-14</code>、<code>deploy/pods/kube/nginx.yaml:18-19</code>）。</li>
@@ -88,7 +88,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="-egress-proxy">⑤ egress-proxy<a href="#-egress-proxy" class="hash-link" aria-label="⑤ egress-proxy的直接連結" title="⑤ egress-proxy的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>做什麼</strong>：正向代理（Squid），LiteLLM 連到雲端的唯一出口。LiteLLM 用環境變數 <code>HTTPS_PROXY</code> 指向它（<code>BUILD-3-cloud-routing.md:613</code>、<code>deploy/pods/bin/make-secrets.py:27</code>）。</li>
-<li class=""><strong>擋什麼</strong>：下面幾項同時成立才放行，其他一律拒絕（<code>deploy/pods/kube/egress-proxy.yaml:8-15</code>）。另外兩組：只給 Open WebUI 的 GitHub 登入用，見 ② Open WebUI；LiteLLM 送紀錄到可觀測 VM 的 <code>obs.&lt;網域&gt;</code>，見 ⑧ Langfuse（<code>deploy/pods/kube/egress-proxy.yaml:20-21</code>）  ：
+<li class=""><strong>擋什麼</strong>：下面幾項同時成立才放行，其他一律拒絕（<code>deploy/pods/kube/egress-proxy.yaml:8-15</code>）。另外兩組：只給 Open WebUI 的 GitHub 登入用，見 ② Open WebUI；LiteLLM 送紀錄到可觀測 VM 的 <code>obs.&lt;網域&gt;</code>，見 ⑧ Langfuse（<code>deploy/pods/kube/egress-proxy.yaml:20-21</code>）：
 <ul>
 <li class="">來源是 LiteLLM 的位址</li>
 <li class="">帳號密碼正確</li>

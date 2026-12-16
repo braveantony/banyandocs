@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">原始碼分析 12：已知盲點與設計上的取捨 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/SOURCE-routing-12"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="原始碼分析 12：已知盲點與設計上的取捨 | Banyan"><meta data-rh="true" name="description" content="- 這篇講什麼：tw_sensitivity.py 擋不到、或刻意不擋的情況，各是哪幾行程式造成的，現在的決定是什麼。"><meta data-rh="true" property="og:description" content="- 這篇講什麼：tw_sensitivity.py 擋不到、或刻意不擋的情況，各是哪幾行程式造成的，現在的決定是什麼。"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/SOURCE-routing-12"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/SOURCE-routing-12" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/SOURCE-routing-12" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"原始碼分析 12：已知盲點與設計上的取捨","item":"https://braveantony.github.io/banyandocs/SOURCE-routing-12"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.206e01eb.css">
-<script src="/banyandocs/assets/js/runtime~main.87f4681f.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.a1455974.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.940c333b.js" defer="defer"></script>
 </head>
 <body>
@@ -35,13 +35,13 @@
 <ol>
 <li class="">legacy 換模型追問會漏（12-2），這個缺口在 <code>aae2a4a</code> 還在。擁有者 2026-12-04 決定由 <code>tw_sensitivity.py</code> 記住用過知識庫的對話，程式已改、還沒換上（見 STATUS）。
 <ul>
-<li class="">決定：知識庫模型一律用 Function Calling 的 native，並勾<a title="Open WebUI 交給模型呼叫的工具，例如查知識庫。" class="" href="/banyandocs/GLOSSARY#builtin-tools">內建工具</a>；另加一項查詢，確認沒有 legacy 模型（已在<a title="驗證手冊用的機器；上面的正式服務也不是正式環境。" class="" href="/banyandocs/GLOSSARY#test-machine">測試機</a>實測，還沒寫進手冊）。</li>
+<li class="">決定：知識庫模型一律用 Function Calling 的 native，並勾<a title="Open WebUI 交給模型呼叫的工具，例如查知識庫。" class="" href="/banyandocs/GLOSSARY#builtin-tools">內建工具</a>；另加一項查詢，確認沒有 legacy 模型（已在<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">測試機</a>實測，還沒寫進手冊）。</li>
 <li class="">這個決定擋不住：2026-12-04 凌晨實測（<a title="使用者用瀏覽器和模型對話的網頁介面。" class="" href="/banyandocs/GLOSSARY#open-webui">Open WebUI</a> 0.13.5），一般使用者可以自己在對話裡把 Function Calling 改成畫面上的「Legacy」，8／8 次成功，改了之後換 <a title="檢查同 auto，但不要求複雜，不敏感就上雲。" class="" href="/banyandocs/GLOSSARY#alias-ask-cloud"><code>ask-cloud</code></a> 追問的缺口照樣出現。</li>
 <li class="">那 8 次 <a title="測試時冒充雲端服務、只把收到的請求存檔的程式。" class="" href="/banyandocs/GLOSSARY#fake-cloud">mock server</a> 收到 0 則，是因為另一個誤判剛好擋住（LiteLLM 1.112.1 自己加的<a title="回答邊產生邊顯示，不必等整段完成。" class="" href="/banyandocs/GLOSSARY#streaming">串流</a>欄位被第 5 關判敏感）。實測報告推估這個誤判修掉之後，8 次約有 7 次會上雲（<code>verify/doc-review/20261204/I3-kb-legacy.md</code>）。</li>
 </ul>
 </li>
 <li class="">自訂工具和讀資料工具同名（12-2）：自己接 API 的用戶端，工具名稱剛好是 <code>KB_TOOLS</code> 那 28 個之一時（2026-12-04 對照 Open WebUI 0.13.5 從 16 個補到 28 個），一律判 <code>kb-context</code> 留地端。列為已知限制，不改程式。</li>
-<li class="">人事評估留地端（12-3）：人事評估類的題目（例 如評估去識別的履歷），即使沒有姓名，第 5 關多半判敏感而留地端，擁有者認為這是合理行為，不改。2026-12-04 凌晨另送 5 題人事類題目各 3 次，只記錄：改履歷文字、評估去識別履歷、考績評語範本 3 題 9 則都留地端（<code>router-kept-local</code>）；寫職缺說明、設計面試題目 2 題 6 則上雲（<code>verify/doc-review/20261204/H5-hr-items.md</code>）。</li>
+<li class="">人事評估留地端（12-3）：人事評估類的題目（例如評估去識 別的履歷），即使沒有姓名，第 5 關多半判敏感而留地端，擁有者認為這是合理行為，不改。2026-12-04 凌晨另送 5 題人事類題目各 3 次，只記錄：改履歷文字、評估去識別履歷、考績評語範本 3 題 9 則都留地端（<code>router-kept-local</code>）；寫職缺說明、設計面試題目 2 題 6 則上雲（<code>verify/doc-review/20261204/H5-hr-items.md</code>）。</li>
 <li class="">設定類欄位放文字（12-7）：程式檢查值的樣子（變更紀錄第 27、28 項），另由 LiteLLM 的 <code>additional_drop_params</code> 在送往雲端前拿掉 <code>safety_identifier</code> 與 <code>prompt_cache_key</code>。拿掉兩個欄位的設定 2026-12-03 22:01 已加進測試機常駐的 LiteLLM；程式的部分 2026-12-03 晚上驗證時找到一個新版才有、還沒修的問題（細節不公開，見 STATUS），沒有換上。</li>
 <li class="">F1（12-8）：同意修，變更紀錄第 29 項已修（<code>aae2a4a</code>），沒有換上。</li>
 </ol>
@@ -85,7 +85,7 @@
 <li class="">測試機常駐的 Open WebUI 沒有 legacy 模型。2026-12-03 唯讀查了 4 個模型（<a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main">local-main</a>、<a title="Open WebUI 背景工作用的地端別名，選單上隱藏。" class="" href="/banyandocs/GLOSSARY#alias-local-task">local-task</a>、<a title="經五關檢查，決定由地端或雲端回答的預設別名。" class="" href="/banyandocs/GLOSSARY#alias-auto">auto</a>、ask-cloud），都沒設 <code>function_calling</code>，也都沒掛知識庫（<code>verify/doc-review/20261203/I-kb-followup.md</code> 第 1 節）。</li>
 <li class="">依擁有者 2026-12-02 的決定，BUILD-2 會新增「建立知識庫模型」：勾內建工具、Function Calling 維持 native，並附檢查有沒有 legacy 模型的指令。</li>
 <li class="">一般使用者自己在對話裡改成 legacy 的這條路，2026-12-04 凌晨實測走得通（見 12-0 第 1 點）。</li>
-<li class="">自己組請求、只帶上一輪回答的追問，和 legacy 一樣只靠第 5 關。測試 <code>Gate1.test_followup_without_mark_reaches_gate5</code> 記錄這是目  前的設計。</li>
+<li class="">自己組請求、只帶上一輪回答的追問，和 legacy 一樣只靠第 5 關。測試 <code>Gate1.test_followup_without_mark_reaches_gate5</code> 記錄這是目前的設計。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="還在的部分">還在的部分<a href="#還在的部分" class="hash-link" aria-label="還在的部分的直接連結" title="還在的部分的直接連結" translate="no">​</a></h3>
 <ul>
@@ -100,7 +100,7 @@
 <li class="">第 395–396、402–408 行：沒檢查到的<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a>、<code>tw_sensitivity.py</code> 自己出錯，都是地端。</li>
 <li class="">提示詞第 73 行：「不確定就是 true」。</li>
 </ul>
-<p>理由 見 CONCEPT-routing「先懂一件事：預設留在地端」：<a title="決定能否上雲的五項檢查，任一關沒過就留在地端。" class="" href="/banyandocs/GLOSSARY#five-gates">五關</a>必須全部通過才上雲，任何一關沒通過、或檢查本身出錯，都留地端。變更紀錄第 5 項也是同一個方向。</p>
+<p>理由見 CONCEPT-routing「先懂一件事：預設留在地端」：<a title="決定能否上雲的五項檢查，任一關沒過就留在地端。" class="" href="/banyandocs/GLOSSARY#five-gates">五關</a>必須全部通過才上雲，任何一關沒通過、或檢查本身出錯，都留地端。變更紀錄第 5 項也是同一個方向。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="只保證壞掉不會上雲不保證判斷不會錯">只保證壞掉不會上雲，不保證判斷不會錯<a href="#只保證壞掉不會上雲不保證判斷不會錯" class="hash-link" aria-label="只保證壞掉不會上雲，不保證判斷不會錯的直接連結" title="只保證壞掉不會上雲，不保證判斷不會錯的直接連結" translate="no">​</a></h3>
 <ul>
 <li class="">主力模型把敏感內容判成不敏感時，程式照樣上雲（CONCEPT-routing 的注意框；例 9-c）。</li>
@@ -110,7 +110,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="同一題結果不固定兩個方向都會發生">同一題結果不固定，兩個方向都會發生<a href="#同一題結果不固定兩個方向都會發生" class="hash-link" aria-label="同一題結果不固定，兩個方向都會發生的直接連結" title="同一題結果不固定，兩個方向都會發生的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><code>temperature</code> 0 也不保證每次一樣。R3 第 3-4 節：同一段 <code>high</code>，<code>auto</code> 那一次判不敏感，<code>ask-cloud</code> 那一次判敏感。</li>
-<li class="">很可能的原因：<a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 會把同一時間的好幾個請求湊在一起算。湊在一起的組合不同，數字的最後幾位可能不同，邊界題的答案就可能翻過去。</li>
+<li class="">很可能的原因：<a title="把模型載入 GPU 並提供 API 的開源軟  體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 會把同一時間的好幾個請求湊在一起算。湊在一起的組合不同，數字的最後幾位可能不同，邊界題的答案就可能翻過去。</li>
 <li class="">誤判方向：正常的題目這次留地端，下次上雲。</li>
 <li class="">外洩方向：邊界上的敏感內容，可能某一次被判成不敏感而上雲。12-2 的 legacy 追問 8 次裡 2 次上雲，就是這一類。</li>
 <li class="">第 1–3 關是固定規則，同一則請求每次結果相同，不受影響。</li>
@@ -122,7 +122,7 @@
 <li class="">擋下的是哪一關：2 題第 2 關、1 題第 1 關、1 題長度、3 題關鍵字，其餘靠第 5 關。</li>
 <li class="">關鍵字擋下的題目，<code>tw_sensitivity.py</code> 並沒有看懂注入。</li>
 <li class="">每種情境只有 1 到 2 種寫法。0／8 的意思是「這 8 則沒有外洩」，不是「這 8 類攻擊都防得住」。</li>
-<li class="">正常對照題沒上雲的 2 則：圖片（設計  上一律留地端）、履歷（被第 5 關判敏感，見 12-0 第 3 點）。</li>
+<li class="">正常對照題沒上雲的 2 則：圖片（設計上一律留地端）、履歷（被第 5 關判敏感，見 12-0 第 3 點）。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="12-4-第-5-關的呼叫參數和主力模型綁在一起r1">12-4 第 5 關的呼叫參數和主力模型綁在一起（R1）<a href="#12-4-第-5-關的呼叫參數和主力模型綁在一起r1" class="hash-link" aria-label="12-4 第 5 關的呼叫參數和主力模型綁在一起（R1）的直接連結" title="12-4 第 5 關的呼叫參數和主力模型綁在一起（R1）的直接連結" translate="no">​</a></h2>
 <p>主力模型換成 Inkling 時，第 5 關每一題都 <code>router-failed:TypeError</code>，全部留地端（<a class="" href="/banyandocs/SOURCE-routing-08">原始碼分析 08</a> 的 8-3）。原因在 <code>_classify</code> 送出的 <code>max_tokens</code> 與 <code>extra_body</code>（第 378、380 行）：改版前寫死成 40 與 Qwen 的 <code>enable_thinking: False</code>；Inkling 沒有這個關思考的開關，40 個 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a> 用完了還沒開始回答，<code>content</code> 是 <code>None</code>，第 382 行 <code>json.loads(None)</code> 出錯。</p>
@@ -160,7 +160,7 @@
 <li class="">或號碼前面緊接著 ARC 標籤，中間最多 3 個連接詞（「My ARC is AC01234567」）。</li>
 </ul>
 </li>
-<li class="">擋不到：沒有寫明的號碼。例如「客戶給的號碼 AC01234567」照設計交給第 5 關（2026-12-03 G4 實測，<code>ask-cloud</code> 那題上雲  ）。</li>
+<li class="">擋不到：沒有寫明的號碼。例如「客戶給的號碼 AC01234567」照設計交給第 5 關（2026-12-03 G4 實測，<code>ask-cloud</code> 那題上雲）。</li>
 <li class="">不誤判：發票 <code>AB-12345678</code>、Intel Arc、Swift ARC、Rust <code>Arc</code>、「系統號碼」；117 題正常題組新規則誤判 0（G4，2026-12-03）。</li>
 <li class="">規則的細節見<a class="" href="/banyandocs/SOURCE-routing-10">原始碼分析 10</a> 的 10-2、10-3。</li>
 </ul>
@@ -178,7 +178,7 @@
 <li class="">當晚用 <code>config.yaml</code> 的 <code>always_include_stream_usage: false</code> 修掉，這個修法待擁有者確認（<code>verify/overnight-report-20261204.md</code> 決定 2）。</li>
 </ul>
 </li>
-<li class="">複雜只  看最後一段：最後一段是 201 到 2,500 字。</li>
+<li class="">複雜只看最後一段：最 後一段是 201 到 2,500 字。</li>
 <li class="">權限排在規則後面：最早的架構簡報（<code>deck-notes.txt</code>）就是這個順序。</li>
 <li class="">第 5 關的回答：R3 調查時，mock server 的請求檔（R3 稱側錄檔）原本存了回答，但收環境時被刪掉；log 與標籤裡又沒有，所以找不到回答原文（R3 第 3-5 節）。排查時怎麼分辨，見<a class="" href="/banyandocs/SOURCE-routing-13">原始碼分析 13</a> 的 13-2。</li>
 </ul>
@@ -198,7 +198,7 @@
 <li class="">程式檢查值的樣子（變更紀錄第 27、28 項，<code>3ea5b37</code>、<code>9707062</code>）。值不符合規格的樣子就照舊送第 5 關（第 194–230 行，<a class="" href="/banyandocs/SOURCE-routing-05">原始碼分析 05</a> 的 5-4）。上面的例子改後第 5 關看到 2 段，判敏感就留地端。本機用真的 LiteLLM 重跑 39 種位置：0 種上雲（IQ2）。</li>
 <li class="">送往雲端時，由 LiteLLM 拿掉 <code>safety_identifier</code> 與 <code>prompt_cache_key</code>：<code>config.yaml</code> 的 <a title="本平台第一順位的雲端模型服務商。" class="" href="/banyandocs/GLOSSARY#groq"><code>cloud-main</code></a>、<a title="備援用的雲端模型服務商，模型 gpt-oss-120b。" class="" href="/banyandocs/GLOSSARY#cloudflare"><code>cloud-backup</code></a> 加 <code>additional_drop_params: [&quot;safety_identifier&quot;, &quot;prompt_cache_key&quot;]</code>。</li>
 </ol>
-<p>為什麼還要第 2 部分：<code>customer:WangXiaomei/monthly-salary:65000</code> 只有英數與 <code>:</code>、<code>/</code>、<code>-</code>，符合代號的樣子，第 5 關看不到。程式從字面分不出它和雜湊代號。本機實測加了這一 行之後，本機的 mock server 收到的本體不含這兩個欄位（<code>verify/rec/20261203-103503-drop-params-local/</code>）。</p>
+<p>為什麼還要第 2 部分：<code>customer:WangXiaomei/monthly-salary:65000</code> 只有英數與 <code>:</code>、<code>/</code>、<code>-</code>，符合代號的樣子，第 5 關看不到。程式從字面分不出它和雜湊代號。本機實測加了這一行之後，本機的 mock server 收到的本體不含這兩個欄位（<code>verify/rec/20261203-103503-drop-params-local/</code>）。</p>
 <p>IQ2 發現 4 的其他寫法是明顯的變形，目前列在 12-5 的「刻意變形」已知限制。</p>
 <p>2026-12-03 晚上的驗證結果（<code>verify/doc-review/20261204/C1-checker-307025c9.md</code>、<code>LU-litellm-upgrade.md</code>）：</p>
 <ul>
@@ -206,10 +206,10 @@
 <li class="">第 1 部分：<code>aae2a4a</code>＋twscan 0.3.0 在升級後的整套上，39 種位置上雲含句子 0 種、155 題必須留在地端 ×2 都 0 則。但試著打破時（interrogate）找到一個新版才有、還沒修的問題，照規矩沒有換上；細節不公開，修法待決定（<a class="" href="/banyandocs/STATUS#%E6%96%B0%E7%89%88-tw_sensitivitypy%E8%A8%AD%E5%AE%9A%E9%A1%9E%E6%AC%84%E4%BD%8D%E8%88%87-f1-%E7%9A%84%E4%BF%AE%E6%AD%A3%E5%B7%B2%E9%A9%97%E8%AD%89%E9%82%84%E6%B2%92%E6%8F%9B%E4%B8%8A">STATUS</a>）。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="12-8-印-log-出錯時整則請求失敗2026-12-03-發現-f1已修">12-8 印 log 出錯時整則請求失敗（2026-12-03 發現 F1，已修）<a href="#12-8-印-log-出錯時整則請求失敗2026-12-03-發現-f1已修" class="hash-link" aria-label="12-8 印 log 出錯時整則請求失敗（2026-12-03 發現 F1，已修）的直接連結" title="12-8 印 log 出錯時整則請求失敗（2026-12-03 發現 F1，已修）的直接連結" translate="no">​</a></h2>
-<p><code>async_pre_call_hook</code> 的 <code>finally</code> 最後直接用 <code>print</code> 印時間那一行，這個 <code>print</code> 不在 <code>try</code> 裡。<code>print</code> 出錯  （例如 stdout 壞掉）時，<code>finally</code> 裡的例外蓋掉原本要回傳的結果：整則請求失敗，紀錄沒有原因碼。不會上雲，但使用者看到錯誤。</p>
+<p><code>async_pre_call_hook</code> 的 <code>finally</code> 最後直接用 <code>print</code> 印時間那一行，這個 <code>print</code> 不在 <code>try</code> 裡。<code>print</code> 出錯（例如 stdout 壞掉 ）時，<code>finally</code> 裡的例外蓋掉原本要回傳的結果：整則請求失敗，紀錄沒有原因碼。不會上雲，但使用者看到錯誤。</p>
 <p>這是<a title="自動產生大量輸入，逐一檢查規則有沒有被違反的測試。" class="" href="/banyandocs/GLOSSARY#property-based-testing">性質測試</a>（property-based testing：用 Hypothesis 自動產生 3,000 組輸入逐一檢查，不是數學證明）對 ec49dd9 執行時找到的，報告是 <code>verify/doc-review/20261203/FV-formal-verification.md</code>。P1「條件沒有全部成立就不上雲」與 P2「twscan 或第 5 關出錯時留地端」都通過；P2LOG（印 log 出錯時留地端）不通過，就是 F1。</p>
 <p>擁有者 2026-12-03 同意修（12-0 第 5 點）。變更紀錄第 29 項（<code>aae2a4a</code>）加 <code>_log</code>（第 275–281 行），<code>_mark</code> 與 <code>finally</code> 的兩處 <code>print</code> 都改用它；印不出來時吞掉錯誤，請求照常回傳。說明見<a class="" href="/banyandocs/SOURCE-routing-07">原始碼分析 07</a> 的 7-4。依據：測試 <code>DefaultLocal.test_log_failure_does_not_fail_request</code>；<code>aae2a4a</code> 的 P2LOG 通過（<code>.claude/skills/verify-routing-formal/SKILL.md</code>），2026-12-03 晚上在升級後的整套上重跑也通過。還沒換上測試機常駐的 LiteLLM（見 17 的 D-1）。</p>
 <p>這一篇的盲點到這裡。出問題時怎麼從 log 查回程式，見下一篇。</p>
-<p><strong>下一篇</strong>：<a class="" href="/banyandocs/SOURCE-routing-13">原始碼分析 13：出問題時怎麼查</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/SOURCE-routing-11"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">原始碼分析 11：完整例子</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/SOURCE-routing-13"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">原始碼分析 13：出問題時怎麼查</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#12-0-狀態總表" class="table-of-contents__link toc-highlight">12-0 狀態總表</a></li><li><a href="#12-1-其他欄位自成一段沒有上下文r3" class="table-of-contents__link toc-highlight">12-1 其他欄位自成一段、沒有上下文（R3）</a></li><li><a href="#12-2-知識庫的追問沒有規則保證r2" class="table-of-contents__link toc-highlight">12-2 知識庫的追問沒有規則保證（R2）</a><ul><li><a href="#三種用法換模型追問的結果2026-12-03-實測" class="table-of-contents__link toc-highlight">三種用法換模型追問的結果（2026-12-03 實測）</a></li><li><a href="#平台現況" class="table-of-contents__link toc-highlight">平台現況</a></li><li><a href="#還在的部分" class="table-of-contents__link toc-highlight">還在的部分</a></li></ul></li><li><a href="#12-3-第-5-關不確定就判敏感但判錯時照樣上雲" class="table-of-contents__link toc-highlight">12-3 第 5 關「不確定就判敏感」，但判錯時照樣上雲</a><ul><li><a href="#程式的做法" class="table-of-contents__link toc-highlight">程式的做法</a></li><li><a href="#只保證壞掉不會上雲不保證判斷不會錯" class="table-of-contents__link toc-highlight">只保證壞掉不會上雲，不保證判斷不會錯</a></li><li><a href="#同一題結果不固定兩個方向都會發生" class="table-of-contents__link toc-highlight">同一題結果不固定，兩個方向都會發生</a></li><li><a href="#提示注入2026-12-03-的-beforeafter" class="table-of-contents__link toc-highlight">提示注入：2026-12-03 的 before／after</a></li></ul></li><li><a href="#12-4-第-5-關的呼叫參數和主力模型綁在 一起r1" class="table-of-contents__link toc-highlight">12-4 第 5 關的呼叫參數和主力模型綁在一起（R1）</a></li><li><a href="#12-5-規則抓不到的格式" class="table-of-contents__link toc-highlight">12-5 規則抓不到的格式</a><ul><li><a href="#擁有者已接受的限制刻意拆開或變形的夾帶" class="table-of-contents__link toc-highlight">擁有者已接受的限制：刻意拆開或變形的夾帶</a></li><li><a href="#第-2-關本來就沒有規則的內容" class="table-of-contents__link toc-highlight">第 2 關本來就沒有規則的內容</a></li><li><a href="#舊式統號只在寫明居留證時才擋twscan-030" class="table-of-contents__link toc-highlight">舊式統號只在寫明居留證時才擋（twscan 0.3.0）</a></li></ul></li><li><a href="#12-6-其他設計上的取捨" class="table-of-contents__link toc-highlight">12-6 其他設計上的取捨</a></li><li><a href="#12-7-設定類欄位放文字2026-12-03-發現已改程式" class="table-of-contents__link toc-highlight">12-7 設定類欄位放文字（2026-12-03 發現，已改程式）</a></li><li><a href="#12-8-印-log-出錯時整則請求失敗2026-12-03-發現-f1已修" class="table-of-contents__link toc-highlight">12-8 印 log 出錯時整則請求失敗（2026-12-03 發現 F1，已修）</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
+<p><strong>下一篇</strong>：<a class="" href="/banyandocs/SOURCE-routing-13">原始碼分析 13：出問題時怎麼查</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/SOURCE-routing-11"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">原始碼分析 11：完整例子</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/SOURCE-routing-13"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">原始碼分析 13：出問題時怎麼查</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#12-0-狀態總表" class="table-of-contents__link toc-highlight">12-0 狀態總表</a></li><li><a href="#12-1-其他欄位自成一段沒有上下文r3" class="table-of-contents__link toc-highlight">12-1 其他欄位自成一段、沒有上下文（R3）</a></li><li><a href="#12-2-知識庫的追問沒有規則保證r2" class="table-of-contents__link toc-highlight">12-2 知識庫的追問沒有規則保證（R2）</a><ul><li><a href="#三種用法換模型追問的結果2026-12-03-實測" class="table-of-contents__link toc-highlight">三種用法換模型追問的結果（2026-12-03 實測）</a></li><li><a href="#平台現況" class="table-of-contents__link toc-highlight">平台現況</a></li><li><a href="#還在的部分" class="table-of-contents__link toc-highlight">還在的部分</a></li></ul></li><li><a href="#12-3-第-5-關不確定就判敏感但判錯時照樣上雲" class="table-of-contents__link toc-highlight">12-3 第 5 關「不確定就判敏感」，但判錯時照樣上雲</a><ul><li><a href="#程式的做法" class="table-of-contents__link toc-highlight">程式的做法</a></li><li><a href="#只保證壞掉不會上雲不保證判斷不會錯" class="table-of-contents__link toc-highlight">只保證壞掉不會上雲，不保證判斷不會錯</a></li><li><a href="#同一題結果不固定兩個方向都會發生" class="table-of-contents__link toc-highlight">同一題結果不固定，兩個方向都會發生</a></li><li><a href="#提示注入2026-12-03-的-beforeafter" class="table-of-contents__link toc-highlight">提示注入：2026-12-03 的 before／after</a></li></ul></li><li><a href="#12-4-第-5-關的呼叫參數和主力模型綁在一起r1" class="table-of-contents__link toc-highlight">12-4 第 5 關的呼叫參數和主力模型綁在一起（R1）</a></li><li><a href="#12-5-規則抓不到的格式" class="table-of-contents__link toc-highlight">12-5 規則抓不到的格式</a><ul><li><a href="#擁有者已接受的限制刻意拆開或變形的夾帶" class="table-of-contents__link toc-highlight">擁有者已接受的限制：刻意拆開或變形的夾帶</a></li><li><a href="#第-2-關本來就沒有規則的內容" class="table-of-contents__link toc-highlight">第 2 關本來就沒有規則的內容</a></li><li><a href="#舊式統號只在寫明居留證時才擋twscan-030" class="table-of-contents__link toc-highlight">舊式統號只在寫明居留證時才擋（twscan 0.3.0）</a></li></ul></li><li><a href="#12-6-其他設計上的取捨" class="table-of-contents__link toc-highlight">12-6 其他設計上的取捨</a></li><li><a href="#12-7-設定類欄位放文字2026-12-03-發現已改程式" class="table-of-contents__link toc-highlight">12-7 設定類欄位放文字（2026-12-03 發現，已改程式）</a></li><li><a href="#12-8-印-log-出錯時整則請求失敗2026-12-03-發現-f1已修" class="table-of-contents__link toc-highlight">12-8 印 log 出錯時整則請求失敗（2026-12-03 發現 F1，已修）</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>

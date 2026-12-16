@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">升級 GPU 驅動程式 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="升級 GPU 驅動程式 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"升級 GPU 驅動程式","item":"https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.206e01eb.css">
-<script src="/banyandocs/assets/js/runtime~main.87f4681f.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.a1455974.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.940c333b.js" defer="defer"></script>
 </head>
 <body>
@@ -19,10 +19,10 @@
 <li class=""><strong>停機</strong>：第 3 步會重開整台機器，15 個服務全部中斷：開機後約 5.5 分鐘才全部<a title="服務已能接請求，wait-ready 檢查通過。" class="" href="/banyandocs/GLOSSARY#ready">就緒</a>（見<a class="" href="/banyandocs/TASK-reboot-check">重開機後檢查</a>），再加上關機與開機本身的時間。選可以停機的時段做。</li>
 <li class=""><strong>第 2 步做完就接著做第 3 步</strong>：裝好新版之後、重開機之前，<code>nvidia-smi</code> 會報 <code>Driver/library version mismatch</code>，新建的 GPU <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 起不來。</li>
 <li class=""><strong>六步</strong>：記下 <a title="主力模型在 GPU 記憶體暫存的中間計算結果。" class="" href="/banyandocs/GLOSSARY#kv-cache">KV cache</a> → 解除固定 → 升級 → 重開機 → 確認 → 固定回去。</li>
-<li class=""><strong>實測範圍</strong>（<a title="驗證手冊用的機器；上面的正式服務也不是正式環境。" class="" href="/banyandocs/GLOSSARY#test-machine">測試機</a> 2026-12-05）：
+<li class=""><strong>實測範圍</strong>（<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a> 2026-12-05）：
 <ul>
 <li class="">第 0、1、2、4、5 步的格子都執行過；那時沒有新版可升，第 2 步的結果是 <code>0 upgraded</code>，也沒有重開機。</li>
-<li class="">真的升級後重開機的情況，測試機 2026-12-04 經歷過一次（自動更新後重開，兩張 H100 與 <a title="描述如何把 GPU 等裝置交給 container 的規格。" class="" href="/banyandocs/GLOSSARY#cdi">CDI</a> 都正常），但那次不是照這一頁做的。</li>
+<li class="">真的升級後重開機的情況，平台主機 2026-12-04 經歷過一次（自動更新後重開，兩張 H100 與 <a title="描述如何把 GPU 等裝置交給 container 的規格。" class="" href="/banyandocs/GLOSSARY#cdi">CDI</a> 都正常），但那次不是照這一頁做的。</li>
 <li class="">升級後要退回舊版的步驟還沒有寫，也沒有實測。</li>
 </ul>
 </li>
@@ -40,7 +40,7 @@
 <li class="">第一行重新找一次套件，所以換了終端機或斷線重連也能直接貼。</li>
 <li class=""><code>--only-upgrade</code>：只升級已經裝了的這些套件，清單以外的套件不會被升級；新版需要的相依套件（例如換了名字的韌體套件）仍會一起裝上。</li>
 </ul>
-<p>執行結果（測試機 2026-12-05，沒有新版時；前面幾行，例如 <code>… is already the newest version</code>，省略）：</p>
+<p>執行結果（平台主機 2026-12-05，沒有新版時；前面幾行，例如 <code>… is already the newest version</code>，省略）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">0 upgraded, 0 newly installed, 0 to remove and 61 not upgraded.</span><br></div></code></pre></div></div>
 <ul>
 <li class="">有新版時，最後一行的 <code>upgraded</code> 大於 0，接著做第 3 步。<code>nvidia-smi</code> 要等重開機後才會顯示新版。</li>
@@ -53,7 +53,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-確認-gpucdi-與-kv-cache">4. 確認 GPU、CDI 與 KV cache<a href="#4-確認-gpucdi-與-kv-cache" class="hash-link" aria-label="4. 確認 GPU、CDI 與 KV cache的直接連結" title="4. 確認 GPU、CDI 與 KV cache的直接連結" translate="no">​</a></h2>
 <p>重開機後約 4 分鐘，<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>就緒之後，這一格確認兩張 GPU、CDI spec 檔與主力模型的 KV cache：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">nvidia-smi -L</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">nvidia-ctk cdi list | grep -E &#x27;gpu=[01]$&#x27;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman logs vllm-main 2&gt;&amp;1 | grep &quot;GPU KV cache size&quot; | tail -1</span><br></div></code></pre></div></div>
-<p>執行結果（測試機 2026-12-05 第一次執行，沒有新版可升、沒有重開機；UUID 以 <code>…</code> 代替）：</p>
+<p>執行結果（平台主機 2026-12-05 第一次執行，沒有新版可升、沒有重開機；UUID 以 <code>…</code> 代替）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">GPU 0: NVIDIA H100 NVL (UUID: GPU-…)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">GPU 1: NVIDIA H100 NVL (UUID: GPU-…)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">time=&quot;2026-12-05T04:49:46Z&quot; level=info msg=&quot;Found 5 CDI devices&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">nvidia.com/gpu=0</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">nvidia.com/gpu=1</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">(EngineCore pid=243) INFO 12-04 20:46:14 [kv_cache_utils.py:1218] GPU KV cache size: 102,240 tokens, Maximum concurrency for 32,768 tokens per request: 3.12x</span><br></div></code></pre></div></div>
 <p>怎樣算成功：</p>
 <ul>
