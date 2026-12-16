@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">平台總覽 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/ARCHITECTURE"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="平台總覽 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁"><meta data-rh="true" property="og:description" content="← 手冊首頁"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/ARCHITECTURE"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/ARCHITECTURE" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/ARCHITECTURE" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"平台總覽","item":"https://braveantony.github.io/banyandocs/ARCHITECTURE"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.d967e3f5.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.d563cfc6.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.fd1a4561.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.19b469c4.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -25,7 +25,7 @@
 <li class=""><a class="" href="/banyandocs/CONCEPT-coding-tools">用寫程式的工具接平台</a>：用 opencode 這類工具呼叫平台時，建議怎麼接、建議的設定值、會遇到什麼情況</li>
 </ul>
 <p>這幾頁只寫現況；做過哪些調整、當時的實測經過，見 <a class="" href="/banyandocs/CHANGELOG">更新日誌</a>。</p>
-<p><img decoding="async" loading="lazy" alt="平台架構" src="/banyandocs/assets/images/architecture-4a11bb6bbb42c434cb882b60de6e9e08.svg" width="1200" height="790" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="平台架構" src="/banyandocs/assets/images/architecture-22195d565cb70f7d924f2aa7c4bbbd8b.svg" width="1200" height="790" class="img_ev3q"></p>
 <p>平台分在兩台虛擬機上，都用 <a title="建立與執行 container 的程式。" class="" href="/banyandocs/GLOSSARY#podman">Podman</a> 部署，兩台合起來就是<a class="" href="/banyandocs/GLOSSARY#production">正式環境</a>；使用者連 <code>https://ai.&lt;網域&gt;</code>：</p>
 <ul>
 <li class=""><strong><a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a></strong>（NVIDIA H100 NVL ×2，每張 94 GB）：回答提問的服務，共 16 個服務，每個服務一個 pod（見下方「元件」）。</li>
