@@ -1,1 +1,0 @@
-"use strict";(Array.isArray(self.webpackChunkbanyan_docs)?self.webpackChunkbanyan_docs:self.webpackChunkbanyan_docs=[]).push([[7089],{7089(a,e,c){c.d(e,{createArchitectureServices:()=>s.S});var s=c(5796);c(4954)}}]);
