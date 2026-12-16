@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">網路需求 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/PREPARE-network"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="網路需求 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁｜上一份：硬體建議｜下一份：安裝前準備"><meta data-rh="true" property="og:description" content="← 手冊首頁｜上一份：硬體建議｜下一份：安裝前準備"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/PREPARE-network"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/PREPARE-network" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/PREPARE-network" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"網路需求","item":"https://braveantony.github.io/banyandocs/PREPARE-network"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.cdd53f3e.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.5fd5ec5b.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.8d7c3559.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.3812028a.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -108,7 +108,7 @@
 <ul>
 <li class="">這六段只在各自的主機內部，別台機器看不到。兩台都用的 <code>front-net</code>、<code>acme-net</code> 各自獨立，不衝突。</li>
 <li class=""><strong>請先向網管確認公司內網沒有用到這六段</strong>，否則主機連不到內網中位址相同的機器。</li>
-<li class="">平台主機的四段衝突時，請在建置前改掉 <a class="" href="/banyandocs/BUILD-1-host-and-downloads#2-%E5%BB%BA%E7%AB%8B%E7%9B%AE%E9%8C%84%E7%B6%B2%E8%B7%AF%E8%88%87%E8%AE%8A%E6%95%B8%E6%AA%94">BUILD-1 第 2 章</a> 變數區塊第二格裡的四個值；可觀測 VM 的網段在 <a class="" href="/banyandocs/BUILD-4-observability#10-2-%E7%9B%AE%E9%8C%84%E7%B6%B2%E8%B7%AF%E8%88%87%E8%AE%8A%E6%95%B8%E6%AA%94">BUILD-4 10-2</a> 變數區塊第三、四格。</li>
+<li class="">平台主機的四段衝突時，請在建置前改掉<a class="" href="/banyandocs/manual/host/08-networks">建立四個 Podman 網路</a>第 1 步與第 4 步的四個網段；可觀測 VM 的網段在 <a class="" href="/banyandocs/BUILD-4-observability#10-2-%E7%9B%AE%E9%8C%84%E7%B6%B2%E8%B7%AF%E8%88%87%E8%AE%8A%E6%95%B8%E6%AA%94">BUILD-4 10-2</a> 變數區塊第三、四格。</li>
 <li class="">查看主機現在用了哪些網段，可以執行 <code>ip -4 addr</code> 與 <code>ip route</code>。這兩個指令只讀取資訊。</li>
 </ul>
 <hr>

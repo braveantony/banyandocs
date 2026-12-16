@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">用寫程式的工具接平台 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="用寫程式的工具接平台 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"用寫程式的工具接平台","item":"https://braveantony.github.io/banyandocs/CONCEPT-coding-tools"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.cdd53f3e.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.5fd5ec5b.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.8d7c3559.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.3812028a.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -62,7 +62,7 @@
 <table><thead><tr><th>設定</th><th>建議值</th><th>理由</th></tr></thead><tbody><tr><td><code>baseURL</code></td><td><code>https://ai.&lt;網域&gt;/api</code></td><td>經入口連到 Open WebUI</td></tr><tr><td>金鑰</td><td>自己在 Open WebUI 產生的個人金鑰</td><td>身分、<a title="金鑰、email、白名單三項都符合，第 4 關才放行。" class="" href="/banyandocs/GLOSSARY#cloud-permission">上雲權限</a>、紀錄都跟著帳號</td></tr><tr><td>模型</td><td><code>local-main</code></td><td>地端的<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>。寫程式時讀進來的多半是原始碼，<a title="把單一則提問送給外部雲端模型回答。" class="" href="/banyandocs/GLOSSARY#to-cloud">上雲</a>判斷把原始碼當成敏感內容，選 <a title="經五關檢查，決定由地端或雲端回答的預設別名。" class="" href="/banyandocs/GLOSSARY#alias-auto"><code>auto</code></a> 或 <a title="檢查同 auto，但不要求複雜，不敏感就上雲。" class="" href="/banyandocs/GLOSSARY#alias-ask-cloud"><code>ask-cloud</code></a> 多數請求也留在地端（見下方「多數請求留在地端」）</td></tr><tr><td>產生標題用的模型</td><td><code>local-main</code></td><td>標題請求含使用者的第一句<a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>，帳號在上雲白名單上時可能上雲。兩個都寫地端，整個任務都留在地端，和使用者的預期一致</td></tr><tr><td><code>context</code>（一則請求的輸入加輸出最多幾個 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a>）</td><td><code>262144</code></td><td>和平台主力模型的單則上限（<code>plan.env</code> 的 <a title="單一請求的輸入加輸出 token 上限。" class="" href="/banyandocs/GLOSSARY#context-length"><code>MAIN_CTX</code></a>）相同</td></tr><tr><td><code>output</code></td><td><code>4096</code></td><td>每一則保留給回答的 token 數。  輸入最多是 <code>context</code> 減去它</td></tr><tr><td>工具</td><td>關掉用不到的</td><td>每一則請求都附上全部工具的說明</td></tr></tbody></table>
 <p><strong><code>context</code> 為什麼要和平台相同</strong></p>
 <ul>
-<li class=""><code>context</code> 是告訴 opencode「模型一則請求最多能收多少 token」的設定。平台實際的上限是 <code>plan.env</code> 的 <code>MAIN_CTX</code>（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-4），建議值是 <code>262144</code>。</li>
+<li class=""><code>context</code> 是告訴 opencode「模型一則請求最多能收多少 token」的設定。平台實際的上限是 <code>plan.env</code> 的 <code>MAIN_CTX</code>（<a class="" href="/banyandocs/manual/host/10-plan-env">安裝 plan.env</a>），建議值是 <code>262144</code>。</li>
 <li class="">真正決定請求收不收的是平台：超過 <code>MAIN_CTX</code> 的請求，平台直接回 HTTP 400，設定檔寫多少都一樣。所以設定檔寫和平台相同的值，opencode 顯示與計算用的上限才是真的那一個，員工回報問題時雙方講的也是同一個數字。</li>
 <li class="">平台的 <code>MAIN_CTX</code> 改了，員工的設定檔也要跟著改成同一個值。</li>
 </ul>
@@ -80,7 +80,7 @@
 <ul>
 <li class="">opencode 每一則請求都附上它自己的系統提示，以及全部工具的說明。還沒開始做事，請求就已經有相當的長度；工具說明佔其中大部分。</li>
 <li class="">每讀一個檔，檔案內容就加進對話，之後的每一則請求都帶著它。</li>
-<li class="">一個任務會連續送很多則 請求。</li>
+<li class="">一個任務會連續送很多則請求。</li>
 </ul>
 <p><strong>怎麼查一則請求用了多少 token</strong>（維運；員工沒有 Langfuse 的帳號，要查時請維運查）：到 Langfuse 網頁（<code>https://obs.&lt;網域&gt;</code>）的 <a title="Langfuse 裡一則請求從進來到回應的紀錄。" class="" href="/banyandocs/GLOSSARY#trace">Tracing</a>，用「使用者」篩出那位員工的帳號，點開一筆，看 Usage 的輸入 token 數。拿它和 <code>context</code> 比，就知道離上限還有多遠。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="讀很多檔時會碰到單則上限">讀很多檔時會碰到單則上限<a href="#讀很多檔時會碰到單則上限" class="hash-link" aria-label="讀很多檔時會碰到單則上限的直接連結" title="讀很多檔時會碰到單則上限的直接連結" translate="no">​</a></h3>

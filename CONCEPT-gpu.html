@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">GPU 與模型配置 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-gpu"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="GPU 與模型配置 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-gpu" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GPU 與模型配置","item":"https://braveantony.github.io/banyandocs/CONCEPT-gpu"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.cdd53f3e.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.5fd5ec5b.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.8d7c3559.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.3812028a.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -42,7 +42,7 @@
 <li class=""><strong>圖像生成模型自己用一張卡</strong>： 它和主力模型都很大，放在同一張卡上會放不下；分開之後，圖像生成也不會拖慢對話。依原始規劃，GPU 1 之後也要給 <a title="用自己的資料繼續訓練模型，調整它的表現。" class="" href="/banyandocs/GLOSSARY#fine-tuning">Fine-tuning</a> 使用。</li>
 <li class=""><strong>三個加起來是 84%</strong>：剩下的 16% 留作緩衝，暫不分配給其他模型。</li>
 </ul>
-<p>這些比例設定在 <code>plan.env</code> 的 <code>*_FRAC</code>，<code>GPU_INFER=0</code>、<code>GPU_IMAGE=1</code> 指定模型放在哪張 GPU，見 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 的 2-4。</p>
+<p>這些比例設定在 <code>plan.env</code> 的 <code>*_FRAC</code>，<code>GPU_INFER=0</code>、<code>GPU_IMAGE=1</code> 指定模型放在哪張 GPU，見 <a class="" href="/banyandocs/manual/host/10-plan-env">安裝 plan.env</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="重開機後的-kv-cache">重開機後的 KV cache<a href="#重開機後的-kv-cache" class="hash-link" aria-label="重開機後的 KV cache的直接連結" title="重開機後的 KV cache的直接連結" translate="no">​</a></h2>
 <p><strong>建議</strong>：重開機之後，用下面的指令（和 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-3 相同）查看主力模型的 KV cache 容量，和 6-3 當時記下的數字比對。兩者相同就不用處理。</p>
 <p>在<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>執行：</p>

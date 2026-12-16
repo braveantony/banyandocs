@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">重開機後檢查 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-reboot-check"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="重開機後檢查 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-reboot-check"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-reboot-check" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-reboot-check" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"重開機後檢查","item":"https://braveantony.github.io/banyandocs/TASK-reboot-check"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.cdd53f3e.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.5fd5ec5b.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.8d7c3559.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.3812028a.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -99,20 +99,20 @@
 <ul>
 <li class="">第 1 行是在主機上連 <code>127.0.0.1</code> 的 443，沒有經過區域網路。要確認使用者的電腦也連得到，還是要從一台用戶端電腦開 <code>https://ai.&lt;網域&gt;</code>。</li>
 </ul>
-<p>有做 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6（擋住 container 連到主機的防火牆規則）的話，再用第六格確認規則已經自動載入，先看服務狀態，再數規則表裡有幾條 <code>reject</code>：</p>
+<p>有做 <a class="" href="/banyandocs/manual/host/12-host-guard">擋住 container 連到主機</a>（擋住 container 連到主機的防火牆規則）的話，再用第六格確認規則已經自動載入，先看服務狀態，再數規則表裡有幾條 <code>reject</code>：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">systemctl is-active host-guard.service</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo nft list table inet host_guard | grep -c reject</span><br></div></code></pre></div></div>
 <p>執行結果：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">active</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">1</span><br></div></code></pre></div></div>
-<p>怎樣算成功：第一行是 <code>active</code>，第二行是 <code>1</code>（表裡有一條 <code>reject</code> 規 則）。</p>
+<p>怎樣算成功：第一行是 <code>active</code>，第二行是 <code>1</code>（表裡有一條 <code>reject</code> 規則）。</p>
 <ul>
-<li class="">不是這個結果時，回到 BUILD-1 2-6，照原順序重貼第一到第三格（先設 5 分鐘自動移除、載入規則、另開終端機確認 SSH 後取消；規則檔可以重複載入），再貼第四、五格（開機自動載入，第五格確認已啟用）。</li>
+<li class="">不是這個結果時，回到<a class="" href="/banyandocs/manual/host/12-host-guard">擋住 container 連到主機</a>，從第 1 步照順序重做（先設 5 分鐘自動移除、載入規則、另開終端機確認 SSH 後取消；規則檔可以重複載入），做到第 8 步（開機自動載入，並確認已啟用）。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-有單元沒起來時">3. 有單元沒起來時<a href="#3-有單元沒起來時" class="hash-link" aria-label="3. 有單元沒起來時的直接連結" title="3. 有單元沒起來時的直接連結" translate="no">​</a></h2>
 <p>第 1 步有單元是 <code>failed</code>，或超過它的等待上限（本步最後一點）還是 <code>activating</code>、<code>inactive</code> 時，先看那個單元 <a title="systemd 存的單元輸出，用 journalctl 看。" class="" href="/banyandocs/GLOSSARY#journal">systemd 日誌</a>（journal，用 <code>journalctl -u banyan-&lt;服務&gt;</code> 看）的最後 30 行，再試著把它啟動。下面以 <code>vllm-embed</code> 為例，換成第 1 步印出來的那個名稱。</p>
 <p>第一格看日誌：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo journalctl -u banyan-vllm-embed -n 30 --no-pager</span><br></div></code></pre></div></div>
 <ul>
-<li class="">日誌的最後幾行通常寫了原因，例如 <code>volume-guard：找不到 volume …</code>（<code>volume-guard</code> 是啟動前檢查 <a title="Podman 管理、用名字指定的資料空間。" class="" href="/banyandocs/GLOSSARY#named-volume">volume</a> 在不在的程式；這行代表 volume 不見了或還沒建立）、<code>vllm-embed 在 600 秒內沒有就緒</code>（  等太久；<code>wait-ready</code> 是就緒檢查，見術語表「<a class="" href="/banyandocs/GLOSSARY#ready">就緒</a>」）。</li>
+<li class="">日誌的最後幾行通常寫了原因，例如 <code>volume-guard：找不到 volume …</code>（<code>volume-guard</code> 是啟動前檢查 <a title="Podman 管理、用名字指定的資料空間。" class="" href="/banyandocs/GLOSSARY#named-volume">volume</a> 在不在的程式；這行代表 volume 不見了或還沒建立）、<code>vllm-embed 在 600 秒內沒有就緒</code>（等太久；<code>wait-ready</code> 是就緒檢查，見術語表「<a class="" href="/banyandocs/GLOSSARY#ready">就緒</a>」）。</li>
 <li class="">要看 container 自己印的 log，用 <code>sudo podman logs --tail 30 vllm-embed</code>，和改成 pod 之前相同。</li>
 <li class="">要看單元的完整狀態（含上次結束碼），可以用 <code>sudo systemctl status banyan-vllm-embed --no-pager</code>；<code>journalctl</code> 只看這次開機時加 <code>-b</code>。</li>
 </ul>

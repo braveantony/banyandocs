@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">術語表 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/GLOSSARY"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="術語表 | Banyan"><meta data-rh="true" name="description" content="← 手冊首頁"><meta data-rh="true" property="og:description" content="← 手冊首頁"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/GLOSSARY"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/GLOSSARY" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/GLOSSARY" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"術語表","item":"https://braveantony.github.io/banyandocs/GLOSSARY"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.cdd53f3e.js" defer="defer"></script>
-<script src="/banyandocs/assets/js/main.5fd5ec5b.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.8d7c3559.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/main.3812028a.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -473,7 +473,7 @@
 <ul>
 <li class="">每個服務一個 pod：平台主機 16 個，可觀測 VM 13 個（其中 Prometheus、Grafana、blackbox exporter 三個由 rootless 專用帳號執行，查它們時前面改成 <code>sudo -iu &lt;帳號&gt; podman …</code>）。pod 名稱是 <code>&lt;服務&gt;-pod</code>，container 名稱和服務相同（例如 <code>postgres</code>；rootless 那三個是 <code>prometheus-server</code>、<code>grafana-server</code>、<code>blackbox-server</code> 這種寫法），所以 <code>sudo podman exec postgres …</code>、<code>sudo podman logs litellm</code> 的寫法不變。</li>
 <li class="">每個 pod 另有一個 Podman 自動建立的 infra container（名稱 <code>&lt;服務&gt;-infra</code>，例如 <code>litellm-infra</code>），用來維持 pod 共用的網路。平台主機上 <code>sudo podman ps</code> 會看到 16 個服務的 container、16 個 <code>-infra</code>，加上 16 個名稱是「一串英數字<code>-service</code>」的 container（Quadlet 為每個 pod 建一個，讓 systemd 追蹤這個 pod），共 48 個，這是正常的。</li>
-<li class="">pod 的內容寫在 repo 的 <code>deploy/pods/kube/&lt;服務&gt;.yaml</code>，安裝方式見 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-7。</li>
+<li class="">pod 的內容寫在 repo 的 <code>deploy/pods/kube/&lt;服務&gt;.yaml</code>，安裝方式見 <a class="" href="/banyandocs/manual/host/13-pods-install">安裝 pod 的部署檔</a>。</li>
 <li class="">改成 pod 之後，任何主機目錄或檔案都不直接掛進 container，只用 <a href="#named-volume" class="">named volume</a>、<a href="#podman-secret" class="">podman secret</a>、<a href="#configmap" class="">ConfigMap</a>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="systemd-unit">systemd 單元<a href="#systemd-unit" class="hash-link" aria-label="systemd 單元的直接連結" title="systemd 單元的直接連結" translate="no">​</a></h3>
@@ -488,7 +488,7 @@
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="quadlet">Quadlet<a href="#quadlet" class="hash-link" aria-label="Quadlet的直接連結" title="Quadlet的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：Podman 內建，讀 .kube 檔產生單元。</p>
-<p><strong>別 稱</strong>：無</p>
+<p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：Podman 內建的 systemd generator（產生器）。開機與 <code>systemctl daemon-reload</code> 時，它讀 <code>/etc/containers/systemd/</code> 裡的 <code>.kube</code> 檔（也支援 <code>.container</code> 等），產生 <a href="#systemd-unit" class="">systemd 單元</a>。<code>.kube</code> 檔指到一份 Kubernetes YAML，單元啟動時執行 <code>podman kube play</code> 照 YAML 建出 <a href="#pod" class="">pod</a>。官方說明：<a href="https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html" target="_blank" rel="noopener noreferrer" class="">https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html</a></p>
 <p><strong>在本平台</strong>：每個服務各有一個 <code>banyan-&lt;服務&gt;.kube</code>，寫接哪張網路、發布哪個 port、指到哪一份 YAML。平台主機的在 repo 的 <code>deploy/pods/quadlet/</code>（16 個服務，加上簽憑證的 <code>banyan-acme</code>、<code>banyan-acme-staging</code>，共 18 個），可觀測 VM 的在 <code>deploy/obs/quadlet/</code>（10 個服務加上同樣兩個，共 12 個）；可觀測 VM 上以 rootless 專用帳號執行的三個服務，<code>.kube</code> 檔在 <code>deploy/obs/rootless/&lt;帳號&gt;/</code>，檔名沒有 <code>banyan-</code> 開頭。</p>
 <ul>
@@ -496,7 +496,7 @@
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="drop-in">drop-in<a href="#drop-in" class="hash-link" aria-label="drop-in的直接連結" title="drop-in的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：放在 .kube.d/ 裡補充設定的 .conf 檔。</p>
-<p><strong>別稱</strong>  ：無</p>
+<p><strong>別  稱</strong>：無</p>
 <p><strong>是什麼</strong>：不改原本的設定檔，另外放一個 <code>.conf</code> 檔補充或覆蓋其中幾行。systemd 與 <a href="#quadlet" class="">Quadlet</a> 都支援：<code>banyan-litellm.kube</code> 的 drop-in 放在 <code>banyan-litellm.kube.d/</code> 資料夾。資料夾名稱可以在連字號處截斷：<code>banyan-.kube.d/</code> 套用到所有名稱以 <code>banyan-</code> 開頭的 <code>.kube</code>，<code>banyan-litellm.kube.d/</code> 只套用到 <code>banyan-litellm.kube</code>。這是 Quadlet 與 systemd 的官方規則，不是本專案自訂。和 systemd 自己的 <code>&lt;名稱&gt;.service.d/</code> 不同：Quadlet 的單元要放在 <code>/etc/containers/systemd/</code> 的 <code>.kube.d/</code>。官方說明：<a href="https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html" target="_blank" rel="noopener noreferrer" class="">https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html</a> 、<a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html" target="_blank" rel="noopener noreferrer" class="">https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html</a></p>
 <p><strong>在本平台</strong>：檔案在 repo 的 <code>deploy/pods/quadlet/</code>（平台主機）與 <code>deploy/obs/quadlet/</code>（可觀測 VM）。</p>
 <ul>
@@ -512,7 +512,7 @@
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">每個服務一份，在 repo 的 <code>deploy/pods/kube/&lt;服務&gt;.yaml</code>。例如 <code>litellm.yaml</code>：前段是 ConfigMap <code>litellm-config</code>，後段是 pod <code>litellm-pod</code>。</li>
-<li class="">檔案裡的 <code>@@…@@</code> 由 <code>render.py</code> 填入這台機器的值（<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-7）。</li>
+<li class="">檔案裡的 <code>@@…@@</code> 由 <code>render.py</code> 填入這台機器的值（<a class="" href="/banyandocs/manual/host/13-pods-install">安  裝 pod 的部署檔</a>）。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="named-volume">named volume<a href="#named-volume" class="hash-link" aria-label="named volume的直接連結" title="named volume的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：Podman 管理、用名字指定的資料空間。</p>
@@ -532,7 +532,7 @@
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">共 10 個，例如 <code>postgres-secret</code>、<code>litellm-secret</code>、<code>acme-cloudflare</code>。值由 <code>deploy/pods/bin/make-secrets.py</code> 從 <code>$HOME/srv/</code> 底下的 env 檔與設定檔複製進去，只經過標準輸入，不出現在指令列、YAML 或 git。</li>
-<li class="">改了 env 檔裡的密碼或金鑰：<code>make-secrets.py --apply &lt;名稱&gt;</code>；改了非機密的值：照 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-7「重新產生、安裝」兩格；兩種都要再<a href="#recreate-pod" class="">重建</a>用到它的 pod（<code>sudo systemctl restart banyan-&lt;服務&gt;</code>）。</li>
+<li class="">改了 env 檔裡的密碼或金鑰：<code>make-secrets.py --apply &lt;名稱&gt;</code>；改了非機密的值：照 <a class="" href="/banyandocs/manual/host/92-pods-reinstall">重新產生並安裝部署檔</a>；兩種都要再<a href="#recreate-pod" class="">重建</a>用到它的 pod（<code>sudo systemctl restart banyan-&lt;服務&gt;</code>）。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="configmap">ConfigMap<a href="#configmap" class="hash-link" aria-label="ConfigMap的直接連結" title="ConfigMap的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：寫在 YAML 裡的一般設定（非機密）。</p>
@@ -540,7 +540,7 @@
 <p><strong>是什麼</strong>：Kubernetes 用來放一般設定的格式，可以變成環境變數，也可以變成 container 裡的檔案。Podman 的 <code>podman kube play</code> 也支援。官方說明：<a href="https://kubernetes.io/docs/concepts/configuration/configmap/" target="_blank" rel="noopener noreferrer" class="">https://kubernetes.io/docs/concepts/configuration/configmap/</a></p>
 <p><strong>在本平台</strong>：</p>
 <ul>
-<li class="">寫在服務自己的 Kubernetes YAML 裡：nginx 的站台設定、Squid 的設定寫在各自 YAML 的前 段（例如 <code>egress-proxy.yaml</code> 的 <code>egress-proxy-config</code>）。</li>
+<li class="">寫在服務自己的 Kubernetes YAML 裡：nginx 的站台設定、Squid 的設定寫在各自 YAML 的前段（例如 <code>egress-proxy.yaml</code> 的 <code>egress-proxy-config</code>）。</li>
 <li class="">ConfigMap 檔：只放 ConfigMap 的 YAML，由 <code>.kube</code> 的 <code>ConfigMap=</code> 指定，例如 <code>litellm-files.yaml</code>（<code>litellm_files.py</code> 產生）、<code>langfuse-config.yaml</code>。</li>
 <li class="">LiteLLM 有兩個，名稱容易混：</li>
 </ul>
@@ -553,21 +553,21 @@
 <p><strong>提示</strong>：本專案的叫法：deploy/pods/ 與它產生的檔。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>叫法</strong>：本專案的叫法。業界的 manifest 只指單一份 <a href="#kubernetes-yaml" class="">Kubernetes YAML</a>；這裡指整包，還包含 <code>.kube</code> 檔、<a href="#drop-in" class="">drop-in</a> 與輔助程式，業界沒有對應的合稱。</p>
-<p><strong>是什麼</strong>：repo 的 <code>deploy/pods/</code> 底下，把平台主機的服務建成 <a href="#pod" class="">pod</a> 需要的全部檔  案。可觀測 VM 的在 <code>deploy/obs/</code>，結構相同，產生器共用 <code>deploy/pods/bin/render.py</code>（<a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-4）。</p>
+<p><strong>是什麼</strong>：repo 的 <code>deploy/pods/</code> 底下，把平台主機的服務建成 <a href="#pod" class="">pod</a> 需  要的全部檔案。可觀測 VM 的在 <code>deploy/obs/</code>，結構相同，產生器共用 <code>deploy/pods/bin/render.py</code>（<a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-4）。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class=""><code>kube/</code>：每個服務一份 Kubernetes YAML。Langfuse 的 ConfigMap 檔 <code>langfuse-config.yaml</code> 在 <code>deploy/obs/kube/</code>。</li>
 <li class=""><code>quadlet/</code>：每個服務一個 <code>banyan-&lt;服務&gt;.kube</code> 與它們的 drop-in。</li>
 <li class=""><code>bin/</code>：<code>render.py</code>、<code>make-secrets.py</code>、<code>wait-ready</code>、<code>volume-guard</code>、<code>cutover.sh</code> 等輔助程式。</li>
 <li class=""><code>conf/</code>：containers.conf 模組（<code>shm-*.conf</code>、<code>nofile-*.conf</code>）。</li>
-<li class="">安裝方式見 <a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-7。</li>
+<li class="">安裝方式見 <a class="" href="/banyandocs/manual/host/13-pods-install">安裝 pod 的部署檔</a>。</li>
 <li class="">手冊 9-8 另有兩種說法：「產生的部署檔」是 <code>render.py</code> 輸出到 <code>$HOME/srv/pods/systemd/</code> 的檔；「安裝中的部署檔」是複製到 <code>/etc/containers/systemd/</code>、systemd 實際讀的那一份。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="recreate-pod">重建 pod<a href="#recreate-pod" class="hash-link" aria-label="重建 pod的直接連結" title="重建 pod的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：本專案的叫法：刪掉 pod、照新設定再建一次。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>叫法</strong>：本專案的叫法。Quadlet 產生的單元啟動時執行 <code>podman kube play --replace</code>（<a href="https://docs.podman.io/en/latest/markdown/podman-kube-play.1.html" target="_blank" rel="noopener noreferrer" class="">官方說明</a>），但「重啟單元讓 pod 刪掉重建」這件事，業界沒有單一名稱。</p>
-<p><strong>是什麼</strong>：執行 <code>sudo systemctl restart banyan-&lt;  服務&gt;</code>：systemd 停掉單元時刪掉整個 <a href="#pod" class="">pod</a>，再照 <a href="#kubernetes-yaml" class="">Kubernetes YAML</a> 建一個新的，所以會讀到新的 YAML、<a href="#configmap" class="">ConfigMap</a>、<a href="#podman-secret" class="">podman secret</a>。</p>
+<p><strong>是什麼</strong>：執行 <code>sudo systemctl restart banyan-&lt;服務&gt;</code>：systemd 停掉單元時刪掉整個 <a href="#pod" class="">pod</a>，再照 <a href="#kubernetes-yaml" class="">Kubernetes YAML</a> 建一個新的，所以會讀到新的 YAML、<a href="#configmap" class="">ConfigMap</a>、<a href="#podman-secret" class="">podman secret</a>。</p>
 <ul>
 <li class="">和「重啟 container」不同：<code>sudo podman restart litellm</code> 只把同一個 container 停掉再啟動，用的還是建立時那一份設定，讀不到新的 ConfigMap 或 secret。</li>
 <li class="">例子：改了 <code>policy.yaml</code> 之後，<code>sudo podman restart litellm</code> 不會生效；照「讓 LiteLLM 讀到新設定」重新產生、安裝 <code>litellm-files.yaml</code> 之後，<code>sudo systemctl restart banyan-litellm</code> 才會生效。</li>
@@ -577,7 +577,7 @@
 <p><strong>提示</strong>：服務已能接請求，wait-ready 檢查通過。</p>
 <p><strong>別稱</strong>：<code>wait-ready</code>、就緒檢查</p>
 <p><strong>業界說法</strong>：Kubernetes 稱 readiness（<a href="https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/" target="_blank" rel="noopener noreferrer" class="">官方說明</a>）。</p>
-<p><strong>是什麼</strong>：服務不只是 container 在跑，而是已經能接請求。本平台用 <code>wait-ready</code> 檢查（就緒檢查），例如 LiteLLM 的 <code>/health/liveliness</code> 回 <code>I&#x27;m alive!</code>、PostgreSQL 的 <code>pg_isready</code> 成功；nginx 與 Squid 檢查的是  設定檔。<a href="#systemd-unit" class="">systemd 單元</a>要等就緒才變成 <code>active</code>，<code>systemctl start</code> 也等到這時才回來。</p>
+<p><strong>是什麼</strong>：服務不只是 container 在跑，而是已經能接請求。本平台用 <code>wait-ready</code> 檢查（就緒檢查），例如 LiteLLM 的 <code>/health/liveliness</code> 回 <code>I&#x27;m alive!</code>、PostgreSQL 的 <code>pg_isready</code> 成功；nginx 與 Squid 檢查的是設定檔。<a href="#systemd-unit" class="">systemd 單元</a>要等就緒才變成 <code>active</code>，<code>systemctl start</code> 也等到這時才回來。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class=""><code>wait-ready</code> 裝在 <code>/usr/local/libexec/banyan/</code>，每個服務的 <code>20-order.conf</code>（<a href="#drop-in" class="">drop-in</a>）寫了最多等幾秒，例如主力模型 1800 秒。</li>
@@ -658,8 +658,8 @@
 <li class="">GPU 1 執行圖像生成模型，使用支援圖像生成的 vLLM-Omni 版本。</li>
 <li class="">分配方式見 <a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a>。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="litellm">LiteLLM<a href="#litellm" class="hash-link" aria-label="LiteLLM的直接連結" title="LiteLLM的直接連結" translate="no">​</a></h3>
-<p><strong>  提示</strong>：模型閘道：所有模型請求的統一入口與分派者。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="litellm">LiteLLM<a href="#litellm" class="hash-link" aria-label="LiteLLM的直接連結" title="LiteLLM的直接連結" translate="no">  ​</a></h3>
+<p><strong>提示</strong>：模型閘道：所有模型請求的統一入口與分派者。</p>
 <p><strong>別稱</strong>：模型閘道、<code>litellm</code>、LiteLLM Admin UI、管理網頁</p>
 <p><strong>是什麼</strong>：開源的模型閘道：用同一種連線方式串接許多不同的模型，包括自己架設的，也包括雲端服務商的，並集中處理金鑰驗證、分派與用量紀錄。</p>
 <p><strong>解決的問題</strong>：應用程式若直接連各個模型，每個應用程式都得自己管理各模型的金鑰、權限，以及提問該交給哪個模型；這些工作可以集中交給 LiteLLM。</p>
@@ -699,7 +699,7 @@
 <li class=""><code>local-main</code> 與 <code>auto</code> 兩個模型只開必要的能力（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-4）：
 <ul>
 <li class="">開：讀取與上傳檔案、看圖、圖像生成、引用、狀態、<a href="#builtin-tools" class="">內建工具</a>。</li>
-<li class="">關：網路搜尋（<code>web_search</code>）、程式碼直譯器（<code>code_interpreter</code>）、<code>terminal</code>、記憶（<code>memory</code>）。</li>
+<li class="">關 ：網路搜尋（<code>web_search</code>）、程式碼直譯器（<code>code_interpreter</code>）、<code>terminal</code>、記憶（<code>memory</code>）。</li>
 </ul>
 </li>
 <li class="">它本身不執行模型，所有模型請求都交給 <a href="#litellm" class="">LiteLLM</a> 處理。</li>
@@ -718,7 +718,7 @@
 <li class="">平台唯一對外的入口，以主機 443 埠接收連線，使用 Let&#x27;s Encrypt 簽發的<a href="#public-cert" class="">公開憑證</a>。</li>
 <li class=""><code>ai.&lt;網域&gt;</code> 轉送至 <a href="#open-webui" class="">Open WebUI</a>。</li>
 <li class="">做完 <a class="" href="/banyandocs/BUILD-4-observability-03">BUILD-4</a> 第 13 章後，另開 9180 埠（HTTP），只讓可觀測 VM 抓模型、GPU、LiteLLM 與各元件 exporter 的指標。</li>
-<li class=""><a href="#langfuse" class="">Langfuse</a> 網  頁 <code>obs.&lt;網域&gt;</code> 與 Grafana <code>grafana.&lt;網域&gt;</code> 不在這台：由可觀測 VM 自己的 nginx 提供（<a class="" href="/banyandocs/BUILD-4-observability-02">BUILD-4</a> 12-2）。</li>
+<li class=""><a href="#langfuse" class="">Langfuse</a> 網頁 <code>obs.&lt;網域&gt;</code> 與 Grafana <code>grafana.&lt;網域&gt;</code> 不在這台：由可觀測 VM 自己的 nginx 提供（<a class="" href="/banyandocs/BUILD-4-observability-02">BUILD-4</a> 12-2）。</li>
 <li class="">名稱對不上的請求（例如直接用 IP 連）一律斷線，不會轉給任何服務。</li>
 <li class=""><a href="#litellm" class="">LiteLLM</a> Admin UI 不經 nginx：管理員從自己的電腦開一條 SSH 通道再連，見 <a class="" href="/banyandocs/TASK-maintenance">維運</a> 第 4 節。2026-12-02 之前是經 <code>llm.&lt;網域&gt;</code> 提供，現在 nginx 已不提供這個名稱。</li>
 </ul>
@@ -784,7 +784,7 @@
 <p><strong>提示</strong>：用公司既有帳號登入多個系統，不必各設密碼。</p>
 <p><strong>別稱</strong>：單一登入</p>
 <p><strong>是什麼</strong>：單一登入（Single Sign-On）：使用者用公司既有的帳號登入多個系統，不必在每個系統各設一組帳號密碼。</p>
-<p><strong>在本平台</strong>：  沒有接公司的 SSO。<a href="#open-webui" class="">Open WebUI</a> 開放兩種登入：管理員建立的本地帳號，以及用 GitHub 帳號登入（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-1）。</p>
+<p><strong>在本平台</strong>：沒有接公司的 SSO。<a href="#open-webui" class="">Open WebUI</a> 開放兩種登入：管理員建立的本地帳號，以及用 GitHub 帳號登入（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 7-1）。</p>
 <p><a href="#index" class="">↑ 回到索引</a></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="模型與知識庫">模型與知識庫<a href="#模型與知識庫" class="hash-link" aria-label="模型與知識庫的直接連結" title="模型與知識庫的直接連結" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="main-model">主力模型<a href="#main-model" class="hash-link" aria-label="主力模型的直接連結" title="主力模型的直接連結" translate="no">​</a></h3>
@@ -800,7 +800,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="token">token<a href="#token" class="hash-link" aria-label="token的直接連結" title="token的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：模型處理文字的單位，中文約 1.5 字一個。</p>
 <p><strong>別稱</strong>：無</p>
-<p><strong>是什麼</strong>：模型處理文字的基本單位。模型先把文字  切成一塊一塊，每塊稱為一個 token，可能是一個字、一個詞的一部分或一個完整的詞，切法依模型而定。</p>
+<p><strong>是什麼</strong>：模型處理文字的基本單位  。模型先把文字切成一塊一塊，每塊稱為一個 token，可能是一個字、一個詞的一部分或一個完整的詞，切法依模型而定。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">模型能處理的內容長度（<a href="#context-length" class="">context 長度</a>）與 <a href="#kv-cache" class="">KV cache</a> 的容量，都以 token 數計算。</li>
@@ -815,7 +815,7 @@
 <p><strong>在本平台</strong>：指令裡的 <code>owui_token</code> 用管理員帳號密碼登入 <a href="#open-webui" class="">Open WebUI</a>，取回登入 token，供後續指令以管理員身分修改設定。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="context-length">context 長度<a href="#context-length" class="hash-link" aria-label="context 長度的直接連結" title="context 長度的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：單一請求的輸入加輸出 token 上限。</p>
-<p><strong>別稱</strong>：context 長度上限、<code>MAIN_CTX</code></p>
+<p><strong> 別稱</strong>：context 長度上限、<code>MAIN_CTX</code></p>
 <p><strong>是什麼</strong>：模型處理單一請求時，輸入加上輸出最多能有多少個 <a href="#token" class="">token</a>。</p>
 <p><strong>解決的問題</strong>：把整批文件直接放進提問，會超過這個上限；所以知識庫問答先找出相關段落，只把段落交給模型（見 <a href="#rag" class="">RAG</a>）。</p>
 <p><strong>在本平台</strong>：<a href="#main-model" class="">主力模型</a>的上限是 262,144 個 token，約 37 萬～42 萬個中文字（以 1 個 token 約 1.4～1.6 個字換算），設定在 <code>plan.env</code> 的 <code>MAIN_CTX</code>。</p>
@@ -834,7 +834,7 @@
 <li class=""><a href="#main-model" class="">主力模型</a>的 KV cache 容量在 <a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 6-3 查看。每人可用的量約是容量除以同時使用的人數。</li>
 <li class="">同一張 GPU 上的三個模型依序載入，重開機後的容量應該和重開機前相同（見 <a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a>）。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="knowledge-base">知識庫<a href="#knowledge-base" class="hash-link" aria-label="知識庫的直接連結" title="知識庫的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="knowledge-base">知識庫<a href="#knowledge-base" class="hash-link" aria-label="知 識庫的直接連結" title="知識庫的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：上傳到 Open WebUI、供模型查找的企業文件。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>是什麼</strong>：供模型回答時查找的資料來源。在本平台，指使用者上傳到 <a href="#open-webui" class="">Open WebUI</a> 的企業文件。</p>
@@ -884,8 +884,8 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fine-tuning">Fine-tuning<a href="#fine-tuning" class="hash-link" aria-label="Fine-tuning的直接連結" title="Fine-tuning的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：用自己的資料繼續訓練模型，調整它的表現。</p>
 <p><strong>別稱</strong>：微調</p>
-<p><strong>是什麼</strong>：Fine-tuning（微調）是以特定任務或領域的資料，對已訓練好的模型繼續訓練，調整它的表現。</p>
-<p><strong>  解決的問題</strong>：通用模型不熟悉企業的業務用語、回答格式與語氣，只靠 <a href="#rag" class="">RAG</a> 提供參考資料不容易改善。經常變動的內部資訊，則比較適合交給 RAG 處理。</p>
+<p><strong>是什麼</strong>：Fine-tuning（微調）是以特定任務或領域的資料，對已訓練好的模型繼續訓練，調整它的表 現。</p>
+<p><strong>解決的問題</strong>：通用模型不熟悉企業的業務用語、回答格式與語氣，只靠 <a href="#rag" class="">RAG</a> 提供參考資料不容易改善。經常變動的內部資訊，則比較適合交給 RAG 處理。</p>
 <p><strong>在本平台</strong>：尚未實作，見 <a class="" href="/banyandocs/STATUS">STATUS.md</a>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="adapter">adapter<a href="#adapter" class="hash-link" aria-label="adapter的直接連結" title="adapter的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：微調時另外訓練的一小組權重，可單獨載入或卸下。</p>
@@ -898,7 +898,7 @@
 <p><strong>提示</strong>：把 container 分接三個網路，限制誰能連到外部。</p>
 <p><strong>別稱</strong>：三個網路</p>
 <p><strong>詳見</strong>：<a class="" href="/banyandocs/CONCEPT-network">網路與對外連線</a></p>
-<p><strong>是什麼</strong>：把 container  分別接到不同的網路，讓只有少數幾個 container 連得到外部。</p>
+<p><strong>是什麼</strong>：把 container 分別接到不同的網路，讓只有少數幾個 container 連得到外部。</p>
 <p><strong>解決的問題</strong>：container 預設可以連往外部；程式有漏洞或設定錯誤時，資料可能被送出去。</p>
 <p><strong>在本平台</strong>：分成三個網路。</p>
 <table><thead><tr><th>網路</th><th>用途</th></tr></thead><tbody><tr><td><a href="#front-net" class="">front-net</a></td><td>對使用者提供 HTTPS 入口</td></tr><tr><td><a href="#ai-net" class="">ai-net</a></td><td>container 之間的內部通訊，連不到外部</td></tr><tr><td><a href="#egress-net" class="">egress-net</a></td><td>連到雲端模型服務</td></tr></tbody></table>
@@ -911,7 +911,7 @@
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">除了 <a href="#registry" class="">registry</a>，所有 container 都接在這個網路上。</li>
-<li class="">例外：internal 只限制連往外部，不管連到主機本身。沒有另外處理時，container 連得到主機的 SSH（  四個網路都是）；<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-6 用主機的防火牆規則擋住。現況見 <a class="" href="/banyandocs/STATUS">STATUS.md</a>。</li>
+<li class="">例外：internal 只限制連往外部，不管連到主機本身。沒有另外處理時，container 連得到主機的 SSH（四個網路都是）；<a class="" href="/banyandocs/manual/host/12-host-guard">擋住 container 連到主機</a> 用主機的防火牆規則擋住。現況見 <a class="" href="/banyandocs/STATUS">STATUS.md</a>。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="front-net">front-net<a href="#front-net" class="hash-link" aria-label="front-net的直接連結" title="front-net的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：只有 nginx 接的網路，對使用者提供 443 埠。</p>
@@ -924,7 +924,7 @@
 <p><strong>是什麼</strong>：用來連到雲端模型服務的網路。它本身是一般能連外的網路。</p>
 <p><strong>在本平台</strong>：完成 <a class="" href="/banyandocs/BUILD-3-cloud-routing">BUILD-3</a> 第 9 章後，只有 <a href="#egress-proxy" class="">egress-proxy</a> 接在上面。第 5–8 章建置期間，<a href="#litellm" class="">LiteLLM</a> 暫時直接接在這裡（<a class="" href="/banyandocs/BUILD-2-platform">BUILD-2</a> 5-3），第 9 章改成經過 egress-proxy。能連到哪些目的地，由 egress-proxy 決定，不是這個網路本身的功能。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="internal-network">internal 網路<a href="#internal-network" class="hash-link" aria-label="internal 網路的直接連結" title="internal 網路的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：只能在內部互連、無法經由它連到外部的網路。</p>
+<p><strong>提示</strong>：只能在內部互連、無法經由它連到 外部的網路。</p>
 <p><strong>別稱</strong>：內部網路</p>
 <p><strong>是什麼</strong>：Podman 網路的一種設定，建立網路時加上 <code>--internal</code> 選項。</p>
 <ul>
@@ -958,7 +958,7 @@
 <p><strong>在本平台</strong>：</p>
 <ul>
 <li class="">申請程式是 lego，以 pod <code>acme</code> 執行，用 DNS-01 驗證：lego 用 Cloudflare API token 在 <code>kubeantony.com</code> 的 DNS 加上驗證用的紀錄。這台機器不用對網際網路開放任何連接埠。</li>
-<li class="">lego 只接在 <code>acme-net</code> 這個網路，連得到外部，但碰不到平台內部的服務。</li>
+<li class="">lego 只接在 <code>acme-net</code> 這個網路，連得到外部，但碰不到  平台內部的服務。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="self-signed-cert">自簽憑證<a href="#self-signed-cert" class="hash-link" aria-label="自簽憑證的直接連結" title="自簽憑證的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：自己簽發的憑證，能加密但瀏覽器會先警告。</p>
@@ -986,7 +986,7 @@
 <li class="">瀏覽器連到 <a href="#nginx" class="">nginx</a> 這一段用 HTTPS（主機的 443 埠），憑證放在 nginx。本平台用 Let&#x27;s Encrypt 簽發的<a href="#public-cert" class="">公開憑證</a>，瀏覽器能確認伺服器的身分，不會出現警告。</li>
 <li class="">nginx 解密後，經 <a href="#ai-net" class="">ai-net</a> 用 HTTP 轉給 <a href="#open-webui" class="">Open WebUI</a>。ai-net 是 <a href="#internal-network" class="">internal 網路</a>，外部連不進來。</li>
 <li class="">可觀測 VM 的 nginx 做法相同：解密後經 <code>obs-net</code>（也是 internal 網路）轉給 <a href="#langfuse" class="">Langfuse</a>，經 Unix socket 轉給 Grafana 與 Prometheus（<a class="" href="/banyandocs/BUILD-4-observability-02">BUILD-4</a> 12-2）。</li>
-<li class="">平台主機的 <a href="#litellm" class="">LiteLLM</a> 送紀錄到 <code>https://obs.&lt;網域&gt;</code> 也是 HTTPS，經 <a href="#egress-proxy" class="">egress-proxy</a> 出去。</li>
+<li class=""> 平台主機的 <a href="#litellm" class="">LiteLLM</a> 送紀錄到 <code>https://obs.&lt;網域&gt;</code> 也是 HTTPS，經 <a href="#egress-proxy" class="">egress-proxy</a> 出去。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="websocket">WebSocket<a href="#websocket" class="hash-link" aria-label="WebSocket的直接連結" title="WebSocket的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：瀏覽器與伺服器之間保持開著、雙向傳送資料的連線。</p>
@@ -1000,7 +1000,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="csp">CSP<a href="#csp" class="hash-link" aria-label="CSP的直接連結" title="CSP的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：規定網頁只能從哪些來源載入圖片、程式與連線。</p>
 <p><strong>別稱</strong>：Content-Security-Policy</p>
-<p><strong>是什麼</strong>：CSP（Content-Security-Policy）是網站回應裡的一項設定，告訴瀏覽器這個  網頁只能從哪些來源載入圖片、程式與連線。</p>
+<p><strong>是什麼</strong>：CSP（Content-Security-Policy）是網站回應裡 的一項設定，告訴瀏覽器這個網頁只能從哪些來源載入圖片、程式與連線。</p>
 <p><strong>解決的問題</strong>：模型的回答若被誘導，夾帶指向外部網站的圖片，瀏覽器會自動去載入，對話內容可能跟著網址送出去。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
@@ -1027,7 +1027,7 @@
 <li class="">架在另一台可觀測 VM 上，由六個 container 組成（<code>langfuse-web</code>、<code>langfuse-worker</code>、<code>lf-postgres</code>、<code>lf-clickhouse</code>、<code>lf-redis</code>、<code>lf-s3</code>），全部只接 internal 網路 <code>obs-net</code>（<a class="" href="/banyandocs/BUILD-4-observability-01">BUILD-4</a> 第 11 章）。</li>
 <li class="">平台主機的 <a href="#litellm" class="">LiteLLM</a> 經 <a href="#egress-proxy" class="">egress-proxy</a>，以 HTTPS 把每一則請求送到 <code>https://obs.&lt;網域&gt;</code> 保存。可觀測 VM 連不到時，那段時間的紀錄會漏掉（<a class="" href="/banyandocs/STATUS#%E5%8F%AF%E8%A7%80%E6%B8%AC-vm-%E9%80%A3%E4%B8%8D%E5%88%B0%E6%99%82%E9%82%A3%E6%AE%B5%E6%99%82%E9%96%93%E7%9A%84%E7%B4%80%E9%8C%84%E6%9C%83%E6%BC%8F%E6%8E%89">目前狀態</a>）。</li>
 <li class="">Langfuse 網頁的網址是 <code>obs.&lt;網域&gt;</code>，只開帳號給資安主管與維運人員。</li>
-<li class="">它保存所有提問與回答的原文，包括留在地端的那些。原文保存 90 天，<a href="#non-content-records" class="">原文以外的紀錄</a>保存 1 年。</li>
+<li class="">它保存所有提問與回答的原文，包括留在地  端的那些。原文保存 90 天，<a href="#non-content-records" class="">原文以外的紀錄</a>保存 1 年。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="trace">trace<a href="#trace" class="hash-link" aria-label="trace的直接連結" title="trace的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：Langfuse 裡一則請求從進來到回應的紀錄。</p>
@@ -1056,7 +1056,7 @@
 <p><strong>叫法</strong>：本專案的叫法，用來說保存期限。Langfuse 的資料模型沒有這個分類（<a href="https://langfuse.com/docs/observability/data-model" target="_blank" rel="noopener noreferrer" class="">資料模型</a>），這些欄位分散在 trace 的屬性與 metadata 裡。</p>
 <p><strong>是什麼</strong>：一筆請求紀錄裡，除了提問與回答的原文之外的欄位：誰問的、什麼時候、去處、原因、花了多久。</p>
 <p><strong>在本平台</strong>：原文保存 90 天後清空，這些欄位保存 1 年，之後整筆刪除。它不是彙總後的統計數字，每一筆請求的這些欄位都還在。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="clickhouse">ClickHouse<a href="#clickhouse" class="hash-link" aria-label="ClickHouse的直接連結" title="ClickHouse的直接連 結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="clickhouse">ClickHouse<a href="#clickhouse" class="hash-link" aria-label="ClickHouse的直接連結" title="ClickHouse的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：Langfuse 用來存放請求紀錄的資料庫。</p>
 <p><strong>別稱</strong>：<code>lf-clickhouse</code></p>
 <p><strong>是什麼</strong>：開源的資料庫軟體，適合存放與查詢大量紀錄。</p>
@@ -1075,7 +1075,7 @@
 <p><strong>別稱</strong>：<code>lf-s3</code></p>
 <p><strong>是什麼</strong>：開源的檔案儲存軟體，提供與 S3 相容的介面。</p>
 <p><strong>在本平台</strong>：container <code>lf-s3</code>，存放 <a href="#langfuse" class="">Langfuse</a> 的兩種檔案。</p>
-<table><thead><tr><th>內容</th><th>保存期限</th></tr></thead><tbody><tr><td>收到  紀錄時先存的原始事件檔（也含原文）</td><td>7 天</td></tr><tr><td>提問附帶的圖片等檔案</td><td>90 天</td></tr></tbody></table>
+<table><thead><tr><th>內容</th><th>保存期限</th></tr></thead><tbody><tr><td>收到紀錄時先存的原始事件檔（也含原文）</td><td>7 天</td></tr><tr><td>提問附帶的圖片等檔案</td><td>90 天</td></tr></tbody></table>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="opentelemetry">OpenTelemetry<a href="#opentelemetry" class="hash-link" aria-label="OpenTelemetry的直接連結" title="OpenTelemetry的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：傳送紀錄與追蹤資料的開放標準。</p>
 <p><strong>別稱</strong>：<code>langfuse_otel</code></p>
@@ -1088,8 +1088,8 @@
 <p><strong>是什麼</strong>：TTL（time to live）是資料保存的期限。到期後，資料庫自動把資料清空或刪除。</p>
 <p><strong>在本平台</strong>：Langfuse 免費版沒有保存期限功能，所以直接設定在 <a href="#clickhouse" class="">ClickHouse</a> 的資料表上：原文欄位 90 天後清空，整筆紀錄 365 天後刪除。升級 Langfuse 後要重跑設定並檢查。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="langfuse-organization">Langfuse 組織<a href="#langfuse-organization" class="hash-link" aria-label="Langfuse 組織的直接連結" title="Langfuse 組織的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：Langfuse 的成員單位，加入後才看得到紀錄。</p>
-<p><strong>別稱</strong>  ：組織、organization</p>
+<p><strong>提示</strong>：Langfuse 的成員單位，加入後才看得到紀 錄。</p>
+<p><strong>別稱</strong>：組織、organization</p>
 <p><strong>是什麼</strong>：<a href="#langfuse" class="">Langfuse</a> 管理成員的單位（organization）。帳號要被加進組織，才看得到組織裡的紀錄。</p>
 <p><strong>在本平台</strong>：新帳號建好後，由管理員加進組織並指定角色，見 <a class="" href="/banyandocs/TASK-langfuse-account">新增 Langfuse 查詢帳號</a>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="scim">SCIM<a href="#scim" class="hash-link" aria-label="SCIM的直接連結" title="SCIM的直接連結" translate="no">​</a></h3>
@@ -1105,7 +1105,7 @@
 <p><strong>是什麼</strong>：照 BUILD-1 到 BUILD-3 建置、裝有兩張 GPU 的那台機器。回答提問的服務都在這台上，使用者連到的 <code>ai.&lt;網域&gt;</code> 指向它。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
-<li class="">以 <a href="#podman" class="">Podman</a> 部 署，每個服務一個 pod。</li>
+<li class="">以 <a href="#podman" class="">Podman</a> 部署，每個服務一個 pod。</li>
 <li class="">請求紀錄與監控不在這台，在<a href="#obs-vm" class="">可觀測 VM</a>；兩台合起來是<a href="#production" class="">正式環境</a>。</li>
 <li class="">「測試機」是 2026-12-16 以前的舊稱，<a class="" href="/banyandocs/STATUS">目前狀態</a>、<a class="" href="/banyandocs/CHANGELOG">更新日誌</a>、原始碼分析、<a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a> 與驗證報告仍這樣寫；「測試機上的正式服務」指這台上常駐的平台，相對於測完就刪的<a href="#ephemeral-env" class="">臨時環境</a>。</li>
 <li class="">驗證時，指令從<a href="#control-host" class="">主控機</a>用 ssh 送到平台主機執行。</li>
@@ -1120,7 +1120,7 @@
 <li class="">紀錄與指標和<a href="#platform-host" class="">平台主機</a>分開放：不和模型搶 CPU、記憶體與磁碟，平台主機重建時紀錄也不受影響。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="control-host">主控機<a href="#control-host" class="hash-link" aria-label="主控機的直接連結" title="主控機的直接連結" translate="no">​</a></h3>
-<p><strong>提示</strong>：放 repo、在那裡打包或把檔案傳到平台  主機的那台電腦。</p>
+<p><strong>提示</strong>：放 repo、在  那裡打包或把檔案傳到平台主機的那台電腦。</p>
 <p><strong>別稱</strong>：無</p>
 <p><strong>業界說法</strong>：Ansible 稱這種機器 control node（控制節點，<a href="https://docs.ansible.com/ansible/latest/getting_started/basic_concepts.html" target="_blank" rel="noopener noreferrer" class="">官方說明</a>）。本專案沒有用 Ansible，意思相同。</p>
 <p><strong>是什麼</strong>：放著這份手冊的 repo、在那裡打包或用 scp 把檔案傳到平台主機的那台電腦；驗證時也從這裡用 ssh 把腳本送到<a href="#platform-host" class="">平台主機</a>執行。它本身不跑平台。</p>
@@ -1132,10 +1132,10 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="load-sh">load.sh<a href="#load-sh" class="hash-link" aria-label="load.sh的直接連結" title="load.sh的直接連結" translate="no">​</a></h3>
 <p><strong>提示</strong>：載入平台變數與共用指令的檔案，登入時自動載入。</p>
 <p><strong>別稱</strong>：共用指令</p>
-<p><strong>是什麼</strong>：<a class="" href="/banyandocs/BUILD-1-host-and-downloads">BUILD-1</a> 2-5 建立的檔案 <code>$HOME/srv/env/load.sh</code>。它讀進平台的設定檔，並定義幾個每章都會用到的指令。</p>
+<p><strong>是什麼</strong>：<a class="" href="/banyandocs/manual/host/11-load">安裝 load.sh</a> 建立的檔案 <code>$HOME/srv/env/load.sh</code>。它讀進平台的設定檔，並定義幾個每章都會用到的指令。</p>
 <p><strong>在本平台</strong>：</p>
 <ul>
-<li class="">平台主機的 load.sh 載入 <code>platform.env</code>、<code>plan.env</code>、<code>images.env</code>，並定義 <code>aicurl</code>、<code>owui_login</code>、<code>owui_token</code> 這類指令，手冊  稱為「共用指令」。</li>
+<li class="">平台主機的 load.sh 載入 <code>platform.env</code>、<code>plan.env</code>、<code>images.env</code>，並定義 <code>aicurl</code>、<code>owui_login</code>、<code>owui_token</code> 這類指令，手冊稱為「共用指令」。</li>
 <li class="">可觀測 VM 另有自己的 load.sh（<a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-2），只載入 <code>obs.env</code> 與 <code>langfuse.env</code>，沒有共用指令。</li>
 <li class="">BUILD-4 的 <code>ch</code>、<code>web</code> 是格子裡當場定義的「簡寫」，只在這次連線有效，不在 load.sh 裡。</li>
 <li class=""><code>~/.bashrc</code> 會自動載入它，斷線重連後不用重貼。各章的變數區塊不在這個檔裡，換連線時要重貼。</li>
