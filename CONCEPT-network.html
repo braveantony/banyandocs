@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">網路與對外連線 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-network"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="網路與對外連線 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-network"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-network" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-network" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"網路與對外連線","item":"https://braveantony.github.io/banyandocs/CONCEPT-network"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.fd1a4561.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.7345aa63.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.19b469c4.js" defer="defer"></script>
 </head>
 <body>
@@ -16,7 +16,12 @@
 <p>平台內部的 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 之間怎麼連線、哪些 container 能連到外部，以及送往雲端模型的請求怎麼經過<a title="平台唯一對外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy">正向代理</a> egress-proxy。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="網路區隔">網路區隔<a href="#網路區隔" class="hash-link" aria-label="網路區隔的直接連結" title="網路區隔的直接連結" translate="no">​</a></h2>
 <p>平台把 container 分在<a title="把 container 分接三個網路，限制誰能連到外部。" class="" href="/banyandocs/GLOSSARY#network-segmentation">三個網路</a>。<a title="container 互連用的內部網路，連不到外部。" class="" href="/banyandocs/GLOSSARY#ai-net"><code>ai-net</code></a> 像一間沒有對外窗戶的機房：裡面的 container 連不到外部，只有入口 <a title="平台唯一對外入口，處理 HTTPS 後轉給內部服務。" class="" href="/banyandocs/GLOSSARY#nginx">nginx</a> 與正向代理 egress-proxy 另外接了對外的網路。</p>
-<table><thead><tr><th>網路</th><th>連接的 container</th><th>用途</th></tr></thead><tbody><tr><td><a title="只有 nginx 接的網路，對使用者提供 443 埠。" class="" href="/banyandocs/GLOSSARY#front-net"><code>front-net</code></a></td><td>nginx</td><td>對外提供 <a title="加密的網頁連線，網址開頭是 `https://`。" class="" href="/banyandocs/GLOSSARY#https">HTTPS</a> 入口（主機 443 埠）</td></tr><tr><td><code>ai-net</code></td><td>nginx、<a title="使用者用瀏覽器和模型對話的網頁介面。" class="" href="/banyandocs/GLOSSARY#open-webui">Open WebUI</a>、<a title="開源資料庫，存放帳號、對話、金鑰與用量。" class="" href="/banyandocs/GLOSSARY#postgresql">PostgreSQL</a>、<a title="模型閘 道：所有模型請求的統一入口與分派者。" class="" href="/banyandocs/GLOSSARY#litellm">LiteLLM</a>、egress-proxy、四個 <a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a>、DCGM Exporter</td><td>container 之間的內部通訊；設為 internal，無法連往外部</td></tr><tr><td><a title="只有 egress-proxy 接的網路，用來連雲端。" class="" href="/banyandocs/GLOSSARY#egress-net"><code>egress-net</code></a></td><td>egress-proxy</td><td>對外的出口；egress-proxy 只放行兩組 HTTPS 連線（都要帶各自的帳號密碼）：LiteLLM 連 <code>api.groq.com</code>、<code>api.cloudflare.com</code>（雲端模型）與<a title="放請求紀錄與監控的另一台機器，不需要 GPU。" class="" href="/banyandocs/GLOSSARY#obs-vm">可觀測 VM</a> 的 <code>obs.&lt;網域&gt;</code>（送紀錄），Open WebUI 連 <code>github.com</code>、<code>api.github.com</code>（GitHub 登入）</td></tr></tbody></table>
+<table><thead><tr><th>網路</th><th>連接的 container</th><th>用途</th></tr></thead><tbody><tr><td><a title="只有 nginx 接的網路，對使用者提供 443 埠。" class="" href="/banyandocs/GLOSSARY#front-net"><code>front-net</code></a></td><td>nginx</td><td>對外提供 <a title="加密的網頁連線，網址開頭是 `https://`。" class="" href="/banyandocs/GLOSSARY#https">HTTPS</a> 入口（主機 443 埠）</td></tr><tr><td><code>ai-net</code></td><td>nginx、<a title="使用者用瀏覽器和模型對話的網頁介面。" class="" href="/banyandocs/GLOSSARY#open-webui">Open WebUI</a>、<a title="開源資料庫，存放帳號、對話、金鑰與用量。" class="" href="/banyandocs/GLOSSARY#postgresql">PostgreSQL</a>、<a title="模型閘 道：所有模型請求的統一入口與分派者。" class="" href="/banyandocs/GLOSSARY#litellm">LiteLLM</a>、egress-proxy、四個 <a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a>、DCGM Exporter、五個元件的 exporter</td><td>container 之間的內部通訊；設為 internal，無法連往外部</td></tr><tr><td><a title="只有 egress-proxy 接的網路，用來連雲端。" class="" href="/banyandocs/GLOSSARY#egress-net"><code>egress-net</code></a></td><td>egress-proxy</td><td>對外的出口</td></tr></tbody></table>
+<p>egress-proxy 只放行兩組 HTTPS 連線，兩組各有自己的帳號密碼：</p>
+<ul>
+<li class="">LiteLLM 連 <code>api.groq.com</code>、<code>api.cloudflare.com</code>（雲端模型）與<a title="放請求紀錄與監控的另一台機器，不需要 GPU。" class="" href="/banyandocs/GLOSSARY#obs-vm">可觀測 VM</a> 的 <code>obs.&lt;網域&gt;</code>（送紀錄）。</li>
+<li class="">Open WebUI 連 <code>github.com</code>、<code>api.github.com</code>（GitHub 登入）。</li>
+</ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="重點">重點<a href="#重點" class="hash-link" aria-label="重點的直接連結" title="重點的直接連結" translate="no">​</a></h3>
 <ul>
 <li class="">只有 nginx 與 egress-proxy 連接對外的網路；其他 container 只在 <code>ai-net</code>，無法對外連線。</li>
@@ -31,82 +36,58 @@
 <li class=""><strong>做法</strong>（<a class="" href="/banyandocs/manual/platform/10-egress-proxy">啟動對外代理 egress-proxy</a>）：Open WebUI 在 <code>ai-net</code> 用固定的位址（預設 <code>10.90.0.251</code>），帶帳號 <code>openwebui</code> 與它自己的密碼，目的地只能是 <code>github.com</code>、<code>api.github.com</code>，只限 HTTPS。</li>
 <li class=""><strong>連不到雲端模型</strong>：Open WebUI 的帳號密碼對不上 LiteLLM 那一組規則（來源位址不同），請代理連 <code>api.groq.com</code>、<code>api.cloudflare.com</code> 一律被拒絕（<code>403</code>）。<a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>要<a title="把單一則提問送給外部雲端模型回答。" class="" href="/banyandocs/GLOSSARY#to-cloud">上雲</a>，仍然只能經過 LiteLLM 的<a title="決定能否上雲的五項檢查，任一關沒過就留在地端。" class="" href="/banyandocs/GLOSSARY#five-gates">五關</a>。</li>
 <li class=""><strong>LiteLLM 連不到 GitHub</strong>：LiteLLM 的規則只放行兩家雲端與可觀測 VM 的 <code>obs.&lt;網域&gt;</code>，沒有 GitHub。</li>
-<li class=""><strong>Open WebUI 怎麼用代理</strong>：環境變數 <code>HTTPS_PROXY</code> 指向 egress-proxy，<code>NO_PROXY</code> 列出不走代理的 <code>litellm</code>。Open WebUI 0.13.5 處理 GitHub 登入時用的兩套程式都讀這兩個變數：換 token、讀使用者資料用 authlib（底層是 httpx，預設讀環境變數的代理設定），讀 email 用 aiohttp（<code>trust_env=True</code>）。</li>
+<li class=""><strong>Open WebUI 怎麼用代理</strong>：環 境變數 <code>HTTPS_PROXY</code> 指向 egress-proxy，<code>NO_PROXY</code> 列出不走代理的 <code>litellm</code>。Open WebUI 處理 GitHub 登入時用的兩套程式都讀這兩個變數：換 token、讀使用者資料用 authlib（底層是 httpx，預設讀環境變數的代理設定），讀 email 用 aiohttp（<code>trust_env=True</code>）。</li>
 <li class=""><strong>防護的界線</strong>：拿到 Open WebUI 的代理密碼、又冒用它的位址，最多只能連到 GitHub 的這兩個網域；連不到雲端模型，也連不到其他網站。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="代理只接受-litellm-的連線">代理只接受 LiteLLM 的連線<a href="#代理只接受-litellm-的連線" class="hash-link" aria-label="代理只接受 LiteLLM 的連線的直接連結" title="代理只接受 LiteLLM 的連線的直接連結" translate="no">​</a></h3>
-<p><code>ai-net</code> 上的 container 都連得到 egress-proxy。代理如果只看目的地，任何一個 container 都能請它連到兩家雲端，提問就不會經過 LiteLLM 的五關。所以代理同時檢查來源，而且檢查兩層：</p>
+<p><code>ai-net</code> 上的 container 都連得到 egress-proxy。代理如果只看目的地，任何一個 container 都能請它連到兩家雲端，提問就不會經過 LiteLLM 的五關。所以代理同時檢查來源，而且檢查兩層。</p>
+<p><strong>做法</strong>（<a class="" href="/banyandocs/manual/cloud/06-proxy">讓 LiteLLM 經代理連到雲端</a>、<a class="" href="/banyandocs/manual/cloud/proxy">對外代理說明</a>）：</p>
 <ul>
-<li class=""><strong>做法</strong>（<a class="" href="/banyandocs/manual/cloud/06-proxy">讓 LiteLLM 經代理連到雲端</a>、<a class="" href="/banyandocs/manual/cloud/proxy">對外代理說明</a>）：
-<ul>
-<li class="">第一層是帳號密碼（2026-12-01 加上）：egress-proxy 要求帳號密碼，這組密碼只寫在 LiteLLM 的設定檔裡。</li>
-<li class="">第二層是來源位址（2026-11-30 加上）：LiteLLM 在 <code>ai-net</code> 用固定的位址（預設 <code>10.90.0.250</code>），egress-proxy 只接受這個位址的連線。</li>
+<li class=""><strong>第一層是帳號密碼</strong>：egress-proxy 要求帳號密碼，這組密碼只寫在 LiteLLM 的設定裡。</li>
+<li class=""><strong>第二層是來源位址</strong>：LiteLLM 在 <code>ai-net</code> 用固定的位址（預設 <code>10.90.0.250</code>），egress-proxy 只接受這個位址的連線。</li>
 <li class="">兩層都對才放行，其餘一律拒絕。</li>
 </ul>
-</li>
-<li class=""><strong>加上限制之前</strong>（<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a> 2026-11-30 實測）：Open WebUI、兩個 vLLM、PostgreSQL、<a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a> 的四個 container、nginx，共 9 個，請代理連 <code>api.groq.com</code> 與 <code>api.cloudflare.com</code> 都拿得到通道。</li>
-<li class=""><strong>加上限制之後</strong>（平台主機 2026-11-30 實測）：同樣 9 個 container 與一個臨時 container 全部被拒絕（<code>403</code>），代理的紀錄留有每一筆的來源位址；LiteLLM 上雲與<a title="雲端沒回應時，改用下一家雲端或地端回答。" class="" href="/banyandocs/GLOSSARY#fallback">備援</a>照常。重新啟動、重建 LiteLLM 與主機重開機之後，結果相同。</li>
-<li class=""><strong>為什麼加上帳號密碼</strong>：位址可以在建立 container 時指定，LiteLLM 停止的期間也可能被配給別的 container。只認位址的話，拿到這個位址的 container 就會被當成 LiteLLM。</li>
-<li class=""><strong>加上帳號密碼之後</strong>（平台主機 2026-12-01 實測；每一次都只請代理建立通道，不送內容）：
+<p><strong>結果</strong>：</p>
 <ul>
-<li class="">其他 11 個 container 與一個臨時 container：不帶密碼、帶錯的密碼、帶對的密碼（假設密碼被偷走），全部被拒絕（<code>403</code>）。</li>
-<li class="">冒用位址：把 LiteLLM 停掉，讓臨時 container 拿到 LiteLLM 的位址。不帶密碼、帶錯的密碼，都被拒絕（<code>407</code>）。</li>
-<li class="">LiteLLM 上雲與備援照常；<a title="每次改動後重跑同一組題目，確認原本的結果沒變。" class="" href="/banyandocs/GLOSSARY#regression-test">回歸測試</a> 61 題全部通過。重新啟動、重建與主機重開機之後，結果相同。</li>
-<li class="">LiteLLM 的 log、錯誤訊息、Langfuse 的紀錄、代理的紀錄裡都找不到密碼；代理的紀錄只記帳號。</li>
+<li class="">其他 container 請代理連 <code>api.groq.com</code>、<code>api.cloudflare.com</code>，不論不帶密碼、帶錯的密碼，或帶對的密碼（假設密碼被偷走），一律被拒絕（<code>403</code>）。</li>
+<li class="">冒用 LiteLLM 的位址但沒有密碼、或密碼錯誤，被拒絕（<code>407</code>）。</li>
+<li class="">代理的 log 只記來源位址與帳號，不記密碼；LiteLLM 的 log、錯誤訊息與 <a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a> 的紀錄也不含密碼。</li>
 </ul>
-</li>
-<li class=""><strong>container 自己改不改得了位址</strong>（平台主機 2026-12-01 實測）：
+<p><strong>為什麼需要兩層</strong>：</p>
 <ul>
-<li class="">15 個 container 都不是 privileged，也都 沒有 <code>NET_ADMIN</code>、<code>NET_RAW</code> 這兩項權限。<code>NET_ADMIN</code> 是修改網路設定的權限；<code>NET_RAW</code> 是直接收發原始封包的權限，偷聽與偽造封包都要用到。</li>
-<li class="">在 <code>openwebui</code>、<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model"><code>vllm-main</code></a>、<a title="把文字轉成向量，意思相近的文字向量也相近。" class="" href="/banyandocs/GLOSSARY#embedding"><code>vllm-embed</code></a> 與一個同樣權限的臨時 container 裡，用 root 身分實際試了 7 種做法，全部失敗：改網路卡的位址、改 MAC、直接用別人的位址連線（三種寫法）、開兩種原始封包的通道。</li>
-<li class=""><a title="Langfuse 用來存放請求紀錄的資料庫。" class="" href="/banyandocs/GLOSSARY#clickhouse"><code>lf-clickhouse</code></a>、<a title="相容 S3 的檔案儲存，放原始事件檔與附帶檔案。" class="" href="/banyandocs/GLOSSARY#seaweedfs"><code>lf-s3</code></a> 裡面有 <code>ip</code> 指令，用它替自己多加一個位址，也被拒絕（<code>Operation not permitted</code>）。</li>
+<li class="">位址可以在建立 container 時指定，LiteLLM 停止的期間也可能被配給別的 container。只認位址的話，拿到這個位址的 container 就會被當成 LiteLLM，所以加上帳號密碼。</li>
+<li class="">密碼在 <code>ai-net</code> 上沒有加密（HTTP 的 Basic 驗證）。container 要偷聽別人的封包或冒用別人的位址，需要 <code>NET_RAW</code>、<code>NET_ADMIN</code> 兩項權限：<code>NET_ADMIN</code> 是修改網路設定的權限；<code>NET_RAW</code> 是直接收發原始封包的權限，偷聽與偽造封包都要用到。平台的 container 都不是 privileged，也都沒有這兩項權限，所以改不了自己的位址，也開不了偷聽用的通道。</li>
 </ul>
-</li>
-<li class=""><strong>密碼會不會被偷聽</strong>：密碼在 <code>ai-net</code> 上沒有加密（HTTP 的 Basic 驗證），所以另外實測偷聽（平台主機 2026-12-01，用測試密碼、在<a title="為了驗證臨時起的一套服務，測完就刪。" class="" href="/banyandocs/GLOSSARY#ephemeral-env">臨時環境</a>做）：
-<ul>
-<li class="">一般權限的 container 開不了偷聽用的通道（<code>Operation not permitted</code>），沒辦法偷聽。</li>
-<li class="">對照組：故意多給臨時 container <code>NET_RAW</code> 權限，偷聽 20 秒。這段時間 LiteLLM 帶著密碼向代理建了 6 次通道，偷聽的 container 一個代理的封包都沒有收到。推測是因為 <code>ai-net</code> 的封包只送給收件的 container，不會送給第三者（這  是 Linux 橋接網路一般的行為，沒有另外驗證）。</li>
-<li class="">沒有測：有 <code>NET_RAW</code> 的 container 主動騙其他 container 把封包送給自己（ARP 欺騙）。平台的 container 都沒有這項權限。</li>
-<li class="">所以：不要替 <code>ai-net</code> 上的 container 加 <code>--privileged</code>、<code>--cap-add NET_RAW</code>、<code>--cap-add NET_ADMIN</code> 或 <code>--network host</code>。</li>
-</ul>
-</li>
-<li class=""><strong>防護的界線</strong>：
+<blockquote>
+<p>注意：不要替 <code>ai-net</code> 上的 container 加 <code>--privileged</code>、<code>--cap-add NET_RAW</code>、<code>--cap-add NET_ADMIN</code> 或 <code>--network host</code>，否則上面兩層保護會失效。</p>
+</blockquote>
+<p><strong>防護的界線</strong>：</p>
 <ul>
 <li class="">這兩層防的是「某個 container 被入侵」：入侵者在 container 裡面拿不到密碼、改不了位址，就沒辦法繞過 LiteLLM 的五關把資料送上雲。</li>
-<li class="">不防有主機管理員權限的人。他讀得到存密碼的檔案，建立 container 時也可以指定位址；而且他根本不需要經過代理，主機本身就連得到外面。</li>
-<li class="">那一層靠的是管理主機的登入權限（誰可以 SSH、誰有 sudo）與公司的防火牆。</li>
-<li class="">LiteLLM 自己被入侵也不在這裡的防護範圍：它本來就有密碼，也有雲端的金鑰。</li>
+<li class="">不防有主機管理員權限的人。管理員讀得到存密碼的檔案，建立 container 時也可以指定位址；而且管理員不需要經過代理，主機本身就連得到外面。這一層靠的是管理主機的登入權限（誰可以 SSH、誰有 sudo）與公司的防火牆。</li>
+<li class="">LiteLLM 自 己被入侵也不在這裡的防護範圍：它本來就有密碼，也有雲端的金鑰。</li>
+<li class="">用戶端憑證（mTLS，雙方都出示憑證）比密碼強，也不怕偷聽；但 LiteLLM 只靠 <code>HTTPS_PROXY</code> 這個環境變數連代理，帶不了用戶端憑證，所以採用帳號密碼。</li>
 </ul>
-</li>
-<li class=""><strong>之後可以再加強的</strong>：改用用戶端憑證（mTLS，雙方都出示憑證）比密碼強，也不怕偷聽。但 LiteLLM 只靠 <code>HTTPS_PROXY</code> 這個環境變數，帶不了用戶端憑證，要改架構，這一版沒有做。</li>
-<li class=""><strong>限制</strong>：
+<p><strong>限制</strong>：</p>
 <ul>
-<li class="">位址這一層認的是位址，不是 container 本身。LiteLLM 停止或被刪除的期間，這個位址可能被別的 container 拿到；它沒有密碼，上不了雲，但 LiteLLM 會起不來。</li>
-<li class="">LiteLLM 的密碼和代理的不一致時（例如只重貼了 9-3「架設正向代理」的格子，沒有接著貼「重建 LiteLLM」的兩格），上雲的請求會全部被拒絕，改由<a title="在企業自己管理的機器上執行，不使用外部雲端服務。" class="" href="/banyandocs/GLOSSARY#on-prem">地端</a>回答。</li>
-<li class="">重建 LiteLLM 時漏了 <code>--ip</code>，上雲的請求會全部被拒絕，改由地端回答。</li>
+<li class="">位址這一層認的是位址，不是 container 本身。LiteLLM 停止或被刪除的期間，這個位址可能被別的 container 拿到；它沒有密碼，上不了雲，但 LiteLLM 會無法啟動。</li>
+<li class="">LiteLLM 的密碼和代理的不一致時，上雲的請求會全部被拒絕，改由<a title="在企業自己管理的機器上執行，不使用外部雲端服務。" class="" href="/banyandocs/GLOSSARY#on-prem">地端</a>回答。例如只重做<a class="" href="/banyandocs/manual/cloud/06-proxy">讓 LiteLLM 經代理連到雲端</a>，沒有接著做<a class="" href="/banyandocs/manual/cloud/07-litellm-rebuild">重建 LiteLLM</a>。</li>
+<li class="">LiteLLM 沒有使用固定位址時，上雲的請求同樣全部被拒絕，改由地端回答。</li>
 <li class="">nginx 另外接了 <code>front-net</code>，不經代理也連得到外部，這一項不受這裡的限制管。</li>
-<li class="">細節見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「正向代理只接受 LiteLLM 的連線」「正向代理加上帳號密碼」與「<code>front-net</code> 的 nginx 可以直接連外部網站」。</li>
-</ul>
-</li>
+<li class="">驗證紀錄與已知風險見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「正向代理只接受 LiteLLM 的連線」「正向代理加上帳號密碼」與「<code>front-net</code> 的 nginx 可以直接連外部網站」。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="入口-nginx-只轉給-open-webui">入口 nginx 只轉給 Open WebUI<a href="#入口-nginx-只轉給-open-webui" class="hash-link" aria-label="入口 nginx 只轉給 Open WebUI的直接連結" title="入口 nginx 只轉給 Open WebUI的直接連結" translate="no">​</a></h3>
 <p>使用者從外面只能連到主機的 443 埠，由入口 nginx 依網址的名稱轉給後面的服務：</p>
-<table><thead><tr><th>網址</th><th>轉給</th></tr></thead><tbody><tr><td><code>ai.&lt;網域&gt;</code></td><td>Open WebUI</td></tr><tr><td>其他名稱（例如 <code>llm.&lt;網域&gt;</code>、直接用 IP 連）</td><td>不轉給任何服務，直接斷線</td></tr></tbody></table>
+<table><thead><tr><th>網 址</th><th>轉給</th></tr></thead><tbody><tr><td><code>ai.&lt;網域&gt;</code></td><td>Open WebUI</td></tr><tr><td>其他名稱（例如 <code>llm.&lt;網域&gt;</code>、直接用 IP 連）</td><td>不轉給任何服務，直接斷線</td></tr></tbody></table>
 <ul>
-<li class=""><strong>模型閘道 LiteLLM 不對外開放</strong>（2026-12-02 起，平台主機）。原本 <code>llm.&lt;網域&gt;</code> 會把所有請求原樣轉給 LiteLLM，不只是 LiteLLM Admin UI，連對話用的 API 也開放。拿到任何一把 LiteLLM 金鑰的人，可以不經 Open WebUI 直接呼叫模型，還可以在請求裡自己填別人的 email，冒充別人。</li>
-<li class=""><strong>管理員怎麼開 LiteLLM Admin UI</strong>：先用 SSH 登入主機時開一條通道（<code>ssh -L</code>），再從自己的電腦連。只有能 SSH 登入主機的人連得到。步驟見 <a class="" href="/banyandocs/TASK-maintenance">維運</a> 第 4 節。主機防火牆擋的是「container 連到主機」，不影響 「主機連到 container」，所以通道不受它影響。</li>
-<li class=""><strong>為什麼要「其他名稱直接斷線」</strong>：nginx 收到名稱對不上任何網站的請求時，預設交給設定檔裡的第一個網站。平台主機實測，只拿掉 <code>llm.</code> 而不另外處理的話，<code>llm.&lt;網域&gt;</code>、不存在的名稱、直接用 IP 連，都會落到 Open WebUI。所以另外加了一個「預設網站」，名稱對不上就直接關掉連線（nginx 的 <code>444</code>）。</li>
-<li class=""><strong>實測</strong>（平台主機 2026-12-02）：
-<ul>
-<li class=""><code>llm.&lt;網域&gt;</code>、不存在的名稱、直接用 IP、加密連線的名稱是 <code>ai.</code> 但請求寫 <code>llm.</code>，四種都被斷線；<code>ai.</code>、<code>obs.</code> 照常。</li>
-<li class="">Open WebUI 對話、Langfuse 網頁登入、回歸測試 61 題都正常。Open WebUI 呼叫 LiteLLM 走的是<a title="只能在內部互連、無法經由它連到外部的網路。" class="" href="/banyandocs/GLOSSARY#internal-network">內部網路</a> <code>ai-net</code>，不經 nginx，不受影響。</li>
-<li class="">經 SSH 通道開 LiteLLM Admin UI，登入後看得到金鑰與模型清單。</li>
-</ul>
-</li>
-<li class=""><strong>憑證的名稱</strong>：平台主機的憑證只有 <code>ai.</code> 一個名稱（<a class="" href="/banyandocs/manual/platform/12-cert">申請公開憑證</a>）；<code>obs.</code>、<code>grafana.</code> 由可觀測 VM 自己申請。</li>
+<li class=""><strong>模型閘道 LiteLLM 不對外開放</strong>：入口如果把請求原樣轉給 LiteLLM，不只 LiteLLM Admin UI，連對話用的 API 也會開放。拿到任何一把 LiteLLM 金鑰的人，可以不經 Open WebUI 直接呼叫模型，還可以在請求裡自己填別人的 email，冒充別人。</li>
+<li class=""><strong>管理員怎麼開 LiteLLM Admin UI</strong>：用 SSH 登入主機時開一條通道（<code>ssh -L</code>），再從自己的電腦連。只有能 SSH 登入主機的人連得到，步驟見 <a class="" href="/banyandocs/TASK-maintenance#4-%E9%96%8B-litellm-admin-ui">維運：開 LiteLLM Admin UI</a>。主機防火牆擋的是「container 連到主機」，不影響「主機連到 container」，所以通道不受它影響。</li>
+<li class=""><strong>為什麼要「其他名稱直接斷線」</strong>：nginx 收到名稱對不上任何網站的請求時，預設交給設定檔裡的第一個網站，也就是 Open WebUI。所以另外加了一個「預設網站」，名稱對不上就直接關掉連線（nginx 的 <code>444</code>）。不存在的名稱、直接用 IP、加密連線的名稱是 <code>ai.</code> 但請求寫別的名稱，都會被斷線。</li>
+<li class=""><strong>Open WebUI 呼叫 LiteLLM 不經 nginx</strong>：走的是<a title="只能在內部互連、無法經由它連到外部的網路。" class="" href="/banyandocs/GLOSSARY#internal-network">內部網路</a> <code>ai-net</code>，不受入口的設定影響。</li>
+<li class=""><strong>憑證的名稱</strong>：<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>的憑證只有 <code>ai.</code> 一個名稱（<a class="" href="/banyandocs/manual/platform/12-cert">申請公開憑證</a>）；<code>obs.</code>、<code>grafana.</code> 由可觀測 VM 自己申請。</li>
 <li class=""><strong>9180 埠只給可觀測 VM</strong>：nginx 另開 9180 埠（HTTP），把四個 vLLM、DCGM Exporter、LiteLLM 與各元件 exporter 的指標轉給可觀測 VM 的 Prometheus。nginx 只 <code>allow</code> 可觀測 VM 的位址，主機防火牆也只讓它連（<a class="" href="/banyandocs/BUILD-4-observability-03">BUILD-4</a> 第 13 章）。指標不含提問內容。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="平台主機與可觀測-vm-之  間">平台主機與可觀測 VM 之間<a href="#平台主機與可觀測-vm-之間" class="hash-link" aria-label="平台主機與可觀測 VM 之間的直接連結" title="平台主機與可觀測 VM 之間的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="平台主機與可觀測-vm-之間">平台主機與可觀測 VM 之間<a href="#平台主機與可觀測-vm-之間" class="hash-link" aria-label="平台主機與可觀測 VM 之間的直接連結" title="平台主機與可觀測 VM 之間的直接連結" translate="no">​</a></h3>
 <table><thead><tr><th>方向</th><th>連到</th><th>做什麼</th><th>誰可以連</th></tr></thead><tbody><tr><td>平台主機 → 可觀測 VM</td><td><code>obs.&lt;網域&gt;</code> 的 443（HTTPS）</td><td>LiteLLM 經 egress-proxy 送出每一則請求的紀錄</td><td>可觀測 VM 的 nginx 對收紀錄的路徑 <code>/api/public/</code> 只允許平台主機；主機防火牆只讓平台主機與維運的網段連 443</td></tr><tr><td>可觀測 VM → 平台主機</td><td>9100（node exporter）、9180（nginx 轉出的指標）</td><td>Prometheus 每 30 秒抓一次指標</td><td>平台主機的防火牆只讓可觀測 VM 連這兩個埠</td></tr></tbody></table>
 <ul>
 <li class="">防火牆規則寫在 nftables 的 prerouting：<a title="建立與執行 container 的程式。" class="" href="/banyandocs/GLOSSARY#podman">Podman</a> 發佈給 container 的埠會先經過位址轉換（DNAT）再轉給 container，只寫在 input 擋不到。可觀測 VM 的規則見<a class="" href="/banyandocs/manual/obs-vm/08-firewall">設定防火牆</a>，平台主機的見 <a class="" href="/banyandocs/BUILD-4-observability-03">BUILD-4</a> 13-6。</li>
@@ -115,21 +96,19 @@
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="例外主機本身">例外：主機本身<a href="#例外主機本身" class="hash-link" aria-label="例外：主機本身的直接連結" title="例外：主機本身的直接連結" translate="no">​</a></h3>
 <p>網路區隔管的是 container 之間、container 對外的連線，不管 container 連到主機本身。這一段另外由主機的防火牆規則擋住（<a class="" href="/banyandocs/manual/host/12-host-guard">擋住 container 連到主機</a>）。</p>
-<p>沒有做「擋住 container 連到主機」時（平台主機 2026-11-30 套用規則之前的實測）：</p>
+<p>沒有這組規則時：</p>
 <ul>
-<li class="">四個網路的 container 都連得到主機的 SSH：<code>ai-net</code>、<code>front-net</code>、<code>egress-net</code>，以及 registry 所在的 podman 預設網路。</li>
+<li class="">四個網路的 container 都連得到主機的 SSH（22）與 DNS（53）：<code>ai-net</code>、<code>front-net</code>、<code>egress-net</code>，以及 registry 所在的 podman 預設網路。</li>
 <li class=""><code>ai-net</code> 的 container 除了閘道位址，還能用 IPv6 連到主機的 SSH。</li>
 <li class=""><code>front-net</code>、<code>egress-net</code> 與 podman 預設網路的 container，還連得到主機在區域網路上的位址。</li>
-<li class="">主機沒有啟用防火牆。</li>
-<li class="">container 實際連得到的主機服務只有兩個：SSH（22）與 DNS（53）。container 的 DNS 查詢走的就是各自網路閘道位址的 53。</li>
 </ul>
-<p>做了「擋住 container 連到主機」之後（平台主機 2026-11-30 實測，含兩次重開機）：</p>
+<p>套用這組規則之後：</p>
 <ul>
 <li class="">四個網路的 container 連主機的 SSH 全部被拒絕，包含 IPv6。</li>
-<li class="">只放行 DNS（53）、<code>ping</code> 與已建立連線的回應。container 的 DNS、container 彼此的連線、從主機連 443、上雲都正常。</li>
-<li class="">規則在開機時比 container 早載入，重開機後不用再做任何事。</li>
+<li class="">只放行 DNS（53）、<code>ping</code> 與已建立連線的回應。container 的 DNS 查詢走各自網路閘道位址的 53，所以 DNS、container 彼此的連線、從主機連 443、上雲都不受影響。</li>
+<li class="">規則在開機時比 container 早載入，重開機後不必再做任何事。</li>
 </ul>
-<p>數據與還沒測的情況，見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「主機防火牆擋住 container 連到主機」。</p>
+<p>驗證紀錄見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「主機防火牆擋住 container 連到主機」。</p>
 <hr>
 <p>上一頁：<a class="" href="/banyandocs/ARCHITECTURE">平台總覽</a>｜下一頁：<a class="" href="/banyandocs/CONCEPT-request-path">一則提問會經過哪些元件</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/ARCHITECTURE"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">平台總覽</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/CONCEPT-request-path"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">一則提問會經過哪些元件</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#網路區隔" class="table-of-contents__link toc-highlight">網路區隔</a><ul><li><a href="#重點" class="table-of-contents__link toc-highlight">重點</a></li><li><a href="#open-webui-只連得到-github" class="table-of-contents__link toc-highlight">Open WebUI 只連得到 GitHub</a></li><li><a href="#代理只接受-litellm-的連線" class="table-of-contents__link toc-highlight">代理只接受 LiteLLM 的連線</a></li><li><a href="#入口-nginx-只轉給-open-webui" class="table-of-contents__link toc-highlight">入口 nginx 只轉給 Open WebUI</a></li><li><a href="#平台主機與可觀測-vm-之間" class="table-of-contents__link toc-highlight">平台主機與可觀測 VM 之間</a></li><li><a href="#例外主機本身" class="table-of-contents__link toc-highlight">例外：主機本身</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
 </body>

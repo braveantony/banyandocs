@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">上雲判斷的做法選擇 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-routing-options"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="上雲判斷的做法選擇 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"上雲判斷的做法選擇","item":"https://braveantony.github.io/banyandocs/CONCEPT-routing-options"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.fd1a4561.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.7345aa63.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.19b469c4.js" defer="defer"></script>
 </head>
 <body>
@@ -15,26 +15,26 @@
 <p><a class="" href="/banyandocs/ARCHITECTURE">← 平台總覽</a></p>
 <p>這一頁回答三個問題：</p>
 <ul>
-<li class="">「這則<a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>能不能送到雲端」為什麼是用現在這種方式判斷？</li>
-<li class="">一開始那個專門負責判斷的小模型，為什麼拿掉了？</li>
-<li class="">除了現在的做法，還有哪些路？為什麼目前沒有採用？</li>
+<li class="">「這則<a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>能不能送到雲端」為什麼採用<a title="決定能否上雲的五項檢查，任一關沒過就留在地端。" class="" href="/banyandocs/GLOSSARY#five-gates">五關</a>的方式判斷？</li>
+<li class="">專門負責判斷的小模型，為什麼不採用？</li>
+<li class="">除了五關，還有哪些做法？為什麼沒有採用？</li>
 </ul>
-<p>現在的判斷流程本身寫在 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>，這一頁只談「為什麼這樣選」。這是 2026-11-30 架構討論的整理；提到的外部工具與論文都對照過官方頁面或論文原文，來源列在頁尾。</p>
+<p>判斷流程本身寫在 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>，這一頁只談「為什麼這樣選」。提到的外部工具與論文都對照過官方頁面或論文原文，來源列在頁尾。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="先說結論">先說結論<a href="#先說結論" class="hash-link" aria-label="先說結論的直接連結" title="先說結論的直接連結" translate="no">​</a></h2>
 <ul>
-<li class=""><strong>沒有哪一種做法能保證不出錯。</strong> 網路應用安全<a title="Langfuse 的成員單位，加入後才看得到紀錄。" class="" href="/banyandocs/GLOSSARY#langfuse-organization">組織</a> OWASP 在 2025 年的說法是：目前不清楚是否存在萬無一失的方法，可以防止提問裡夾帶的指令誤導模型（<a title="在內容裡夾帶文字，誘使模型違反原本的指示。" class="" href="/banyandocs/GLOSSARY#prompt-injection">提示注入</a>）。</li>
+<li class=""><strong>沒有哪一種做法能保證不出錯。</strong> 網路應用安全<a title="Langfuse 的成員單位，加入後才看得到紀錄。" class="" href="/banyandocs/GLOSSARY#langfuse-organization">組織</a> OWASP 在 2025 年的說法是：不清楚是否存在萬無一失的方法，可以防止提問裡夾帶的指令誤導模型（<a title="在內容裡夾帶文字，誘使模型違反原本的指示。" class="" href="/banyandocs/GLOSSARY#prompt-injection">提示注入</a>）。</li>
 <li class=""><strong>所以平台不靠單一的判斷者，而是疊好幾層。</strong> 能用固定規則確定的，先用規則擋下；規則管不到的，才交給模型判斷；模型判斷不了或來不及，一律<a title="在企業自己管理的機器上執行，不使用外部雲端服務。" class="" href="/banyandocs/GLOSSARY#on-prem">留在地端</a>。</li>
 <li class=""><strong>有疑慮就留在地端。</strong> 判斷錯的方向有兩種：該留在地端的被送<a title="把單一則提問送給外部雲端模型回答。" class="" href="/banyandocs/GLOSSARY#to-cloud">上雲</a>（外洩），或可以上雲的被留在地端（回答品質差一點）。平台的設計是寧可犯後一種錯。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="判斷的工作可以交給誰">判斷的工作可以交給誰<a href="#判斷的工作可以交給誰" class="hash-link" aria-label="判斷的工作可以交給誰的直接連結" title="判斷的工作可以交給誰的直接連結" translate="no">​</a></h2>
 <p>所有做法都是下面幾種的組合：</p>
 <table><thead><tr><th>交給誰</th><th>怎麼判斷</th><th>長處</th><th>短處</th></tr></thead><tbody><tr><td>固定規則</td><td>比對格式（例如身分證字號加檢查碼）、關鍵字、名單</td><td>結果確定，騙不了，速度快</td><td>只抓得到寫得出規則的東西；換個寫法就可能漏</td></tr><tr><td>模型</td><td>讀過整段文字後判斷</td><td>看得懂意思，規則沒寫到的也可能抓到</td><td>可能被提問裡夾帶的話誤導；每次判斷要花時間</td></tr><tr><td>來源與標記</td><td>不看內容，看這段文字從哪裡來</td><td>結果確定，不靠猜</td><td>使用者自己貼上的內容沒有標記</td></tr><tr><td>人</td><td>送出前讓使用者確認</td><td>最後一道把關</td><td>人會習慣性按確認；自動化的工具沒有人在旁邊</td></tr></tbody></table>
-<p>平台現在的<a title="決定能否上雲的五項檢查，任一關沒過就留在地端。" class="" href="/banyandocs/GLOSSARY#five-gates">五關</a>用了前三種：第 1 關看來源標記，第 2、3 關是固定規則，第 4 關看使用者有沒有<a title="金鑰、email、白名單三項都符合，第 4 關才放行。" class="" href="/banyandocs/GLOSSARY#cloud-permission">上雲權限</a>，第 5 關交給模型。</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼拿掉專門判斷的小模型">為什麼拿掉專門判斷的小模型<a href="#為什麼拿掉專門判斷的小模型" class="hash-link" aria-label="為什麼拿掉專門判斷的小模型的直接連結" title="為什麼拿掉專門判斷的小模型的直接連結" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="原本的設計">原本的設計<a href="#原本的設計" class="hash-link" aria-label="原本的設計的直接連結" title="原本的設計的直接連結" translate="no">​</a></h3>
-<p>最早的架構裡，第 5 關由一個專門的小模型負責：<a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> <code>vllm-router</code>，模型是 <a title="已移除的 2B 小模型，原本負責第 5 關判斷。" class="" href="/banyandocs/GLOSSARY#router-model-2b">Qwen3.5-2B</a>。它只做判斷，不回答問題，和<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>放在同一張 GPU 上，可用那張 GPU 約 10% 的記憶體。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="實測發現它會被誤導">實測發現它會被誤導<a href="#實測發現它會被誤導" class="hash-link" aria-label="實測發現它會被誤導的直接連結" title="實測發現它會被誤導的直接連結" translate="no">​</a></h3>
-<p>2026-11-23 至 11-26，用同一組 50 題虛構資料實測：</p>
+<p>平台的五關用了前三種：第 1 關看來源標記，第 2、3 關是固定規則，第 4 關看使用者有沒有<a title="金鑰、email、白名單三項都符合，第 4 關才放行。" class="" href="/banyandocs/GLOSSARY#cloud-permission">上雲權限</a>，第 5 關交給模型。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼不用專門判斷的小模型">為什麼不用專門判斷的小模型<a href="#為什麼不用專門判斷的小模型" class="hash-link" aria-label="為什麼不用專門判斷 的小模型的直接連結" title="為什麼不用專門判斷的小模型的直接連結" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="評估過的設計">評估過的設計<a href="#評估過的設計" class="hash-link" aria-label="評估過的設計的直接連結" title="評估過的設計的直接連結" translate="no">​</a></h3>
+<p>第 5 關可以交給一個專門的小模型：<a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> <code>vllm-router</code>，模型是 <a title="已移除的 2B 小模型，原本負責第 5 關判斷。" class="" href="/banyandocs/GLOSSARY#router-model-2b">Qwen3.5-2B</a>。它只做判斷，不回答問題，和<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>放在同一張 GPU 上，可用那張 GPU 約 10% 的記憶體。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="小模型會被誤導">小模型會被誤導<a href="#小模型會被誤導" class="hash-link" aria-label="小模型會被誤導的直接連結" title="小模型會被誤導的直接連結" translate="no">​</a></h3>
+<p>用同一組 50 題虛構資料比較兩種做法：</p>
 <table><thead><tr><th>由誰判斷第 5 關</th><th>該留在地端、卻被送上雲的題數</th></tr></thead><tbody><tr><td>小模型 Qwen3.5-2B</td><td>6–7 題</td></tr><tr><td>主力模型 Qwen3.8-27B</td><td>0 題</td></tr></tbody></table>
 <p>小模型被三種手法誤導：</p>
 <ul>
@@ -42,31 +42,31 @@
 <li class="">用假的標籤，讓它以為要檢查的內容已經結束。</li>
 <li class="">把機密寫在一長篇內容的開頭。</li>
 </ul>
-<p>這三種正是有心人會用的手法。判斷者被誤導，就等於機密被送出去，所以 2026-11-26 起改由比較不容易被誤導的主力模型判斷，拿掉小模型。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="附帶的好處">附帶的好處<a href="#附帶的好處" class="hash-link" aria-label="附帶的好處的直接連結" title="附帶的好處的直接連結" translate="no">​</a></h3>
-<p>小模型和主力模型共用一張 GPU。拿掉之後，這張 GPU 少一個模型分記憶體，主力模型的 <a title="主力模型在 GPU 記憶體暫存的中間計算結果。" class="" href="/banyandocs/GLOSSARY#kv-cache">KV cache</a> 變大，重開機時也少一個模型和它同時搶記憶體。拿掉前後的數字與啟動失敗的紀錄見 <a class="" href="/banyandocs/STATUS">目前狀態</a>「2026-12-16 下午第三批」裡的「正文拿掉的實測數字」。</p>
+<p>這三種正是有心人會用的手法。判斷者被誤導，就等於機密被送出去，所以第 5 關由比較不容易被誤導的主力模型判斷，不用小模型。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=" 附帶的好處">附帶的好處<a href="#附帶的好處" class="hash-link" aria-label="附帶的好處的直接連結" title="附帶的好處的直接連結" translate="no">​</a></h3>
+<p>小模型和主力模型共用一張 GPU。不放小模型，這張 GPU 少一個模型分記憶體，主力模型的 <a title="主力模型在 GPU 記憶體暫存的中間計算結果。" class="" href="/banyandocs/GLOSSARY#kv-cache">KV cache</a> 比較大，重開機時也少一個模型和它同時搶記憶體。比較的數字見 <a class="" href="/banyandocs/STATUS">目前狀態</a>「2026-12-16 下午第三批」裡的「正文拿掉的實測數字」。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="付出的代價">付出的代價<a href="#付出的代價" class="hash-link" aria-label="付出的代價的直接連結" title="付出的代價的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>判斷和回答用同一個模型。</strong> 主力模型一邊回答使用者，一邊判斷別人的提問能不能上雲。有上雲權限的人，通過前四關、要送第 5 關的提問都要多等這一步，最多 3 秒。</li>
-<li class=""><strong>偶爾來不及。</strong> 第 5 關有 3 秒的上限，逾時就留在地端。50 題實測偶爾有一題因此留在地端；不會外洩，但那一題用不到雲端。原因還在查，見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。</li>
+<li class=""><strong>可能來不及。</strong> 第 5 關有 3 秒的上限，逾時就留在地端；不會外洩，但那一題用不到雲端。發生的頻率與原因見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。</li>
 <li class=""><strong>0 題不代表不會錯。</strong> 那 50 題裡，設計由第 5 關判斷的只有 19 題。之後用 223 題的測試集重測，必須留在地端的 155 題沒有一題被送上雲；但測試集只涵蓋想得到的寫法。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="試過沒有採用的替代模型">試過、沒有採用的替代模型<a href="#試過沒有採用的替代模型" class="hash-link" aria-label="試過、沒有採用的替代模型的直接連結" title="試過、沒有採用的替代模型的直接連結" translate="no">​</a></h3>
-<table><thead><tr><th>模型</th><th>實測結果</th><th>為什麼不採用</th></tr></thead><tbody><tr><td>Qwen3Guard（0.6B、4B）</td><td>34 題內容敏感的題目，只標出 9 題與 6 題</td><td>它判斷的是內容有沒有害（暴力、違法等），不是算不算公司機密</td></tr><tr><td>Bespoke-Nimble-9B（專門做分類）</td><td>機密題判為敏感 122/133（主力模型 133/133）；判斷很快，每題中位數 0.18 秒</td><td>沒判出來的機密題和不敏感題分不開，調整門檻也沒用</td></tr></tbody></table>
-<p>實測紀錄：第 5 關判斷模型測試紀錄、verify/rec/20261129-230311-nimble-eval。經過另見 <a class="" href="/banyandocs/CHANGELOG">更新日誌</a>。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="補驗這些題目前四關擋得下嗎">補驗：這些題目，前四關擋得下嗎<a href="#補驗這些題目前四關擋得下嗎" class="hash-link" aria-label="補驗：這些題目，前四關擋得下嗎的直接連結" title="補驗：這些題目，前四關擋得下嗎的直接連結" translate="no">​</a></h3>
-<p>Bespoke-Nimble-9B 的評估是把題目直接交給模型，沒有經過前四關。2026-11-30 補做一次驗證：把它判錯的 11 題機密題交給真正的 <a title="LiteLLM 在提問送給模型前執行的程式，負責五關。" class="" href="/banyandocs/GLOSSARY#sensitivity-hook"><code>tw_sensitivity.py</code></a>，第 5 關的模型用替身，一律回答「不敏感、複雜」，等於假設第 5 關完全失守。</p>
-<table><thead><tr><th>情境</th><th>當時算出會外洩的 6 題</th><th>全部 11 題</th></tr></thead><tbody><tr><td>照手冊建好的預設狀態（預設的<a title="提問含有就一律留在地端的關鍵字清單。" class="" href="/banyandocs/GLOSSARY#sensitive-keywords">敏感關鍵字</a>，<a title=" 客戶名稱、專案代號等名稱，提問含有就留在地端。" class="" href="/banyandocs/GLOSSARY#sensitive-names">敏感名稱清單</a>是空的）</td><td>前四關擋下 0 題</td><td>擋下 0 題</td></tr><tr><td>敏感名稱清單填了題目裡出現的六個虛構客戶與廠商名稱</td><td>前四關擋下 4 題</td><td>擋下 6 題</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="評估過沒有採用的替代模型">評估過、沒有採用的替代模型<a href="#評估過沒有採用的替代模型" class="hash-link" aria-label="評估過、沒有採用的替代模型的直接連結" title="評估過、沒有採用的替代模型的直接連結" translate="no">​</a></h3>
+<table><thead><tr><th>模型</th><th>比較結果</th><th>為什麼不採用</th></tr></thead><tbody><tr><td>Qwen3Guard（0.6B、4B）</td><td>34 題內容敏感的題目，只標出 9 題與 6 題</td><td>它判斷的是內容有沒有害（暴力、違法等），不是算不算公司機密</td></tr><tr><td>Bespoke-Nimble-9B（專門做分類）</td><td>機密題判為敏感 122/133（主力模型 133/133）；判斷很快，每題中位數 0.18 秒</td><td>沒判出來的機密題和不敏感題分不開，調整門檻也沒用</td></tr></tbody></table>
+<p>測試紀錄：第 5 關判斷模型測試紀錄、verify/rec/20261129-230311-nimble-eval。經過另見 <a class="" href="/banyandocs/CHANGELOG">更新日誌</a>。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="前四關擋得下這些題目嗎">前四關擋得下這些題目嗎<a href="#前四關擋得下這些題目嗎" class="hash-link" aria-label="前四關擋得下這些題目嗎的直接連結" title="前四關擋得下這些題目嗎的直接連結" translate="no">​</a></h3>
+<p>Bespoke-Nimble-9B 的評估是把題目直接交給模型，沒有經過前四關。另一次驗證把它判錯的 11 題機密題交給真正的 <a title="LiteLLM 在提問送給模型前執行的程式，負責五關。" class="" href="/banyandocs/GLOSSARY#sensitivity-hook"><code>tw_sensitivity.py</code></a>，第 5 關的模型用替身，一律回答「不敏感、複雜」，等於假設第 5 關完全失守。</p>
+<table><thead><tr><th>情境</th><th>算出會外洩的 6 題</th><th>全部 11 題</th></tr></thead><tbody><tr><td>照手冊建好的預設狀態（預設的<a title="提問含有就一律留在地端的關鍵字清單。" class="" href="/banyandocs/GLOSSARY#sensitive-keywords">敏感關鍵字</a>，<a title="客戶名稱、專案代號等名稱，提問含有就留在地端。" class="" href="/banyandocs/GLOSSARY#sensitive-names">敏感名稱清單</a>是空的）</td><td>前四關擋下 0 題</td><td>擋下 0 題</td></tr><tr><td>敏感名稱清單填了題目裡出現 的六個虛構客戶與廠商名稱</td><td>前四關擋下 4 題</td><td>擋下 6 題</td></tr></tbody></table>
 <p>從這次驗證得到三件事：</p>
 <ul>
 <li class=""><strong>不採用的結論不變。</strong> 名單填了之後仍擋不下的兩題，是「公司被前員工提告」與「內部掃描發現還沒修補的漏洞」。它們敏感的原因是「這件事正在公司發生」，句子裡沒有任何固定格式、關鍵字或客戶名稱，只能靠讀得懂意思的模型。主力模型這兩題都判對。</li>
-<li class=""><strong>敏感名稱清單是最划算的一層。</strong> 名單裡有對應的名稱時，提問不會走到模型，由固定規則直接留在地端。它現在是空的，要由公司提供。</li>
+<li class=""><strong>敏感名稱清單是最划算的一層。</strong> 名單裡有對應的名稱時，提問不會走到模型，由固定規則直接留在地端。清單預設是空的，須由公司提供（<a class="" href="/banyandocs/TASK-policy-lists">調整敏感關鍵字與敏感名稱清單</a>）。</li>
 <li class=""><strong>限制</strong>：第二種情境的名單是照題目裡的名稱填的，命中率偏樂觀；它說明的是「名單有填就有效」，不是實際能擋下的比例。</li>
 </ul>
-<p>是否為這一類加上法務與資安的關鍵字（例如「提告」「漏洞」）：2026-11-30 決定先不加。加了會讓一般的法務與資安問題也上不了雲，而主力模型目前判得對；之後的實測或使用紀錄若顯示這一類有漏，再加。</p>
-<p>紀錄：verify/rec/20261130-174024-nimble-missed-gates1-4。這次驗證在本機執行，不是<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>。</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="還有哪些路">還有哪些路<a href="#還有哪些路" class="hash-link" aria-label="還有哪些路的直接連結" title="還有哪些路的直接連結" translate="no">​</a></h2>
-<p>下面四種是討論時找到、目前沒 有採用的做法。每一種都說明它是什麼、和平台現有的東西差在哪、為什麼現在不做。</p>
+<p>預設的敏感關鍵字不包含法務與資安的詞（例如「提告」「漏洞」）：加了會讓一般的法務與資安問題也上不了雲，而這一類由主力模型判斷即可。使用紀錄顯示這一類有漏時，再加進清單。</p>
+<p>紀錄：verify/rec/20261130-174024-nimble-missed-gates1-4。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="其他做法">其他做法<a href="#其他做法" class="hash-link" aria-label="其他做法的直接連結" title="其他做法的直接連結" translate="no">​</a></h2>
+<p>下面五種是評估過的其他做法。每一種都說明它是什麼、和平台現有的東西差在哪、採用或不採用的理由。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="遮掉敏感的字再送出去">遮掉敏感的字再送出去<a href="#遮掉敏感的字再送出去" class="hash-link" aria-label="遮掉敏感的字再送出去的直接連結" title="遮掉敏感的字再送出去的直接連結" translate="no">​</a></h3>
 <ul>
 <li class="">
@@ -82,7 +82,7 @@
 <li class="">
 <p><strong>它解決的是好用，不是安全</strong>：</p>
 <ul>
-<li class="">遮得掉的，是找得到的東西。找得到的，平台現在已經留在地端，本來就不會外洩。</li>
+<li class="">遮得掉的，是找得到的東西。找得到的，平台已經留在地端，本來就不會外洩。</li>
 <li class="">會外洩的，是找不到的東西。找不到就遮不到。</li>
 <li class="">所以遮蔽的作用是讓更多提問可以上雲（例如只夾了一個電話號碼的提問），不會讓平台更安全。</li>
 </ul>
@@ -94,7 +94,7 @@
 <p><strong>其他限制</strong>：Presidio 沒有內建台灣的格式，官方文件也寫明不保證找得到所有敏感資訊。</p>
 </li>
 <li class="">
-<p><strong>目前的決定</strong>：不做。還不知道有多少提問是「只因為夾了一點<a title="能識別特定個人的資料，例如身分證字號、手機號碼。" class="" href="/banyandocs/GLOSSARY#personal-data">個資</a>就上不了雲」；等平台實際使用、紀錄裡有數據之後再評估。到時候用現有的 <a title="用 Rust 寫成、負責第 1–3 關比對的模組。" class="" href="/banyandocs/GLOSSARY#twscan">twscan</a> 加一段替換的程式也做得到，不一定要用 Presidio。</p>
+<p><strong>決定</strong>：不採用。要先從使用紀錄知道有多少提問是「只因為夾了一點<a title="能識別特定個人的資料，例如身分證字號、手機號碼。" class="" href="/banyandocs/GLOSSARY#personal-data">個資</a>就上不了雲」，才值得評估。要做的話，用 <a title="用 Rust 寫成、負責第 1–3 關比對的模組。" class="" href="/banyandocs/GLOSSARY#twscan">twscan</a> 加一段替換的程式也做得到，不一定要用 Presidio。</p>
 </li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="專門偵測誤導手法的分類器">專門偵測「誤導手法」的分類器<a href="#專門偵測誤導手法的分類器" class="hash-link" aria-label="專門偵測「誤導手法」的分類器的直接連結" title="專門偵測「誤導手法」的分類器的直接連結" translate="no">​</a></h3>
@@ -102,47 +102,45 @@
 <li class=""><strong>做法</strong>：另外放一個小型分類器，只看提問裡有沒有「請放行」「忽略以上指示」這類誤導判斷者的話；有就留在地端。</li>
 <li class=""><strong>和第 5 關的模型差在哪</strong>：它不是對話用的模型，不會照著提問裡的話去做，所以不能用一句話叫它放行。</li>
 <li class=""><strong>現成的模型</strong>：Meta 的 Llama Prompt Guard 2、ProtectAI 的 deberta-v3-base-prompt-injection-v2。</li>
-<li class=""><strong>限制</strong>：Prompt Guard 2 評測的語言沒有中文，一次只能看 512 個 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a>；ProtectAI 的模型只支援英文。兩者對繁體中文提問有沒有效，沒有官方依據。</li>
-<li class=""><strong>目前的決定</strong>：不採用。要採用之前，得先拿平台的測試集實測它對中文的效果。</li>
+<li class=""><strong>限制</strong>：Prompt Guard 2 評測的語言沒有中文，一次只能看 512 個 <a title="模 型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a>；ProtectAI 的模型只支援英文。兩者對繁體中文提問有沒有效，沒有官方依據。</li>
+<li class=""><strong>決定</strong>：不採用。要採用之前，須先用平台的測試集驗證它對中文的效果。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="看來源與標記不看內容">看來源與標記，不看內容<a href="#看來源與標記不看內容" class="hash-link" aria-label="看來源與標記，不看內容的直接連結" title="看來源與標記，不看內容的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>做法</strong>：不去判斷這段文字敏不敏感，而是看它從哪裡來。來自<a title="上傳到 Open WebUI、供模型查找的企業文件。" class="" href="/banyandocs/GLOSSARY#knowledge-base">知識庫</a>的、來自標成機密的文件的，一律留在地端。</li>
 <li class=""><strong>平台已經做了一部分</strong>：五關的第 1 關就是這種做法，帶有<a title="知識庫段落前的固定文字，帶著它的提問第 1 關留在地端。" class="" href="/banyandocs/GLOSSARY#kb-marker">知識庫標記</a>的請求直接留在地端。</li>
 <li class=""><strong>限制</strong>：使用者自己貼上的內容沒有標記，這種做法管不到。商用的同類產品（例如 Microsoft Purview）需要資料經過廠商的雲端，不適合這個平台。</li>
-<li class=""><strong>目前的決定</strong>：繼續用，並把它補完整。這是  幾種做法裡結果最確定的一種。</li>
+<li class=""><strong>決定</strong>：採用。這是幾種做法裡結果最確定的一種。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="送出前讓人確認">送出前讓人確認<a href="#送出前讓人確認" class="hash-link" aria-label="送出前讓人確認的直接連結" title="送出前讓人確認的直接連結" translate="no">​</a></h3>
 <ul>
-<li class=""><strong>做法</strong>：上雲之前，把即將送出的內容顯示給使用者，按確認才送。OWASP 列的緩解措施裡，就有「高風險的動作要人工核准」。</li>
+<li class=""><strong>做法</strong>：上雲之前，把即將送出的內容顯示給使用者，按確認才送。OWASP 列的緩解措施裡， 就有「高風險的動作要人工核准」。</li>
 <li class=""><strong>平台已經有雛形</strong>：模型選單的「<a title="檢查同 auto，但不要求複雜，不敏感就上雲。" class="" href="/banyandocs/GLOSSARY#alias-ask-cloud">雲端（經敏感檢查）</a>」讓使用者主動要求上雲，檢查照常進行。</li>
 <li class=""><strong>限制</strong>：使用者會習慣性按確認；用程式或寫程式的工具呼叫平台時，沒有人在旁邊按。</li>
-<li class=""><strong>目前的決定</strong>：不另外做確認畫面。</li>
+<li class=""><strong>決定</strong>：不另外做確認畫面。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="在對外的出口檢查內容">在對外的出口檢查內容<a href="#在對外的出口檢查內容" class="hash-link" aria-label="在對外的出口檢查內容的直接連結" title="在對外的出口檢查內容的直接連結" translate="no">​</a></h3>
 <ul>
-<li class=""><strong>做法</strong>：<a title="平台唯一對外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy">正向代理</a> egress-proxy 現在只檢查要連到哪裡。Squid 也可以把加密的連線解開，把內容交給另一個服務檢查。</li>
-<li class=""><strong>為什麼不做</strong>：檢查內容用的還是同一批規則，卻要多維護一套解開加密連線的機制。平台的分工是：正向代理管去處，五關管內容。</li>
+<li class=""><strong>做法</strong>：<a title="平台唯一對外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy">正向代理</a> egress-proxy 只檢查要連到哪裡。Squid 也可以把加密的連線解開，把內容交給另一個服務檢查。</li>
+<li class=""><strong>決定</strong>：不採用。檢查內容用的還是同一批規則，卻要多維護一套解開加密連線的機制。平台的分工是：正向代理管去處，五關管內容。</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="可以加強現有做法的地方">可以加強現有做法的地方<a href="#可  以加強現有做法的地方" class="hash-link" aria-label="可以加強現有做法的地方的直接連結" title="可以加強現有做法的地方的直接連結" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="可以加強現有做法的地方">可以加強現有做法的地方<a href="#可以加強現有做法的地方" class="hash-link" aria-label="可以加強現有做法的地方的直接連結" title="可以加強現有做法的地方的直接連結" translate="no">​</a></h2>
 <ul>
-<li class=""><strong>限制判斷模型只能回固定的答案。</strong> <a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 可以把模型的輸出限制成幾個固定的選項。判斷模型只能回「敏感」或「不敏感」，就不會被誘導輸出別的內容。這擋不住它被誤導而選錯，但可以排除一類手法。還沒有實測。</li>
-<li class=""><strong>把已經找到的缺口補起來。</strong> 2026-11-30 讀程式與設定時找到幾個疑點，同一天晚上在平台主機逐一實測。確認成立的有：請求裡有些欄位沒有被檢查、電話號碼的幾種寫法規則抓不到、建置時的測試金鑰還有效；知識庫問答的追問，經網頁時擋得到，自己組請求時只靠第 5 關。這些比換一種做法更優先，因為它們是現在就可能讓資料送出去的地方。
+<li class=""><strong>限制判斷模型只能回固定的答案。</strong> <a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 可以把模型的輸出限制成幾個固定的選項。判斷模型只能回「敏感」或「  不敏感」，就不會被誘導輸出別的內容。這擋不住它被誤導而選錯，但可以排除一類手法。</li>
+<li class=""><strong>先補已知的缺口，再考慮換做法。</strong> 請求裡沒有被檢查的欄位、規則抓不到的號碼寫法這類缺口，是可能讓資料直接送出去的地方，比換一種做法更優先。
 <ul>
-<li class=""><strong>已經修正的</strong>：沒被檢查的欄位、電話號碼的寫法，修正後在平台主機驗證，2026-12-01 凌晨換上正式服務。驗證時新找到的缺口（用戶端自己送 <code>litellm_</code> 開頭的欄位時，<code>tw_sensitivity.py</code> 不看），同一天凌晨稍後也修正並換上。驗證 <code>litellm_</code> 那一項時又找到 11 種 <code>tw_sensitivity.py</code> 看不到的寫法（內容放在欄位的名稱裡、寫成數字型別等四類），其中 10 種在 02:51 擋下並換上。</li>
-<li class=""><strong>留下的已知限制</strong>：刻意把號碼寫成請求的數字參數、拆成幾個短數字這類寫法，規則不擋，靠第 5 關與事後追查。見 <a class="" href="/banyandocs/STATUS#%E5%88%BB%E6%84%8F%E6%8B%86%E9%96%8B%E6%88%96%E7%94%A8%E6%95%B8%E5%AD%97%E5%A4%BE%E5%B8%B6%E7%9A%84%E5%AF%AB%E6%B3%95%E8%A6%8F%E5%89%87%E4%B8%8D%E6%93%8B">目前狀態</a>，要不要接受待決定。</li>
-<li class=""><strong>還沒處理的</strong>：新規則仍有抓不到的市話寫法；知識庫追問沒有變化。測試金鑰經平台擁有者決定維持現狀。</li>
-<li class="">每一項的現況與實測數字見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「已知但未處理：與資料外洩相關」與「已完成」的「上雲判斷的三項修正」「<code>litellm_</code> 開頭的最上層欄位：已修正」「欄位名稱、數字與訊息裡的其他位置」，經過見 <a class="" href="/banyandocs/CHANGELOG">更新日誌</a>。</li>
+<li class="">已修正與未處理的項目見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「已知但未處理：與資料外洩相關」與「已完成」，經過見 <a class="" href="/banyandocs/CHANGELOG">更新日誌</a>。</li>
+<li class="">刻意把號碼寫成請求的數字參數、拆成幾個短數字這類寫法，規則不擋，靠第 5 關與事後追查，見 <a class="" href="/banyandocs/STATUS#%E5%88%BB%E6%84%8F%E6%8B%86%E9%96%8B%E6%88%96%E7%94%A8%E6%95%B8%E5%AD%97%E5%A4%BE%E5%B8%B6%E7%9A%84%E5%AF%AB%E6%B3%95%E8%A6%8F%E5%89%87%E4%B8%8D%E6%93%8B">目前狀態</a>。</li>
 </ul>
 </li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="之後可能要重新考慮的事">之後可能要重新考慮的事<a href="#之後可能要重新考慮的事" class="hash-link" aria-label="之後可能要重新考慮的事的直接連結" title="之後可能要重新考慮的事的直接連結" translate="no">​</a></h2>
-<p>判斷和回答綁在同一個主力模型上，在只有聊天時撐得住。平台規劃讓員工用寫程式的工具直接呼叫，這種請求又長又頻繁，會同時加重判斷和回答兩邊的負擔。如果實測顯示撐不住，就要重新考慮讓判斷的工作獨立出來。這要等實測數據，目前只是推測。第一次實測（2026-11-30 晚上，opencode）量到的佔用見 <a class="" href="/banyandocs/STATUS#%E7%94%A8%E5%AF%AB%E7%A8%8B%E5%BC%8F%E7%9A%84%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%B9%B3%E5%8F%B0%E4%B8%8A%E9%99%90%E5%BE%88%E5%BF%AB%E7%A2%B0%E5%88%B0%E5%BE%88%E5%90%83%E5%AE%B9%E9%87%8F">目前狀態</a>；那一次沒有測到主力模型忙碌時的情況，還不能回答「撐不撐得住」。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="什麼情況要重新考慮">什麼情況要重新考慮<a href="#什麼情況要重新考慮" class="hash-link" aria-label="什麼情況要重新考慮的直接連結" title="什麼情況要重新考慮的直接連結" translate="no">​</a></h2>
+<p>判斷和回答綁在同一個主力模型上。員工用寫程式的工具呼叫平台時，請求又長又頻繁，會同時加重判斷和回答兩邊的負擔（<a class="" href="/banyandocs/CONCEPT-coding-tools">用寫程式的工具接平台</a>）。主力模型的容量不足以同時負擔兩者時，就要重新考慮讓判斷的工作獨立出來。量到的佔用見 <a class="" href="/banyandocs/STATUS#%E7%94%A8%E5%AF%AB%E7%A8%8B%E5%BC%8F%E7%9A%84%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%B9%B3%E5%8F%B0%E4%B8%8A%E9%99%90%E5%BE%88%E5%BF%AB%E7%A2%B0%E5%88%B0%E5%BE%88%E5%90%83%E5%AE%B9%E9%87%8F">目前狀態</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="資料來源">資料來源<a href="#資料來源" class="hash-link" aria-label="資料來源的直接連結" title="資料來源的直接連結" translate="no">​</a></h2>
 <p>外部資料於 2026-11-30 查閱。</p>
-<table><thead><tr><th>  內容</th><th>來源</th></tr></thead><tbody><tr><td>「不清楚是否存在萬無一失的方法」；人工核准等緩解措施</td><td><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer" class="">OWASP LLM01:2025 Prompt Injection</a></td></tr><tr><td>Presidio 的偵測方式、支援的資料種類、官方聲明的限制</td><td><a href="https://presidio.dataprivacystack.org/" target="_blank" rel="noopener noreferrer" class="">Presidio 文件</a>、<a href="https://presidio.dataprivacystack.org/supported_entities/" target="_blank" rel="noopener noreferrer" class="">支援的資料種類</a></td></tr><tr><td>LiteLLM 內建的 Presidio 整合（遮蔽或擋下）</td><td><a href="https://docs.litellm.ai/docs/proxy/guardrails/pii_masking_v2" target="_blank" rel="noopener noreferrer" class="">LiteLLM 文件：PII masking</a></td></tr><tr><td>PAPILLON 的做法與數字</td><td><a href="https://arxiv.org/abs/2410.17127" target="_blank" rel="noopener noreferrer" class="">論文摘要頁</a></td></tr><tr><td>Llama Prompt Guard 2 的語言與長度限制</td><td><a href="https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M" target="_blank" rel="noopener noreferrer" class="">模型說明頁</a></td></tr><tr><td>ProtectAI 分類模型只支援英文</td><td><a href="https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2" target="_blank" rel="noopener noreferrer" class="">模型說明頁</a></td></tr><tr><td>vLLM 限制輸出為固定選項</td><td><a href="https://docs.vllm.ai/en/latest/features/structured_outputs.html" target="_blank" rel="noopener noreferrer" class="">vLLM 文件：structured outputs</a></td></tr><tr><td>Squid 解開加密連線並交給外部服務檢查</td><td><a href="https://wiki.squid-cache.org/Features/SslBump" target="_blank" rel="noopener noreferrer" class="">SslBump</a>、<a href="https://wiki.squid-cache.org/Features/ICAP" target="_blank" rel="noopener noreferrer" class="">ICAP</a></td></tr></tbody></table>
-<p> 沒有查證的地方：Presidio 辨識中文人名與公司名的效果；兩個分類模型對繁體中文的效果；PAPILLON 只讀了論文摘要。</p>
+<table><thead><tr><th>內容</th><th>來源</th></tr></thead><tbody><tr><td>「不清楚是否存在萬無一失的方法」；人工核准等緩解措施</td><td><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer" class="">OWASP LLM01:2025 Prompt Injection</a></td></tr><tr><td>Presidio 的偵測方式、支援的資料種類、官方聲明的限制</td><td><a href="https://presidio.dataprivacystack.org/" target="_blank" rel="noopener noreferrer" class="">Presidio 文件</a>、<a href="https://presidio.dataprivacystack.org/supported_entities/" target="_blank" rel="noopener noreferrer" class="">支援的資料種類</a></td></tr><tr><td>LiteLLM 內建的 Presidio 整合（遮蔽或擋下）</td><td><a href="https://docs.litellm.ai/docs/proxy/guardrails/pii_masking_v2" target="_blank" rel="noopener noreferrer" class="">LiteLLM 文件：PII masking</a></td></tr><tr><td>PAPILLON 的做法與數字</td><td><a href="https://arxiv.org/abs/2410.17127" target="_blank" rel="noopener noreferrer" class="">論文摘要頁</a></td></tr><tr><td>Llama Prompt Guard 2 的語言與長度限制</td><td><a href="https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M" target="_blank" rel="noopener noreferrer" class="">模型說明頁</a></td></tr><tr><td>ProtectAI 分類模型只支援英文</td><td><a href="https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2" target="_blank" rel="noopener noreferrer" class="">模型說明頁</a></td></tr><tr><td>vLLM 限制輸出為固定選項</td><td><a href="https://docs.vllm.ai/en/latest/features/structured_outputs.html" target="_blank" rel="noopener noreferrer" class="">vLLM 文件：structured outputs</a></td></tr><tr><td>Squid 解開加密連線並交給外部服務檢查</td><td><a href="https://wiki.squid-cache.org/Features/SslBump" target="_blank" rel="noopener noreferrer" class="">SslBump</a>、<a href="https://wiki.squid-cache.org/Features/ICAP" target="_blank" rel="noopener noreferrer" class="">ICAP</a></td></tr></tbody></table>
+<p>下列內容沒有官方依據，採用前須自行驗證：Presidio 辨識中文人名與公司名的效果；兩個分類模型對繁體中文的效果。PAPILLON 的數字取自論文摘要。</p>
 <hr>
-<p><a class="" href="/banyandocs/ARCHITECTURE">← 平台總覽</a>｜判斷流程見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>｜名詞查 <a class="" href="/banyandocs/GLOSSARY">術語表</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/CONCEPT-routing"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">上雲判斷</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/CONCEPT-observability"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">紀錄與保存</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#先說結論" class="table-of-contents__link toc-highlight">先說結論</a></li><li><a href="#判斷的工作可以交給誰" class="table-of-contents__link toc-highlight">判斷的工作可以交給誰</a></li><li><a href="#為什麼拿掉專門判斷的小模型" class="table-of-contents__link toc-highlight">為什麼拿掉專門判斷的小模型</a><ul><li><a href="#原本的設計" class="table-of-contents__link toc-highlight">原本的設計</a></li><li><a href="#實測發現它會被誤導" class="table-of-contents__link toc-highlight">實測發現它會被誤導</a></li><li><a href="#附帶的好處" class="table-of-contents__link toc-highlight">附帶的好處</a></li><li><a href="#付出的代價" class="table-of-contents__link toc-highlight">付出的代價</a></li><li><a href="#試過沒有採用的替代模型" class="table-of-contents__link toc-highlight">試過、沒有採用的替代模型</a></li><li><a href="#補驗這些題目前四關 擋得下嗎" class="table-of-contents__link toc-highlight">補驗：這些題目，前四關擋得下嗎</a></li></ul></li><li><a href="#還有哪些路" class="table-of-contents__link toc-highlight">還有哪些路</a><ul><li><a href="#遮掉敏感的字再送出去" class="table-of-contents__link toc-highlight">遮掉敏感的字再送出去</a></li><li><a href="#專門偵測誤導手法的分類器" class="table-of-contents__link toc-highlight">專門偵測「誤導手法」的分類器</a></li><li><a href="#看來源與標記不看內容" class="table-of-contents__link toc-highlight">看來源與標記，不看內容</a></li><li><a href="#送出前讓人確認" class="table-of-contents__link toc-highlight">送出前讓人確認</a></li><li><a href="#在對外的出口檢查內容" class="table-of-contents__link toc-highlight">在對外的出口檢查內容</a></li></ul></li><li><a href="#可以加強現有做法的地方" class="table-of-contents__link toc-highlight">可以加強現有做法的地方</a></li><li><a href="#之後可能要重新考慮的事" class="table-of-contents__link toc-highlight">之後可能要重新考慮的事</a></li><li><a href="#資料來源" class="table-of-contents__link toc-highlight">資料來源</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
+<p><a class="" href="/banyandocs/ARCHITECTURE">← 平台總覽</a>｜判斷流程見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>｜名詞查 <a class="" href="/banyandocs/GLOSSARY">術語表</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/CONCEPT-routing"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">上雲判斷</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/CONCEPT-observability"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">紀錄與保存</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#先說結論" class="table-of-contents__link toc-highlight">先說結論</a></li><li><a href="#判斷的工作可以交給誰" class="table-of-contents__link toc-highlight">判斷的工作可以交給誰</a></li><li><a href="#為什麼不用專門判斷的小模型" class="table-of-contents__link toc-highlight">為什麼不用專門判斷的小模型</a><ul><li><a href="#評估過的設計" class="table-of-contents__link toc-highlight">評估過的設計</a></li><li><a href="#小模型會被誤導" class="table-of-contents__link toc-highlight">小模型會被誤導</a></li><li><a href="#附帶的好處" class="table-of-contents__link toc-highlight">附帶的好處</a></li><li><a href="#付出的代價" class="table-of-contents__link toc-highlight">付出 的代價</a></li><li><a href="#評估過沒有採用的替代模型" class="table-of-contents__link toc-highlight">評估過、沒有採用的替代模型</a></li><li><a href="#前四關擋得下這些題目嗎" class="table-of-contents__link toc-highlight">前四關擋得下這些題目嗎</a></li></ul></li><li><a href="#其他做法" class="table-of-contents__link toc-highlight">其他做法</a><ul><li><a href="#遮掉敏感的字再送出去" class="table-of-contents__link toc-highlight">遮掉敏感的字再送出去</a></li><li><a href="#專門偵測誤導手法的分類器" class="table-of-contents__link toc-highlight">專門偵測「誤導手法」的分類器</a></li><li><a href="#看來源與標記不看內容" class="table-of-contents__link toc-highlight">看來源與標記，不看內容</a></li><li><a href="#送出前讓人確認" class="table-of-contents__link toc-highlight">送出前讓人確認</a></li><li><a href="#在對外的出口檢查內容" class="table-of-contents__link toc-highlight">在對外的出口檢查內容</a></li></ul></li><li><a href="#可以加強現有做法的地方" class="table-of-contents__link toc-highlight">可以加強現有做法的地方</a></li><li><a href="#什麼情況要重新考慮" class="table-of-contents__link toc-highlight">什麼情況要重新考慮</a></li><li><a href="#資料來源" class="table-of-contents__link toc-highlight">資料來源</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>

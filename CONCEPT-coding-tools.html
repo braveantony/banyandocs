@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">用寫程式的工具接平台 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="用寫程式的工具接平台 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-coding-tools" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"用寫程式的工具接平台","item":"https://braveantony.github.io/banyandocs/CONCEPT-coding-tools"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.fd1a4561.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.7345aa63.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.19b469c4.js" defer="defer"></script>
 </head>
 <body>
@@ -50,32 +50,32 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="個人金鑰維運">個人金鑰（維運）<a href="#個人金鑰維運" class="hash-link" aria-label="個人金鑰（維運）的直接連結" title="個人金鑰（維運）的直接連結" translate="no">​</a></h2>
 <p>Open WebUI 的個人金鑰功能預設是關的。要讓員工用寫程式的工具，建議這樣開：</p>
 <table><thead><tr><th>設定</th><th>建議</th><th>理由</th></tr></thead><tbody><tr><td>開給誰</td><td>預設權限維持關閉，另建一個群組，只對這個群組打開「產生個人金鑰」</td><td>不在群組裡的使用者產生不了金鑰</td></tr><tr><td>金鑰能用哪些端點</td><td>只准對話（<code>/api/chat/completions</code>）與模型清單（<code>/api/models</code>）</td><td>其他端點（例如讀聊天紀錄、使用者清單）用金鑰連不到</td></tr><tr><td>管理員帳號</td><td>不產生個人金鑰</td><td>管理員的權限比一般使用者大，金鑰外流的後果也大</td></tr><tr><td>盤點</td><td>定期列出有哪些帳號產生了金鑰；不該再用的人，請他在自己的帳號設定裡刪掉金鑰，並移出群組</td><td>個人金鑰沒有到期日，改密碼也不會讓金鑰失效</td></tr></tbody></table>
-<p>這個功能的幾個特性（依據是 Open WebUI 的原始碼；開放之前要在<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>實測一次，見 <a class="" href="/banyandocs/STATUS#%E5%AF%AB%E7%A8%8B%E5%BC%8F%E7%9A%84%E5%B7%A5%E5%85%B7%E5%90%84%E9%A0%85%E7%9A%84%E5%81%9A%E6%B3%95%E8%88%87%E9%82%84%E6%B2%92%E5%81%9A%E7%9A%84%E4%BA%8B">目前狀態</a>）：</p>
+<p>這個功能的幾個特性（依據是 Open WebUI 的原始碼；驗證狀況見 <a class="" href="/banyandocs/STATUS#%E5%AF%AB%E7%A8%8B%E5%BC%8F%E7%9A%84%E5%B7%A5%E5%85%B7%E5%90%84%E9%A0%85%E7%9A%84%E5%81%9A%E6%B3%95%E8%88%87%E9%82%84%E6%B2%92%E5%81%9A%E7%9A%84%E4%BA%8B">目前狀態</a>）：</p>
 <ul>
 <li class="">開關存在 Open WebUI 的資料庫。環境變數只在第一次啟動時當預設值；已經建好的機器要從管理介面改。</li>
 <li class="">每次用金鑰，Open WebUI 都會重新檢查開關與權限。把功能關掉、或把人移出群組，他的金鑰就不能用；但金鑰還在，再加回群組又能用。要真正收回，得把那一把金鑰刪掉。</li>
 <li class="">金鑰刪掉之後，帶著它的請求回 HTTP 401。</li>
 <li class="">管理介面沒有替別人刪金鑰的按鈕：只有使用者自己能在帳號設定裡刪。使用者不配合時，要由管理員刪掉資料庫裡那一列。</li>
-<li class="">一個帳號一把，沒有到期日；資料庫裡存的是金鑰本身，不是雜湊，所以資料庫的備份要當成機密保管。</li>
+<li class="">一個帳號一把，沒有到期日  ；資料庫裡存的是金鑰本身，不是雜湊，所以資料庫的備份要當成機密保管。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="opencode-的建議設定">opencode 的建議設定<a href="#opencode-的建議設定" class="hash-link" aria-label="opencode 的建議設定的直接連結" title="opencode 的建議設定的直接連結" translate="no">​</a></h2>
-<table><thead><tr><th>設定</th><th>建議值</th><th>理由</th></tr></thead><tbody><tr><td><code>baseURL</code></td><td><code>https://ai.&lt;網域&gt;/api</code></td><td>經入口連到 Open WebUI</td></tr><tr><td>金鑰</td><td>自己在 Open WebUI 產生的個人金鑰</td><td>身分、<a title="金鑰、email、白名單三項都符合，第 4 關才放行。" class="" href="/banyandocs/GLOSSARY#cloud-permission">上雲權限</a>、紀錄都跟著帳號</td></tr><tr><td>模型</td><td><code>local-main</code></td><td>地端的<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>。寫程式時讀進來的多半是原始碼，<a title="把單一則提問送給外部雲端模型回答。" class="" href="/banyandocs/GLOSSARY#to-cloud">上雲</a>判斷把原始碼當成敏感內容，選 <a title="經五關檢查，決定由地端或雲端回答的預設別名。" class="" href="/banyandocs/GLOSSARY#alias-auto"><code>auto</code></a> 或 <a title="檢查同 auto，但不要求複雜，不敏感就上雲。" class="" href="/banyandocs/GLOSSARY#alias-ask-cloud"><code>ask-cloud</code></a> 多數請求也留在地端（見下方「多數請求留在地端」）</td></tr><tr><td>產生標題用的模型</td><td><code>local-main</code></td><td>標題請求含使用者的第一句<a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>，帳號 在上雲白名單上時可能上雲。兩個都寫地端，整個任務都留在地端，和使用者的預期一致</td></tr><tr><td><code>context</code>（一則請求的輸入加輸出最多幾個 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a>）</td><td><code>262144</code></td><td>和平台主力模型的單則上限（<code>plan.env</code> 的 <a title="單一請求的輸入加輸出 token 上限。" class="" href="/banyandocs/GLOSSARY#context-length"><code>MAIN_CTX</code></a>）相同</td></tr><tr><td><code>output</code></td><td><code>4096</code></td><td>每一則保留給回答的 token 數。輸入最多是 <code>context</code> 減去它</td></tr><tr><td>工具</td><td>關掉用不到的</td><td>每一則請求都附上全部工具的說明</td></tr></tbody></table>
+<table><thead><tr><th>設定</th><th>建議值</th><th>理由</th></tr></thead><tbody><tr><td><code>baseURL</code></td><td><code>https://ai.&lt;網域&gt;/api</code></td><td>經入口連到 Open WebUI</td></tr><tr><td>金鑰</td><td>自己在 Open WebUI 產生的個人金鑰</td><td>身分、<a title="金鑰、email、白名單三項都符合，第 4 關才放行。" class="" href="/banyandocs/GLOSSARY#cloud-permission">上雲權限</a>、紀錄都跟著帳號</td></tr><tr><td>模型</td><td><code>local-main</code></td><td>地端的<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>。寫程式時讀進來的多半是原始碼，<a title="把單一則提問送給外部雲端模型回答。" class="" href="/banyandocs/GLOSSARY#to-cloud">上雲</a>判斷把原始碼當成敏感內容，選 <a title="經五關檢查，決定由地端或雲端回答的預設別名。" class="" href="/banyandocs/GLOSSARY#alias-auto"><code>auto</code></a> 或 <a title="檢查同 auto，但不要求複雜，不敏感就上雲。" class="" href="/banyandocs/GLOSSARY#alias-ask-cloud"><code>ask-cloud</code></a> 多數請求也留在地端（見下方「多數請求留在地端」）</td></tr><tr><td>產生標題用的模型</td><td><code>local-main</code></td><td>標題請求含使用者的第一句<a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>，帳號在上雲白名單上時可能上雲。兩個都寫地端，整個任務都留在地端，和使用者的預期一致</td></tr><tr><td><code>context</code>（一則請求的輸入加輸出最多幾個 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a>）</td><td><code>262144</code></td><td>和平台主力模型的單則上限（<code>plan.env</code> 的 <a title="單一請求的輸入加輸出 token 上限。" class="" href="/banyandocs/GLOSSARY#context-length"><code>MAIN_CTX</code></a>）相同</td></tr><tr><td><code>output</code></td><td><code>4096</code></td><td>每一則保留給回答的 token 數。輸入最多是 <code>context</code> 減去它</td></tr><tr><td>工具</td><td>關掉用不到的</td><td>每一則請求都附上全部工具的說明</td></tr></tbody></table>
 <p><strong><code>context</code> 為什麼要和平台相同</strong></p>
 <ul>
 <li class=""><code>context</code> 是告訴 opencode「模型一則請求最多能收多少 token」的設定。平台實際的上限是 <code>plan.env</code> 的 <code>MAIN_CTX</code>（<a class="" href="/banyandocs/manual/host/10-plan-env">安裝 plan.env</a>），建議值是 <code>262144</code>。</li>
 <li class="">真正決定請求收不收的是平台：超過 <code>MAIN_CTX</code> 的請求，平台直接回 HTTP 400，設定檔寫多少都一樣。所以設定檔寫和平台相同的值，opencode 顯示與計算用的上限才是真的那一個，員工回報問題時雙方講的也是同一個數字。</li>
 <li class="">平台的 <code>MAIN_CTX</code> 改了，員工的設定檔也要跟著改成同一個值。</li>
 </ul>
-<p><strong>怎麼查平台的單則上限</strong>（維運）：在平台主機執行。第一道看設定值，第二道看主力模型啟動時實際採用的值：</p>
+<p><strong>怎麼查平台的單則上限</strong>（維運）：在<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>執行。第一道看設定值，第二道看主力模型啟動時實際採用的值：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">grep &#x27;^MAIN_CTX=&#x27; $HOME/srv/env/plan.env</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman logs vllm-main 2&gt;&amp;1 | grep &quot;GPU KV cache size&quot; | tail -1</span><br></div></code></pre></div></div>
 <p>執行結果的格式（<code>&lt;…&gt;</code> 的值每台機器不同）：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">MAIN_CTX=262144</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">(EngineCore pid=&lt;編號&gt;) INFO &lt;時間&gt; [kv_cache_utils.py:&lt;行號&gt;] GPU KV cache size: &lt;token 數&gt; tokens, Maximum concurrency for 262,144 tokens per request: &lt;倍數&gt;x</span><br></div></code></pre></div></div>
 <p>怎樣算一致：第一行等號後面的數字，和第二行 <code>Maximum concurrency for</code> 後面的數字相同（第二行有千位的逗號）。opencode 的 <code>context</code> 就寫這個數字。</p>
 <ul>
-<li class="">兩個數字不同：<code>plan.env</code> 改過，但主力模型還沒有用新的值重新啟動。以第二行為準，那是平台現在實際的上限。</li>
+<li class="">兩個數字不同：<code>plan.env</code> 改過，但主力模型還沒有用新的值重新啟動。以第二行為準，那是平台實際的上限。</li>
 <li class="">第二道沒有輸出：主力模型還沒有載入完成，等一兩分鐘再執行一次。</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="會遇到的情況">會遇到的情況<a href="#會遇到的情況" class="hash-link" aria-label="會遇到的情況的直接連結" title="會遇到的情況的  直接連結" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="會遇到的情況">會遇到的情況<a href="#會遇到的情況" class="hash-link" aria-label="會遇到的情況的直接連結" title="會遇到的情況的直接連結" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="每一則請求都很長">每一則請求都很長<a href="#每一則請求都很長" class="hash-link" aria-label="每一則請求都很長的直接連結" title="每一則請求都很長的直接連結" translate="no">​</a></h3>
 <ul>
 <li class="">opencode 每一則請求都附上它自己的系統提示，以及全部工具的說明。還沒開始做事，請求就已經有相當的長度；工具說明佔其中大部分。</li>
@@ -90,7 +90,7 @@
 <ul>
 <li class="">每壓縮一次，任務就多等一段時間。</li>
 <li class="">任務做得完，但 opencode 的結束碼是 1（表示過程中有錯）。用腳本呼叫 opencode 時，不能只看結束碼判斷成敗。</li>
-<li class=""> 壓縮之後，模型手上只有摘要，可能只讀了檔案的一部分卻回答「已讀完」。答案可能漏掉內容，而使用者看不出來。</li>
+<li class="">壓縮之後，模型手上只有摘要  ，可能只讀了檔案的一部分卻回答「已讀完」。答案可能漏掉內容，而使用者看不出來。</li>
 </ul>
 </li>
 <li class="">建議：一次要讀很多檔的任務拆成幾個小任務；重要的結論回頭核對原始檔。</li>
@@ -100,7 +100,7 @@
 <ul>
 <li class=""><strong>讀了原始碼</strong>：opencode 讀檔時，檔案內容放進請求。第 5 關把原始碼當成敏感內容，讀過原始碼之後的請求就留在地端。</li>
 <li class=""><strong><a title="本專案的叫法：第 1–3 關比對的合併文字。" class="" href="/banyandocs/GLOSSARY#full-text">全文</a>超過 2 萬字</strong>：上雲判斷第一步看全文長度，超過 2 萬字就直接留在地端（<a title="上雲判斷記下的去處理由，例如 tw-pii。" class="" href="/banyandocs/GLOSSARY#reason-code">原因碼</a> <code>too-long</code>）。這個 2 萬字和上面的單則上限 <code>MAIN_CTX</code> 是兩回事。讀了幾個檔之後，全文很容易超過。</li>
-<li class=""><strong>工具說明沒有登記</strong>：opencode 每一則都附上全部工具的說明與它自己的系統提示。<a class="" href="/banyandocs/manual/cloud/05-fingerprints">登記工具指紋與 opencode 範本</a> 已經在 <a title="存放敏感關鍵字、敏感名稱清單與上雲白名單的設定檔。" class="" href="/banyandocs/GLOSSARY#policy-yaml"><code>policy.yaml</code></a> 登記 opencode 1.18.3 的工具說明與系統提示，登記過的不算進 2 萬字、也不 送第 5 關。版本或設定和登記的不同時就對不上，工具說明算進全文，第一則就超過 2 萬字（見下方「登記 opencode 的工具說明」）。</li>
+<li class=""><strong>工具說明沒有登記</strong>：opencode 每一則都附上全部工具的說明與它自己的系統提示。<a class="" href="/banyandocs/manual/cloud/05-fingerprints">登記工具指紋與 opencode 範本</a> 已經在 <a title="存放敏感關鍵字、敏感名稱清單與上雲白名單的設定檔。" class="" href="/banyandocs/GLOSSARY#policy-yaml"><code>policy.yaml</code></a> 登記 opencode 1.18.3 的工具說明與系統提示，登記過的不算進 2 萬字、也不送第 5 關。版本或設定和登記 的不同時就對不上，工具說明算進全文，第一則就超過 2 萬字（見下方「登記 opencode 的工具說明」）。</li>
 </ul>
 <p><strong>例外是「產生標題」那一則</strong>：opencode 每個任務開始時，會另外送一則請求產生標題。它含使用者的第一句提問、不帶工具說明，帳號又在上雲白名單上時，這一則照一般提問判斷，可能上雲。建議設定把產生標題用的模型寫成 <code>local-main</code>，就是為了這一則。</p>
 <p><strong>怎麼查某一則有沒有上雲</strong>（維運）：在 Langfuse 點開那一筆紀錄，看標籤 <code>route:&lt;local 或 cloud&gt;</code> 與 <code>reason:&lt;原因碼&gt;</code>（<a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a>）。</p>
@@ -112,7 +112,7 @@
 </ul>
 <p><strong>怎麼查容量夠不夠</strong>（維運）</p>
 <ul>
-<li class="">看 Grafana「Banyan <a title="讀進文字後產生回答的模型，  英文縮寫 LLM。" class="" href="/banyandocs/GLOSSARY#llm">LLM</a> 服務」儀表板的「KV cache 使用率」，或在 Prometheus 查 <code>vllm:kv_cache_usage_perc</code>（<a class="" href="/banyandocs/manual/obs/overview">Prometheus 與 Grafana</a>）。</li>
+<li class="">看 Grafana「Banyan <a title="讀進文字後產生回答的模型，英文縮寫 LLM。" class="" href="/banyandocs/GLOSSARY#llm">LLM</a> 服務」儀表板的「KV cache 使用率」，或在 Prometheus 查 <code>vllm:kv_cache_usage_perc</code>（<a class="" href="/banyandocs/manual/obs/overview">Prometheus 與 Grafana</a>）。</li>
 <li class="">使用率持續超過 90% 時，警報 <code>VllmKvCacheHigh</code> 會發出，代表同時的請求已經快把 KV cache 用完，要減少同時使用的人數。</li>
 <li class="">要看哪些請求是 opencode 送的：在 Langfuse 用「使用者」篩選，系統提示開頭是 <code>You are opencode</code> 的就是。</li>
 </ul>
@@ -125,7 +125,7 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="員工電腦上的事由員工負責">員工電腦上的事由員工負責<a href="#員工電腦上的事由員工負責" class="hash-link" aria-label="員工電腦上的事由員工負責的直接連結" title="員工電腦上的事由員工負責的直接連結" translate="no">​</a></h2>
 <ul>
-<li class="">寫程式的工具會在員工自己的電腦上讀檔、改檔、執 行指令。能讀哪些資料夾、能不能不問就執行指令，由工具自己的權限設定決定，平台管不到。</li>
+<li class="">寫程式的工具會在員工自己的電腦上讀檔、改檔、執行指令。能讀哪些資料夾、能不能不問就執行指令，由工具自己的權限設定決定，平台管不到。</li>
 <li class="">工具讀進來的檔案內容會放進請求，送到平台並留在紀錄裡。不該送出的檔案（例如含密碼的設定檔），不要放在工具讀得到的資料夾。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="登記-opencode-的工具說明維運">登記 opencode 的工具說明（維運）<a href="#登記-opencode-的工具說明維運" class="hash-link" aria-label="登記 opencode 的工具說明（維運）的直接連結" title="登記 opencode 的工具說明（維運）的直接連結" translate="no">​</a></h2>
@@ -154,27 +154,27 @@
 <li class="">工作目錄名稱本身敏感（例如含客戶名稱）時照樣留在地端。</li>
 </ul>
 </li>
-<li class=""><strong>讀了原始碼之後仍會留在地端</strong>：opencode 讀檔時，檔案內容放在工具結果裡，照常過全部關  卡；第 5 關照「原始碼算敏感」的規則判斷。登記只讓「還沒讀檔」或讀的內容不敏感的請求有機會上雲。</li>
+<li class=""><strong>讀了原始碼之後仍會留在地端</strong>：opencode 讀檔時，檔案內容放在工具結果裡，照常過全部關卡；第 5 關照「原始碼算敏感」  的規則判斷。登記只讓「還沒讀檔」或讀的內容不敏感的請求有機會上雲。</li>
 <li class=""><strong>Open WebUI 的<a title="Open WebUI 交給模型呼叫的工具，例如查知識庫。" class="" href="/banyandocs/GLOSSARY#builtin-tools">內建工具</a>也是同一套</strong>：登記成 <code>tool_fingerprints.builtin</code>。差別是內建工具上雲前會被刪掉，opencode 的工具不刪。詳見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a> 的「Open WebUI 的內建工具與登記過的工具」。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="自己寫程式接平台時工具不要取這-28-個名稱">自己寫程式接平台時，工具不要取這 28 個名稱<a href="#自己寫程式接平台時工具不要取這-28-個名稱" class="hash-link" aria-label="自己寫程式接平台時，工具不要取這 28 個名稱的直接連結" title="自己寫程式接平台時，工具不要取這 28 個名稱的直接連結" translate="no">​</a></h2>
 <p>Open WebUI 0.13.5 會把內部資料讀回對話的內建工具有 28 個：<a title="上傳到 Open WebUI、供模型查找的企業文件。" class="" href="/banyandocs/GLOSSARY#knowledge-base">知識庫</a> 10 個、記憶 4 個、筆記 2 個、其他對話 2 個、對話附檔 4 個、頻道訊息 4 個、使用者名單 1 個、行事曆 1 個。上雲判斷的第 1 關把歷史裡這些工具的呼叫紀錄，當成「這段對話讀過內部資料」，整段對話一律留在地端（原因碼 <code>kb-context</code>）。</p>
-<p>自己寫的程式或寫程式的工具，若有自訂工具剛好取了其中一個名稱，請求就會被當成讀過知識庫而留在地端，用不到雲端。不會外洩，只是使用者看不出原因。這是已知的限制，自訂工具請避開下面這些名稱：</p>
+<p>自己寫的程式或寫程式的工具，若有自訂工具剛好取了其中一個名稱，請求就會被當成讀過知識庫而留在地端，用不到雲端。不會外洩，只是使用者看不出原因。自訂工具請避開下面這些名稱：</p>
 <table><thead><tr><th>類別</th><th>名稱</th></tr></thead><tbody><tr><td>知識庫</td><td><code>query_knowledge_files</code>、<code>search_knowledge_files</code>、<code>grep_knowledge_files</code>、<code>view_knowledge_file</code>、<code>list_knowledge</code>、<code>view_file</code>、<code>query_knowledge_bases</code>、<code>search_knowledge_bases</code>、<code>list_knowledge_bases</code>、<code>kb_exec</code></td></tr><tr><td>記憶</td><td><code>search_memories</code>、<code>list_memories</code>、<code>list_memory_paths</code>、<code>read_memory_path</code></td></tr><tr><td>筆記</td><td><code>search_notes</code>、<code>view_note</code></td></tr><tr><td>其他對話</td><td><code>search_chats</code>、<code>view_chat</code></td></tr><tr><td>對話附檔</td><td><code>list_chat_files</code>、<code>query_chat_files</code>、<code>grep_chat_files</code>、<code>display_file</code></td></tr><tr><td>頻道訊息</td><td><code>search_channels</code>、<code>search_channel_messages</code>、<code>view_channel_message</code>、<code>view_channel_thread</code></td></tr><tr><td>使用者名單</td><td><code>search_users</code></td></tr><tr><td>行事曆</td><td><code>search_calendar_events</code></td></tr></tbody></table>
 <ul>
 <li class="">例子：自己寫的程式有一個讀本機檔案的工具叫 <code>view_file</code>。模型呼叫過它一次之後，同一段對話的追問都會留在地端。改名成 <code>read_local_file</code> 就不會。</li>
 <li class="">名單在 <code>tw_sensitivity.py</code> 的 <code>KB_TOOLS</code>，以程式為準。升級 Open WebUI 之後要重新核對。</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="實測紀錄在哪裡">實測紀錄在哪裡<a href="#實測紀錄在哪裡" class="hash-link" aria-label="實測紀錄在哪裡的直接連結" title="實測紀錄在哪裡的直接連結" translate="no">​</a></h2>
-<p>這一頁的說法來自兩輪實測。數字與過程不寫在這裡：</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="驗證紀錄">驗證紀錄<a href="#驗證紀錄" class="hash-link" aria-label="驗證紀錄的直接連結" title="驗證紀錄的直接連結" translate="no">​</a></h2>
+<p>這一頁的依據是兩輪驗證，數字與過程另外存放：</p>
 <ul>
-<li class="">摘要與還沒做的事：<a class="" href="/banyandocs/STATUS#%E7%94%A8%E5%AF%AB%E7%A8%8B%E5%BC%8F%E7%9A%84%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%B9%B3%E5%8F%B0%E4%B8%8A%E9%99%90%E5%BE%88%E5%BF%AB%E7%A2%B0%E5%88%B0%E5%BE%88%E5%90%83%E5%AE%B9%E9%87%8F">目前狀態</a>。</li>
+<li class="">摘要與未完成的項目：<a class="" href="/banyandocs/STATUS#%E7%94%A8%E5%AF%AB%E7%A8%8B%E5%BC%8F%E7%9A%84%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%B9%B3%E5%8F%B0%E4%B8%8A%E9%99%90%E5%BE%88%E5%BF%AB%E7%A2%B0%E5%88%B0%E5%BE%88%E5%90%83%E5%AE%B9%E9%87%8F">目前狀態</a>。</li>
 <li class="">opencode 經 Open WebUI 與管理入口的實測紀錄 第一部分：經 Open WebUI 的那一輪，以及個人金鑰功能的原始碼依據。</li>
 <li class="">opencode 接平台實測紀錄：直接連 LiteLLM 的那一輪。</li>
 <li class="">上雲判斷三項修正的驗證紀錄 第 6 節、<a title="沒有敏感內容的提問被判成敏感、留在地端。" class="" href="/banyandocs/GLOSSARY#false-positive">誤判</a>修正的驗證紀錄 第 2 節 (b)：<code>tw_sensitivity.py</code> 改版之後用 opencode 重跑的結果。</li>
 <li class="">以 <code>verify/</code> 開頭的路徑，是手冊所在 repo 裡的實測紀錄；公開網站上沒有這些檔案。</li>
 </ul>
 <hr>
-<p>相關頁面：<a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>｜<a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a>｜<a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a>｜<a class="" href="/banyandocs/STATUS">目前狀態</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/CONCEPT-gpu"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">GPU 與模型配置</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/OPERATIONS"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">日常操作</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#先看結論" class="table-of-contents__link toc-highlight">先看結論</a></li><li><a href="#怎麼連經-open-webui用個人金鑰" class="table-of-contents__link toc-highlight">怎麼連：經 Open WebUI，用個人金鑰</a></li><li><a href="#個人 金鑰維運" class="table-of-contents__link toc-highlight">個人金鑰（維運）</a></li><li><a href="#opencode-的建議設定" class="table-of-contents__link toc-highlight">opencode 的建議設定</a></li><li><a href="#會遇到的情況" class="table-of-contents__link toc-highlight">會遇到的情況</a><ul><li><a href="#每一則請求都很長" class="table-of-contents__link toc-highlight">每一則請求都很長</a></li><li><a href="#讀很多檔時會碰到單則上限" class="table-of-contents__link toc-highlight">讀很多檔時會碰到單則上限</a></li><li><a href="#多數請求留在地端" class="table-of-contents__link toc-highlight">多數請求留在地端</a></li><li><a href="#很吃主力模型的容量" class="table-of-contents__link toc-highlight">很吃主力模型的容量</a></li><li><a href="#紀錄比較大" class="table-of-contents__link toc-highlight">紀錄比較大</a></li></ul></li><li><a href="#員工電腦上的事由員工負責" class="table-of-contents__link toc-highlight">員工電腦上的事由員工負責</a></li><li><a href="#登記-opencode-的工具說明維運" class="table-of-contents__link toc-highlight">登記 opencode 的工具說明（維運）</a></li><li><a href="#自己寫程式接平台時工具不要取這-28-個名稱" class="table-of-contents__link toc-highlight">自己寫程式接平台時，工具不要取這 28 個名稱</a></li><li><a href="#實測紀錄在哪裡" class="table-of-contents__link toc-highlight">實測紀錄在哪裡</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
+<p>相關頁面：<a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>｜<a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a>｜<a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a>｜<a class="" href="/banyandocs/STATUS">目前狀態</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/CONCEPT-gpu"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">GPU 與模型配置</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/OPERATIONS"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">日常操作</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#先看結論" class="table-of-contents__link toc-highlight">先看結論</a></li><li><a href="#怎麼連經-open-webui用個人金鑰" class="table-of-contents__link toc-highlight">怎麼連：經 Open WebUI，用個人金鑰</a></li><li><a href="#個人金鑰維運" class="table-of-contents__link toc-highlight">個人金鑰（維運）</a></li><li><a href="#opencode-的建議設定" class="table-of-contents__link toc-highlight">opencode 的建議設定</a></li><li><a href="#會遇到的情況" class="table-of-contents__link toc-highlight">會遇到的情況</a><ul><li><a href="#每一則請求都很長" class="table-of-contents__link toc-highlight">每一則請求都很長</a></li><li><a href="#讀很多檔時會碰到單則上限" class="table-of-contents__link toc-highlight">讀很多檔時會碰到單則上限</a></li><li><a href="#多數請求留在地端" class="table-of-contents__link toc-highlight">多數請求留在地端</a></li><li><a href="#很吃主力模型的容量" class="table-of-contents__link toc-highlight">很吃主力模型的容量</a></li><li><a href="#紀錄比較大" class="table-of-contents__link toc-highlight">紀錄比較大</a></li></ul></li><li><a href="#員工電腦上的事由員工負責" class="table-of-contents__link toc-highlight">員工電腦上的事由員工負責</a></li><li><a href="#登記-opencode-的工具說明維運" class="table-of-contents__link toc-highlight">登記 opencode 的工具說明（維運）</a></li><li><a href="#自己寫程式接平台時工具不要取這-28-個名稱" class="table-of-contents__link toc-highlight">自己寫程式接平台時，工具不要取這 28 個名稱</a></li><li><a href="#驗證紀錄" class="table-of-contents__link toc-highlight">驗證紀錄</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>
