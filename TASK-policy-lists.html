@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">調整敏感關鍵字與敏感名稱清單 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-policy-lists"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="調整敏感關鍵字與敏感名稱清單 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-policy-lists"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-policy-lists" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-policy-lists" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"調整敏感關鍵字與敏感名稱清單","item":"https://braveantony.github.io/banyandocs/TASK-policy-lists"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.281a1455.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.cdd53f3e.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.5fd5ec5b.js" defer="defer"></script>
 </head>
 <body>
@@ -45,7 +45,7 @@
 <li class="">詞本身含有空白時，不能用這個方式加入。</li>
 <li class="">詞裡不要有 <code>*</code>、<code>?</code>、<code>[</code>：shell 會把它們當成檔名的萬用字元，可能換成目前目錄下的檔名。</li>
 </ul>
-<p>修改前會先備份 <code>policy.yaml</code>，備份檔名是 <code>policy.yaml.bak-&lt;日期&gt;-&lt;時間&gt;</code>。最後會重建 LiteLLM 的 <a title="共用網路的一組 container。" class="" href="/banyandocs/GLOSSARY#pod">pod</a>，平台主機實測約 32 秒；這段時間送出的提問會失敗，建議避開使用尖峰。</p>
+<p>修改前會先備份 <code>policy.yaml</code>，備份檔名是 <code>policy.yaml.bak-&lt;日期&gt;-&lt;時間&gt;</code>。最後會重建 LiteLLM 的 <a title="共用網路的一組 container。" class="" href="/banyandocs/GLOSSARY#pod">pod</a>，指令等 LiteLLM <a title="服務已能接請求，wait-ready 檢查通過。" class="" href="/banyandocs/GLOSSARY#ready">就緒</a>才回來（等待上限 5 分鐘）；這段時間送出的提問會失敗，建議避開使用尖峰。</p>
 <p>第一格載入環境變數，選要改哪一份清單、要加入還是移除：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/load.sh</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">K=sensitive_names</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">OP=add</span><br></div></code></pre></div></div>
 <p>第二格是要加入或移除的詞：</p>
@@ -60,7 +60,7 @@
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sensitive_names： [&#x27;虛構公司甲乙丙丁一&#x27;, &#x27;虛構公司甲乙丙丁二&#x27;, &#x27;虛構公司甲乙丙丁三&#x27;, &#x27;虛構公司甲乙丙丁四&#x27;, &#x27;虛構公司甲乙丙丁五&#x27;, &#x27;虛構公司甲乙丙丁六&#x27;, &#x27;虛構公司甲乙丙丁七&#x27;, &#x27;虛構公司甲乙丙丁八&#x27;, &#x27;虛構公司甲乙丙丁九&#x27;, &#x27;虛構公司甲乙丙丁十&#x27;, &#x27;虛構專案代號十一&#x27;, &#x27;虛構專案代號十二&#x27;]</span><br></div></code></pre></div></div>
 <ul>
 <li class="">修改後的完整清單，要看得到剛加入的詞（移除時則不應該再出現）。上例是平台主機把 <code>V</code> 換成 12 個虛構的名稱、一次加入的結果；照上面的 <code>V</code> 執行時，這一行是 <code>sensitive_names： [&#x27;甲公司&#x27;, &#x27;專案藍鯨&#x27;]</code>。</li>
-<li class="">清單再長，在 <code>policy.yaml</code> 裡也只佔一行（程式裡的 <code>width=4096</code>）。上例那 12 個名稱寫進 <code>policy.yaml</code> 後是一行 147 個字元，沒有換行，LiteLLM 正常<a title="服務已能接請求，wait-ready 檢查通過。" class="" href="/banyandocs/GLOSSARY#ready">就緒</a>。測試後已用 <code>OP=remove</code> 全部移除。</li>
+<li class="">清單再長，在 <code>policy.yaml</code> 裡也只佔一行（程式裡的 <code>width=4096</code>）。上例那 12 個名稱寫進 <code>policy.yaml</code> 後是一行 147 個字元，沒有換行，LiteLLM 正常就緒。測試後已用 <code>OP=remove</code> 全部移除。</li>
 <li class="">看到 <code>AssertionError</code>：<code>K</code> 打錯了，<code>policy.yaml</code> 沒有被修改。改正 <code>K</code> 後從第一格依序重貼。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="讓-litellm-讀到新設定">讓 LiteLLM 讀到新設定<a href="#讓-litellm-讀到新設定" class="hash-link" aria-label="讓 LiteLLM 讀到新設定的直接連結" title="讓 LiteLLM 讀到新設定的直接連結" translate="no">​</a></h3>
@@ -77,7 +77,7 @@
 <li class="">第一道印出兩個檔的大小與 sha256 開頭，最後一行是 <code>已輸出 /home/&lt;使用者&gt;/srv/pods/systemd/litellm-files.yaml</code>。印出「機密欄位寫了實際值」時，照它列的欄位改成 <code>os.environ/&lt;變數&gt;</code> 再重跑。</li>
 <li class="">後兩道沒有輸出。</li>
 <li class="">平台主機 2026-12-05 實測（T19）：這三道指令結束碼都是 0，<code>systemctl restart</code> 花 32 秒，重建後 LiteLLM 的位址仍是 <code>10.90.0.250</code>。實測時第一道的輸出沒有留下紀錄，上面的格式是照程式寫的。</li>
-<li class=""><code>.kube</code> 沒有改，不  用 <code>daemon-reload</code>。</li>
+<li class=""><code>.kube</code> 沒有改，不用 <code>daemon-reload</code>。</li>
 </ul>
 <p>第五格確認 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 裡的 <code>policy.yaml</code> 和主機上的相同：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman exec litellm cat /app/policy/policy.yaml | cmp - $HOME/srv/policy/policy.yaml &amp;&amp; echo &quot;已生效：container 裡的 policy.yaml 和主機相同&quot;</span><br></div></code></pre></div></div>
@@ -88,7 +88,7 @@
 <li class="">沒有印出、而是印出 <code>- /home/&lt;使用者&gt;/srv/policy/policy.yaml differ: …</code> 時，container 裡還是舊的檔：第四格有一道沒做或失敗了，重貼第四格。</li>
 <li class="">改的是 <code>config.yaml</code> 時，把兩個路徑換成 <code>/app/cfg/config.yaml</code> 與 <code>$HOME/srv/litellm/config.yaml</code>，最後的字換成 <code>config.yaml</code>。</li>
 </ul>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼一定要重建-pod">為什麼一定要重建 pod<a href="#為什麼一定要重建-pod" class="hash-link" aria-label="為什麼一定要重建 pod的直接連結" title="為什麼一定要重建 pod的直接連結" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼一定要重建-pod">為什麼一  定要重建 pod<a href="#為什麼一定要重建-pod" class="hash-link" aria-label="為什麼一定要重建 pod的直接連結" title="為什麼一定要重建 pod的直接連結" translate="no">​</a></h4>
 <ul>
 <li class="">LiteLLM 讀的 <code>policy.yaml</code>，是建立 pod 時從 ConfigMap 檔 <code>litellm-files.yaml</code> 寫進 container 的。</li>
 <li class=""><code>podman restart</code> 只重啟 container，不重建 pod，container 裡還是舊的檔；LiteLLM 照常回應，看不出來沒生效。</li>
@@ -120,7 +120,7 @@
 <li class="">第一行：實際回答的模型位址。<code>http://vllm-main:8000/v1</code> 是地端的主力模型。</li>
 <li class="">第二行：判斷結果。</li>
 </ul>
-<p>上例加入的「甲公司」「專案藍鯨」是虛構的測試名稱，測試後已用 <code>OP=remove</code> 移除。</p>
+<p>上例加入的「甲公司」 「專案藍鯨」是虛構的測試名稱，測試後已用 <code>OP=remove</code> 移除。</p>
 <hr>
 <p><a class="" href="/banyandocs/OPERATIONS">← 操作任務</a>｜相關：<a class="" href="/banyandocs/TASK-cloud-access">開放或收回上雲權限</a>、<a class="" href="/banyandocs/TASK-trace-request">查某個提問去了哪裡</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/TASK-cloud-access"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">開放或收回上雲權限</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/TASK-trace-request"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">查某個提問去了哪裡</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#先看目前的清單" class="table-of-contents__link toc-highlight">先看目前的清單</a></li><li><a href="#1-加入或移除" class="table-of-contents__link toc-highlight">1. 加入或移除</a><ul><li><a href="#讓-litellm-讀到新設定" class="table-of-contents__link toc-highlight">讓 LiteLLM 讀到新設定</a></li></ul></li><li><a href="#2-確認" class="table-of-contents__link toc-highlight">2. 確認</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
 </body>

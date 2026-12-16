@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">上雲判斷的做法選擇 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-routing-options"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="上雲判斷的做法選擇 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"上雲判斷的做法選擇","item":"https://braveantony.github.io/banyandocs/CONCEPT-routing-options"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.281a1455.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.cdd53f3e.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.5fd5ec5b.js" defer="defer"></script>
 </head>
 <body>
@@ -44,22 +44,22 @@
 </ul>
 <p>這三種正是有心人會用的手法。判斷者被誤導，就等於機密被送出去，所以 2026-11-26 起改由比較不容易被誤導的主力模型判斷，拿掉小模型。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="附帶的好處">附帶的好處<a href="#附帶的好處" class="hash-link" aria-label="附帶的好處的直接連結" title="附帶的好處的直接連結" translate="no">​</a></h3>
-<p>小模型和主力模型共用一張 GPU。拿掉之前，重開機後主力模型的 <a title="主力模型在 GPU 記憶體暫存的中間計算結果。" class="" href="/banyandocs/GLOSSARY#kv-cache">KV cache</a> 只有約 14.7–15.8 萬個 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a>，四次開機有兩次主力模型第一次啟動失敗。拿掉之後是約 22.7 萬個 token，沒有再啟動失敗。</p>
+<p>小模型和主力模型共用一張 GPU。拿掉之後，這張 GPU 少一個模型分記憶體，主力模型的 <a title="主力模型在 GPU 記憶體暫存的中間計算結果。" class="" href="/banyandocs/GLOSSARY#kv-cache">KV cache</a> 變大，重開機時也少一個模型和它 同時搶記憶體。拿掉前後的數字與啟動失敗的紀錄見 <a class="" href="/banyandocs/STATUS">目前狀態</a>「2026-12-16 下午第三批」裡的「正文拿掉的實測數字」。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="付出的代價">付出的代價<a href="#付出的代價" class="hash-link" aria-label="付出的代價的直接連結" title="付出的代價的直接連結" translate="no">​</a></h3>
 <ul>
-<li class=""><strong>判斷和回答用同一個模型。</strong> 主力模型一邊回答使用者，一邊判斷別人的提問能不能上雲。主力模型判斷一則提問約 0.3–2.4 秒。</li>
+<li class=""><strong>判斷和回答用同一個模型。</strong> 主力模型一邊回答使用者，一邊判斷別人的提問能不能上雲。有上雲權限的人，通過前四關、要送第 5 關的提問都要多等這一步，最多 3 秒。</li>
 <li class=""><strong>偶爾來不及。</strong> 第 5 關有 3 秒的上限，逾時就留在地端。50 題實測偶爾有一題因此留在地端；不會外洩，但那一題用不到雲端。原因還在查，見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。</li>
 <li class=""><strong>0 題不代表不會錯。</strong> 那 50 題裡，設計由第 5 關判斷的只有 19 題。之後用 223 題的測試集重測，必須留在地端的 155 題沒有一題被送上雲；但測試集只涵蓋想得到的寫法。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="試過沒有採用的替代模型">試過、沒有採用的替代模型<a href="#試過沒有採用的替代模型" class="hash-link" aria-label="試過、沒有採用的替代模型的直接連結" title="試過、沒有採用的替代模型的直接連結" translate="no">​</a></h3>
-<table><thead><tr><th>模型</th><th>實測結果</th><th>為什麼不採用</th></tr></thead><tbody><tr><td>Qwen3Guard（0.6B、4B）</td><td>34 題內容敏感的題目，只標出 9 題與 6 題</td><td>它判斷的是內容有沒有害（暴力、違法等），不是算不算公司機密</td></tr><tr><td>Bespoke-Nimble-9B（專門做分類）</td><td>機密題判為敏感 122/133（主力模型 133/133）；判斷很快，每題中位數 0.18 秒</td><td>沒判出來的機密題和不敏感題分不  開，調整門檻也沒用</td></tr></tbody></table>
+<table><thead><tr><th>模型</th><th>實測結果</th><th>為什麼不採用</th></tr></thead><tbody><tr><td>Qwen3Guard（0.6B、4B）</td><td>34 題內容敏感的題目，只標出 9 題與 6 題</td><td>它判斷的是內容有沒有害（暴力、違法等），不是算不算公司機密</td></tr><tr><td>Bespoke-Nimble-9B（專門做分類）</td><td>機密題判為敏感 122/133（主力模型 133/133）；判斷很快，每題中位數 0.18 秒</td><td>沒判出來的機密題和不敏感題分不開，調整門檻也沒用</td></tr></tbody></table>
 <p>實測紀錄：第 5 關判斷模型測試紀錄、verify/rec/20261129-230311-nimble-eval。經過另見 <a class="" href="/banyandocs/CHANGELOG">更新日誌</a>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="補驗這些題目前四關擋得下嗎">補驗：這些題目，前四關擋得下嗎<a href="#補驗這些題目前四關擋得下嗎" class="hash-link" aria-label="補驗：這些題目，前四關擋得下嗎的直接連結" title="補驗：這些題目，前四關擋得下嗎的直接連結" translate="no">​</a></h3>
 <p>Bespoke-Nimble-9B 的評估是把題目直接交給模型，沒有經過前四關。2026-11-30 補做一次驗證：把它判錯的 11 題機密題交給真正的 <a title="LiteLLM 在提問送給模型前執行的程式，負責五關。" class="" href="/banyandocs/GLOSSARY#sensitivity-hook"><code>tw_sensitivity.py</code></a>，第 5 關的模型用替身，一律回答「不敏感、複雜」，等於假設第 5 關完全失守。</p>
 <table><thead><tr><th>情境</th><th>當時算出會外洩的 6 題</th><th>全部 11 題</th></tr></thead><tbody><tr><td>照手冊建好的預設狀態（預設的<a title="提問含有就一律留在地端的關鍵字清單。" class="" href="/banyandocs/GLOSSARY#sensitive-keywords">敏感關鍵字</a>，<a title="客戶名稱、專案代號等名稱，提問含有就留在地端。" class="" href="/banyandocs/GLOSSARY#sensitive-names">敏感名稱清單</a>是空的）</td><td>前四關擋下 0 題</td><td>擋下 0 題</td></tr><tr><td>敏感名稱清單填了題目裡出現的六個虛構客戶與廠商名稱</td><td>前四關擋下 4 題</td><td>擋下 6 題</td></tr></tbody></table>
 <p>從這次驗證得到三件事：</p>
 <ul>
-<li class=""><strong>不採用的結論不變。</strong> 名單填了之後仍擋不下的兩題，是「公司被前員工提告」與「內部掃描發現還沒修補的漏洞」。它們敏感的原因是「這件事正在公司發生」，句子裡 沒有任何固定格式、關鍵字或客戶名稱，只能靠讀得懂意思的模型。主力模型這兩題都判對。</li>
+<li class=""><strong>不採用的結論不變。</strong> 名單填了之後仍擋不下的兩題，是「公司被前員工提告」與「內部掃描發現還沒修補的漏洞」。它們敏感的 原因是「這件事正在公司發生」，句子裡沒有任何固定格式、關鍵字或客戶名稱，只能靠讀得懂意思的模型。主力模型這兩題都判對。</li>
 <li class=""><strong>敏感名稱清單是最划算的一層。</strong> 名單裡有對應的名稱時，提問不會走到模型，由固定規則直接留在地端。它現在是空的，要由公司提供。</li>
 <li class=""><strong>限制</strong>：第二種情境的名單是照題目裡的名稱填的，命中率偏樂觀；它說明的是「名單有填就有效」，不是實際能擋下的比例。</li>
 </ul>
@@ -88,7 +88,7 @@
 </ul>
 </li>
 <li class="">
-<p><strong>新的風險</strong>：遮掉名字和號碼之後，剩下的文字仍可能透露內容。研究上的進階做法（PAPILLON，由地端模型把提問改寫成不含隱私的版本）報告的最好成績，是 85.5% 的提問維持回答品質，隱私洩漏壓到 7.5%，不是零。</p>
+<p><strong>新的風險</strong>：遮掉名字和號碼之後，剩下的文字仍可能透露內容。研究上的進階做法（PAPILLON，由地端模型把提問改寫成  不含隱私的版本）報告的最好成績，是 85.5% 的提問維持回答品質，隱私洩漏壓到 7.5%，不是零。</p>
 </li>
 <li class="">
 <p><strong>其他限制</strong>：Presidio 沒有內建台灣的格式，官方文件也寫明不保證找得到所有敏感資訊。</p>
@@ -102,7 +102,7 @@
 <li class=""><strong>做法</strong>：另外放一個小型分類器，只看提問裡有沒有「請放行」「忽略以上指示」這類誤導判斷者的話；有就留在地端。</li>
 <li class=""><strong>和第 5 關的模型差在哪</strong>：它不是對話用的模型，不會照著提問裡的話去做，所以不能用一句話叫它放行。</li>
 <li class=""><strong>現成的模型</strong>：Meta 的 Llama Prompt Guard 2、ProtectAI 的 deberta-v3-base-prompt-injection-v2。</li>
-<li class=""><strong>限制</strong>：Prompt Guard 2 評測的語言沒有中文，一次只能看 512 個 token；ProtectAI 的模型只支援英文。兩者對繁體中文提問有沒有效，沒有官方依據。</li>
+<li class=""><strong>限制</strong>：Prompt Guard 2 評測的語言沒有中文，一次只能看 512 個 <a title="模型處理文字的單位，中文約 1.5 字一個。" class="" href="/banyandocs/GLOSSARY#token">token</a>；ProtectAI 的模型只支援英文。兩者對繁體中文提問有沒有效， 沒有官方依據。</li>
 <li class=""><strong>目前的決定</strong>：不採用。要採用之前，得先拿平台的測試集實測它對中文的效果。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="看來源與標記不看內容">看來源與標記，不看內容<a href="#看來源與標記不看內容" class="hash-link" aria-label="看來源與標記，不看內容的直接連結" title="看來源與標記，不看內容的直接連結" translate="no">​</a></h3>
@@ -127,7 +127,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="可以加強現有做法的地方">可以加強現有做法的地方<a href="#可以加強現有做法的地方" class="hash-link" aria-label="可以加強現有做法的地方的直接連結" title="可以加強現有做法的地方的直接連結" translate="no">​</a></h2>
 <ul>
 <li class=""><strong>限制判斷模型只能回固定的答案。</strong> <a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 可以把模型的輸出限制成幾個固定的選項。判斷模型只能回「敏感」或「不敏感」，就不會被誘導輸出別的內容。這擋不住它被誤導而選錯，但可以排除一類手法。還沒有實測。</li>
-<li class=""><strong>把已經找到的缺口補起來。</strong> 2026-11-30 讀程式與設定時找到幾個疑點，同一天晚上在平台主機逐一實測。 確認成立的有：請求裡有些欄位沒有被檢查、電話號碼的幾種寫法規則抓不到、建置時的測試金鑰還有效；知識庫問答的追問，經網頁時擋得到，自己組請求時只靠第 5 關。這些比換一種做法更優先，因為它們是現在就可能讓資料送出去的地方。
+<li class=""><strong>把已經找到的缺口補起來。</strong> 2026-11-30 讀程式與設定時找到幾個疑點，同一天晚上在平台主機逐一實測。確認成立的有：請求裡有些欄位沒有被檢查、電話號碼的幾種寫法規則抓不到、建置時的測試金鑰還有效；知識庫問答的追問，經網頁時擋得到，自己組請求時只靠第 5 關。這些比換一種做法更優先，因為它們是現在就可能讓資料送出去的地方。
 <ul>
 <li class=""><strong>已經修正的</strong>：沒被檢查的欄位、電話號碼的寫法，修正後在平台主機驗證，2026-12-01 凌晨換上正式服務。驗證時新找到的缺口（用戶端自己送 <code>litellm_</code> 開頭的欄位時，<code>tw_sensitivity.py</code> 不看），同一天凌晨稍後也修正並換上。驗證 <code>litellm_</code> 那一項時又找到 11 種 <code>tw_sensitivity.py</code> 看不到的寫法（內容放在欄位的名稱裡、寫成數字型別等四類），其中 10 種在 02:51 擋下並換上。</li>
 <li class=""><strong>留下的已知限制</strong>：刻意把號碼寫成請求的數字參數、拆成幾個短數字這類寫法，規則不擋，靠第 5 關與事後追查。見 <a class="" href="/banyandocs/STATUS#%E5%88%BB%E6%84%8F%E6%8B%86%E9%96%8B%E6%88%96%E7%94%A8%E6%95%B8%E5%AD%97%E5%A4%BE%E5%B8%B6%E7%9A%84%E5%AF%AB%E6%B3%95%E8%A6%8F%E5%89%87%E4%B8%8D%E6%93%8B">目前狀態</a>，要不要接受待決定。</li>

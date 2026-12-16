@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">維運：憑證更新、備份、磁碟 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-maintenance"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="維運：憑證更新、備份、磁碟 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-maintenance"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-maintenance" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-maintenance" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"維運：憑證更新、備份、磁碟","item":"https://braveantony.github.io/banyandocs/TASK-maintenance"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.281a1455.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.cdd53f3e.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.5fd5ec5b.js" defer="defer"></script>
 </head>
 <body>
@@ -82,7 +82,7 @@
 <ul>
 <li class="">平台主機的 PostgreSQL 只有 <code>litellm</code>、<code>openwebui</code> 兩個資料庫。上面的例子是照舊版手冊把 Langfuse 裝在平台主機上的機器，所以多一個 <code>langfuse</code>；這種機器的 <code>langfuse</code> 資料庫在 <a class="" href="/banyandocs/BUILD-4-observability-03">BUILD-4</a> 13-1 不會刪掉，所以照樣會匯出。現在 Langfuse 的資料庫在可觀測 VM 上，匯出見 2-5。</li>
 <li class="">檔案清單的三欄是：權限、大小（位元組）、檔名。</li>
-<li class="">平台主機的三個資料庫合計約 56 MB（見第 3 節），這三格跑了約 1.5 秒。資料量大的機器會比較久，沒有測過。</li>
+<li class="">資料庫越大，這三格跑得越久（大小見第 3 節）。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-2-驗證備份可以用">2-2 驗證備份可以用<a href="#2-2-驗證備份可以用" class="hash-link" aria-label="2-2 驗證備份可以用的直接連結" title="2-2 驗證備份可以用的直接連結" translate="no">​</a></h3>
 <p>把 2-1 的每個備份檔還原到一個<strong>新的暫時資料庫</strong>（名稱是 <code>restore_check_&lt;原名&gt;</code>），和現在的資料庫逐張表比對筆數，比完就刪掉暫時資料庫。原本的資料庫完全不動。</p>
@@ -91,7 +91,7 @@
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">B=$(ls -d $HOME/srv/temp/backup-* | tail -n 1)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">echo &quot;檢查的備份：$B&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">counts() {</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  sudo podman exec postgres psql -U postgres -tA -d $1 -c &quot;select format(&#x27;select %L, count(*) from public.%I;&#x27;, tablename, tablename) from pg_tables where schemaname = &#x27;public&#x27; order by 1&quot; \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    | sudo podman exec -i postgres psql -U postgres -tA -d $1</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">}</span><br></div></code></pre></div></div>
 <table><thead><tr><th>變數</th><th>意思</th><th>值從哪裡來</th></tr></thead><tbody><tr><td><code>B</code></td><td>最新的一份備份目錄</td><td>2-1 建立的</td></tr></tbody></table>
 <p>怎樣算成功：印出「檢查的備份：」與備份目錄的位置。</p>
-<p>第二格對每個資  料庫做這幾件事，最後確認暫時資料庫都刪掉了（預期印出 <code>0</code>）：</p>
+<p>第二格對每個資料庫做這幾件事，最後確認暫時資料庫都刪掉了（預期印出 <code>0</code>）：</p>
 <ol>
 <li class="">建立暫時資料庫 <code>T</code>（<code>restore_check_&lt;原名&gt;</code>）；原本的資料庫完全不動。</li>
 <li class="">把備份還原到暫時資料庫。</li>
@@ -103,8 +103,7 @@
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">檢查的備份：/home/&lt;使用者&gt;/srv/temp/backup-20261129-215715</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">langfuse：84 張表，每張表的筆數都和現在的資料庫相同</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">litellm：78 張表，每張表的筆數都和現在的資料庫相同</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">openwebui：44 張表，每張表的筆數都和現在的資料庫相同</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">0</span><br></div></code></pre></div></div>
 <p>怎樣算成功：每個資料庫一行「每張表的筆數都和現在的資料庫相同」，最後一行是 <code>0</code>（暫時資料庫都刪掉了）。</p>
 <ul>
-<li class="">這兩格要在匯出之 後馬上做。隔一段時間再做，或做的時候有人在用平台，現在的資料庫已經多了新的紀錄，就會印出「筆數不同的表如下」：這不代表備份壞了，只是兩邊不是同一個時間點。這個情況沒有實測；平台主機做的時候沒有人在用。</li>
-<li class="">平台主機這兩格跑了約 5.5 秒。</li>
+<li class="">這兩格要在匯出之後馬上做。隔一段時間再做，或做的時候有人在用平台，現在  的資料庫已經多了新的紀錄，就會印出「筆數不同的表如下」：這不代表備份壞了，只是兩邊不是同一個時間點。這個情況沒有實測；平台主機做的時候沒有人在用。</li>
 <li class="">這兩格只證明備份檔讀得出來、表與筆數齊全。<strong>把備份蓋回正在使用的資料庫，沒有實測。</strong></li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-3-打包設定檔清單與憑證">2-3 打包設定檔、清單與憑證<a href="#2-3-打包設定檔清單與憑證" class="hash-link" aria-label="2-3 打包設定檔、清單與憑證的直接連結" title="2-3 打包設定檔、清單與憑證的直接連結" translate="no">​</a></h3>
@@ -143,7 +142,7 @@
 <li class="">選沒有人在用的時間做。停多久沒有量過。</li>
 <li class="">Langfuse 的資料在可觀測 VM 上，見 2-5。</li>
 </ul>
-<p>分三格，在 2-1 的同一個終端機連線裡 依序貼。新開的連線先貼第一格，確認 <code>echo $B</code> 印出路徑再往下（<code>$B</code> 沒有值時，匯出檔會寫到根目錄）。</p>
+<p>分三格，在 2-1 的同一個終端機連線裡依序貼。新開的連線先貼第一格，確認 <code>echo $B</code> 印出路徑再往下（<code>$B</code> 沒有值時，匯出檔會  寫到根目錄）。</p>
 <p>第一格找出最新的一份備份目錄：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">B=$(ls -d $HOME/srv/temp/backup-* | tail -n 1)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">echo $B</span><br></div></code></pre></div></div>
 <table><thead><tr><th>變數</th><th>意思</th><th>值從哪裡來</th></tr></thead><tbody><tr><td><code>B</code></td><td>最新的一份備份目錄</td><td>2-1 建立的，權限 <code>700</code>，只有自己進得去</td></tr></tbody></table>
@@ -159,7 +158,7 @@
 <blockquote>
 <p><strong>這一段沒有在平台主機實測。</strong> <code>podman volume rm</code> 會永久刪掉 volume 裡的資料，執行前確認 <code>$B/openwebui-data.tar</code> 是要還原的那一份（<code>sudo ls -l $B/openwebui-data.tar</code>）。</p>
 </blockquote>
-<p>以 Open WebUI 為例。<code>podman volume import</code> 是<strong>合併</strong>，不會刪掉 volume 裡原有的檔，所以先刪掉、重建一個空的 volume，再匯入。</p>
+<p>以 Open WebUI 為例。<code>podman volume import</code> 是<strong>合併</strong>，不會刪掉 volume 裡原有的 檔，所以先刪掉、重建一個空的 volume，再匯入。</p>
 <p>第一格停服務、刪掉並重建空的 volume：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo systemctl stop banyan-openwebui</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman volume rm openwebui-data</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman volume create openwebui-data</span><br></div></code></pre></div></div>
 <p>第二格匯入、啟動：</p>
@@ -204,7 +203,7 @@
 <p>怎樣算成功：四個 tar 檔都在，大小與項目數都不是 0；最後兩行都是 <code>active</code>。</p>
 <ul>
 <li class="">重建 ClickHouse、Redis、SeaweedFS 之後，<code>langfuse-worker</code> 的 log 可能出現 <code>getaddrinfo EBUSY lf-redis</code> 或 <code>Socket timeout</code>。過幾分鐘照 <a class="" href="/banyandocs/BUILD-4-observability-01">BUILD-4</a> 11-3「重跑這一節時」的兩格檢查。</li>
-<li class="">匯出檔的大小依資料量  而不同，ClickHouse 的那一個最大。</li>
+<li class="">匯出檔的大小依資料量而不同，ClickHouse 的那一個最大。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-磁碟用量">3. 磁碟用量<a href="#3-磁碟用量" class="hash-link" aria-label="3. 磁碟用量的直接連結" title="3. 磁碟用量的直接連結" translate="no">​</a></h2>
 <p>分兩格。第一格依序印出：</p>
@@ -233,7 +232,7 @@
 <li class="">會隨使用成長的：<code>/var/lib/containers</code>（PostgreSQL、Open WebUI 的 volume）、<code>$HOME/srv/temp</code>（這一頁的備份也放這裡）、systemd 日誌。成長的速度依使用量而定，定期照這一節查看。</li>
 <li class="">上面的例子是 Langfuse 還在平台主機上時量的，所以有 <code>obs</code> 目錄與 <code>langfuse</code> 資料庫。現在 Langfuse 的資料在可觀測 VM，分在五個 LV（<a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-0），在那台用 <code>df -h</code> 看各 LV 的用量；磁碟快滿時 Prometheus 會發出警報（<a class="" href="/banyandocs/BUILD-4-observability-02">BUILD-4</a> 12-3）。</li>
 <li class=""><code>/var/lib/containers</code> 是 Podman 存映像檔、container 可寫層與 named volume 的地方。</li>
-<li class="">用 <code>link</code> 建立時（BUILD-2 6-1 的預設），模型的 volume <code>vllm-models</code> 和 <code>$HOME/srv/models</code> 是 hard link（同一份檔案的兩個名字），兩邊加起來只佔一份空間；<code>du</code> 分開量會各算一次，看起來像兩份。用 <code>copy</code> 建立時是兩份獨立的檔。</li>
+<li class="">用 <code>link</code> 建立時（BUILD-2 6-1 的預設），模型的 volume <code>vllm-models</code> 和 <code>$HOME/srv/models</code> 是 hard link（同一份檔案的兩個名字），兩邊加起來只佔一份空間；<code>du</code> 分開量會各算一  次，看起來像兩份。用 <code>copy</code> 建立時是兩份獨立的檔。</li>
 <li class=""><code>models</code> 的 152 GB 裡有 36 GB 是平台主機做實驗留下的模型，<code>temp</code> 的 1.8 GB 也是；照手冊建的新機器不會有。</li>
 <li class="">最後四行是 PostgreSQL 各資料庫的大小；<code>postgres</code> 是內建的資料庫，平台沒有用。</li>
 <li class="">磁碟快滿時要清什麼、怎麼清，這一頁還沒有涵蓋。</li>
@@ -289,7 +288,7 @@
 <p>做法與理由：</p>
 <ul>
 <li class="">這三格關的是平台主機。關機時，systemd 會同時停止所有服務，不照順序。平台接受這種做法：PostgreSQL 收到停止訊號後會正常關閉，資料不受影響。</li>
-<li class="">會  受影響的只有關機那一刻還在處理的請求：回答會中斷，最後幾筆紀錄可能來不及送到可觀測 VM 的 Langfuse。所以先讓入口 nginx 停止接收新的連線，等一分鐘讓進行中的請求做完、紀錄送出，再關機。</li>
+<li class="">會受影響的只有關機那一刻還在處理的請求：回答會中斷，最後幾筆紀錄可能來不及送到可觀測 VM 的 Langfuse  。所以先讓入口 nginx 停止接收新的連線，等一分鐘讓進行中的請求做完、紀錄送出，再關機。</li>
 <li class="">關平台主機不用停可觀測 VM。反過來，要關可觀測 VM 時也不用先停平台：平台照常回答，那段時間的紀錄會漏掉（<a class="" href="/banyandocs/BUILD-4-observability-03">BUILD-4</a> 13-7 的「Langfuse 收不到時，LiteLLM 會怎樣」）。</li>
 </ul>
 <p>第一格停止 nginx。使用者從這一刻起連不上平台：</p>
@@ -299,7 +298,7 @@
 <p>第三格關機：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo shutdown -h now</span><br></div></code></pre></div></div>
 <ul>
-<li class="">只要重開機時，第三格改成 <code>sudo shutdown -r now</code>。</li>
+<li class="">只要重開機時，第三格改成 <code>sudo shutdown -r now</code> 。</li>
 <li class="">開機後所有服務（含 nginx）會自動啟動，檢查方法見 <a class="" href="/banyandocs/TASK-reboot-check">重開機後檢查</a>。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="還沒有涵蓋">還沒有涵蓋<a href="#還沒有涵蓋" class="hash-link" aria-label="還沒有涵蓋的直接連結" title="還沒有涵蓋的直接連結" translate="no">​</a></h2>
@@ -314,6 +313,6 @@
 <li class=""><strong>磁碟快滿時的清理</strong>、journald log 的上限設定。</li>
 </ul>
 <hr>
-<p><a class="" href="/banyandocs/OPERATIONS">← 操作任務</a>｜相關：<a class="" href="/banyandocs/TASK-reboot-check">重開機後檢查</a>、<a class="" href="/banyandocs/TASK-troubleshooting">排錯與常見問題</a>、<a class="" href="/banyandocs/STATUS">目前狀態</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/TASK-chat-account"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">管理 Open WebUI 帳號</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/TASK-pve-thinpool-alert"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">PVE 主機 thin pool 警報（選用）</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#1-憑證" class="table-of-contents__link toc-highlight">1. 憑證</a><ul><li><a href="#1-1-看到期日與下一次檢查" class="table-of-contents__link toc-highlight">1-1 看到期日與下一次檢查</a></li><li><a href="#1-2-手動續簽與演練" class="table-of-contents__link toc-highlight">1-2 手動續簽與演練</a></li><li><a href="#1-3-換-cloudflare-api-token" class="table-of-contents__link toc-highlight">1-3 換 Cloudflare API token</a></li></ul></li><li><a href="#2-備份" class="table-of-contents__link toc-highlight">2. 備份</a><ul><li><a href="#2-1-匯出-postgresql" class="table-of-contents__link toc-highlight">2-1 匯出 PostgreSQL</a></li><li><a href="#2-2-驗證備份可以用" class="table-of-contents__link toc-highlight">2-2 驗證備份可以用</a></li><li><a href="#2-3-打包設定檔清單與憑證" class="table-of-contents__link toc-highlight">2-3 打包設定檔、清單與憑證</a></li><li><a href="#2-4-匯出-open-webui-的資料" class="table-of-contents__link toc-highlight">2-4 匯出 Open WebUI 的資料</a></li><li><a href="#2-5-匯出可觀測-vm-上-langfuse-的資料" class="table-of-contents__link toc-highlight">2-5 匯出可觀測 VM 上 Langfuse 的資料</a></li></ul></li><li><a href="#3-磁碟用量" class="table-of-contents__link toc-highlight">3. 磁碟用量</a></li><li><a href="#4-開-litellm-admin-ui" class="table-of-contents__link toc-highlight">4. 開 LiteLLM Admin UI</a><ul><li><a href="#4-1-開通道" class="table-of-contents__link toc-highlight">4-1 開通道</a></li><li><a href="#4-2-確認通道" class="table-of-contents__link toc-highlight">4-2 確認通道</a></li><li><a href="#4-3-登入-litellm-admin-ui" class="table-of-contents__link toc-highlight">4-3 登入 LiteLLM Admin UI</a></li></ul></li><li><a href="#5-計畫性關機" class="table-of-contents__link toc-highlight">5. 計畫性關機</a></li><li><a href="#還沒有涵蓋" class="table-of-contents__link toc-highlight">還沒有涵蓋</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
+<p><a class="" href="/banyandocs/OPERATIONS">← 操作任務</a>｜相關：<a class="" href="/banyandocs/TASK-reboot-check">重開機後檢查</a>、<a class="" href="/banyandocs/TASK-troubleshooting">排錯與常見問 題</a>、<a class="" href="/banyandocs/STATUS">目前狀態</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/TASK-chat-account"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">管理 Open WebUI 帳號</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/TASK-pve-thinpool-alert"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">PVE 主機 thin pool 警報（選用）</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#1-憑證" class="table-of-contents__link toc-highlight">1. 憑證</a><ul><li><a href="#1-1-看到期日與下一次檢查" class="table-of-contents__link toc-highlight">1-1 看到期日與下一次檢查</a></li><li><a href="#1-2-手動續簽與演練" class="table-of-contents__link toc-highlight">1-2 手動續簽與演練</a></li><li><a href="#1-3-換-cloudflare-api-token" class="table-of-contents__link toc-highlight">1-3 換 Cloudflare API token</a></li></ul></li><li><a href="#2-備份" class="table-of-contents__link toc-highlight">2. 備份</a><ul><li><a href="#2-1-匯出-postgresql" class="table-of-contents__link toc-highlight">2-1 匯出 PostgreSQL</a></li><li><a href="#2-2-驗證備份可以用" class="table-of-contents__link toc-highlight">2-2 驗證備份可以用</a></li><li><a href="#2-3-打包設定檔清單與憑證" class="table-of-contents__link toc-highlight">2-3 打包設定檔、清單與憑證</a></li><li><a href="#2-4-匯出-open-webui-的資料" class="table-of-contents__link toc-highlight">2-4 匯出 Open WebUI 的資料</a></li><li><a href="#2-5-匯出可觀測-vm-上-langfuse-的資料" class="table-of-contents__link toc-highlight">2-5 匯出可觀測 VM 上 Langfuse 的資料</a></li></ul></li><li><a href="#3-磁碟用量" class="table-of-contents__link toc-highlight">3. 磁碟用量</a></li><li><a href="#4-開-litellm-admin-ui" class="table-of-contents__link toc-highlight">4. 開 LiteLLM Admin UI</a><ul><li><a href="#4-1-開通道" class="table-of-contents__link toc-highlight">4-1 開通道</a></li><li><a href="#4-2-確認通道" class="table-of-contents__link toc-highlight">4-2 確認通道</a></li><li><a href="#4-3-登入-litellm-admin-ui" class="table-of-contents__link toc-highlight">4-3 登入 LiteLLM Admin UI</a></li></ul></li><li><a href="#5-計畫性關機" class="table-of-contents__link toc-highlight">5. 計畫性關機</a></li><li><a href="#還沒有涵蓋" class="table-of-contents__link toc-highlight">還沒有涵蓋</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>

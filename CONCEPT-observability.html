@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">紀錄與保存 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-observability"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="紀錄與保存 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-observability"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-observability" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-observability" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"紀錄與保存","item":"https://braveantony.github.io/banyandocs/CONCEPT-observability"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.281a1455.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.cdd53f3e.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.5fd5ec5b.js" defer="defer"></script>
 </head>
 <body>
@@ -61,36 +61,38 @@
 <li class="">沒有測的：刪除對話時，附帶的  上傳檔案會不會一起刪。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="磁碟用量">磁碟用量<a href="#磁碟用量" class="hash-link" aria-label="磁碟用量的直接連結" title="磁碟用量的直接連結" translate="no">​</a></h2>
-<p>以每天 1,000 則、每則 10–25 KB 推估：</p>
+<p><strong>算式</strong>：原文（保存 90 天）所需空間 ≈ 每天請求數 × 每則大小 × 90。</p>
+<p><strong>建議的推估值</strong>：</p>
+<table><thead><tr><th>用法</th><th>每則大小</th><th>理由</th></tr></thead><tbody><tr><td>聊天</td><td>10–25 KB（估空間時取上限 25 KB）</td><td>對話的每一則請求都帶著前面整段歷史，越聊越長，所以不用單一則短提問的大小來估</td></tr><tr><td>寫程式的工具（例如 opencode）</td><td>50 KB</td><td>每則請求都帶工具定義與專案內容；除了 ClickHouse，物件儲存（SeaweedFS）也存一份，50 KB 含這一份。上線後用下面「怎麼查實際用了多少」校正</td></tr></tbody></table>
+<p>以聊天每天 1,000 則、每則 10–25 KB 推估：</p>
 <table><thead><tr><th>項目</th><th>估計用量</th></tr></thead><tbody><tr><td>原文（90 天）</td><td>約 0.9–2.3 GB</td></tr><tr><td>原文以外的紀錄（1 年）</td><td>約 0.2 GB</td></tr><tr><td>ClickHouse 自己的系統紀錄（7 天）</td><td>約 0.6 GB</td></tr></tbody></table>
 <ul>
-<li class="">這張表原本的依據是「測試資料每則請求約 2.5 KB」；實際對話會帶整段歷史，所以用每則 10–25 KB 推估。</li>
-<li class="">2026-11-30（Langfuse 還裝在平台主機上時）量到每筆約 4.8 KB（ClickHouse 裡 Langfuse 的紀錄 39.95 MiB ÷ 8,388 筆，全部是測試流量）。兩個數字的量法與時間不同，都低於推估用的 10–25 KB；上表沒有重算，見 <a class="" href="/banyandocs/STATUS">目前狀態</a> 的「已知但未處理：日常維運」的「每筆紀錄的大小」。</li>
-<li class=""><strong>用寫程式的工具時，上表不適用，要另外估。</strong> 2026-11-30 晚上用 opencode 實測：
-<ul>
-<li class="">每則請求在 ClickHouse 實際佔 25–34 KB，物件儲存（SeaweedFS）另加約 23 KB，合計約 50–57 KB。超出上表用的每則 10–25 KB。</li>
-<li class="">一個任務不是一則，是 5–16 則請求（小任務 5–6 則，請求被撐大的任務 9–16 則）。</li>
-<li class="">聊天的推估不受影響：上表是照聊天估的，聊天實際量到的比推估小。</li>
-<li class=""><strong>這一部分的算式</strong>：原文（90 天）≈ 每天的任務數 × 每個任務的請求數 × 每則的大小 × 90。
-<ul>
-<li class="">每個任務的請求數：實測 5–16 則。</li>
-<li class="">每則的大小：實測約 50–57 KB（含物件儲  存）。</li>
-<li class="">兩項相乘，一個任務約 0.25–0.9 MB。</li>
-<li class=""><strong>每天的任務數：沒有數據，要先估</strong>（幾個人用、每人每天幾個任務）。所以還沒有算出數字。2026-12-04 照建議（等平台擁有者確認）：寫程式的工具先只開給一個試辦群組，群組人數定了再算。</li>
-<li class="">2026-12-02 照設計上的路徑（經 Open WebUI）重測：一個任務 8–18 則；每筆紀錄未壓縮平均 73 KB，磁碟實際佔用沒有量。</li>
-</ul>
-</li>
-<li class=""><strong>要留意</strong>：34 KB 與物件儲存的 23 KB 都只量了一次；測的是一個虛構的小專案，真實專案的請求可能更大。物件儲存的部分是不是全部照 90 天清除，沒有另外確認。</li>
-<li class="">為什麼比較大，見 <a class="" href="/banyandocs/CONCEPT-coding-tools">用寫程式的工具接平台</a> 的「紀錄比較大」。</li>
-</ul>
-</li>
 <li class="">系統紀錄的數字是關閉效能分析用的 <code>trace_log</code> 之後的估計（<a class="" href="/banyandocs/BUILD-4-observability-01">BUILD-4</a> 11-3）。</li>
-<li class="">可觀測 VM 的磁碟怎麼切、ClickHouse 要多大，見 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-0。關閉前的用量見 <a class="" href="/banyandocs/CHANGELOG">更新日誌</a>。</li>
-<li class="">Langfuse 還裝在平台主機上時（2026-11-30）實際量到的各目錄大小，見 <a class="" href="/banyandocs/TASK-maintenance#3-%E7%A3%81%E7%A2%9F%E7%94%A8%E9%87%8F">維運：憑證更新、備份、磁碟</a> 第 3 節。<code>obs/</code> 底下 ClickHouse、<a title="放在記憶體的資料庫，Langfuse 拿來當工作佇列。" class="" href="/banyandocs/GLOSSARY#redis">Redis</a>、SeaweedFS 各佔多少，見 <a class="" href="/banyandocs/STATUS#%E7%B6%AD%E9%81%8B%E9%A0%81%E9%82%84%E6%B2%92%E6%9C%89%E6%B6%B5%E8%93%8B%E7%9A%84%E5%B7%A5%E4%BD%9C">目前狀態</a>。</li>
+<li class=""><strong>用寫程式的工具時要另外估</strong>：一個任務會送好幾則請求，所以原文（90 天）≈ 每天的任務數 × 每個任務的請求數 × 每則大小 × 90。每天的任務數要先估（幾個人用、每人每天幾個任務）；建議先只開給一個試辦群組，人數定了再算。為什麼比較大，見 <a class="" href="/banyandocs/CONCEPT-coding-tools">用寫程式的工具接平台</a> 的「紀錄比較大」。</li>
+<li class="">可觀測 VM 的磁碟怎麼切、ClickHouse 要多大，見 <a class="" href="/banyandocs/BUILD-4-observability">BUILD-4</a> 10-0。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="怎麼查實際用了多少">怎麼查實際用了多少<a href="#怎麼查實際用了多少" class="hash-link" aria-label="怎麼查實際用了多少的直接連結" title="怎麼查實際用了多少的直接連結" translate="no">​</a></h3>
+<p>推估值是建置前估空間用的。上線之後，在<strong>可觀測 VM</strong> 用下面兩格查實際的用量：第一格看空間用在哪幾張資料表，第二格看一段時間實際增加多少，拿來和推估比。</p>
+<p>第一格列出 Langfuse 在 ClickHouse 裡每張資料表的筆數與磁碟用量，由大到小：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">ch() { sudo podman exec lf-clickhouse sh -c &#x27;clickhouse-client --user clickhouse --password &quot;$CLICKHOUSE_PASSWORD&quot; -q &quot;$1&quot;&#x27; sh &quot;$1&quot;; }</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">ch &quot;SELECT table, sum(rows), formatReadableSize(sum(bytes_on_disk)) FROM system.parts WHERE active AND database = &#x27;default&#x27; GROUP BY table ORDER BY sum(bytes_on_disk) DESC&quot;</span><br></div></code></pre></div></div>
+<p>執行結果的格式（每張資料表一行，三欄是資料表名稱、筆數、磁碟用量）：</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">&lt;資料表&gt;	&lt;筆數&gt;	&lt;磁碟用量&gt;</span><br></div></code></pre></div></div>
+<ul>
+<li class="">第一行定義 <code>ch</code>，用 ClickHouse 自己的用戶端下查詢；密碼從 container 裡的環境變數讀，不會出現在 <code>sudo</code> 的指令列與 <code>/var/log/auth.log</code>。</li>
+<li class=""><code>system.parts</code> 是 ClickHouse 記錄每張表的資料片段（part）與大小的系統表；<code>active</code> 只算目前有效的片段，合併後等待刪除的舊片段不算。</li>
+<li class="">用量最大的那幾張表，就是空間成長的來源。磁碟用量除以筆數，是每筆紀錄平均佔多少；一則請求可能產生不只一筆紀錄，所以這個數字不能直接和上面的「每則大小」比。</li>
+</ul>
+<p>第二格看 ClickHouse 與物件儲存兩個 LV 各用了多少：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">df -h /var/lib/containers/storage/volumes/lf-clickhouse-data /var/lib/containers/storage/volumes/lf-s3-data</span><br></div></code></pre></div></div>
+<p>執行結果的格式：</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">Filesystem                      Size  Used Avail Use% Mounted on</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">/dev/mapper/obs--vg-clickhouse  &lt;大小&gt; &lt;已用&gt; &lt;可用&gt; &lt;使用率&gt; /var/lib/containers/storage/volumes/lf-clickhouse-data</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">/dev/mapper/obs--vg-s3          &lt;大小&gt; &lt;已用&gt; &lt;可用&gt; &lt;使用率&gt; /var/lib/containers/storage/volumes/lf-s3-data</span><br></div></code></pre></div></div>
+<ul>
+<li class="">隔一段固定的時間（例如一週）各查一次，兩次的「已用」相減，就是這段時間實際增加的量；換算成 90 天，和上面的估計用量比。比估計多很多時，照算式用實際的量重算。</li>
+<li class="">空間不夠時放大 LV：先在 PVE 放大第二顆虛擬硬碟，再依序執行 <code>pvresize</code>、<code>lvextend</code>、<code>xfs_growfs</code>（<a class="" href="/banyandocs/PREPARE#%E6%AA%94%E6%A1%88%E7%B3%BB%E7%B5%B1%E8%88%87%E7%A3%81%E7%A2%9F%E9%A1%9E%E5%9E%8B">硬體建議</a>）。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="組織與專案的名稱">組織與專案的名稱<a href="#組織與專案的名稱" class="hash-link" aria-label="組織與專案的名稱的直接連結" title="組織與專案的名稱的直接連結" translate="no">​</a></h2>
 <p>Langfuse 的<a title="Langfuse 的成員單位，加入後才看得到紀錄。" class="" href="/banyandocs/GLOSSARY#langfuse-organization">組織</a> id <code>banyan</code>、組織名稱 <code>Banyan</code>、專案 id <code>banyan-platform</code>，只在 <a class="" href="/banyandocs/BUILD-4-observability-01">BUILD-4</a> 11-4 的三個變數設定：<code>LANGFUSE_INIT_ORG_ID</code>、<code>LANGFUSE_INIT_ORG_NAME</code>、<code>LANGFUSE_INIT_PROJECT_ID</code>。手冊其他步驟與其他設定檔都沒有寫到這幾個值；要換名稱，改這三個變數再從頭建置。核對與實測紀錄見<a class="" href="/banyandocs/CHANGELOG">更新日誌</a>。</p>
 <hr>
-<p>上一頁：<a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>｜下一頁：<a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/CONCEPT-routing-options"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">上雲判斷的做法選擇</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/CONCEPT-gpu"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">GPU 與模型配置</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#留下哪些紀錄" class="table-of-contents__link toc-highlight">留下哪些紀錄</a></li><li><a href="#誰看得到" class="table-of-contents__link toc-highlight">誰看得到</a></li><li><a href="#保存期限" class="table-of-contents__link toc-highlight">保存期限</a><ul><li><a href="#指標prometheus" class="table-of-contents__link toc-highlight">指標（Prometheus）</a></li><li><a href="#open-webui-的對話不在上表" class="table-of-contents__link toc-highlight">Open WebUI 的對話不在上表</a></li></ul></li><li><a href="#磁碟用量" class="table-of-contents__link toc-highlight">磁碟用量</a></li><li><a href="#組織與專案的名稱" class="table-of-contents__link toc-highlight">組織與專案的名稱</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
+<p>上一頁：<a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>｜下一頁：<a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/banyandocs/CONCEPT-routing-options"><div class="pagination-nav__sublabel">上一頁</div><div class="pagination-nav__label">上雲判斷的做法選擇</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/CONCEPT-gpu"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">GPU 與模型配置</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#留下哪些紀錄" class="table-of-contents__link toc-highlight">留下哪些紀錄</a></li><li><a href="#誰看得到" class="table-of-contents__link toc-highlight">誰看得到</a></li><li><a href="#保存期限" class="table-of-contents__link toc-highlight">保存期限</a><ul><li><a href="#指標prometheus" class="table-of-contents__link toc-highlight">指標（Prometheus）</a></li><li><a href="#open-webui-的對話不在上表" class="table-of-contents__link toc-highlight">Open WebUI 的對話不在上表</a></li></ul></li><li><a href="#磁碟用量" class="table-of-contents__link toc-highlight">磁碟用量</a><ul><li><a href="#怎麼查實際用了多少" class="table-of-contents__link toc-highlight">怎麼查實際用了多少</a></li></ul></li><li><a href="#組織與專案的名稱" class="table-of-contents__link toc-highlight">組織與專案的名稱</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan ：企業自有的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>
