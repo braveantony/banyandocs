@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">重開機後檢查 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-reboot-check"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="重開機後檢查 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-reboot-check"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-reboot-check" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-reboot-check" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"重開機後檢查","item":"https://braveantony.github.io/banyandocs/TASK-reboot-check"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.dd654541.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.835e602a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.d85d537b.js" defer="defer"></script>
 </head>
 <body>
@@ -22,15 +22,15 @@
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="開機時會發生什麼">開機時會發生什麼<a href="#開機時會發生什麼" class="hash-link" aria-label="開機時會發生什麼的直接連結" title="開機時會發生什麼的直接連結" translate="no">​</a></h3>
 <ul>
-<li class="">每個服務是一個 <a class="" href="/banyandocs/GLOSSARY#pod">pod</a>（一組一起建立、一起刪除、共用網路的 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a>），另有一個 <a title="Podman 自動建的、維持 pod 網路的 container。" class="" href="/banyandocs/GLOSSARY#pod">infra container</a> <code>&lt;服務&gt;-infra</code>。每個 pod 由一個 <a title="systemd 管理的一個項目，這裡指 .service。" class="" href="/banyandocs/GLOSSARY#systemd-unit">systemd 單元</a>啟動，例如 <a title="開源資料庫，存放帳號、對話、金鑰與用量。" class="" href="/banyandocs/GLOSSARY#postgresql">PostgreSQL</a> 是 <code>banyan-postgres.service</code>。</li>
+<li class="">每個服務是一個 <a class="" href="/banyandocs/GLOSSARY#pod">pod</a>（一組一起建立、一起刪除、共用網路的 <a title="從 image 建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a>），另有一個 <a title="Podman 自動建的、維持 pod 網路的 container。" class="" href="/banyandocs/GLOSSARY#pod">infra container</a> <code>&lt;服務&gt;-infra</code>。每個 pod 由一個 <a title="systemd 管理的一個項目，這裡指 .service。" class="" href="/banyandocs/GLOSSARY#systemd-unit">systemd 單元</a>啟動，例如 <a title="開源資料庫，存放帳號、對話、金鑰與用量。" class="" href="/banyandocs/GLOSSARY#postgresql">PostgreSQL</a> 是 <code>banyan-postgres.service</code>。</li>
 <li class="">四個模型服務（<a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a>：主力、embedding、rerank、圖像生成）啟動前，先跑 <code>banyan-gpu-init.service</code> 準備 GPU（<a class="" href="/banyandocs/manual/host/overview#%E9%96%8B%E6%A9%9F%E6%99%82%E6%80%8E%E9%BA%BC%E6%BA%96%E5%82%99-gpu">開機時怎麼準備 GPU</a>）。改成 pod 之前用的 <a title="開機時統一啟動 container 的系統服務。" class="" href="/banyandocs/GLOSSARY#podman-restart"><code>podman-restart.service</code></a> 已經停用。</li>
 <li class="">單元有先後：主力模型 → embedding → rerank 依序載入（前一個<a class="" href="/banyandocs/GLOSSARY#ready">就緒</a>才載入下一個）；<a title="模型閘道：所有模型請求的統一入口與分派者。" class="" href="/banyandocs/GLOSSARY#litellm">LiteLLM</a> 等 PostgreSQL；<a title="使用者用瀏覽器和模型對話的網頁介面。" class="" href="/banyandocs/GLOSSARY#open-webui">Open WebUI</a> 等 LiteLLM。</li>
-<li class=""><code>dcgm-exporter</code>（GPU 指標）不在這些先後順序裡，只等 GPU 準備好。它的 image 在 <a class="" href="/banyandocs/BUILD-4-observability-03">BUILD-4 第 13 章</a> 13-5 才複製；在那之前它開機會失敗、每 30 秒重試，不影響其他服務。</li>
+<li class=""><code>dcgm-exporter</code>（GPU 指標）不在這些先後順序裡，只等 GPU 準備好。它的 <a title="建立 container 用的檔案，內含程式與相依套件。" class="" href="/banyandocs/GLOSSARY#image">image</a> 在 <a class="" href="/banyandocs/BUILD-4-observability-03">BUILD-4 第 13 章</a> 13-5 才複製；在那之前它開機會失敗、每 30 秒重試，不影響其他服務。</li>
 <li class="">主力模型的 <a title="主力模型在 GPU 記憶體暫存的中間計算結果。" class="" href="/banyandocs/GLOSSARY#kv-cache">KV cache</a> 重開機後應該和重開機前相同（三個模型依序載入，原因見<a class="" href="/banyandocs/CONCEPT-gpu">GPU 與模型配置</a>）。用 <a class="" href="/banyandocs/manual/platform/08-models-check">確認四個模型都載入</a> 的指令查看，和當時記下的數字比對；比較少時，照<a class="" href="/banyandocs/CONCEPT-gpu#%E9%87%8D%E9%96%8B%E6%A9%9F%E5%BE%8C%E7%9A%84-kv-cache">GPU 與模型配置</a>的說明處理。</li>
 <li class="">關機時所有服務同時停止，關機那一刻正在處理的請求，最後幾筆紀錄可能送不進 Langfuse。計畫性關機先停 <a title="平台唯一對外入口，處理 HTTPS 後轉給內部服務。" class="" href="/banyandocs/GLOSSARY#nginx">nginx</a>、等一分鐘再關機，見 <a class="" href="/banyandocs/TASK-maintenance#5-%E8%A8%88%E7%95%AB%E6%80%A7%E9%97%9C%E6%A9%9F">維運</a> 第 5 節。</li>
 <li class="">剛開機時，頭幾則複雜<a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>可能會<a title="在企業自己管理的機器上執行，不使用外部雲端服務。" class="" href="/banyandocs/GLOSSARY#on-prem">留在地端</a>：<a class="" href="/banyandocs/GLOSSARY#router-model">判斷用的模型</a> 3 秒內沒回應時，提問留在地端（方向是安全的），重問一次就正常。</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-列出-16-個單元的狀態">1. 列出 16 個單元的狀態<a href="#1-列出-16-個單元的 狀態" class="hash-link" aria-label="1. 列出 16 個單元的狀態的直接連結" title="1. 列出 16 個單元的狀態的直接連結" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-列出-16-個單元的狀態">1. 列出 16 個單元的狀態<a href="#1-列出-16-個單元的狀態" class="hash-link" aria-label="1. 列出 16 個單元的狀態的直接連結" title="1. 列出 16 個單元的狀態的直接連結" translate="no">​</a></h2>
 <p>重開機後 SSH 要等一下才連得上；連不上就隔一分鐘再試。</p>
 <p>第一格逐一問 systemd 16 個單元的狀態，印成一行：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">for s in registry egress-proxy litellm vllm-main vllm-embed vllm-rerank vllm-image dcgm-exporter openwebui nginx postgres postgres-exporter podman-exporter squid-exporter nginx-exporter otel-collector; do printf &#x27;%s=%s &#x27; $s &quot;$(systemctl is-active banyan-$s)&quot;; done</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">echo</span><br></div></code></pre></div></div>
@@ -56,7 +56,7 @@
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">litellm &lt;秒數&gt; 秒</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">vllm-main &lt;秒數&gt; 秒</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">vllm-rerank &lt;秒數&gt; 秒</span><br></div></code></pre></div></div>
 <ul>
 <li class="">三行依序是 LiteLLM、主力模型、rerank 模型從開機到就緒的秒數。</li>
-<li class=""><strong>第一次照這一頁做時，把 <code>vllm-rerank</code> 那一行記下來</strong>：rerank 排在主力模型與 embedding 之後才載入，是三個模型裡最晚就緒的，通常也是全部單元裡最後一個。之後重開機，超過這個時間還有單元沒就緒，就照第 3 步處理。</li>
+<li class=""><strong>第一次照這一頁做時，把 <code>vllm-rerank</code> 那一行記下來</strong>：rerank 排在主力模型與 embedding 之後才載入，是三個模型裡最晚就緒的，通常也是全部單元裡最後一個。之後重開機，超過這個時間還有單元沒就緒，就照第 3 步處理 。</li>
 <li class=""><code>ActiveEnterTimestampMonotonic</code> 是 systemd 記下的「這個單元變成 <code>active</code> 的時刻」，從作業系統核心開始開機起算（不含 VM 的開機畫面與開機載入程式），單位是微秒；除以 1,000,000 換成秒。</li>
 <li class="">單元在開機之後重新啟動過，印出的是最後一次啟動的時刻，不是開機花的時間。</li>
 <li class="">每個單元最多等多久（等待上限），見第 3 步最後一點；超過上限，單元會變成 <code>failed</code>。</li>
@@ -75,7 +75,7 @@
 <ul>
 <li class="">前六行是各服務的健康檢查。</li>
 <li class=""><code>obs</code> 那一行只有做完 BUILD-4 第 13 章的平台主機才會出現：平台主機連得到可觀測 VM 的 Langfuse，紀錄送得出去。不是 <code>200</code> 時，平台照常回答、只是紀錄會漏（<a class="" href="/banyandocs/BUILD-4-observability-03">BUILD-4 第 13 章</a> 13-7 最後）；可觀測 VM 本身另外檢查。</li>
-<li class="">最後一行「對 話請求」是實際問主力模型一句話的結果。</li>
+<li class="">最後一行「對話請求」是實際問主力模型一句話的結果。</li>
 </ul>
 <p>上面兩格都是從<a title="只能在內部互連、無法經由它連到外部的網路。" class="" href="/banyandocs/GLOSSARY#internal-network">內部網路</a>直接連各個服務。接下來的第三到第五格，再確認四件事：使用者的入口（nginx）、資料庫（PostgreSQL）、embedding 與 rerank 模型、對外的<a title="平台唯一對外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy">正向代理</a>（egress-proxy）。</p>
 <ul>
@@ -108,7 +108,7 @@
 <li class="">不是這個結果時，回到<a class="" href="/banyandocs/manual/host/12-host-guard">擋住 container 連到主機</a>，從第 1 步照順序重做（先設 5 分鐘自動移除、載入規則、另開終端機確認 SSH 後取消；規則檔可以重複載入），做到第 8 步（開機自動載入，並確認已啟用）。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-有單元沒起來時">3. 有單元沒起來時<a href="#3-有單元沒起來時" class="hash-link" aria-label="3. 有單元沒起來時的直接連結" title="3. 有單元沒起來時的直接連結" translate="no">​</a></h2>
-<p>第 1 步有單元是 <code>failed</code>，或超過它的等待上限（本步最後一點）還是 <code>activating</code>、<code>inactive</code> 時，先看那個單元 <a title="systemd 存的單元輸出，用 journalctl 看。" class="" href="/banyandocs/GLOSSARY#journal">systemd 日誌</a>（journal，用 <code>journalctl -u banyan-&lt;服務&gt;</code> 看）的最後 30 行，再試著把它啟動。下面以 <code>vllm-embed</code> 為例，換成第 1 步印出來的那個名稱。</p>
+<p>第 1 步有單元是 <code>failed</code>，或超過它的等待上限（本步最後一點）還是 <code>activating</code>、<code>inactive</code> 時，先看那個單 元 <a title="systemd 存的單元輸出，用 journalctl 看。" class="" href="/banyandocs/GLOSSARY#journal">systemd 日誌</a>（journal，用 <code>journalctl -u banyan-&lt;服務&gt;</code> 看）的最後 30 行，再試著把它啟動。下面以 <code>vllm-embed</code> 為例，換成第 1 步印出來的那個名稱。</p>
 <p>第一格看日誌：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo journalctl -u banyan-vllm-embed -n 30 --no-pager</span><br></div></code></pre></div></div>
 <ul>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">對外代理說明 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/manual/cloud/proxy"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="對外代理說明 | Banyan"><meta data-rh="true" name="description" content="LiteLLM 只接內部網路 ai-net，連不到外部。它要連兩家雲端時，一律經過對外代理 egress-proxy（正向代理，用的程式是 Squid）。這一頁說明代理放行什麼、怎麼認出 LiteLLM、密碼放在哪裡。代理本身在啟動對外代理 egress-proxy啟動；LiteLLM 這一邊的設定在第 6 章。"><meta data-rh="true" property="og:description" content="LiteLLM 只接內部網路 ai-net，連不到外部。它要連兩家雲端時，一律經過對外代理 egress-proxy（正向代理，用的程式是 Squid）。這一頁說明代理放行什麼、怎麼認出 LiteLLM、密碼放在哪裡。代理本身在啟動對外代理 egress-proxy啟動；LiteLLM 這一邊的設定在第 6 章。"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/manual/cloud/proxy"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/manual/cloud/proxy" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/manual/cloud/proxy" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"對外代理說明","item":"https://braveantony.github.io/banyandocs/manual/cloud/proxy"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.dd654541.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.835e602a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.d85d537b.js" defer="defer"></script>
 </head>
 <body>
@@ -15,7 +15,7 @@
 <p><a title="模型閘道：所有模型請求的統一入口與分派者。" class="" href="/banyandocs/GLOSSARY#litellm">LiteLLM</a> 只接<a title="只能在內部互連、無法經由它連到外部的網路。" class="" href="/banyandocs/GLOSSARY#internal-network">內部網路</a> <a title="container 互連用的內部網路，連不到外部。" class="" href="/banyandocs/GLOSSARY#ai-net"><code>ai-net</code></a>，連不到外部。它要連兩家雲端時，一律經過對外代理 <a title="平台唯一對 外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy"><code>egress-proxy</code></a>（正向代理，用的程式是 Squid）。這一頁說明代理放行什麼、怎麼認出 LiteLLM、密碼放在哪裡。代理本身在<a class="" href="/banyandocs/manual/platform/10-egress-proxy">啟動對外代理 egress-proxy</a>啟動；LiteLLM 這一邊的設定在<a class="" href="/banyandocs/manual/cloud/06-proxy">第 6 章</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="代理放行什麼">代理放行什麼<a href="#代理放行什麼" class="hash-link" aria-label="代理放行什麼的直接連結" title="代理放行什麼的直接連結" translate="no">​</a></h2>
 <ul>
-<li class="">代理是唯一同時接在 <code>ai-net</code> 與對外網路 <a title="只有 egress-proxy 接的網路，用來連雲端。" class="" href="/banyandocs/GLOSSARY#egress-net"><code>egress-net</code></a> 的 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a>。</li>
+<li class="">代理是唯一同時接在 <code>ai-net</code> 與對外網路 <a title="只有 egress-proxy 接的網路，用來連雲端。" class="" href="/banyandocs/GLOSSARY#egress-net"><code>egress-net</code></a> 的 <a title="從 image 建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a>。</li>
 <li class="">放行兩組連線，其他一律拒絕：
 <ul>
 <li class="">LiteLLM 連 <code>api.groq.com</code>、<code>api.cloudflare.com</code>。</li>
@@ -26,7 +26,7 @@
 <li class=""><code>ai-net</code> 上其他的 container 連得到代理，但請求一律被拒絕。Open WebUI 請代理連兩家雲端也被拒絕。</li>
 </ul>
 <p>設定檔每一行的意思見<a class="" href="/banyandocs/manual/cloud/files#squidconftpl">設定檔對照</a>。</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼要限制 來源">為什麼要限制來源<a href="#為什麼要限制來源" class="hash-link" aria-label="為什麼要限制來源的直接連結" title="為什麼要限制來源的直接連結" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼要限制來源">為什麼要限制來源<a href="#為什麼要限制來源" class="hash-link" aria-label="為什麼要限制來源的直接連結" title="為什麼要限制來源的直接連結" translate="no">​</a></h2>
 <p><a title="使用者送給模型的內容，英文稱 prompt。" class="" href="/banyandocs/GLOSSARY#prompt">提問</a>要先經過 LiteLLM 的<a title="決定能否上雲的五項檢查，任一關沒過就留在地端。" class="" href="/banyandocs/GLOSSARY#five-gates">五關</a>，才可以<a title="把單一則提問送給外部雲端模型回答。" class="" href="/banyandocs/GLOSSARY#to-cloud">上雲</a>。代理如果只看目的地，<code>ai-net</code> 上任何一個 container 都能請它連到兩家雲端，不經過五關。</p>
 <p>代理用兩件事認出 LiteLLM，兩件都對才放行：</p>
 <ul>
@@ -37,7 +37,7 @@
 <p>實測過哪些情況、結果如何，記在<a class="" href="/banyandocs/STATUS">目前狀態</a>「建置手冊改成新格式」底下的「BUILD-3（串接雲端模型）」那一項。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="litellm-的固定位址">LiteLLM 的固定位址<a href="#litellm-的固定位址" class="hash-link" aria-label="LiteLLM 的固定位址的直接連結" title="LiteLLM 的固定位址的直接連結" translate="no">​</a></h2>
 <ul>
-<li class="">位址是 <code>ai-net</code> 閘道位址  的最後一段換成 250，預設是 <code>10.90.0.250</code>。<a class="" href="/banyandocs/manual/cloud/06-proxy">第 6 章</a>第 1 步把它存進 <code>platform.env</code> 的 <code>LITELLM_IP</code>。</li>
+<li class="">位址是 <code>ai-net</code> 閘道位址的  最後一段換成 250，預設是 <code>10.90.0.250</code>。<a class="" href="/banyandocs/manual/cloud/06-proxy">第 6 章</a>第 1 步把它存進 <code>platform.env</code> 的 <code>LITELLM_IP</code>。</li>
 <li class="">這個位址寫在<a title="本專案的叫法：deploy/pods/ 與它產生的檔。" class="" href="/banyandocs/GLOSSARY#deploy-files">部署檔</a> <code>banyan-litellm.kube</code>（<code>Network=ai-net:ip=10.90.0.250,alias=litellm</code>），由 <code>render.py</code> 從 <code>LITELLM_IP</code> 填入。<a title="共用網路的一組 container。" class="" href="/banyandocs/GLOSSARY#pod">pod</a> 每次重建都用同一個位址。</li>
 <li class="">podman 自動配發位址時由小到大，會跳過使用中的位址；重開機後從 <code>.2</code> 重新開始。</li>
 <li class="">限制：LiteLLM 停止或被刪除的期間，<code>.250</code> 是空的。自動配發剛好輪到它時，會被別的 container 拿走，LiteLLM 就起不來，錯誤訊息是 <code>IPAM error: requested ip address … is already allocated</code>。拿走位址的 container 沒有密碼，一樣上不了雲。這項限制也列在<a class="" href="/banyandocs/STATUS">目前狀態</a>。</li>
@@ -49,7 +49,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="密碼放在哪裡">密碼放在哪裡<a href="#密碼放在哪裡" class="hash-link" aria-label="密碼放在哪裡的直接連結" title="密碼放在哪裡的直接連結" translate="no">​</a></h2>
 <table><thead><tr><th>位置</th><th>內容</th><th>權限</th></tr></thead><tbody><tr><td><code>$HOME/srv/env/platform.env</code> 的 <code>PROXY_PASS</code></td><td>密碼本身。<a class="" href="/banyandocs/manual/platform/10-egress-proxy">啟動對外代理 egress-proxy</a>第 2 步隨機產生</td><td>600，只有擁有者讀得到</td></tr><tr><td><code>$HOME/srv/env/litellm.env</code> 的 <code>HTTPS_PROXY</code></td><td>網址寫成 <code>http://litellm:&lt;密碼&gt;@egress-proxy:3128</code>，LiteLLM 連代理時會自動帶上這組帳號密碼</td><td>600</td></tr><tr><td><code>$HOME/srv/proxy/passwd</code></td><td>給 Squid 核對用的密碼檔，一個帳號一行「帳號:密碼的雜湊」（<code>litellm</code>、<code>openwebui</code>）。雜湊沒辦法反推回密碼，所以檔案裡沒有密碼本身</td><td>644：Squid 在 container 裡用另一個身分讀它</td></tr></tbody></table>
 <ul>
-<li class="">自己要看密碼時，在<a title="執行平台各  項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>上執行 <code>grep &#x27;^PROXY_PASS=&#x27; $HOME/srv/env/platform.env</code>；這會把密碼印在畫面上，旁邊有人或正在錄影、分享畫面時不要做。</li>
+<li class="">自己要看密碼時，在<a title="執行平台各項  服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>上執行 <code>grep &#x27;^PROXY_PASS=&#x27; $HOME/srv/env/platform.env</code>；這會把密碼印在畫面上，旁邊有人或正在錄影、分享畫面時不要做。</li>
 <li class="">要換密碼時，照<a class="" href="/banyandocs/manual/cloud/93-proxy-password">附錄 D</a>。</li>
 </ul>
 <p>要留意：</p>

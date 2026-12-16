@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">原始碼分析 10：twscan（下）個資、金鑰與關鍵字 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/SOURCE-routing-10"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="原始碼分析 10：twscan（下）個資、金鑰與關鍵字 | Banyan"><meta data-rh="true" name="description" content="- 這篇講什麼：twscan 第 2 關的個資與金鑰規則、第 1 關與第 3 關的字串比對、給 Python 呼叫的介面、建置與單元測試。"><meta data-rh="true" property="og:description" content="- 這篇講什麼：twscan 第 2 關的個資與金鑰規則、第 1 關與第 3 關的字串比對、給 Python 呼叫的介面、建置與單元測試。"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/SOURCE-routing-10"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/SOURCE-routing-10" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/SOURCE-routing-10" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"原始碼分析 10：twscan（下）個資、金鑰與關鍵字","item":"https://braveantony.github.io/banyandocs/SOURCE-routing-10"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.dd654541.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.835e602a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.d85d537b.js" defer="defer"></script>
 </head>
 <body>
@@ -343,9 +343,9 @@
 </ul>
 </li>
 <li class=""><code>twscan/pyproject.toml</code>：告訴 maturin（把 Rust 編成 Python 模組的工具）要開 <code>python</code> 功能開關。版本也寫 <code>0.3.0</code>。</li>
-<li class=""><code>twscan/Containerfile</code>：BUILD-3 9-2 用它在 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 裡建置，三個階段：
+<li class=""><code>twscan/Containerfile</code>：BUILD-3 9-2 用它在 <a title="從 image 建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 裡建置，三個階段：
 <ol>
-<li class="">用 Rust 1.100.1 的<a title="建立 container 用的檔案，內含程式與相依套件。" class="" href="/banyandocs/GLOSSARY#image">映像檔</a>（用 <a title="依映像檔內容算出的雜湊值，用來確認是同一份。" class="" href="/banyandocs/GLOSSARY#digest">digest</a> 固定），裝 maturin。有 <code>Cargo.lock</code> 就加 <code>--locked</code>，依賴版本鎖住。先跑 <code>cargo test</code>，不過就停。再編成 wheel（Python 套件的安裝檔格式）。</li>
+<li class="">用 Rust 1.100.1 的 <a title="建立 container 用的檔案，內含程式與相依套件。" class="" href="/banyandocs/GLOSSARY#image">image</a>（用 <a title="依 image 內容算出的雜湊值，用來確認是同一份。" class="" href="/banyandocs/GLOSSARY#digest">digest</a> 固定），裝 maturin。有 <code>Cargo.lock</code> 就加 <code>--locked</code>，依賴版本鎖住。先跑 <code>cargo test</code>，不過就停。再編成 wheel（Python 套件的安裝檔格式）。</li>
 <li class="">從 wheel 取出唯一的 <code>.so</code> 檔，改名 <code>twscan.abi3.so</code>，用 Python 載入它跑四個最基本的比對（建置後快速測試，smoke test）。</li>
 <li class="">最後的成品只放 <code>twscan.abi3.so</code> 與 <code>Cargo.lock</code>。</li>
 </ol>

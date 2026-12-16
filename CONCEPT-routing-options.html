@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">上雲判斷的做法選擇 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-routing-options"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="上雲判斷的做法選擇 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-routing-options" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"上雲判斷的做法選擇","item":"https://braveantony.github.io/banyandocs/CONCEPT-routing-options"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.dd654541.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.835e602a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.d85d537b.js" defer="defer"></script>
 </head>
 <body>
@@ -32,7 +32,7 @@
 <p>平台的五關用了前三種：第 1 關看來源標記，第 2、3 關是固定規則，第 4 關看使用者有沒有<a title="金鑰、email、白名單三項都符合，第 4 關才放行。" class="" href="/banyandocs/GLOSSARY#cloud-permission">上雲權限</a>，第 5 關交給模型。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼不用專門判斷  的小模型">為什麼不用專門判斷的小模型<a href="#為什麼不用專門判斷的小模型" class="hash-link" aria-label="為什麼不用專門判斷的小模型的直接連結" title="為什麼不用專門判斷的小模型的直接連結" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="評估過的設計">評估過的設計<a href="#評估過的設計" class="hash-link" aria-label="評估過的設計的直接連結" title="評估過的設計的直接連結" translate="no">​</a></h3>
-<p>第 5 關可以交給一個專門的小模型：<a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> <code>vllm-router</code>，模型是 <a title="已移除的 2B 小模型，原本負責第 5 關判斷。" class="" href="/banyandocs/GLOSSARY#router-model-2b">Qwen3.5-2B</a>。它只做判斷，不回答問題，和<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>放在同一張 GPU 上，可用那張 GPU 約 10% 的記憶體。</p>
+<p>第 5 關可以交給一個專門的小模型：<a title="從 image 建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> <code>vllm-router</code>，模型是 <a title="已移除的 2B 小模型，原本負責第 5 關判斷。" class="" href="/banyandocs/GLOSSARY#router-model-2b">Qwen3.5-2B</a>。它只做判斷，不回答問題，和<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a>放在同一張 GPU 上，可用那張 GPU 約 10% 的記憶體。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="小模型會被誤導">小模型會被誤導<a href="#小模型會被誤導" class="hash-link" aria-label="小模型會被誤導的直接連結" title="小模型會被誤導的直接連結" translate="no">​</a></h3>
 <p>用同一組 50 題虛構資料比較兩種做法：</p>
 <table><thead><tr><th>由誰判斷第 5 關</th><th>該留在地端、卻被送上雲的題數</th></tr></thead><tbody><tr><td>小模型 Qwen3.5-2B</td><td>6–7 題</td></tr><tr><td>主力模型 Qwen3.8-27B</td><td>0 題</td></tr></tbody></table>
@@ -42,7 +42,7 @@
 <li class="">用假的標籤，讓它以為要檢查的內容已經結束。</li>
 <li class="">把機密寫在一長篇內容的開頭。</li>
 </ul>
-<p>這三種正是有心人會用的手法。判斷者被誤導，就等於機密被送出去，所以第 5 關由比較不容易被誤導的主力模型判斷，不用小模型。</p>
+<p>這三種正是有心人會用的手法。判斷者被誤導，就等於機  密被送出去，所以第 5 關由比較不容易被誤導的主力模型判斷，不用小模型。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="附帶的好處">附帶的好處<a href="#附帶的好處" class="hash-link" aria-label="附帶的好處的直接連結" title="附帶的好處的直接連結" translate="no">​</a></h3>
 <p>小模型和主力模型共用一張 GPU。不放小模型，這張 GPU 少一個模型分記憶體，主力模型的 <a title="主力模型在 GPU 記憶體暫存的中間計算結果。" class="" href="/banyandocs/GLOSSARY#kv-cache">KV cache</a> 比較大，重開機時也少一個模型和它同時搶記憶體。比較的數字見 <a class="" href="/banyandocs/STATUS">目前狀態</a>「2026-12-16 下午第三批」裡的「正文拿掉的實測數字」。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="付出的代價">付出的代價<a href="#付出的代價" class="hash-link" aria-label="付出的代價的直接連結" title="付出的代價的直接連結" translate="no">​</a></h3>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">一則提問會經過哪些元件 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/CONCEPT-request-path"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="一則提問會經過哪些元件 | Banyan"><meta data-rh="true" name="description" content="← 平台總覽"><meta data-rh="true" property="og:description" content="← 平台總覽"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/CONCEPT-request-path"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-request-path" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/CONCEPT-request-path" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"一則提問會經過哪些元件","item":"https://braveantony.github.io/banyandocs/CONCEPT-request-path"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.dd654541.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.835e602a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.d85d537b.js" defer="defer"></script>
 </head>
 <body>
@@ -17,7 +17,7 @@
 <p>平台用兩種機制決定提問能不能送到雲端：</p>
 <ul>
 <li class=""><strong><a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a></strong>：LiteLLM 裡的 <code>model_guard</code> 先擋下直接指定雲端模型的請求。選 <a title="經五關檢查，決定由地端或雲端回答的預設別名。" class="" href="/banyandocs/GLOSSARY#alias-auto"><code>auto</code></a> 或 <a title="檢查同 auto，但不要求複雜，不敏感就上雲。" class="" href="/banyandocs/GLOSSARY#alias-ask-cloud"><code>ask-cloud</code></a> 的提問，再由 <a title="LiteLLM 在提問送給模型前執行的程式，負責五關。" class="" href="/banyandocs/GLOSSARY#sensitivity-hook"><code>tw_sensitivity.py</code></a> 逐關檢查，決定留在地端或送到雲端。</li>
-<li class=""><strong><a class="" href="/banyandocs/GLOSSARY#network-segmentation">網路區隔</a></strong>：只接 internal 網路的 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 連不到外部。要送到雲端，只能經過正向代理 egress-proxy，而 egress-proxy 只接受 LiteLLM 的連線。</li>
+<li class=""><strong><a class="" href="/banyandocs/GLOSSARY#network-segmentation">網路區隔</a></strong>：只接 internal 網路的 <a title="從 image 建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 連不到外部。要送到雲端，只能經過正向代理 egress-proxy，而 egress-proxy 只接受 LiteLLM 的連線。</li>
 </ul>
 <p>圖上的圓圈編號對應下面各段，每段寫出元件做什麼、擋什麼，以及設定或程式在哪裡（<code>檔案:行號</code>）。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="元件與網路">元件與網路<a href="#元件與網路" class="hash-link" aria-label="元件與網路的直接連結" title="元件與網路的直接連結" translate="no">​</a></h2>

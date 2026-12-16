@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Banyan：企業自有的地端大語言模型平台 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Banyan：企業自有的地端大語言模型平台 | Banyan"><meta data-rh="true" name="description" content="Banyan 是什麼"><meta data-rh="true" property="og:description" content="Banyan 是什麼"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/" hreflang="x-default"><script data-rh="true">function insertBanner(){var n=document.createElement("div");n.id="__docusaurus-base-url-issue-banner-container";n.innerHTML='\n<div id="__docusaurus-base-url-issue-banner" style="border: thick solid red; background-color: rgb(255, 230, 179); margin: 20px; padding: 20px; font-size: 20px;">\n   <p style="font-weight: bold; font-size: 30px;">Your Docusaurus site did not load properly.</p>\n   <p>A very common reason is a wrong site <a href="https://docusaurus.io/docs/docusaurus.config.js/#baseUrl" style="font-weight: bold;">baseUrl configuration</a>.</p>\n   <p>Current configured baseUrl = <span style="font-weight: bold; color: red;">/banyandocs/</span> </p>\n   <p>We suggest trying baseUrl = <span id="__docusaurus-base-url-issue-banner-suggestion-container" style="font-weight: bold; color: green;"></span></p>\n</div>\n',document.body.prepend(n);var e=document.getElementById("__docusaurus-base-url-issue-banner-suggestion-container"),s=window.location.pathname,o="/"===s.substr(-1)?s:s+"/";e.textContent=o}document.addEventListener("DOMContentLoaded",function(){void 0===window.docusaurus&&insertBanner()})</script><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Banyan：企業自有的地端大語言模型平台","item":"https://braveantony.github.io/banyandocs/"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.dd654541.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.835e602a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.d85d537b.js" defer="defer"></script>
 </head>
 <body>
@@ -34,14 +34,14 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="快速開始">快速開始<a href="#快速開始" class="hash-link" aria-label="快速開始的直接連結" title="快速開始的直接連結" translate="no">​</a></h2>
 <p>開始前請先閱讀 <a class="" href="/banyandocs/PREPARE">硬體建議</a>、<a class="" href="/banyandocs/PREPARE-network">網路需求</a> 與 <a class="" href="/banyandocs/PREPARE-install">安裝前準備</a>，再依序完成下列四份文件，章節不可跳過。第 4 份的第 10～12 章在另一台<a title="放請求紀錄與監控的另一台機器，不需要 GPU。" class="" href="/banyandocs/GLOSSARY#obs-vm">可觀測 VM</a> 上做，第 13 章回到<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>，第 14 章兩台都要做。全部完成約需 5 小時，主要時間用於下載。</p>
 <ol>
-<li class=""><strong><a class="" href="/banyandocs/manual/host/overview">準備主機與模型</a></strong>：設定 GPU，將 image 與模型存放於本機。約 4 小時。</li>
+<li class=""><strong><a class="" href="/banyandocs/manual/host/overview">準備主機與模型</a></strong>：設定 GPU，將 <a title="建立 container 用的檔案，內含程式與相依套件。" class="" href="/banyandocs/GLOSSARY#image">image</a> 與模型存放於本機。約 4 小時。</li>
 <li class=""><strong><a class="" href="/banyandocs/manual/platform/overview">部署地端服務</a></strong>：啟動各項服務。完成後，對話、圖像生成與企業內部知識問答均由地端回答。約 30 分鐘。</li>
 <li class=""><strong><a class="" href="/banyandocs/manual/cloud/overview">串接雲端模型</a></strong>：設定兩家雲端服務的連線與上雲判斷。開放上雲權限前，所有提問仍留在地端。須備妥雲端帳號。約 10 分鐘。</li>
 <li class=""><strong><a class="" href="/banyandocs/manual/obs-vm/overview">可觀測性</a></strong>：在另一台可觀測 VM 架設 <a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a>、Prometheus 與 Grafana，再回到平台主機將紀錄與指標接過去。Langfuse 記錄每則請求；Prometheus 與 Grafana 監控主機與 GPU，並發出警報。分為六篇，依序完成：
 <ol>
 <li class=""><a class="" href="/banyandocs/manual/obs-vm/overview">準備可觀測 VM</a></li>
 <li class=""><a class="" href="/banyandocs/manual/langfuse/overview">Langfuse</a></li>
-<li class=""><a class="" href="/banyandocs/manual/obs-entry/overview">入口與公開憑證</a></li>
+<li class=""><a class="" href="/banyandocs/manual/obs-entry/overview">入口與公開憑  證</a></li>
 <li class=""><a class="" href="/banyandocs/manual/obs/overview">Prometheus 與 Grafana</a></li>
 <li class=""><a class="" href="/banyandocs/BUILD-4-observability-03">可觀測性：平台主機配合</a></li>
 <li class=""><a class="" href="/banyandocs/BUILD-4-observability-04">可觀測性：各元件的指標與網址探測</a></li>
@@ -74,7 +74,7 @@
 <li class="">處理時間</li>
 </ul>
 <p>詳見 <a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a>。</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="架構">架構<a href="#架構" class="hash-link" aria-label="架構的直接連結" title="架構的直接連結" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="架 構">架構<a href="#架構" class="hash-link" aria-label="架構的直接連結" title="架構的直接連結" translate="no">​</a></h2>
 <p>平台服務部署於企業自有的一台平台主機；紀錄與指標放在另一台可觀測 VM。</p>
 <p><img decoding="async" loading="lazy" alt="平台架構" src="/banyandocs/assets/images/architecture-22195d565cb70f7d924f2aa7c4bbbd8b.svg" width="1200" height="790" class="img_ev3q"></p>
 <p><strong>名詞</strong></p>
@@ -93,7 +93,7 @@
 <li class="">Open WebUI 將提問交給模型閘道 LiteLLM。</li>
 <li class="">LiteLLM 將提問分派至地端模型；通過上雲前檢查的提問，經正向代理 egress-proxy 送往雲端模型。</li>
 </ol>
-<p>所有服務均位於<a title="只能在內部互連、無法 經由它連到外部的網路。" class="" href="/banyandocs/GLOSSARY#internal-network">內部網路</a>，僅入口 nginx 與正向代理另外連接對外網路。</p>
+<p>所有服務均位於<a title="只能在內部互連、無法經由它連到外部的網路。" class="" href="/banyandocs/GLOSSARY#internal-network">內部網路</a>，僅入口 nginx 與正向代理另外連接對外網路。</p>
 <p>詳見 <a class="" href="/banyandocs/ARCHITECTURE">平台總覽</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="功能">功能<a href="#功能" class="hash-link" aria-label="功能的直接連結" title="功能的直接連結" translate="no">​</a></h2>
 <ul>

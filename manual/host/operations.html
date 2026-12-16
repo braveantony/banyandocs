@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">準備主機與模型：維運與疑難排解 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/manual/host/operations"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="準備主機與模型：維運與疑難排解 | Banyan"><meta data-rh="true" name="description" content="主機準備好之後的日常操作。指令都在平台主機上，以可免密碼 sudo 的管理帳號執行。"><meta data-rh="true" property="og:description" content="主機準備好之後的日常操作。指令都在平台主機上，以可免密碼 sudo 的管理帳號執行。"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/manual/host/operations"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/manual/host/operations" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/manual/host/operations" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"準備主機與模型：維運與疑難排解","item":"https://braveantony.github.io/banyandocs/manual/host/operations"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.dd654541.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.835e602a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.d85d537b.js" defer="defer"></script>
 </head>
 <body>
@@ -18,7 +18,7 @@
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">df --human-readable /var/lib/containers</span><br></div></code></pre></div></div>
 <ul>
 <li class=""><code>nvidia-smi --query-gpu=…</code>：每張 GPU 一行，列出編號、型號、已用與全部的記憶體。</li>
-<li class=""><code>df --human-readable /var/lib/containers</code>：<code>containers</code> 這個 LV 的用量；image、模型與其他 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 資料都在這個 LV。</li>
+<li class=""><code>df --human-readable /var/lib/containers</code>：<code>containers</code> 這個 LV 的用量；<a title="建立 container 用的檔案，內含程式與相依套件。" class="" href="/banyandocs/GLOSSARY#image">image</a>、模型與其他 <a title="從 image 建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 資料都在這個 LV。</li>
 </ul>
 <p>磁碟用量的完整檢查與清理見<a class="" href="/banyandocs/TASK-maintenance">維運：憑證更新、備份、磁碟</a>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="查看某個服務為什麼沒有啟動">查看某個服務為什麼沒有啟動<a href="#查看某個服務為什麼沒有啟動" class="hash-link" aria-label="查看某個服務為什麼沒有啟動的直接連結" title="查看某個服務為什麼沒有啟動的直接連結" translate="no">​</a></h3>
@@ -39,10 +39,10 @@
 <li class=""><code>source</code>：讓目前這個終端機立刻用新的共用指令；其他已經開著的終端機要各自執行一次，或重新登入。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="備份與還原">備份與還原<a href="#備份與還原" class="hash-link" aria-label="備份與還原的直接連結" title="備份與還原的直接連結" translate="no">​</a></h2>
-<p><code>$HOME/srv/env/</code> 底下的變數檔（含 <code>platform.env</code> 的密碼與金鑰）  要備份，做法見<a class="" href="/banyandocs/TASK-maintenance#2-%E5%82%99%E4%BB%BD">維運：憑證更新、備份、磁碟</a>的「打包設定檔、清單與憑證」；<code>platform.env</code> 遺失就無法再取得原本的密碼。</p>
+<p><code>$HOME/srv/env/</code> 底下的變數檔（含 <code>platform.env</code> 的密碼與金鑰）要備份，做法見<a class="" href="/banyandocs/TASK-maintenance#2-%E5%82%99%E4%BB%BD">維運：憑證更新、備份、磁碟</a>的「打包設定檔、清單與憑證」；<code>platform.env</code> 遺失就無法再取得原本的密碼。</p>
 <p><code>postgres-data</code>、<code>openwebui-data</code> 兩個 LV 上是 <a title="Podman 管理、用名字指定的資料空間。" class="" href="/banyandocs/GLOSSARY#named-volume">volume</a> 的資料，備份與還原見<a class="" href="/banyandocs/TASK-maintenance#2-%E5%82%99%E4%BB%BD">維運：憑證更新、備份、磁碟</a>。</p>
 <div class="theme-admonition theme-admonition-danger admonition_xJq3 alert alert--danger"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M5.05.31c.81 2.17.41 3.38-.52 4.31C3.55 5.67 1.98 6.45.9 7.98c-1.45 2.05-1.7 6.53 3.53 7.7-2.2-1.16-2.67-4.52-.3-6.61-.61 2.03.53 3.33 1.94 2.86 1.39-.47 2.3.53 2.27 1.67-.02.78-.31 1.44-1.13 1.81 3.42-.59 4.78-3.42 4.78-5.56 0-2.84-2.53-3.22-1.25-5.61-1.52.13-2.03 1.13-1.89 2.75.09 1.08-1.02 1.8-1.86 1.33-.67-.41-.66-1.19-.06-1.78C8.18 5.31 8.68 2.45 5.05.32L5.03.3l.02.01z"></path></svg></span>刪除 volume 會清空 LV 上的資料</div><div class="admonitionContent_BuS1"><p>對 <code>postgres-data</code>、<code>openwebui-data</code> 執行 <code>podman volume rm</code>，會把對應 LV 上的資料全部刪除；<code>podman volume prune</code> 會對每個沒有使用中的 volume 做同樣的事。這兩個 volume 不要用這兩個指令；要搬移或重建時，先照<a class="" href="/banyandocs/TASK-maintenance#2-%E5%82%99%E4%BB%BD">維運：憑證更新、備份、磁碟</a>匯出備份。</p></div></div>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="疑難排解">疑難排解<a href="#疑難排解" class="hash-link" aria-label="疑難排解的直接連結" title="疑難排解的直接連結" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="疑難排解">疑難排解<a href="#疑難排解" class="hash-link" aria-label="疑難排解的直接連結" title="疑難排解的 直接連結" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="nvidia-smi-出現-driverlibrary-version-mismatch">nvidia-smi 出現 Driver/library version mismatch<a href="#nvidia-smi-出現-driverlibrary-version-mismatch" class="hash-link" aria-label="nvidia-smi 出現 Driver/library version mismatch的直接連結" title="nvidia-smi 出現 Driver/library version mismatch的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>症狀</strong>：<code>nvidia-smi</code> 印出 <code>Driver/library version mismatch</code>，新建的 GPU container 啟動失敗。</li>
@@ -53,7 +53,7 @@
 <ul>
 <li class=""><strong>症狀</strong>：<a class="" href="/banyandocs/manual/host/04-cdi">第 4 章</a>第 1 步沒有列出兩張 GPU，或印出找不到 <code>nvidia-smi</code>。</li>
 <li class=""><strong>原因</strong>：GPU 驅動程式沒有安裝、安裝後還沒有重開機，或 Secure Boot 開著，沒有簽署的核心模組載入不了。</li>
-<li class=""><strong>處理</strong>：依序確認<a class="" href="/banyandocs/manual/host/02-packages">第 2 章</a>第 1 步有執行、<a class="" href="/banyandocs/manual/host/03-reboot">第 3 章</a>的重開機做過、<a class="" href="/banyandocs/manual/host/00-precheck">第 0 章</a>第 1 步的 Secure Boot 是關閉的 。</li>
+<li class=""><strong>處理</strong>：依序確認<a class="" href="/banyandocs/manual/host/02-packages">第 2 章</a>第 1 步有執行、<a class="" href="/banyandocs/manual/host/03-reboot">第 3 章</a>的重開機做過、<a class="" href="/banyandocs/manual/host/00-precheck">第 0 章</a>第 1 步的 Secure Boot 是關閉的。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="服務啟動失敗而且-lv-沒有掛上">服務啟動失敗而且 LV 沒有掛上<a href="#服務啟動失敗而且-lv-沒有掛上" class="hash-link" aria-label="服務啟動失敗而且 LV 沒有掛上的直接連結" title="服務啟動失敗而且 LV 沒有掛上的直接連結" translate="no">​</a></h3>
 <ul>
@@ -108,7 +108,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="複製-image-時出現-fail">複製 image 時出現 FAIL<a href="#複製-image-時出現-fail" class="hash-link" aria-label="複製 image 時出現 FAIL的直接連結" title="複製 image 時出現 FAIL的直接連結" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>症狀</strong>：<a class="" href="/banyandocs/manual/host/16-images-copy">第 16 章</a>第 2 步印出 <code>FAIL &lt;名稱&gt;</code>。</li>
-<li class=""><strong>原因</strong>：複製中斷（磁碟滿了、連不到來源），或<a title="存放映像檔的倉庫；本平台在本機架一個。" class="" href="/banyandocs/GLOSSARY#registry">本機 registry</a> 裡的 <a title="依映像檔內容算出的雜湊值，用來確認是同一份。" class="" href="/banyandocs/GLOSSARY#digest">digest</a> 和清單不同。</li>
+<li class=""><strong>原因</strong>：複製中斷（磁碟滿了、連不到來源），或<a title="存放 image 的倉庫；本平台在本機架一個。" class="" href="/banyandocs/GLOSSARY#registry">本機 registry</a> 裡的 <a title="依 image 內容算出的雜湊值，用來確認是同一份。" class="" href="/banyandocs/GLOSSARY#digest">digest</a> 和清單不同。</li>
 <li class=""><strong>處理</strong>：先把 <code>FAIL</code> 前後的訊息留下來，先不要往下做。用下面三道指令確認磁碟還有空間、連得到 Docker Hub 與 <code>ghcr.io</code>；問題排除後重做第 16 章第 2 步，已經成功的會印 <code>SKIP</code>，只補上失敗的那幾項。</li>
 </ul>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">df --human-readable /var/lib/containers</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">curl -sS -o /dev/null -m 10 -w &#x27;%{http_code}\n&#x27; https://registry-1.docker.io/v2/</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">curl -sS -o /dev/null -m 10 -w &#x27;%{http_code}\n&#x27; https://ghcr.io/v2/</span><br></div></code></pre></div></div>

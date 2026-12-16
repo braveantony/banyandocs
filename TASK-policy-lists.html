@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">調整敏感關鍵字與敏感名稱清單 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-policy-lists"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="調整敏感關鍵字與敏感名稱清單 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-policy-lists"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-policy-lists" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-policy-lists" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"調整敏感關鍵字與敏感名稱清單","item":"https://braveantony.github.io/banyandocs/TASK-policy-lists"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.dd654541.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.835e602a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.d85d537b.js" defer="defer"></script>
 </head>
 <body>
@@ -78,13 +78,13 @@
 <li class="">重建後 LiteLLM 的位址不變（預設 <code>10.90.0.250</code>）。</li>
 <li class=""><code>.kube</code> 沒有改，不用 <code>daemon-reload</code>。</li>
 </ul>
-<p>第五格確認 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 裡的 <code>policy.yaml</code> 和主機上的相同：</p>
+<p>第五格確認 <a title="從 image 建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 裡的 <code>policy.yaml</code> 和主機上的相同：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman exec litellm cat /app/policy/policy.yaml | cmp - $HOME/srv/policy/policy.yaml &amp;&amp; echo &quot;已生效：container 裡的 policy.yaml 和主機相同&quot;</span><br></div></code></pre></div></div>
 <p>執行結果：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">已生效：container 裡的 policy.yaml 和主機相同</span><br></div></code></pre></div></div>
 <ul>
 <li class="">印出這一行才算完成。</li>
-<li class="">沒有印出 、而是印出 <code>- /home/&lt;使用者&gt;/srv/policy/policy.yaml differ: …</code> 時，container 裡還是舊的檔：第四格有一道沒做或失敗了，重貼第四格。</li>
+<li class="">沒有印出、而是印出 <code>- /home/&lt;使用者&gt;/srv/policy/policy.yaml differ: …</code> 時，container 裡還是舊的檔：第四格有一道沒做或失敗了，重貼第四格。</li>
 <li class="">改的是 <code>config.yaml</code> 時，把兩個路徑換成 <code>/app/cfg/config.yaml</code> 與 <code>$HOME/srv/litellm/config.yaml</code>，最後的字換成 <code>config.yaml</code>。</li>
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="為什麼一定要重建-pod">為什麼一定要重建 pod<a href="#為什麼一定要重建-pod" class="hash-link" aria-label="為什麼一定要重建 pod的直接連結" title="為什麼一定要重建 pod的直接連結" translate="no">​</a></h4>

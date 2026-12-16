@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">第 4 章　設定開機自動啟動 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/manual/obs-entry/04-boot"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="第 4 章　設定開機自動啟動 | Banyan"><meta data-rh="true" name="description" content="主機：可觀測 VM，身分：可使用 sudo 的管理帳號。同一頁的步驟在同一個 shell 依序執行。本頁指令與驗證時錄影執行的指令檔相同（deploy/steps/obs-entry/04-boot.sh）。"><meta data-rh="true" property="og:description" content="主機：可觀測 VM，身分：可使用 sudo 的管理帳號。同一頁的步驟在同一個 shell 依序執行。本頁指令與驗證時錄影執行的指令檔相同（deploy/steps/obs-entry/04-boot.sh）。"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/manual/obs-entry/04-boot"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/manual/obs-entry/04-boot" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/manual/obs-entry/04-boot" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"第 4 章　設定開機自動啟動","item":"https://braveantony.github.io/banyandocs/manual/obs-entry/04-boot"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.dd654541.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.835e602a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.d85d537b.js" defer="defer"></script>
 </head>
 <body>
@@ -33,7 +33,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-確認沒有-container-由-podman-自己在開機時啟動">3. 確認沒有 container 由 podman 自己在開機時啟動<a href="#3-確認沒有-container-由-podman-自己在開機時啟動" class="hash-link" aria-label="3. 確認沒有 container 由 podman 自己在開機時啟動的直接連結" title="3. 確認沒有 container 由 podman 自己在開機時啟動的直接連結" translate="no">​</a></h2>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">sudo podman ps --all --filter restart-policy=always --format &#x27;{{.Names}}&#x27;</span><br></div></code></pre></div></div>
 <ul>
-<li class=""><code>--filter restart-policy=always</code>：只列出設了 <code>--restart=always</code> 的 <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a></li>
+<li class=""><code>--filter restart-policy=always</code>：只列出設了 <code>--restart=always</code> 的 <a title="從 image 建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a></li>
 <li class="">成功時沒有輸出：服務的重啟都交給 systemd</li>
 <li class="">有印出名稱時，先查清楚是誰另外建的、要不要留，再做下一步</li>
 </ul>
@@ -42,7 +42,7 @@
 <ul>
 <li class=""><code>disable podman-restart.service</code>：這個服務在開機時啟動設了 <code>--restart=always</code> 的 container；服務都由 systemd 啟動，用不到它</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-確認-podman-自己的開機服務已停用">5. 確認 podman 自己的開機服務已停用<a href="#5-確認-podman-自己的開機服務已停用" class="hash-link" aria-label="5. 確認 podman 自己的開機服務已停用的直接連結" title="5. 確認 podman 自己的開機服務已停用的直接連結" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-確認-podman-自己的開  機服務已停用">5. 確認 podman 自己的開機服務已停用<a href="#5-確認-podman-自己的開機服務已停用" class="hash-link" aria-label="5. 確認 podman 自己的開機服務已停用的直接連結" title="5. 確認 podman 自己的開機服務已停用的直接連結" translate="no">​</a></h2>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">systemctl is-enabled podman-restart.service || true</span><br></div></code></pre></div></div>
 <ul>
 <li class="">成功時印出 <code>disabled</code>；這時指令回傳非 0，<code>|| true</code> 讓步驟繼續</li>

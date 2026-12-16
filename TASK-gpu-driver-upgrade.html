@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">升級 GPU 驅動程式 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="升級 GPU 驅動程式 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"升級 GPU 驅動程式","item":"https://braveantony.github.io/banyandocs/TASK-gpu-driver-upgrade"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.dd654541.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.835e602a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.d85d537b.js" defer="defer"></script>
 </head>
 <body>
@@ -17,7 +17,7 @@
 <ul>
 <li class=""><strong>適用範圍</strong>：只升級同一個驅動程式分支（<code>595-server</code>）的新版。要換到別的分支（套件名稱的數字不同），步驟不同，這一頁沒有涵蓋。</li>
 <li class=""><strong>停機</strong>：第 3 步會重開整台機器，16 個服務全部中斷：開機後要等三個模型依序載入完才全部<a title="服務已能接請求，wait-ready 檢查通過。" class="" href="/banyandocs/GLOSSARY#ready">就緒</a>（這台機器要多久，用<a class="" href="/banyandocs/TASK-reboot-check">重開機後檢查</a>第 1 步第三格量），再加上關機與開機本身的時間。選可以停機的時段做。</li>
-<li class=""><strong>第 2 步做完就接著做第 3 步</strong>：裝好新版之後、重開機之前，<code>nvidia-smi</code> 會報 <code>Driver/library version mismatch</code>，新建的 GPU <a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 起不來。</li>
+<li class=""><strong>第 2 步做完就接著做第 3 步</strong>：裝好新版之後、重開機之前，<code>nvidia-smi</code> 會報 <code>Driver/library version mismatch</code>，新建的 GPU <a title="從 image 建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> 起不來。</li>
 <li class=""><strong>六步</strong>：記下 <a title="主力模型在 GPU 記憶體暫存的中間計算結果。" class="" href="/banyandocs/GLOSSARY#kv-cache">KV cache</a> → 解除固定 → 升級 → 重開機 → 確認 → 固定回去。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="0-記下主力模型的-kv-cache">0. 記下主力模型的 KV cache<a href="#0-記下主力模型的-kv-cache" class="hash-link" aria-label="0. 記下主力模型的 KV cache的直接連結" title="0. 記下主力模型的 KV cache的直接連結" translate="no">​</a></h2>

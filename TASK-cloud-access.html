@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">開放或收回上雲權限 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/TASK-cloud-access"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="開放或收回上雲權限 | Banyan"><meta data-rh="true" name="description" content="← 操作任務"><meta data-rh="true" property="og:description" content="← 操作任務"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/TASK-cloud-access"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-cloud-access" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/TASK-cloud-access" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"開放或收回上雲權限","item":"https://braveantony.github.io/banyandocs/TASK-cloud-access"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.dd654541.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.835e602a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.d85d537b.js" defer="defer"></script>
 </head>
 <body>
@@ -20,7 +20,7 @@
 <li class="">判斷方式見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>。</li>
 </ul>
 <blockquote>
-<p>開放前要知道：第 5 關由<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a> Inkling-2-Mini（<a title="從映像檔建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> <code>vllm-main</code>，<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a> <a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main"><code>local-main</code></a>）判斷，可能被<a title="在內容裡夾帶文字，誘使模型違反原本的指示。" class="" href="/banyandocs/GLOSSARY#prompt-injection">提示注入</a>誤導，已知風險見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。開放前請先確認 <a class="" href="/banyandocs/TASK-cloud-checklist">開放上雲前的決策清單</a>。</p>
+<p>開放前要知道：第 5 關由<a title="負責對話與第 5 關判斷的地端模型。" class="" href="/banyandocs/GLOSSARY#main-model">主力模型</a> Inkling-2-Mini（<a title="從 image 建立、和其他程式隔離執行的程式。" class="" href="/banyandocs/GLOSSARY#container">container</a> <code>vllm-main</code>，<a title="LiteLLM 對外的模型名稱，實際模型由設定決定。" class="" href="/banyandocs/GLOSSARY#alias">別名</a> <a title="一律由地端主力模型回答的別名。" class="" href="/banyandocs/GLOSSARY#alias-local-main"><code>local-main</code></a>）判斷，可能被<a title="在內容裡夾帶文字，誘使模型違反原本的指示。" class="" href="/banyandocs/GLOSSARY#prompt-injection">提示注入</a>誤導，已知風險見 <a class="" href="/banyandocs/STATUS">目前狀態</a>。開放前請先確認 <a class="" href="/banyandocs/TASK-cloud-checklist">開放上雲前的決策清單</a>。</p>
 </blockquote>
 <p>第一次建置時，在 <a class="" href="/banyandocs/manual/cloud/10-cloud-open">試開上雲權限（選做）</a> 測試過開放上雲；這一頁是日後單獨開放或收回時用。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="查看白名單">查看白名單<a href="#查看白名單" class="hash-link" aria-label="查看白名單的直接連結" title="查看白名單的直接連結" translate="no">​</a></h2>
@@ -41,7 +41,7 @@
 <ul>
 <li class="">修改前會先備份 <code>policy.yaml</code>，備份檔名是 <code>policy.yaml.bak-&lt;日期&gt;-&lt;時間&gt;</code>。</li>
 <li class="">白名單裡原有的人不受影響。</li>
-<li class="">最後會重建 LiteLLM 的 pod，指令等 LiteLLM <a title="服務已能接請求，wait-ready 檢查通過。" class="" href="/banyandocs/GLOSSARY#ready">就緒</a>才回來（等待上限 5 分鐘）；這段時間送出的提問會失敗，建議 避開使用尖峰。</li>
+<li class="">最後會重建 LiteLLM 的 pod，指令等 LiteLLM <a title="服務已能接請求，wait-ready 檢查通過。" class="" href="/banyandocs/GLOSSARY#ready">就緒</a>才回來（等待上限 5 分鐘）；這段時間送出的提問會失敗，建議避開使用尖峰。</li>
 </ul>
 <p>第一格指定要開放的人：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">source $HOME/srv/env/load.sh</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">E=user@example.com</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">P=$HOME/srv/policy/policy.yaml</span><br></div></code></pre></div></div>
@@ -67,7 +67,7 @@
 <p>執行結果：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">已生效：container 裡的 policy.yaml 和主機相同</span><br></div></code></pre></div></div>
 <p>印出「已生效」才算完成。</p>
-<p>改錯時，把備份檔複製回去，再重貼第三、四格：</p>
+<p> 改錯時，把備份檔複製回去，再重貼第三、四格：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">cp -p &lt;備份檔&gt; $HOME/srv/policy/policy.yaml</span><br></div></code></pre></div></div>
 <ul>
 <li class="">先把 <code>&lt;備份檔&gt;</code> 換成實際的檔名。</li>
@@ -104,7 +104,7 @@
 <p>第二格的執行結果：</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">白名單： [&#x27;fictional-user-number-2@example.com&#x27;, &#x27;fictional-user-number-3@example.com&#x27;, &#x27;fictional-user-number-4@example.com&#x27;, &#x27;fictional-user-number-5@example.com&#x27;]</span><br></div></code></pre></div></div>
 <ul>
-<li class="">移除後的完整白名單，不應該再有這個人的 email。上例是<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>的白名單上有 5 個虛構的 email 時，移除第 1 個的結果，所以還剩 4 個。白名單只有這一個人時，這一行是 <code>白名單： []</code>。</li>
+<li class="">移除後的完整白名單，不應該再有這個人的 email。上  例是<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>的白名單上有 5 個虛構的 email 時，移除第 1 個的結果，所以還剩 4 個。白名單只有這一個人時，這一行是 <code>白名單： []</code>。</li>
 </ul>
 <p>第三格讓 LiteLLM 讀到新的白名單（和第 1 步的第三格相同）：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">python3 /usr/local/libexec/banyan/litellm_files.py --out $HOME/srv/pods/systemd/litellm-files.yaml &amp;&amp;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  sudo install -m 600 $HOME/srv/pods/systemd/litellm-files.yaml /etc/containers/systemd/litellm-files.yaml &amp;&amp;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  sudo systemctl restart banyan-litellm</span><br></div></code></pre></div></div>
