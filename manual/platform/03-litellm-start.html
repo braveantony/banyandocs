@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">第 3 章　啟動 LiteLLM | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/manual/platform/03-litellm-start"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="第 3 章　啟動 LiteLLM | Banyan"><meta data-rh="true" name="description" content="主機：平台主機，身分：可免密碼 sudo 的管理帳號。同一頁的步驟在同一個 shell 依序執行。本頁指令與指令檔 deploy/steps/platform/03-litellm-start.sh 相同。"><meta data-rh="true" property="og:description" content="主機：平台主機，身分：可免密碼 sudo 的管理帳號。同一頁的步驟在同一個 shell 依序執行。本頁指令與指令檔 deploy/steps/platform/03-litellm-start.sh 相同。"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/manual/platform/03-litellm-start"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/manual/platform/03-litellm-start" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/manual/platform/03-litellm-start" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"第 3 章　啟動 LiteLLM","item":"https://braveantony.github.io/banyandocs/manual/platform/03-litellm-start"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.ead49b69.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.52f47571.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.045a769c.js" defer="defer"></script>
 </head>
 <body>
@@ -32,7 +32,7 @@
 <ul>
 <li class=""><code>podman secret exists litellm-secret ||</code>：secret 已存在就略過</li>
 <li class=""><code>make-secrets.py --apply litellm-secret</code>：從 <code>litellm.env</code> 取出資料庫位址、<a title="能指定任何模型的 LiteLLM 金鑰，不交給使用者。" class="" href="/banyandocs/GLOSSARY#master-key">管理金鑰</a>、<a title="把模型載入 GPU 並提供 API 的開源軟體。" class="" href="/banyandocs/GLOSSARY#vllm">vLLM</a> 金鑰等，建立 secret</li>
-<li class="">這時會印一行「還沒有值，先不放進 secret（BUILD-3、BUILD-4 填好後重跑）：litellm-secret/CLOUD_API_KEY …」，這是正常的：雲端金鑰、代理與 <a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a> 的值到後面幾份手冊才有</li>
+<li class="">這時會印一行「還沒有值，先不放進 secret（manual/cloud、manual/obs-platform 填好後重跑）：litellm-secret/CLOUD_API_KEY …」，這是正常的：雲端金鑰、代理與 <a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a> 的值到後面幾份手冊才有</li>
 <li class="">成功時最後一行是 <code>OK   litellm-secret</code></li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-啟動-litellm">4. 啟動 LiteLLM<a href="#4-啟動-litellm" class="hash-link" aria-label="4. 啟動 LiteLLM的直接連結" title="4. 啟動 LiteLLM的直接連結" translate="no">​</a></h2>
@@ -40,7 +40,7 @@
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">systemctl is-active --quiet banyan-litellm \</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  || sudo systemctl start banyan-litellm</span><br></div></code></pre></div></div>
 <ul>
 <li class=""><code>systemctl is-active --quiet banyan-litellm ||</code>：已經在執行就略過</li>
-<li class=""><code>banyan-litellm</code>：LiteLLM 的 <a title="systemd 管理的一個項目，這裡指 .service。" class="" href="/banyandocs/GLOSSARY#systemd-unit">systemd 單元</a>，設定在部署檔 <code>deploy/pods/quadlet/banyan-litellm.kube</code>；固定位址是 <code>AI_NET_GW</code> 的最後一段換成 250</li>
+<li class=""><code>banyan-litellm</code>：LiteLLM 的 <a title="systemd 管理的一個項目，這裡指 .service。" class="" href="/banyandocs/GLOSSARY#systemd-unit">systemd 單元</a>，設定在部署檔 <code>deploy/pods/quadlet/banyan-litellm.kube</code>；固 定位址是 <code>AI_NET_GW</code> 的最後一段換成 250</li>
 <li class="">這時用的是官方的 LiteLLM <a title="建立 container 用的檔案，內含程式與相依套件。" class="" href="/banyandocs/GLOSSARY#image">image</a>；到<a class="" href="/banyandocs/manual/cloud/overview">串接雲端模型</a>才換成加了 <a title="LiteLLM 在提問送給模型前執行的程式，負責五關。" class="" href="/banyandocs/GLOSSARY#sensitivity-hook"><code>tw_sensitivity.py</code></a> 的 image</li>
 <li class="">啟動失敗時見<a class="" href="/banyandocs/manual/host/operations#%E6%9F%A5%E7%9C%8B%E6%9F%90%E5%80%8B%E6%9C%8D%E5%8B%99%E7%82%BA%E4%BB%80%E9%BA%BC%E6%B2%92%E6%9C%89%E5%95%9F%E5%8B%95">維運與疑難排解</a></li>
 </ul>
