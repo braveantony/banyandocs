@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Banyan：企業自有的地端大語言模型平台 | Banyan</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://braveantony.github.io/banyandocs/"><meta data-rh="true" property="og:locale" content="zh_Hant"><meta data-rh="true" name="docusaurus_locale" content="zh-Hant"><meta data-rh="true" name="docsearch:language" content="zh-Hant"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Banyan：企業自有的地端大語言模型平台 | Banyan"><meta data-rh="true" name="description" content="Banyan 是什麼"><meta data-rh="true" property="og:description" content="Banyan 是什麼"><link data-rh="true" rel="canonical" href="https://braveantony.github.io/banyandocs/"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/" hreflang="zh-Hant"><link data-rh="true" rel="alternate" href="https://braveantony.github.io/banyandocs/" hreflang="x-default"><script data-rh="true">function insertBanner(){var n=document.createElement("div");n.id="__docusaurus-base-url-issue-banner-container";n.innerHTML='\n<div id="__docusaurus-base-url-issue-banner" style="border: thick solid red; background-color: rgb(255, 230, 179); margin: 20px; padding: 20px; font-size: 20px;">\n   <p style="font-weight: bold; font-size: 30px;">Your Docusaurus site did not load properly.</p>\n   <p>A very common reason is a wrong site <a href="https://docusaurus.io/docs/docusaurus.config.js/#baseUrl" style="font-weight: bold;">baseUrl configuration</a>.</p>\n   <p>Current configured baseUrl = <span style="font-weight: bold; color: red;">/banyandocs/</span> </p>\n   <p>We suggest trying baseUrl = <span id="__docusaurus-base-url-issue-banner-suggestion-container" style="font-weight: bold; color: green;"></span></p>\n</div>\n',document.body.prepend(n);var e=document.getElementById("__docusaurus-base-url-issue-banner-suggestion-container"),s=window.location.pathname,o="/"===s.substr(-1)?s:s+"/";e.textContent=o}document.addEventListener("DOMContentLoaded",function(){void 0===window.docusaurus&&insertBanner()})</script><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Banyan：企業自有的地端大語言模型平台","item":"https://braveantony.github.io/banyandocs/"}]}</script><link rel="stylesheet" href="/banyandocs/assets/css/styles.889e0f85.css">
-<script src="/banyandocs/assets/js/runtime~main.66ca943c.js" defer="defer"></script>
+<script src="/banyandocs/assets/js/runtime~main.dbd1006a.js" defer="defer"></script>
 <script src="/banyandocs/assets/js/main.f00c768a.js" defer="defer"></script>
 </head>
 <body>
@@ -26,25 +26,49 @@
 <li class="">通用模型不懂企業的業務。</li>
 </ol>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="開始使用">開始使用<a href="#開始使用" class="hash-link" aria-label="  開始使用的直接連結" title="開始使用的直接連結" translate="no">​</a></h2>
+<p>請依需要，從下列四組入口擇一開始。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="學著做">學著做<a href="#學著做" class="hash-link" aria-label="學著做的直接連結" title="學著做的直接連結" translate="no">​</a></h3>
+<p>適合想跟著步驟做一遍、藉此學會的讀者。</p>
 <ul>
-<li class=""><strong>建置平台</strong>：請先閱讀 <a class="" href="/banyandocs/PREPARE">硬體建議</a>、<a class="" href="/banyandocs/PREPARE-network">網路需求</a> 與 <a class="" href="/banyandocs/PREPARE-install">安裝前準備</a>，確認硬體、網路與作業系統，再依 <a href="#%E5%BF%AB%E9%80%9F%E9%96%8B%E5%A7%8B" class="">快速開始</a> 的順序建置。</li>
+<li class=""><strong>寫程式呼叫平台</strong>：從產生個人金鑰開始，完成一支會印出模型回答的 Python 程式，見 <a class="" href="/banyandocs/TASK-api">寫程式呼叫平台：送出提問、讀回答</a>。</li>
+<li class=""><strong>安裝 opencode</strong>：在自己的電腦安裝 opencode，並以個人金鑰連上平台，見 <a class="" href="/banyandocs/TASK-opencode">在自己的電腦安裝 opencode 並接上平台</a>。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="完成工作">完成工作<a href="#完成工作" class="hash-link" aria-label="完成工作的直接連結" title="完成工作的直接連結" translate="no">​</a></h3>
+<p>適合已有明確目標、需要操作步驟的讀者。</p>
+<ul>
+<li class=""><strong>建置平台</strong>：依序完成四份建置文件，見 <a href="#%E5%BF%AB%E9%80%9F%E9%96%8B%E5%A7%8B" class="">快速開始</a>。</li>
 <li class=""><strong>日常維運</strong>：開放<a title="金鑰、email、白名單三項都符合，第 4 關才放行。" class="" href="/banyandocs/GLOSSARY#cloud-permission">上雲權限</a>、更新<a title="客戶名稱、專案代號等名稱，提問含有就留在地端。" class="" href="/banyandocs/GLOSSARY#sensitive-names">敏感名稱清單</a>、重新開機後檢查等工作，見 <a class="" href="/banyandocs/OPERATIONS">日常操作</a>。</li>
-<li class=""><strong>平台使用者</strong>：連線、登入與選擇模型的方式，見 <a class="" href="/banyandocs/USER-GUIDE">給使用者的使用說明</a>。</li>
+<li class=""><strong>使用平台</strong>：連線、登入與選擇模型的方式，見 <a class="" href="/banyandocs/USER-GUIDE">給使用者的使用說明</a>。</li>
+<li class=""><strong>排除問題</strong>：模型無法啟動、網頁打不開、回答很慢等狀況，見 <a class="" href="/banyandocs/TASK-troubleshooting">排錯與常見問題</a>。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="查資料">查資料<a href="#查資料" class="hash-link" aria-label="查資料的直接連結" title="查資料的直接連結" translate="no">​</a></h3>
+<p>適合需要查詢名詞或規格的讀者。</p>
+<ul>
+<li class=""><strong>名詞解釋</strong>：手冊中專有名詞的說明，見 <a class="" href="/banyandocs/GLOSSARY">術語表</a>。</li>
+<li class=""><strong>硬體規格</strong>：<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>與<a title="放請求紀錄與監控的另一台機器，不需要 GPU。" class="" href="/banyandocs/GLOSSARY#obs-vm">可觀測 VM</a> 的規格，見 <a class="" href="/banyandocs/PREPARE">硬體建議</a>。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="了解原理">了解原理<a href="#了解原理" class="hash-link" aria-label="了解原理的直接連結" title="了解原理的直接連結" translate="no">​</a></h3>
+<p>適合想了解平台如何組成、為何如此設計的讀者。</p>
+<ul>
+<li class=""><strong>平台的組成</strong>：兩台主機與各項服務的分工，見 <a class="" href="/banyandocs/ARCHITECTURE">平台總覽</a>。</li>
+<li class=""><strong>提問路徑</strong>：各元件依序如何處理一則提問，見 <a class="" href="/banyandocs/CONCEPT-request-path">一則提問會經過哪些元件</a>。</li>
+<li class=""><strong>上雲判斷</strong>：提問如何決定由地端或雲端模型回答，見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>。</li>
+<li class=""><strong>紀錄與保存</strong>：事後如何查核、紀錄保存多久、誰可以查閱，見 <a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a>。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="快速開始">快速開始<a href="#快速開始" class="hash-link" aria-label="快速開始的直接連結" title="快速開始的直接連結" translate="no">​</a></h2>
-<p>開始前請先閱讀 <a class="" href="/banyandocs/PREPARE">硬體建議</a>、<a class="" href="/banyandocs/PREPARE-network">網路需求</a> 與 <a class="" href="/banyandocs/PREPARE-install">安裝前準備</a>，再依序完成下列四份文件，章節不可跳過。第 4 份的前四組頁面在另一台<a title="放請求紀錄與監控的另一台機器，不需要 GPU。" class="" href="/banyandocs/GLOSSARY#obs-vm">可觀測 VM</a> 上做，「<a title="執行平台各項服務、裝有 GPU 的那台機器。" class="" href="/banyandocs/GLOSSARY#platform-host">平台主機</a>配合可觀測 VM」回到平台主機，最後一份兩台都要做。全部完成約需 5 小時，主要時間用於下載。</p>
+<p>開始前請先閱讀 <a class="" href="/banyandocs/PREPARE">硬體建議</a>、<a class="" href="/banyandocs/PREPARE-network">網路需求</a> 與 <a class="" href="/banyandocs/PREPARE-install">安裝前準備</a>，再依序完成下列四份文件，章節不可跳過。前三份合計約需 5 小時，主要時間用於下載。</p>
 <ol>
 <li class=""><strong><a class="" href="/banyandocs/manual/host/overview">準備主機與模型</a></strong>：設定 GPU，將 <a title="建立 container 用的檔案，內含程式與相依套件。" class="" href="/banyandocs/GLOSSARY#image">image</a> 與模型存放於本機。約 4 小時。</li>
 <li class=""><strong><a class="" href="/banyandocs/manual/platform/overview">部署地端服務</a></strong>：啟動各項服務。完成後，對話、圖像生成與企業內部知識問答均由地端回答。約 30 分鐘。</li>
 <li class=""><strong><a class="" href="/banyandocs/manual/cloud/overview">串接雲端模型</a></strong>：設定兩家雲端服務的連線與上雲判斷。開放上雲權限前，所有提問仍留在地端。須備妥雲端帳號。約 10 分鐘。</li>
-<li class=""><strong><a class="" href="/banyandocs/manual/obs-vm/overview">可觀測性</a></strong>：在另一台可觀測 VM 架設 <a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a>、Prometheus 與 Grafana，再回到平台主機將紀錄與指標接過去。Langfuse 記錄每則請求；Prometheus 與 Grafana 監控主機與 GPU，並發出警報。分為六篇，依序完成：
+<li class=""><strong><a class="" href="/banyandocs/manual/obs-vm/overview">可觀測性</a></strong>：在另一台可觀測 VM 架設 <a title="記錄與查詢每一則模型請求的開源平台。" class="" href="/banyandocs/GLOSSARY#langfuse">Langfuse</a>、Prometheus 與 Grafana，再回到平台主機將紀錄與指標接過去。Langfuse 記錄每則請求；Prometheus 與 Grafana 監控主機與 GPU，警報在兩者的網頁上查看。分為六篇，依序完成：
 <ol>
 <li class=""><a class="" href="/banyandocs/manual/obs-vm/overview">準備可觀測 VM</a></li>
 <li class=""><a class="" href="/banyandocs/manual/langfuse/overview">Langfuse</a></li>
 <li class=""><a class="" href="/banyandocs/manual/obs-entry/overview">入口與公開憑證</a></li>
 <li class=""><a class="" href="/banyandocs/manual/obs/overview">Prometheus 與 Grafana</a></li>
-<li class=""><a class="" href="/banyandocs/manual/obs-platform/overview">平台主機配合可觀測 VM</a></li>
-<li class=""><a class="" href="/banyandocs/manual/obs-exporters/overview">各元件的指標與網址探測</a></li>
+<li class=""><a class="" href="/banyandocs/manual/obs-platform/overview">平台主機配合可觀測 VM</a>：主要在平台主機執行</li>
+<li class=""><a class="" href="/banyandocs/manual/obs-exporters/overview">各元件的指標與網址探測</a>：兩台都要執行</li>
 </ol>
 </li>
 </ol>
@@ -54,7 +78,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="自動分派模型">自動分派模型<a href="#自動分派模型" class="hash-link" aria-label="自動分派模型的直接連結" title="自動分派模型的直接連結" translate="no">​</a></h3>
 <p>使用者提問時無須自行選擇模型，系統透過 <a title="模型閘道：所有模型請求的統一入口與分派者。" class="" href="/banyandocs/GLOSSARY#litellm">LiteLLM</a> 自動將提問分派至合適的模型。若地端模型的回答未達預期，使用者可手動指定「雲端模型」重新提問，提問在送往雲端前會先通過敏感內容檢查。</p>
 <p>詳見 <a class="" href="/banyandocs/CONCEPT-routing">上雲判斷</a>。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="上雲前檢查與外洩防護">上雲前檢查與外洩防護<a href="#上雲前檢查與外洩防護" class="hash-link" aria-label="上雲前檢查與外洩防護的直接連結" title="上雲前檢查與外洩防護的直接連結" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="上雲前檢查與外洩防護">上雲前檢查與外洩防護<a href="#上雲前檢查與外洩防護" class="hash-link" aria-label="上雲前檢查與外洩防護的直接連 結" title="上雲前檢查與外洩防護的直接連結" translate="no">​</a></h3>
 <p>提問送往雲端前須通過<a title="決定能否上雲的五項檢查，任一關沒過就留在地端。" class="" href="/banyandocs/GLOSSARY#five-gates">五關</a>檢查：</p>
 <ul>
 <li class="">第 1–3 關以固定規則檢查：是否用到<a title="上傳到 Open WebUI、供模型查找的企業文件。" class="" href="/banyandocs/GLOSSARY#knowledge-base">知識庫</a>、是否含<a title="能識別特定個人的資料，例如身分證字號、手機號碼。" class="" href="/banyandocs/GLOSSARY#personal-data">個資</a>或金鑰、是否含<a title="提問含有就一律留在地端的關鍵字清單。" class="" href="/banyandocs/GLOSSARY#sensitive-keywords">敏感關鍵字</a>或敏感名稱</li>
@@ -73,7 +97,7 @@
 <li class="">判定原因（為何分派給該模型）</li>
 <li class="">處理時間</li>
 </ul>
-<p>詳見 <a class="" href="/banyandocs/CONCEPT-observability">紀錄與保存</a>。</p>
+<p>詳見 <a class="" href="/banyandocs/CONCEPT-observability">紀 錄與保存</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="架構">架構<a href="#架構" class="hash-link" aria-label="架構的直接連結" title="架構的直接連結" translate="no">​</a></h2>
 <p>平台服務部署於企業自有的一台平台主機；紀錄與指標放在另一台可觀測 VM。</p>
 <p><img decoding="async" loading="lazy" alt="平台架構" src="/banyandocs/assets/images/architecture-22195d565cb70f7d924f2aa7c4bbbd8b.svg" width="1200" height="790" class="img_ev3q"></p>
@@ -83,16 +107,10 @@
 <li class=""><strong>可觀測 VM</strong>：存放<a title="Langfuse 裡一則請求從進來到回應的紀錄。" class="" href="/banyandocs/GLOSSARY#trace">請求紀錄</a>與指標的另一台虛擬機</li>
 <li class=""><strong>入口 <a title="平台唯一對外入口，處理 HTTPS 後轉給內部服務。" class="" href="/banyandocs/GLOSSARY#nginx">nginx</a></strong>：使用者連線的單一入口，僅接受 <a title="加密的網頁連線，網址開頭是 `https://`。" class="" href="/banyandocs/GLOSSARY#https">HTTPS</a></li>
 <li class=""><strong><a title="使用者用瀏覽器和模型對話的網頁介面。" class="" href="/banyandocs/GLOSSARY#open-webui">Open WebUI</a></strong>：使用者登入與對話的網頁介面</li>
-<li class=""><strong>LiteLLM</strong>：模型閘道，將提問分派至地端或雲端模型</li>
-<li class=""><strong><a title="平台唯一對外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy">正向代理</a> egress-proxy</strong>：平台唯一的對外出口，只接受 LiteLLM 的連線，且只放行兩家雲端服務</li>
+<li class=""><strong>LiteLLM</strong>：模型閘道，將提問分派至地端或雲端模型，見 <a class="" href="/banyandocs/CONCEPT-litellm">LiteLLM 入門</a></li>
+<li class=""><strong><a title="平台唯一對外出口，只放行連到兩家雲端的連線。" class="" href="/banyandocs/GLOSSARY#egress-proxy">正向代理</a> egress-proxy</strong>：平台唯一的對外出口，只放行名單內的連線：兩家雲端服務、GitHub 登入、送往可觀測 VM 的紀錄，見 <a class="" href="/banyandocs/CONCEPT-network">網路與對外連線</a></li>
 </ul>
-<p><strong>流程</strong></p>
-<ol>
-<li class="">使用者以瀏覽器經 HTTPS 連線至入口 nginx。</li>
-<li class="">入口 nginx 將連線轉給網頁介面 Open WebUI。</li>
-<li class="">Open WebUI 將提問交給模型閘道 LiteLLM。</li>
-<li class="">LiteLLM 將提問分派至地端模型；通過上雲前檢查的提問，經正向代理 egress-proxy 送往雲端模型。</li>
-</ol>
+<p>提問如何依序經過上述元件，見 <a class="" href="/banyandocs/CONCEPT-request-path">一則提問會經過哪些元件</a>。</p>
 <p>所有服務均位於<a title="只能在內部互連、無法經由它連到外部的網路。" class="" href="/banyandocs/GLOSSARY#internal-network">內部網路</a>，僅入口 nginx 與正向代理另外連接對外網路。</p>
 <p>詳見 <a class="" href="/banyandocs/ARCHITECTURE">平台總覽</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="功能">功能<a href="#功能" class="hash-link" aria-label="功能的直接連結" title="功能的直接連結" translate="no">​</a></h2>
@@ -100,6 +118,7 @@
 <li class=""><strong>對話</strong>：寫作、分析、程式開發</li>
 <li class=""><strong>圖像生成</strong></li>
 <li class=""><strong>企業知識問答</strong>：依上傳的內部文件回答</li>
+<li class=""><strong>API 存取</strong>：以自行開發的程式或 opencode 等開發工具使用平台</li>
 <li class=""><strong><a href="#%E8%87%AA%E5%8B%95%E5%88%86%E6%B4%BE%E6%A8%A1%E5%9E%8B" class="">自動分派模型</a></strong></li>
 <li class=""><strong><a href="#%E4%B8%8A%E9%9B%B2%E5%89%8D%E6%AA%A2%E6%9F%A5%E8%88%87%E5%A4%96%E6%B4%A9%E9%98%B2%E8%AD%B7" class="">上雲前檢查與外洩防護</a></strong></li>
 <li class=""><strong><a href="#%E8%AB%8B%E6%B1%82%E7%B4%80%E9%8C%84%E8%88%87%E4%BA%8B%E5%BE%8C%E6%9F%A5%E6%A0%B8" class="">請求紀錄與事後查核</a></strong></li>
@@ -107,7 +126,18 @@
 <li class=""><strong>以企業資料<a title="用自己的資料繼續訓練模型，調整它的表現。" class="" href="/banyandocs/GLOSSARY#fine-tuning">微調</a>模型</strong>（規劃中）：讓模型理解企業的業務</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="開發狀態">開發狀態<a href="#開發狀態" class="hash-link" aria-label="開發狀態的直接連結" title="開發狀態的直接連結" translate="no">​</a></h2>
-<table><thead><tr><th>項目</th><th>狀態</th></tr></thead><tbody><tr><td>對話、圖像生成、企業知識問答、<a title="依規則決定一則提問交給哪個模型回答。" class="" href="/banyandocs/GLOSSARY#routing">自動分派模型</a>、上雲前檢查、請求紀錄</td><td>已上線提供服務，手冊已涵蓋；尚未在全新主機上依手冊完整建置驗證</td></tr><tr><td>將上雲的解法回饋地端、以企業資料微調模型</td><td>規劃中</td></tr><tr><td>部署方式</td><td><a title="實際給員工使用的那一套平台。" class="" href="/banyandocs/GLOSSARY#production">正式環境</a>以 <a title="建立與執行 container 的程式。" class="" href="/banyandocs/GLOSSARY#podman">Podman</a> 部署，無須 <a title="在多台機器上部署與管理 container 的開源平台。" class="" href="/banyandocs/GLOSSARY#kubernetes">Kubernetes</a> 叢集，詳見 <a class="" href="/banyandocs/ARCHITECTURE">平台總覽</a></td></tr><tr><td>硬體需求</td><td>平台主機一台、兩張 NVIDIA H100 NVL（每張 94 GB），另一台可觀測 VM（規格見 <a class="" href="/banyandocs/PREPARE#%E5%8F%AF%E8%A7%80%E6%B8%AC-vm">硬體建議：可觀測 VM</a>）；80 GB 版 H100 尚未測試。完整規格見 <a class="" href="/banyandocs/manual/host/overview">準備主機與模型</a></td></tr></tbody></table>
+<ul>
+<li class=""><strong>已上線提供服務</strong>：對話、圖像生成、企業知識問答、<a title="依規則決定一則提問交給哪個模型回答。" class="" href="/banyandocs/GLOSSARY#routing">自動分派模型</a>、上雲前檢查、請求紀錄。手冊已涵蓋；尚未在全新主機上依手冊完整建置驗證。</li>
+<li class=""><strong>規劃中</strong>：將上雲的解法回饋地端、以企業資料微調模型。</li>
+<li class=""><strong>部署方式</strong>：<a title="實際給員工使用的那一套平台。" class="" href="/banyandocs/GLOSSARY#production">正式環境</a>以 <a title="建立與執行 container 的程式。" class="" href="/banyandocs/GLOSSARY#podman">Podman</a> 部署，無須 <a title="在多台機器上部署與管理 container 的開源平台。" class="" href="/banyandocs/GLOSSARY#kubernetes">Kubernetes</a> 叢集，詳見 <a class="" href="/banyandocs/ARCHITECTURE">平台總覽</a>。</li>
+<li class=""><strong>硬體需求</strong>：
+<ul>
+<li class="">平台主機一台，配備兩張 NVIDIA H100 NVL（每張 94 GB）；80 GB 版 H100 尚未測試。</li>
+<li class="">可觀測 VM 一台。</li>
+<li class="">兩台的規格見 <a class="" href="/banyandocs/PREPARE">硬體建議</a>。</li>
+</ul>
+</li>
+</ul>
 <p>已知風險與待辦事項見 <a class="" href="/banyandocs/STATUS">目前狀態</a>，歷次更新見 <a class="" href="/banyandocs/CHANGELOG">更新日誌</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="適用對象">適用對象<a href="#適用對象" class="hash-link" aria-label="適用對象的直接連結" title="適用對象的直接連結" translate="no">​</a></h2>
 <p>Banyan 適合符合下列情況的企業：</p>
@@ -115,7 +145,7 @@
 <li class="">持有不能送出企業外部的敏感資料，例如個資、客戶資料、內部文件，同時希望員工使用大語言模型</li>
 <li class="">須符合資安或稽核的事後查核要求</li>
 <li class="">希望複雜提問也能有雲端模型的回答品質</li>
-<li class="">能自行維運配備兩張 NVIDIA H100 NVL（每張 94 GB）的主機</li>
-</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/PREPARE"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">硬體建議</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#banyan-是什麼" class="table-of-contents__link toc-highlight">Banyan 是什麼</a></li><li><a href="#為什麼需要-banyan" class="table-of-contents__link toc-highlight">為什麼需要 Banyan</a></li><li><a href="#開始使用" class="table-of-contents__link toc-highlight">開始使用</a></li><li><a href="#快速開始" class="table-of-contents__link toc-highlight">快速開始</a></li><li><a href="#運作方式" class="table-of-contents__link toc-highlight">運作方式</a><ul><li><a href="#自動分派模型" class="table-of-contents__link toc-highlight">自動分派模型</a></li><li><a href="#上雲前檢查與外洩防護" class="table-of-contents__link toc-highlight">上雲前檢查與外洩防護</a></li><li><a href="#請求紀錄與事後查核" class="table-of-contents__link toc-highlight">請求紀錄與事後查核</a></li></ul></li><li><a href="#架構" class="table-of-contents__link toc-highlight">架構</a></li><li><a href="#功能" class="table-of-contents__link toc-highlight">功能</a></li><li><a href="#開發狀態" class="table-of-contents__link toc-highlight">開發狀態</a></li><li><a href="#適用對象" class="table-of-contents__link toc-highlight">適用對象</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
+<li class="">能自行維運配備兩張 NVIDIA H100 NVL（每 張 94 GB）的主機</li>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文件選項卡"><a class="pagination-nav__link pagination-nav__link--next" href="/banyandocs/PREPARE"><div class="pagination-nav__sublabel">下一頁</div><div class="pagination-nav__label">硬體建議</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#banyan-是什麼" class="table-of-contents__link toc-highlight">Banyan 是什麼</a></li><li><a href="#為什麼需要-banyan" class="table-of-contents__link toc-highlight">為什麼需要 Banyan</a></li><li><a href="#開始使用" class="table-of-contents__link toc-highlight">開始使用</a><ul><li><a href="#學著做" class="table-of-contents__link toc-highlight">學著做</a></li><li><a href="#完成工作" class="table-of-contents__link toc-highlight">完成工作</a></li><li><a href="#查資料" class="table-of-contents__link toc-highlight">查資料</a></li><li><a href="#了解原理" class="table-of-contents__link toc-highlight">了解原理</a></li></ul></li><li><a href="#快速開始" class="table-of-contents__link toc-highlight">快速開始</a></li><li><a href="#運作方式" class="table-of-contents__link toc-highlight">運作方式</a><ul><li><a href="#自動分派模型" class="table-of-contents__link toc-highlight">自動分派模型</a></li><li><a href="#上雲前檢查與外洩防護" class="table-of-contents__link toc-highlight">上雲前檢查與外洩防護</a></li><li><a href="#請求紀錄與事後查核" class="table-of-contents__link toc-highlight">請求紀錄與事後查核</a></li></ul></li><li><a href="#架構" class="table-of-contents__link toc-highlight">架構</a></li><li><a href="#功能" class="table-of-contents__link toc-highlight">功能</a></li><li><a href="#開發狀態" class="table-of-contents__link toc-highlight">開發狀態</a></li><li><a href="#適用對象" class="table-of-contents__link toc-highlight">適用對象</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Banyan：企業自有的地端大語言模型平台</div></div></div></footer></div>
 </body>
 </html>
